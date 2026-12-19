@@ -27,7 +27,7 @@ Big phone photos are made smaller automatically. Every save keeps a backup copy 
 
 ## Preview on GitHub Pages
 
-Each push to `main` rebuilds the public pages and publishes them at **https://kaviii10.github.io/rda-website/** (see `.github/workflows/pages.yml`). That copy has no admin: the quote and contact forms open an email instead. It is marked *noindex* so Google does not list it next to royaldoors.com.au. Remove `--noindex` from the workflow when it becomes the real site.
+Each push to `main` rebuilds the public pages onto the `gh-pages` branch, which GitHub serves at **https://kaviii10.github.io/rda-website/** (see `.github/workflows/pages.yml`). That copy has no admin: the quote and contact forms open an email instead. It is marked *noindex* so Google does not list it next to royaldoors.com.au. Remove `--noindex` from the workflow when it becomes the real site.
 
 ## Putting it online (so the admin works from the phone)
 
