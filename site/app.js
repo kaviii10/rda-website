@@ -20,6 +20,8 @@
     return (C.doors || []).filter(function (d) { return !d.hidden && (cat == null || d.category === cat); })
       .sort(function (a, b) { return (a.order || 0) - (b.order || 0) || String(a.code).localeCompare(b.code); });
   }
+  function grp(k) { return k && k.group === 'hardware' ? 'hardware' : 'doors'; }
+  function cats(g) { return (C.categories || []).filter(function (k) { return grp(k) === g; }); }
   function findCat(id) { return (C.categories || []).filter(function (k) { return k.id === id; })[0]; }
   function findDoor(id) { return (C.doors || []).filter(function (d) { return d.id === id && !d.hidden; })[0]; }
 
@@ -35,11 +37,16 @@
 
   // ── page frame ───────────────────────────────────────────────────────────────
   function sidebar(active) {
+    var ad = findDoor(active), open = ad ? ad.category : active;
     var h = '<aside class="range"><h2 class="range-h">Product range</h2><nav>';
-    (C.categories || []).forEach(function (k) {
-      h += '<a' + (active === k.id ? ' class="on"' : '') + ' href="' + u('/doors/' + esc(k.id) + '/') + '"><b>' + esc(k.name) + '</b></a><ul>';
-      doors(k.id).forEach(function (d) { h += '<li><a' + (active === d.id ? ' class="on"' : '') + ' href="' + u('/door/' + esc(d.id) + '/') + '">' + esc(d.code) + ' <span>' + esc(d.name) + '</span></a></li>'; });
-      h += '</ul>';
+    [['doors', 'Doors'], ['hardware', 'Hardware']].forEach(function (g) {
+      var ks = cats(g[0]); if (!ks.length) return;
+      h += '<p class="range-g">' + g[1] + '</p>';
+      ks.forEach(function (k) {
+        var ds = doors(k.id);
+        h += '<a' + (open === k.id ? ' class="on"' : '') + ' href="' + u('/doors/' + esc(k.id) + '/') + '"><b>' + esc(k.name) + '</b> <small>' + ds.length + '</small></a>';
+        if (open === k.id) h += '<ul>' + ds.map(function (d) { return '<li><a' + (active === d.id ? ' class="on"' : '') + ' href="' + u('/door/' + esc(d.id) + '/') + '">' + esc(d.code) + ' <span>' + esc(d.name) + '</span></a></li>'; }).join('') + '</ul>';
+      });
     });
     return h + '<a href="' + u('/timbers/') + '"' + (active === 'timbers' ? ' class="on"' : '') + '><b>Timbers</b></a></nav></aside>';
   }
@@ -50,7 +57,7 @@
   function frame(title, body, crumb, active, side) {
     var s = S();
     document.title = title ? title + ' | ' + (s.short || 'Royal Doors Australia') : (s.short || 'Royal Doors Australia') + ' | ' + (s.tagline || '');
-    var nav = [['/', 'Home'], ['/doors/', 'Doors'], ['/timbers/', 'Timbers'], ['/gallery/', 'Our work'], ['/where-to-buy/', 'Where to buy'], ['/contact/', 'Contact us'], ['/about/', 'About us']];
+    var nav = [['/', 'Home'], ['/doors/', 'Doors'], ['/hardware/', 'Hardware'], ['/timbers/', 'Timbers'], ['/gallery/', 'Our work'], ['/where-to-buy/', 'Where to buy'], ['/contact/', 'Contact us'], ['/about/', 'About us']];
     var main = side === false ? '<div class="wrap"><main id="main">' + crumbs(crumb) + body + '</main></div>'
       : '<div class="wrap cols"><div class="side">' + sidebar(active) + (festive(s) && window.RDA_XMAS ? window.RDA_XMAS('side', played()) : '') + '</div><main id="main">' + crumbs(crumb) + body + '</main></div>';
     var addr = esc(s.address || '').replace(', ', '<br>');
@@ -66,7 +73,7 @@
       '<nav class="wrap mainnav" aria-label="Main">' + nav.map(function (n) { return '<a href="' + u(n[0]) + '">' + n[1] + '</a>'; }).join('') + '</nav></header>' + main +
       '<footer class="foot"><div class="wrap foot-in">' +
       '<div><h3>Contact</h3><p>Warehouse:<br>' + addr + '</p><p>Phone <a href="tel:' + esc(tel(s.phone)) + '">' + esc(s.phone) + '</a><br>Email <a href="mailto:' + esc(s.email) + '">' + esc(s.email) + '</a></p></div>' +
-      '<div><h3>Our doors</h3><p>' + (C.categories || []).map(function (k) { return '<a href="' + u('/doors/' + esc(k.id) + '/') + '">' + esc(k.name) + '</a>'; }).join('<br>') + '<br><a href="' + u('/timbers/') + '">Timbers</a><br><a href="' + u('/gallery/') + '">Our work</a></p></div>' +
+      '<div><h3>Our doors</h3><p>' + cats('doors').map(function (k) { return '<a href="' + u('/doors/' + esc(k.id) + '/') + '">' + esc(k.name) + '</a>'; }).join('<br>') + '<br><a href="' + u('/hardware/') + '">Hardware</a><br><a href="' + u('/timbers/') + '">Timbers</a><br><a href="' + u('/gallery/') + '">Our work</a></p></div>' +
       '<div><h3>Customer service</h3><p><a href="' + u('/about/') + '">About us</a><br><a href="' + u('/delivery/') + '">Delivery</a><br><a href="' + u('/trade-account/') + '">Trade enquiries</a><br><a href="' + u('/where-to-buy/') + '">Where to buy</a><br><a href="' + u('/terms/') + '">Terms &amp; warranty</a></p></div>' +
       '</div><div class="wrap foot-b"><span>© ' + esc(s.company) + ' ' + new Date().getFullYear() + '. All rights reserved.</span><span>' + esc(s.prices_note) + '</span></div></footer>';
     count();
@@ -142,13 +149,20 @@
       '<section class="duo"><div class="duo-a"><h2>Trade enquiries</h2><p>Builders, resellers and joiners: ask about trade pricing and ordering.</p><a class="btn" href="' + u('/trade-account/') + '">Find out more</a></div>' +
       '<div class="duo-b"><h2>About us</h2>' + paras(String(s.about || '').split(/\n\s*\n/)[0]) + '<p><a href="' + u('/about/') + '">More about Royal Doors Australia ›</a></p></div></section>');
   };
+  function rangeGrid(g) {
+    return '<div class="grid cats">' + cats(g).map(function (k) { var ds = doors(k.id); return '<a class="cat" href="' + u('/doors/' + esc(k.id) + '/') + '"><span class="ph"><img src="' + esc(img(ds[0] && ds[0].photo)) + '" alt="" loading="lazy" width="250" height="325"></span><span class="cat-n">' + esc(k.name) + ' <small>' + ds.length + (g === 'hardware' ? ' items' : ' designs') + '</small></span></a>'; }).join('') + '</div>';
+  }
   P.doors = function () {
-    frame('Doors', '<h1>Doors</h1><p class="lead">Every door is made to order in your choice of timber and size. Choose a range to see the designs.</p><div class="grid cats">' +
-      (C.categories || []).map(function (k) { var ds = doors(k.id); return '<a class="cat" href="' + u('/doors/' + esc(k.id) + '/') + '"><span class="ph"><img src="' + esc(img(ds[0] && ds[0].photo)) + '" alt="" loading="lazy" width="250" height="325"></span><span class="cat-n">' + esc(k.name) + ' <small>' + ds.length + ' designs</small></span></a>'; }).join('') + '</div>', [['Doors']]);
+    frame('Doors', '<h1>Doors</h1><p class="lead">Entrance, internal and brand-name doors, made to order in your choice of finish and size. Choose a range to see the designs.</p>' + rangeGrid('doors') +
+      (cats('hardware').length ? '<p class="more-l"><a href="' + u('/hardware/') + '">Handles, locks and hardware to match ›</a></p>' : ''), [['Doors']]);
+  };
+  P.hardware = function () {
+    frame('Hardware', '<h1>Hardware</h1><p class="lead">Pull handles, lever sets, hinges and cavity slider kits to finish your doors. Ask us to fit them when you order.</p>' + rangeGrid('hardware'), [['Hardware']]);
   };
   P.category = function (id) {
     var k = findCat(id); if (!k) return P.notfound();
-    frame(k.name, '<h1>' + esc(k.name) + '</h1><p class="lead">' + esc(k.intro) + '</p>' + grid(doors(id)), [['Doors', '/doors/'], [k.name]], id);
+    var top = grp(k) === 'hardware' ? ['Hardware', '/hardware/'] : ['Doors', '/doors/'];
+    frame(k.name, '<h1>' + esc(k.name) + '</h1><p class="lead">' + esc(k.intro) + '</p>' + grid(doors(id)), [top, [k.name]], id);
   };
   P.door = function (id) {
     var d = findDoor(id); if (!d) return P.notfound();
@@ -156,31 +170,38 @@
     var tims = (C.timbers || []).filter(function (t) { return !(d.timbers || []).length || d.timbers.indexOf(t.id) > -1; });
     var sizes = d.sizes || [];
     var sizeSel = sizes.length ? '<label>Size (height × width × thickness)<select name="size">' + sizes.map(function (x) { return '<option>' + esc(x) + '</option>'; }).join('') + '<option>Custom size: tell us in the quote</option></select></label>' : '<label>Size<input name="size" placeholder="e.g. 2040 × 820 × 40 mm"></label>';
-    var timSel = '<label>Timber<select name="timber">' + tims.map(function (t) { return '<option>' + esc(t.name) + '</option>'; }).join('') + '<option>Not sure yet</option></select></label>';
+    var fins = (Array.isArray(d.finishes) ? d.finishes : []).filter(Boolean), opts = (Array.isArray(d.options) ? d.options : []).filter(Boolean), hw = grp(k) === 'hardware';
+    var timSel = '<label>' + (fins.length ? 'Finish' : 'Timber') + '<select name="timber">' + (fins.length ? fins : tims.map(function (t) { return t.name; })).map(function (t) { return '<option>' + esc(t) + '</option>'; }).join('') + '<option>Not sure yet</option></select></label>';
+    var optSel = opts.length ? '<label>' + esc(d.options_label || 'Option') + '<select name="option">' + opts.map(function (t) { return '<option>' + esc(t) + '</option>'; }).join('') + '</select></label>' : '';
+    if (hw) sizeSel = sizes.length ? sizeSel.replace('Size (height × width × thickness)', 'Size').replace('Custom size: tell us in the quote', 'Other: tell us in the quote') : '';
+    if (hw && !fins.length) timSel = '';
     var rows = [['Code', esc(d.code)], ['Range', esc(k.name)]];
     if (d.type) rows.push(['Type', esc(d.type)]);
-    rows.push(['Glass', esc(d.glass || '—')], ['Timbers', esc(tims.map(function (t) { return t.name; }).join(', '))],
-      ['Sizes', sizes.map(esc).join('<br>') || 'Made to your size: ask us'], ['Lead time', esc(s.lead_time)], ['Warranty', esc((s.warranty_years || '1') + ' year')]);
+    if (!hw) rows.push(['Glass', esc(d.glass || '—')]);
+    if (fins.length || !hw) rows.push(fins.length ? ['Finishes', fins.map(esc).join(', ')] : ['Timbers', esc(tims.map(function (t) { return t.name; }).join(', '))]);
+    if (opts.length) rows.push([esc(d.options_label || 'Options'), opts.map(esc).join('<br>')]);
+    rows.push(['Sizes', sizes.map(esc).join('<br>') || (hw ? 'Ask us' : 'Made to your size: ask us')]);
+    if (!hw) rows.push(['Lead time', esc(s.lead_time)], ['Warranty', esc((s.warranty_years || '1') + ' year')]);
     (Array.isArray(d.details) ? d.details : []).forEach(function (x) { if (Array.isArray(x) && x[0]) rows.push([esc(x[0]), esc(x[1])]); });
     var pics = [d.photo].concat(Array.isArray(d.photos) ? d.photos : []).filter(Boolean);
     var work = (C.gallery || []).filter(function (g) { return g.door === d.id; });
     var rel = doors(d.category).filter(function (x) { return x.id !== d.id; }).slice(0, 3);
-    frame(d.code + ' ' + d.name, '<div class="prod"><div class="prod-img"><img id="mainpic" src="' + esc(img(d.photo)) + '" alt="' + esc(d.code + ' ' + d.name) + '" width="500" height="650">' + (d.photo_note ? '<p class="ph-note">' + esc(d.photo_note) + ': actual door may differ</p>' : '') +
+    frame(d.code + ' ' + d.name, '<div class="prod"><div class="prod-img"><img id="mainpic" src="' + esc(img(d.photo)) + '" alt="' + esc(d.code + ' ' + d.name) + '" width="500" height="650">' + (d.photo_note ? '<p class="ph-note">' + esc(d.photo_note) + ': actual ' + (hw ? 'product' : 'door') + ' may differ</p>' : '') +
       (pics.length > 1 ? '<div class="pthumbs">' + pics.map(function (p2, i) { return '<button type="button" data-pic="' + esc(img(p2)) + '"' + (i ? '' : ' class="on"') + ' aria-label="Photo ' + (i + 1) + '"><img src="' + esc(img(p2)) + '" alt="" loading="lazy"></button>'; }).join('') + '</div>' : '') + '</div>' +
       '<div class="prod-info"><p class="code">' + esc(d.code) + '</p><h1>' + esc(d.name) + '</h1><p class="price">' + esc(d.price || 'Price on request') + '</p>' + (STOCK[d.stock] ? '<p class="stk stk-' + esc(d.stock) + '">' + STOCK[d.stock] + '</p>' : '') + paras(d.description) +
-      '<form class="addq">' + sizeSel + timSel + '<label>Quantity<input name="qty" type="number" min="1" value="1"></label><button class="btn" type="submit">Add to quote list</button><p class="added" role="status" hidden>Added. <a href="' + u('/quote/') + '">View quote list ›</a></p></form>' +
+      '<form class="addq">' + optSel + sizeSel + timSel + '<label>Quantity<input name="qty" type="number" min="1" value="1"></label><button class="btn" type="submit">Add to quote list</button><p class="added" role="status" hidden>Added. <a href="' + u('/quote/') + '">View quote list ›</a></p></form>' +
       '<p class="small">Questions? Call <a href="tel:' + esc(tel(s.phone)) + '">' + esc(s.phone) + '</a> or <a href="' + u('/contact/') + '">send us a message</a>.</p></div></div>' +
       '<h2>Specifications</h2><table class="spec">' + rows.map(function (r) { return '<tr><th>' + r[0] + '</th><td>' + r[1] + '</td></tr>'; }).join('') + '</table>' +
       (work.length ? '<section class="panel"><h2>Our work: ' + esc(d.code) + '</h2><div class="gal">' + work.map(fig).join('') + '</div></section>' : '') +
       (rel.length ? '<section class="panel"><h2>More ' + esc(k.name.toLowerCase()) + '</h2>' + grid(rel) + '</section>' : ''),
-      [['Doors', '/doors/'], [k.name, '/doors/' + k.id + '/'], [d.code]], d.id);
+      [hw ? ['Hardware', '/hardware/'] : ['Doors', '/doors/'], [k.name, '/doors/' + k.id + '/'], [d.code]], d.id);
     Array.prototype.forEach.call(app.querySelectorAll('[data-pic]'), function (bt) {
       bt.addEventListener('click', function () { app.querySelector('#mainpic').src = bt.getAttribute('data-pic'); Array.prototype.forEach.call(app.querySelectorAll('[data-pic]'), function (x) { x.classList.toggle('on', x === bt); }); });
     });
     var f = app.querySelector('form.addq');
     f.addEventListener('submit', function (e) {
       e.preventDefault();
-      var l = qget(); l.push({ code: d.code, name: d.name, photo: d.photo, size: f.size.value, timber: f.timber.value, qty: Math.max(1, parseInt(f.qty.value, 10) || 1) });
+      var l = qget(); l.push({ code: d.code, name: d.name, photo: d.photo, size: f.size ? f.size.value : '', timber: f.timber ? f.timber.value : '', option: f.option ? f.option.value : '', qty: Math.max(1, parseInt(f.qty.value, 10) || 1) });
       qset(l); f.querySelector('.added').hidden = false;
     });
   };
@@ -214,7 +235,7 @@
     function draw() {
       var l = qget();
       box.innerHTML = !l.length ? '<p class="muted">Your quote list is empty. <a href="' + u('/doors/') + '">Browse the doors ›</a></p>' : l.map(function (x, i) {
-        return '<div class="qrow"><img src="' + esc(img(x.photo)) + '" alt=""><p><b>' + esc(x.qty) + ' × ' + esc(x.code) + '</b> ' + esc(x.name) + '<br>' + esc(x.size) + '<br>' + esc(x.timber) + '</p><button type="button" data-i="' + i + '">Remove</button></div>';
+        return '<div class="qrow"><img src="' + esc(img(x.photo)) + '" alt=""><p><b>' + esc(x.qty) + ' × ' + esc(x.code) + '</b> ' + esc(x.name) + '<br>' + [x.option, x.size, x.timber].filter(Boolean).map(esc).join('<br>') + '</p><button type="button" data-i="' + i + '">Remove</button></div>';
       }).join('');
     }
     box.addEventListener('click', function (e) { var i = e.target.getAttribute('data-i'); if (i === null) return; var l = qget(); l.splice(+i, 1); qset(l); draw(); });
@@ -224,7 +245,7 @@
     var q = (new URLSearchParams(location.search).get('q') || '').trim(), words = q.toLowerCase().split(/\s+/).filter(Boolean);
     var tn = {}; (C.timbers || []).forEach(function (t) { tn[t.id] = t.name; });
     var res = !words.length ? [] : doors().filter(function (d) {
-      var hay = [d.code, String(d.code).replace('RDA ', ''), d.name, d.description, d.category, d.glass, (d.sizes || []).join(' '), ((d.timbers || []).length ? d.timbers.map(function (x) { return tn[x] || ''; }) : Object.keys(tn).map(function (k) { return tn[k]; })).join(' ')].join(' ').toLowerCase();
+      var hay = [d.code, String(d.code).replace('RDA ', ''), d.name, d.description, d.category, (findCat(d.category) || {}).name, d.type, d.glass, (d.sizes || []).join(' '), (d.finishes || []).join(' '), (d.options || []).join(' '), ((d.timbers || []).length ? d.timbers.map(function (x) { return tn[x] || ''; }) : Object.keys(tn).map(function (k) { return tn[k]; })).join(' ')].join(' ').toLowerCase();
       return words.every(function (w) { return hay.indexOf(w) > -1; });
     });
     frame('Search', '<h1>Search</h1><form class="search big" action="' + u('/search/') + '"><input name="q" value="' + esc(q) + '" type="search" aria-label="Search"><button class="btn">Search</button></form>' +
@@ -248,13 +269,13 @@
       var kind = f.getAttribute('data-kind'), isQuote = kind === 'Quote request';
       var v = function (n) { return f[n] ? f[n].value.trim() : ''; };
       var row = { kind: kind, name: v('name'), phone: v('phone'), email: v('email') || null, suburb: v('suburb') || null, business: v('business') || null, abn: v('abn') || null, message: v('message') || null,
-        items: isQuote ? qget().map(function (x) { return { code: x.code, name: x.name, size: x.size, timber: x.timber, qty: x.qty }; }) : [] };
+        items: isQuote ? qget().map(function (x) { return { code: x.code, name: x.name, option: x.option || undefined, size: x.size, timber: x.timber, qty: x.qty }; }) : [] };
       var btn = f.querySelector('button'), err = f.querySelector('.err'); btn.disabled = true; err.hidden = true;
       var done = function () { if (isQuote) qset([]); go('/thanks/?k=' + encodeURIComponent(kind)); };
       var byEmail = function () {
         var lines = ['Name: ' + row.name, 'Phone: ' + row.phone, 'Email: ' + (row.email || ''), 'Suburb: ' + (row.suburb || '')];
         if (row.business) lines.push('Business: ' + row.business, 'ABN: ' + (row.abn || ''));
-        if (row.items.length) { lines.push('', 'Doors:'); row.items.forEach(function (x) { lines.push('  ' + x.qty + ' x ' + x.code + ' ' + x.name + ': ' + x.size + ', ' + x.timber); }); }
+        if (row.items.length) { lines.push('', 'Doors:'); row.items.forEach(function (x) { lines.push('  ' + x.qty + ' x ' + x.code + ' ' + x.name + ': ' + [x.option, x.size, x.timber].filter(Boolean).join(', ')); }); }
         lines.push('', row.message || '');
         location.href = 'mailto:' + S().email + '?subject=' + encodeURIComponent('Website: ' + kind + ' from ' + row.name) + '&body=' + encodeURIComponent(lines.join('\n'));
         btn.disabled = false;
@@ -274,6 +295,7 @@
     var m;
     if (p === '/') return P.home();
     if (p === '/doors/') return P.doors();
+    if (p === '/hardware/') return P.hardware();
     if ((m = p.match(/^\/doors\/([a-z0-9-]+)\/$/))) return P.category(m[1]);
     if ((m = p.match(/^\/door\/([a-z0-9-]+)\/$/))) return P.door(m[1]);
     var simple = { '/timbers/': 'timbers', '/gallery/': 'gallery', '/about/': 'about', '/delivery/': 'delivery', '/terms/': 'terms', '/contact/': 'contact', '/trade-account/': 'trade', '/where-to-buy/': 'where', '/quote/': 'quote', '/search/': 'search', '/thanks/': 'thanks' };

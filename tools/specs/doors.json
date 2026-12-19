@@ -1,0 +1,11952 @@
+[
+ {
+  "id": "rda-int-minto",
+  "name": "Minto",
+  "range": "Internal designs",
+  "desc": "Flush door with four closely spaced vertical grooves running full height on the lock side.",
+  "glass": "",
+  "finish": "paint",
+  "color": "#f3f2ee",
+  "parts": [
+   {
+    "t": "groove",
+    "x1": 0.636,
+    "y1": 0,
+    "x2": 0.636,
+    "y2": 1
+   },
+   {
+    "t": "groove",
+    "x1": 0.697,
+    "y1": 0,
+    "x2": 0.697,
+    "y2": 1
+   },
+   {
+    "t": "groove",
+    "x1": 0.758,
+    "y1": 0,
+    "x2": 0.758,
+    "y2": 1
+   },
+   {
+    "t": "groove",
+    "x1": 0.818,
+    "y1": 0,
+    "x2": 0.818,
+    "y2": 1
+   }
+  ],
+  "handle": {
+   "type": "none"
+  }
+ },
+ {
+  "id": "rda-int-belrose",
+  "name": "Belrose",
+  "range": "Internal designs",
+  "desc": "Flush door with four evenly spaced horizontal grooves running full width.",
+  "glass": "",
+  "finish": "paint",
+  "color": "#f3f2ee",
+  "parts": [
+   {
+    "t": "groove",
+    "x1": 0,
+    "y1": 0.175,
+    "x2": 1,
+    "y2": 0.175
+   },
+   {
+    "t": "groove",
+    "x1": 0,
+    "y1": 0.39,
+    "x2": 1,
+    "y2": 0.39
+   },
+   {
+    "t": "groove",
+    "x1": 0,
+    "y1": 0.605,
+    "x2": 1,
+    "y2": 0.605
+   },
+   {
+    "t": "groove",
+    "x1": 0,
+    "y1": 0.815,
+    "x2": 1,
+    "y2": 0.815
+   }
+  ],
+  "handle": {
+   "type": "none"
+  }
+ },
+ {
+  "id": "rda-int-pymble",
+  "name": "Pymble",
+  "range": "Internal designs",
+  "desc": "Flush door with a single full-height vertical groove set in from each edge.",
+  "glass": "",
+  "finish": "paint",
+  "color": "#f3f2ee",
+  "parts": [
+   {
+    "t": "groove",
+    "x1": 0.133,
+    "y1": 0,
+    "x2": 0.133,
+    "y2": 1
+   },
+   {
+    "t": "groove",
+    "x1": 0.867,
+    "y1": 0,
+    "x2": 0.867,
+    "y2": 1
+   }
+  ],
+  "handle": {
+   "type": "none"
+  }
+ },
+ {
+  "id": "rda-int-bexley",
+  "name": "Bexley",
+  "range": "Internal designs",
+  "desc": "Flush door with four full-width horizontal grooves crossed by one vertical groove on the lock side.",
+  "glass": "",
+  "finish": "paint",
+  "color": "#f3f2ee",
+  "parts": [
+   {
+    "t": "groove",
+    "x1": 0.788,
+    "y1": 0,
+    "x2": 0.788,
+    "y2": 1
+   },
+   {
+    "t": "groove",
+    "x1": 0,
+    "y1": 0.18,
+    "x2": 1,
+    "y2": 0.18
+   },
+   {
+    "t": "groove",
+    "x1": 0,
+    "y1": 0.395,
+    "x2": 1,
+    "y2": 0.395
+   },
+   {
+    "t": "groove",
+    "x1": 0,
+    "y1": 0.61,
+    "x2": 1,
+    "y2": 0.61
+   },
+   {
+    "t": "groove",
+    "x1": 0,
+    "y1": 0.82,
+    "x2": 1,
+    "y2": 0.82
+   }
+  ],
+  "handle": {
+   "type": "none"
+  }
+ },
+ {
+  "id": "rda-int-coogee",
+  "name": "Coogee",
+  "range": "Internal designs",
+  "desc": "Flush door with four horizontal grooves crossed by a band of four vertical grooves on the lock side.",
+  "glass": "",
+  "finish": "paint",
+  "color": "#f3f2ee",
+  "parts": [
+   {
+    "t": "groove",
+    "x1": 0.687,
+    "y1": 0,
+    "x2": 0.687,
+    "y2": 1
+   },
+   {
+    "t": "groove",
+    "x1": 0.758,
+    "y1": 0,
+    "x2": 0.758,
+    "y2": 1
+   },
+   {
+    "t": "groove",
+    "x1": 0.818,
+    "y1": 0,
+    "x2": 0.818,
+    "y2": 1
+   },
+   {
+    "t": "groove",
+    "x1": 0.869,
+    "y1": 0,
+    "x2": 0.869,
+    "y2": 1
+   },
+   {
+    "t": "groove",
+    "x1": 0,
+    "y1": 0.175,
+    "x2": 1,
+    "y2": 0.175
+   },
+   {
+    "t": "groove",
+    "x1": 0,
+    "y1": 0.39,
+    "x2": 1,
+    "y2": 0.39
+   },
+   {
+    "t": "groove",
+    "x1": 0,
+    "y1": 0.605,
+    "x2": 1,
+    "y2": 0.605
+   },
+   {
+    "t": "groove",
+    "x1": 0,
+    "y1": 0.815,
+    "x2": 1,
+    "y2": 0.815
+   }
+  ],
+  "handle": {
+   "type": "none"
+  }
+ },
+ {
+  "id": "rda-int-chatswood",
+  "name": "Chatswood",
+  "range": "Internal designs",
+  "desc": "Flush door with a pair of full-height vertical grooves near each edge.",
+  "glass": "",
+  "finish": "paint",
+  "color": "#f3f2ee",
+  "parts": [
+   {
+    "t": "groove",
+    "x1": 0.172,
+    "y1": 0,
+    "x2": 0.172,
+    "y2": 1
+   },
+   {
+    "t": "groove",
+    "x1": 0.232,
+    "y1": 0,
+    "x2": 0.232,
+    "y2": 1
+   },
+   {
+    "t": "groove",
+    "x1": 0.747,
+    "y1": 0,
+    "x2": 0.747,
+    "y2": 1
+   },
+   {
+    "t": "groove",
+    "x1": 0.808,
+    "y1": 0,
+    "x2": 0.808,
+    "y2": 1
+   }
+  ],
+  "handle": {
+   "type": "none"
+  }
+ },
+ {
+  "id": "rda-int-rhodes",
+  "name": "Rhodes",
+  "range": "Internal designs",
+  "desc": "Flush door with paired horizontal grooves at top and bottom and two single grooves across the middle.",
+  "glass": "",
+  "finish": "paint",
+  "color": "#f3f2ee",
+  "parts": [
+   {
+    "t": "groove",
+    "x1": 0,
+    "y1": 0.05,
+    "x2": 1,
+    "y2": 0.05
+   },
+   {
+    "t": "groove",
+    "x1": 0,
+    "y1": 0.09,
+    "x2": 1,
+    "y2": 0.09
+   },
+   {
+    "t": "groove",
+    "x1": 0,
+    "y1": 0.395,
+    "x2": 1,
+    "y2": 0.395
+   },
+   {
+    "t": "groove",
+    "x1": 0,
+    "y1": 0.605,
+    "x2": 1,
+    "y2": 0.605
+   },
+   {
+    "t": "groove",
+    "x1": 0,
+    "y1": 0.91,
+    "x2": 1,
+    "y2": 0.91
+   },
+   {
+    "t": "groove",
+    "x1": 0,
+    "y1": 0.955,
+    "x2": 1,
+    "y2": 0.955
+   }
+  ],
+  "handle": {
+   "type": "none"
+  }
+ },
+ {
+  "id": "rda-int-stanmore",
+  "name": "Stanmore",
+  "range": "Internal designs",
+  "desc": "Flush door with three closely spaced vertical grooves down the centre.",
+  "glass": "",
+  "finish": "paint",
+  "color": "#f3f2ee",
+  "parts": [
+   {
+    "t": "groove",
+    "x1": 0.455,
+    "y1": 0,
+    "x2": 0.455,
+    "y2": 1
+   },
+   {
+    "t": "groove",
+    "x1": 0.515,
+    "y1": 0,
+    "x2": 0.515,
+    "y2": 1
+   },
+   {
+    "t": "groove",
+    "x1": 0.576,
+    "y1": 0,
+    "x2": 0.576,
+    "y2": 1
+   }
+  ],
+  "handle": {
+   "type": "none"
+  }
+ },
+ {
+  "id": "rda-int-ashcroft",
+  "name": "Ashcroft",
+  "range": "Internal designs",
+  "desc": "Flush door with a groove set in from all four edges, forming a border frame.",
+  "glass": "",
+  "finish": "paint",
+  "color": "#f3f2ee",
+  "parts": [
+   {
+    "t": "groove",
+    "x1": 0.122,
+    "y1": 0,
+    "x2": 0.122,
+    "y2": 1
+   },
+   {
+    "t": "groove",
+    "x1": 0.878,
+    "y1": 0,
+    "x2": 0.878,
+    "y2": 1
+   },
+   {
+    "t": "groove",
+    "x1": 0,
+    "y1": 0.05,
+    "x2": 1,
+    "y2": 0.05
+   },
+   {
+    "t": "groove",
+    "x1": 0,
+    "y1": 0.95,
+    "x2": 1,
+    "y2": 0.95
+   }
+  ],
+  "handle": {
+   "type": "none"
+  }
+ },
+ {
+  "id": "rda-int-auckland",
+  "name": "Auckland",
+  "range": "Internal designs",
+  "desc": "Flush door with one vertical groove on the hinge side and a horizontal groove near the top and bottom.",
+  "glass": "",
+  "finish": "paint",
+  "color": "#f3f2ee",
+  "parts": [
+   {
+    "t": "groove",
+    "x1": 0.15,
+    "y1": 0,
+    "x2": 0.15,
+    "y2": 1
+   },
+   {
+    "t": "groove",
+    "x1": 0,
+    "y1": 0.075,
+    "x2": 1,
+    "y2": 0.075
+   },
+   {
+    "t": "groove",
+    "x1": 0,
+    "y1": 0.915,
+    "x2": 1,
+    "y2": 0.915
+   }
+  ],
+  "handle": {
+   "type": "none"
+  }
+ },
+ {
+  "id": "rda-int-boston",
+  "name": "Boston",
+  "range": "Internal designs",
+  "desc": "Flush door with two full-height vertical grooves on the hinge side.",
+  "glass": "",
+  "finish": "paint",
+  "color": "#f3f2ee",
+  "parts": [
+   {
+    "t": "groove",
+    "x1": 0.152,
+    "y1": 0,
+    "x2": 0.152,
+    "y2": 1
+   },
+   {
+    "t": "groove",
+    "x1": 0.273,
+    "y1": 0,
+    "x2": 0.273,
+    "y2": 1
+   }
+  ],
+  "handle": {
+   "type": "none"
+  }
+ },
+ {
+  "id": "rda-int-rockdale",
+  "name": "Rockdale",
+  "range": "Internal designs",
+  "desc": "Flush door with one vertical groove on the hinge side and one horizontal groove near the top.",
+  "glass": "",
+  "finish": "paint",
+  "color": "#f3f2ee",
+  "parts": [
+   {
+    "t": "groove",
+    "x1": 0.15,
+    "y1": 0,
+    "x2": 0.15,
+    "y2": 1
+   },
+   {
+    "t": "groove",
+    "x1": 0,
+    "y1": 0.075,
+    "x2": 1,
+    "y2": 0.075
+   }
+  ],
+  "handle": {
+   "type": "none"
+  }
+ },
+ {
+  "id": "rda-int-dural",
+  "name": "Dural",
+  "range": "Internal designs",
+  "desc": "Flush door with one hinge-side vertical groove and two horizontal grooves at upper and lower thirds.",
+  "glass": "",
+  "finish": "paint",
+  "color": "#f3f2ee",
+  "parts": [
+   {
+    "t": "groove",
+    "x1": 0.15,
+    "y1": 0,
+    "x2": 0.15,
+    "y2": 1
+   },
+   {
+    "t": "groove",
+    "x1": 0,
+    "y1": 0.19,
+    "x2": 1,
+    "y2": 0.19
+   },
+   {
+    "t": "groove",
+    "x1": 0,
+    "y1": 0.805,
+    "x2": 1,
+    "y2": 0.805
+   }
+  ],
+  "handle": {
+   "type": "none"
+  }
+ },
+ {
+  "id": "rda-int-gosford",
+  "name": "Gosford",
+  "range": "Internal designs",
+  "desc": "Flush door with two vertical grooves and four horizontal grooves forming a grid.",
+  "glass": "",
+  "finish": "paint",
+  "color": "#f3f2ee",
+  "parts": [
+   {
+    "t": "groove",
+    "x1": 0.15,
+    "y1": 0,
+    "x2": 0.15,
+    "y2": 1
+   },
+   {
+    "t": "groove",
+    "x1": 0.82,
+    "y1": 0,
+    "x2": 0.82,
+    "y2": 1
+   },
+   {
+    "t": "groove",
+    "x1": 0,
+    "y1": 0.19,
+    "x2": 1,
+    "y2": 0.19
+   },
+   {
+    "t": "groove",
+    "x1": 0,
+    "y1": 0.4,
+    "x2": 1,
+    "y2": 0.4
+   },
+   {
+    "t": "groove",
+    "x1": 0,
+    "y1": 0.605,
+    "x2": 1,
+    "y2": 0.605
+   },
+   {
+    "t": "groove",
+    "x1": 0,
+    "y1": 0.805,
+    "x2": 1,
+    "y2": 0.805
+   }
+  ],
+  "handle": {
+   "type": "none"
+  }
+ },
+ {
+  "id": "rda-int-hillston",
+  "name": "Hillston",
+  "range": "Internal designs",
+  "desc": "Flush door with a hinge-side vertical groove and two horizontal grooves running from it to the lock edge.",
+  "glass": "",
+  "finish": "paint",
+  "color": "#f3f2ee",
+  "parts": [
+   {
+    "t": "groove",
+    "x1": 0.152,
+    "y1": 0,
+    "x2": 0.152,
+    "y2": 1
+   },
+   {
+    "t": "groove",
+    "x1": 0.152,
+    "y1": 0.195,
+    "x2": 1,
+    "y2": 0.195
+   },
+   {
+    "t": "groove",
+    "x1": 0.152,
+    "y1": 0.805,
+    "x2": 1,
+    "y2": 0.805
+   }
+  ],
+  "handle": {
+   "type": "none"
+  }
+ },
+ {
+  "id": "rda-int-austral",
+  "name": "Austral",
+  "range": "Internal designs",
+  "desc": "Flush door with two full-width horizontal grooves near the top and bottom.",
+  "glass": "",
+  "finish": "paint",
+  "color": "#f3f2ee",
+  "parts": [
+   {
+    "t": "groove",
+    "x1": 0,
+    "y1": 0.19,
+    "x2": 1,
+    "y2": 0.19
+   },
+   {
+    "t": "groove",
+    "x1": 0,
+    "y1": 0.805,
+    "x2": 1,
+    "y2": 0.805
+   }
+  ],
+  "handle": {
+   "type": "none"
+  }
+ },
+ {
+  "id": "rda-int-grafton",
+  "name": "Grafton",
+  "range": "Internal designs",
+  "desc": "Flush door with a hinge-side vertical groove and four horizontal grooves running from it to the lock edge.",
+  "glass": "",
+  "finish": "paint",
+  "color": "#f3f2ee",
+  "parts": [
+   {
+    "t": "groove",
+    "x1": 0.16,
+    "y1": 0,
+    "x2": 0.16,
+    "y2": 1
+   },
+   {
+    "t": "groove",
+    "x1": 0.16,
+    "y1": 0.19,
+    "x2": 1,
+    "y2": 0.19
+   },
+   {
+    "t": "groove",
+    "x1": 0.16,
+    "y1": 0.395,
+    "x2": 1,
+    "y2": 0.395
+   },
+   {
+    "t": "groove",
+    "x1": 0.16,
+    "y1": 0.6,
+    "x2": 1,
+    "y2": 0.6
+   },
+   {
+    "t": "groove",
+    "x1": 0.16,
+    "y1": 0.805,
+    "x2": 1,
+    "y2": 0.805
+   }
+  ],
+  "handle": {
+   "type": "none"
+  }
+ },
+ {
+  "id": "rda-int-georgia",
+  "name": "Georgia",
+  "range": "Internal designs",
+  "desc": "Flush door with two pairs of horizontal grooves across the lower half.",
+  "glass": "",
+  "finish": "paint",
+  "color": "#f3f2ee",
+  "parts": [
+   {
+    "t": "groove",
+    "x1": 0,
+    "y1": 0.595,
+    "x2": 1,
+    "y2": 0.595
+   },
+   {
+    "t": "groove",
+    "x1": 0,
+    "y1": 0.615,
+    "x2": 1,
+    "y2": 0.615
+   },
+   {
+    "t": "groove",
+    "x1": 0,
+    "y1": 0.8,
+    "x2": 1,
+    "y2": 0.8
+   },
+   {
+    "t": "groove",
+    "x1": 0,
+    "y1": 0.82,
+    "x2": 1,
+    "y2": 0.82
+   }
+  ],
+  "handle": {
+   "type": "none"
+  }
+ },
+ {
+  "id": "rda-int-leppington",
+  "name": "Leppington",
+  "range": "Internal designs",
+  "desc": "Flush door with a pair of vertical grooves on the hinge side crossed by a pair of horizontal grooves near the top.",
+  "glass": "",
+  "finish": "paint",
+  "color": "#f3f2ee",
+  "parts": [
+   {
+    "t": "groove",
+    "x1": 0.152,
+    "y1": 0,
+    "x2": 0.152,
+    "y2": 1
+   },
+   {
+    "t": "groove",
+    "x1": 0.192,
+    "y1": 0,
+    "x2": 0.192,
+    "y2": 1
+   },
+   {
+    "t": "groove",
+    "x1": 0,
+    "y1": 0.08,
+    "x2": 1,
+    "y2": 0.08
+   },
+   {
+    "t": "groove",
+    "x1": 0,
+    "y1": 0.1,
+    "x2": 1,
+    "y2": 0.1
+   }
+  ],
+  "handle": {
+   "type": "none"
+  }
+ },
+ {
+  "id": "rda-int-hamilton",
+  "name": "Hamilton",
+  "range": "Internal designs",
+  "desc": "Flush door with two hinge-side vertical grooves crossed by two horizontal grooves near the top.",
+  "glass": "",
+  "finish": "paint",
+  "color": "#f3f2ee",
+  "parts": [
+   {
+    "t": "groove",
+    "x1": 0.152,
+    "y1": 0,
+    "x2": 0.152,
+    "y2": 1
+   },
+   {
+    "t": "groove",
+    "x1": 0.273,
+    "y1": 0,
+    "x2": 0.273,
+    "y2": 1
+   },
+   {
+    "t": "groove",
+    "x1": 0,
+    "y1": 0.08,
+    "x2": 1,
+    "y2": 0.08
+   },
+   {
+    "t": "groove",
+    "x1": 0,
+    "y1": 0.14,
+    "x2": 1,
+    "y2": 0.14
+   }
+  ],
+  "handle": {
+   "type": "none"
+  }
+ },
+ {
+  "id": "rda-int-kogarah",
+  "name": "Kogarah",
+  "range": "Internal designs",
+  "desc": "Flush door with a band of four vertical grooves on the hinge side crossed by four horizontal grooves near the top.",
+  "glass": "",
+  "finish": "paint",
+  "color": "#f3f2ee",
+  "parts": [
+   {
+    "t": "groove",
+    "x1": 0.152,
+    "y1": 0,
+    "x2": 0.152,
+    "y2": 1
+   },
+   {
+    "t": "groove",
+    "x1": 0.192,
+    "y1": 0,
+    "x2": 0.192,
+    "y2": 1
+   },
+   {
+    "t": "groove",
+    "x1": 0.232,
+    "y1": 0,
+    "x2": 0.232,
+    "y2": 1
+   },
+   {
+    "t": "groove",
+    "x1": 0.273,
+    "y1": 0,
+    "x2": 0.273,
+    "y2": 1
+   },
+   {
+    "t": "groove",
+    "x1": 0,
+    "y1": 0.08,
+    "x2": 1,
+    "y2": 0.08
+   },
+   {
+    "t": "groove",
+    "x1": 0,
+    "y1": 0.1,
+    "x2": 1,
+    "y2": 0.1
+   },
+   {
+    "t": "groove",
+    "x1": 0,
+    "y1": 0.12,
+    "x2": 1,
+    "y2": 0.12
+   },
+   {
+    "t": "groove",
+    "x1": 0,
+    "y1": 0.14,
+    "x2": 1,
+    "y2": 0.14
+   }
+  ],
+  "handle": {
+   "type": "none"
+  }
+ },
+ {
+  "id": "rda-int-milan",
+  "name": "Milan",
+  "range": "Internal designs",
+  "desc": "Flush door with horizontal grooves near top and bottom and a pair of vertical grooves near each edge between them.",
+  "glass": "",
+  "finish": "paint",
+  "color": "#f3f2ee",
+  "parts": [
+   {
+    "t": "groove",
+    "x1": 0,
+    "y1": 0.08,
+    "x2": 1,
+    "y2": 0.08
+   },
+   {
+    "t": "groove",
+    "x1": 0,
+    "y1": 0.92,
+    "x2": 1,
+    "y2": 0.92
+   },
+   {
+    "t": "groove",
+    "x1": 0.152,
+    "y1": 0.08,
+    "x2": 0.152,
+    "y2": 0.92
+   },
+   {
+    "t": "groove",
+    "x1": 0.192,
+    "y1": 0.08,
+    "x2": 0.192,
+    "y2": 0.92
+   },
+   {
+    "t": "groove",
+    "x1": 0.788,
+    "y1": 0.08,
+    "x2": 0.788,
+    "y2": 0.92
+   },
+   {
+    "t": "groove",
+    "x1": 0.818,
+    "y1": 0.08,
+    "x2": 0.818,
+    "y2": 0.92
+   }
+  ],
+  "handle": {
+   "type": "none"
+  }
+ },
+ {
+  "id": "rda-int-marsden",
+  "name": "Marsden",
+  "range": "Internal designs",
+  "desc": "Flush door with horizontal grooves near top and bottom joined by a pair of vertical grooves on the hinge side.",
+  "glass": "",
+  "finish": "paint",
+  "color": "#f3f2ee",
+  "parts": [
+   {
+    "t": "groove",
+    "x1": 0,
+    "y1": 0.08,
+    "x2": 1,
+    "y2": 0.08
+   },
+   {
+    "t": "groove",
+    "x1": 0,
+    "y1": 0.92,
+    "x2": 1,
+    "y2": 0.92
+   },
+   {
+    "t": "groove",
+    "x1": 0.152,
+    "y1": 0.08,
+    "x2": 0.152,
+    "y2": 0.92
+   },
+   {
+    "t": "groove",
+    "x1": 0.192,
+    "y1": 0.08,
+    "x2": 0.192,
+    "y2": 0.92
+   }
+  ],
+  "handle": {
+   "type": "none"
+  }
+ },
+ {
+  "id": "rda-int-soho",
+  "name": "Soho",
+  "range": "Internal designs",
+  "desc": "Flush door with horizontal grooves near top and bottom joined by two spaced vertical grooves on the hinge side.",
+  "glass": "",
+  "finish": "paint",
+  "color": "#f3f2ee",
+  "parts": [
+   {
+    "t": "groove",
+    "x1": 0,
+    "y1": 0.08,
+    "x2": 1,
+    "y2": 0.08
+   },
+   {
+    "t": "groove",
+    "x1": 0,
+    "y1": 0.92,
+    "x2": 1,
+    "y2": 0.92
+   },
+   {
+    "t": "groove",
+    "x1": 0.152,
+    "y1": 0.08,
+    "x2": 0.152,
+    "y2": 0.92
+   },
+   {
+    "t": "groove",
+    "x1": 0.273,
+    "y1": 0.08,
+    "x2": 0.273,
+    "y2": 0.92
+   }
+  ],
+  "handle": {
+   "type": "none"
+  }
+ },
+ {
+  "id": "rda-int-metro",
+  "name": "Metro",
+  "range": "Internal designs",
+  "desc": "Flush door with horizontal grooves near top and bottom joined by four vertical grooves on the hinge side.",
+  "glass": "",
+  "finish": "paint",
+  "color": "#f3f2ee",
+  "parts": [
+   {
+    "t": "groove",
+    "x1": 0,
+    "y1": 0.08,
+    "x2": 1,
+    "y2": 0.08
+   },
+   {
+    "t": "groove",
+    "x1": 0,
+    "y1": 0.92,
+    "x2": 1,
+    "y2": 0.92
+   },
+   {
+    "t": "groove",
+    "x1": 0.152,
+    "y1": 0.08,
+    "x2": 0.152,
+    "y2": 0.92
+   },
+   {
+    "t": "groove",
+    "x1": 0.192,
+    "y1": 0.08,
+    "x2": 0.192,
+    "y2": 0.92
+   },
+   {
+    "t": "groove",
+    "x1": 0.232,
+    "y1": 0.08,
+    "x2": 0.232,
+    "y2": 0.92
+   },
+   {
+    "t": "groove",
+    "x1": 0.273,
+    "y1": 0.08,
+    "x2": 0.273,
+    "y2": 0.92
+   }
+  ],
+  "handle": {
+   "type": "none"
+  }
+ },
+ {
+  "id": "rda-int-deco-10s",
+  "name": "DECO 10s",
+  "range": "Internal designs",
+  "desc": "Flush door with grooves outlining stiles and rails around one tall central field.",
+  "glass": "",
+  "finish": "paint",
+  "color": "#f3f2ee",
+  "parts": [
+   {
+    "t": "groove",
+    "x1": 0.18,
+    "y1": 0,
+    "x2": 0.18,
+    "y2": 1
+   },
+   {
+    "t": "groove",
+    "x1": 0.816,
+    "y1": 0,
+    "x2": 0.816,
+    "y2": 1
+   },
+   {
+    "t": "groove",
+    "x1": 0.18,
+    "y1": 0.075,
+    "x2": 0.816,
+    "y2": 0.075
+   },
+   {
+    "t": "groove",
+    "x1": 0.18,
+    "y1": 0.915,
+    "x2": 0.816,
+    "y2": 0.915
+   }
+  ],
+  "handle": {
+   "type": "none"
+  }
+ },
+ {
+  "id": "rda-int-deco-13s",
+  "name": "DECO 13s",
+  "range": "Internal designs",
+  "desc": "Flush door with full-height stile grooves and four rail grooves dividing the centre into five fields.",
+  "glass": "",
+  "finish": "paint",
+  "color": "#f3f2ee",
+  "parts": [
+   {
+    "t": "groove",
+    "x1": 0.184,
+    "y1": 0,
+    "x2": 0.184,
+    "y2": 1
+   },
+   {
+    "t": "groove",
+    "x1": 0.796,
+    "y1": 0,
+    "x2": 0.796,
+    "y2": 1
+   },
+   {
+    "t": "groove",
+    "x1": 0.184,
+    "y1": 0.145,
+    "x2": 0.796,
+    "y2": 0.145
+   },
+   {
+    "t": "groove",
+    "x1": 0.184,
+    "y1": 0.385,
+    "x2": 0.796,
+    "y2": 0.385
+   },
+   {
+    "t": "groove",
+    "x1": 0.184,
+    "y1": 0.63,
+    "x2": 0.796,
+    "y2": 0.63
+   },
+   {
+    "t": "groove",
+    "x1": 0.184,
+    "y1": 0.87,
+    "x2": 0.796,
+    "y2": 0.87
+   }
+  ],
+  "handle": {
+   "type": "none"
+  }
+ },
+ {
+  "id": "rda-semi-trend-style-semi-solid-door",
+  "name": "Trend Style",
+  "range": "Semi-solid styles",
+  "desc": "Flush door with staggered vertical grooves of different lengths and one short horizontal groove near the base.",
+  "glass": "",
+  "finish": "paint",
+  "color": "#f3f2ee",
+  "parts": [
+   {
+    "t": "groove",
+    "x1": 0.137,
+    "y1": 0,
+    "x2": 0.137,
+    "y2": 0.42
+   },
+   {
+    "t": "groove",
+    "x1": 0.62,
+    "y1": 0.135,
+    "x2": 0.62,
+    "y2": 0.58
+   },
+   {
+    "t": "groove",
+    "x1": 0.76,
+    "y1": 0,
+    "x2": 0.76,
+    "y2": 0.835
+   },
+   {
+    "t": "groove",
+    "x1": 0.89,
+    "y1": 0.77,
+    "x2": 0.89,
+    "y2": 1
+   },
+   {
+    "t": "groove",
+    "x1": 0.195,
+    "y1": 0.8,
+    "x2": 0.95,
+    "y2": 0.8
+   }
+  ],
+  "handle": {
+   "type": "none"
+  }
+ },
+ {
+  "id": "rda-semi-canberra-style-semi-solid-door",
+  "name": "Canberra Style",
+  "range": "Semi-solid styles",
+  "desc": "Flush door with four straight grooves at different angles breaking the face into irregular shapes.",
+  "glass": "",
+  "finish": "paint",
+  "color": "#f3f2ee",
+  "parts": [
+   {
+    "t": "groove",
+    "x1": 0.64,
+    "y1": 0,
+    "x2": 0.865,
+    "y2": 0.275
+   },
+   {
+    "t": "groove",
+    "x1": 0,
+    "y1": 0.456,
+    "x2": 1,
+    "y2": 0.25
+   },
+   {
+    "t": "groove",
+    "x1": 0.255,
+    "y1": 0.4,
+    "x2": 1,
+    "y2": 0.89
+   },
+   {
+    "t": "groove",
+    "x1": 0,
+    "y1": 0.906,
+    "x2": 0.774,
+    "y2": 0.748
+   }
+  ],
+  "handle": {
+   "type": "none"
+  }
+ },
+ {
+  "id": "rda-semi-newport-style-semi-solid-door",
+  "name": "Newport Style",
+  "range": "Semi-solid styles",
+  "desc": "Flush door with long crossing diagonal grooves forming a criss-cross pattern.",
+  "glass": "",
+  "finish": "paint",
+  "color": "#f3f2ee",
+  "parts": [
+   {
+    "t": "groove",
+    "x1": 0.73,
+    "y1": 0,
+    "x2": 0,
+    "y2": 0.82
+   },
+   {
+    "t": "groove",
+    "x1": 0,
+    "y1": 0.198,
+    "x2": 1,
+    "y2": 0.072
+   },
+   {
+    "t": "groove",
+    "x1": 0,
+    "y1": 0.119,
+    "x2": 1,
+    "y2": 0.728
+   },
+   {
+    "t": "groove",
+    "x1": 0,
+    "y1": 0.82,
+    "x2": 0.32,
+    "y2": 1
+   },
+   {
+    "t": "groove",
+    "x1": 0.32,
+    "y1": 1,
+    "x2": 1,
+    "y2": 0.53
+   }
+  ],
+  "handle": {
+   "type": "none"
+  }
+ },
+ {
+  "id": "rda-semi-nova-style-semi-solid-door",
+  "name": "Nova Style",
+  "range": "Semi-solid styles",
+  "desc": "Flush door with a large X of diagonal grooves plus shorter angled grooves at the sides and base.",
+  "glass": "",
+  "finish": "paint",
+  "color": "#f3f2ee",
+  "parts": [
+   {
+    "t": "groove",
+    "x1": 0,
+    "y1": 0,
+    "x2": 1,
+    "y2": 0.6
+   },
+   {
+    "t": "groove",
+    "x1": 1,
+    "y1": 0,
+    "x2": 0,
+    "y2": 0.78
+   },
+   {
+    "t": "groove",
+    "x1": 0.29,
+    "y1": 0.17,
+    "x2": 0,
+    "y2": 0.346
+   },
+   {
+    "t": "groove",
+    "x1": 1,
+    "y1": 0.14,
+    "x2": 0,
+    "y2": 0.83
+   },
+   {
+    "t": "groove",
+    "x1": 0.72,
+    "y1": 0.32,
+    "x2": 1,
+    "y2": 0.49
+   },
+   {
+    "t": "groove",
+    "x1": 0.14,
+    "y1": 0.71,
+    "x2": 0.6,
+    "y2": 1
+   }
+  ],
+  "handle": {
+   "type": "none"
+  }
+ },
+ {
+  "id": "rda-semi-7-style-semi-solid-door",
+  "name": "7 Style",
+  "range": "Semi-solid styles",
+  "desc": "Flush door with doubled L-shaped grooves, one in the upper lock-side corner and one mirrored in the lower hinge-side corner.",
+  "glass": "",
+  "finish": "paint",
+  "color": "#f3f2ee",
+  "parts": [
+   {
+    "t": "groove",
+    "x1": 0.12,
+    "y1": 0.06,
+    "x2": 0.87,
+    "y2": 0.06
+   },
+   {
+    "t": "groove",
+    "x1": 0.87,
+    "y1": 0.06,
+    "x2": 0.87,
+    "y2": 0.505
+   },
+   {
+    "t": "groove",
+    "x1": 0.19,
+    "y1": 0.097,
+    "x2": 0.8,
+    "y2": 0.097
+   },
+   {
+    "t": "groove",
+    "x1": 0.8,
+    "y1": 0.097,
+    "x2": 0.8,
+    "y2": 0.46
+   },
+   {
+    "t": "groove",
+    "x1": 0.12,
+    "y1": 0.49,
+    "x2": 0.12,
+    "y2": 0.937
+   },
+   {
+    "t": "groove",
+    "x1": 0.12,
+    "y1": 0.937,
+    "x2": 0.87,
+    "y2": 0.937
+   },
+   {
+    "t": "groove",
+    "x1": 0.19,
+    "y1": 0.54,
+    "x2": 0.19,
+    "y2": 0.906
+   },
+   {
+    "t": "groove",
+    "x1": 0.19,
+    "y1": 0.906,
+    "x2": 0.8,
+    "y2": 0.906
+   }
+  ],
+  "handle": {
+   "type": "none"
+  }
+ },
+ {
+  "id": "rda-semi-oster-style-semi-solid-door",
+  "name": "Oster Style",
+  "range": "Semi-solid styles",
+  "desc": "Flush door with parallel diagonal grooves angled in two directions forming a chevron pattern.",
+  "glass": "",
+  "finish": "paint",
+  "color": "#f3f2ee",
+  "parts": [
+   {
+    "t": "groove",
+    "x1": 0,
+    "y1": 0.26,
+    "x2": 0.73,
+    "y2": 0
+   },
+   {
+    "t": "groove",
+    "x1": 1,
+    "y1": 0.15,
+    "x2": 0.18,
+    "y2": 0.434
+   },
+   {
+    "t": "groove",
+    "x1": 0,
+    "y1": 0.4,
+    "x2": 1,
+    "y2": 0.62
+   },
+   {
+    "t": "groove",
+    "x1": 1,
+    "y1": 0.36,
+    "x2": 0.545,
+    "y2": 0.517
+   },
+   {
+    "t": "groove",
+    "x1": 0,
+    "y1": 0.62,
+    "x2": 1,
+    "y2": 0.84
+   },
+   {
+    "t": "groove",
+    "x1": 0,
+    "y1": 0.82,
+    "x2": 0.765,
+    "y2": 1
+   }
+  ],
+  "handle": {
+   "type": "none"
+  }
+ },
+ {
+  "id": "rda-semi-rise-style-semi-solid-door",
+  "name": "Rise Style",
+  "range": "Semi-solid styles",
+  "desc": "Flush door with diagonal grooves fanning out from the bottom hinge-side corner and crossing two descending grooves.",
+  "glass": "",
+  "finish": "paint",
+  "color": "#f3f2ee",
+  "parts": [
+   {
+    "t": "groove",
+    "x1": 0,
+    "y1": 0,
+    "x2": 1,
+    "y2": 0.53
+   },
+   {
+    "t": "groove",
+    "x1": 0.57,
+    "y1": 0,
+    "x2": 1,
+    "y2": 0.225
+   },
+   {
+    "t": "groove",
+    "x1": 0,
+    "y1": 0.285,
+    "x2": 1,
+    "y2": 0.775
+   },
+   {
+    "t": "groove",
+    "x1": 0,
+    "y1": 1,
+    "x2": 1,
+    "y2": 0.236
+   },
+   {
+    "t": "groove",
+    "x1": 0,
+    "y1": 1,
+    "x2": 1,
+    "y2": 0.49
+   },
+   {
+    "t": "groove",
+    "x1": 0,
+    "y1": 1,
+    "x2": 1,
+    "y2": 0.775
+   }
+  ],
+  "handle": {
+   "type": "none"
+  }
+ },
+ {
+  "id": "rda-hume-sor1",
+  "name": "Hume SOR1",
+  "range": "Hume semi-solid",
+  "desc": "Smooth door with one tall narrow moulded panel on the lock side.",
+  "glass": "",
+  "finish": "paint",
+  "color": "#f3f2ee",
+  "parts": [
+   {
+    "t": "panel",
+    "x": 0.673,
+    "y": 0.07,
+    "w": 0.192,
+    "h": 0.845,
+    "style": "raised"
+   }
+  ],
+  "handle": {
+   "type": "none"
+  }
+ },
+ {
+  "id": "rda-hume-sor11",
+  "name": "Hume SOR11",
+  "range": "Hume semi-solid",
+  "desc": "Smooth door with a single large moulded panel filling most of the face.",
+  "glass": "",
+  "finish": "paint",
+  "color": "#f3f2ee",
+  "parts": [
+   {
+    "t": "panel",
+    "x": 0.127,
+    "y": 0.07,
+    "w": 0.727,
+    "h": 0.85,
+    "style": "raised"
+   }
+  ],
+  "handle": {
+   "type": "none"
+  }
+ },
+ {
+  "id": "rda-hume-sor12",
+  "name": "Hume SOR12",
+  "range": "Hume semi-solid",
+  "desc": "Smooth door with four equal wide moulded panels stacked vertically.",
+  "glass": "",
+  "finish": "paint",
+  "color": "#f3f2ee",
+  "parts": [
+   {
+    "t": "panel",
+    "x": 0.115,
+    "y": 0.07,
+    "w": 0.744,
+    "h": 0.147,
+    "style": "raised"
+   },
+   {
+    "t": "panel",
+    "x": 0.115,
+    "y": 0.302,
+    "w": 0.744,
+    "h": 0.141,
+    "style": "raised"
+   },
+   {
+    "t": "panel",
+    "x": 0.115,
+    "y": 0.527,
+    "w": 0.744,
+    "h": 0.148,
+    "style": "raised"
+   },
+   {
+    "t": "panel",
+    "x": 0.115,
+    "y": 0.772,
+    "w": 0.744,
+    "h": 0.148,
+    "style": "raised"
+   }
+  ],
+  "handle": {
+   "type": "none"
+  }
+ },
+ {
+  "id": "rda-hume-sor2",
+  "name": "Hume SOR2",
+  "range": "Hume semi-solid",
+  "desc": "Smooth door with three narrow moulded panels down the lock side, the middle one tallest.",
+  "glass": "",
+  "finish": "paint",
+  "color": "#f3f2ee",
+  "parts": [
+   {
+    "t": "panel",
+    "x": 0.665,
+    "y": 0.075,
+    "w": 0.177,
+    "h": 0.153,
+    "style": "raised"
+   },
+   {
+    "t": "panel",
+    "x": 0.665,
+    "y": 0.275,
+    "w": 0.177,
+    "h": 0.445,
+    "style": "raised"
+   },
+   {
+    "t": "panel",
+    "x": 0.665,
+    "y": 0.767,
+    "w": 0.177,
+    "h": 0.148,
+    "style": "raised"
+   }
+  ],
+  "handle": {
+   "type": "none"
+  }
+ },
+ {
+  "id": "rda-hume-sor22",
+  "name": "Hume SOR22",
+  "range": "Hume semi-solid",
+  "desc": "Smooth door with a tall upper and shorter lower moulded panel, each lined with vertical grooves.",
+  "glass": "",
+  "finish": "paint",
+  "color": "#f3f2ee",
+  "parts": [
+   {
+    "t": "panel",
+    "x": 0.113,
+    "y": 0.052,
+    "w": 0.731,
+    "h": 0.548,
+    "style": "raised"
+   },
+   {
+    "t": "grooves",
+    "dir": "v",
+    "n": 5,
+    "x": 0.156,
+    "y": 0.092,
+    "w": 0.65,
+    "h": 0.47
+   },
+   {
+    "t": "panel",
+    "x": 0.113,
+    "y": 0.645,
+    "w": 0.731,
+    "h": 0.255,
+    "style": "raised"
+   },
+   {
+    "t": "grooves",
+    "dir": "v",
+    "n": 5,
+    "x": 0.156,
+    "y": 0.683,
+    "w": 0.65,
+    "h": 0.18
+   }
+  ],
+  "handle": {
+   "type": "none"
+  }
+ },
+ {
+  "id": "rda-hume-sor5",
+  "name": "Hume SOR5",
+  "range": "Hume semi-solid",
+  "desc": "Smooth door with four slim horizontal moulded panels evenly spaced down the face.",
+  "glass": "",
+  "finish": "paint",
+  "color": "#f3f2ee",
+  "parts": [
+   {
+    "t": "panel",
+    "x": 0.127,
+    "y": 0.14,
+    "w": 0.721,
+    "h": 0.058,
+    "style": "raised"
+   },
+   {
+    "t": "panel",
+    "x": 0.127,
+    "y": 0.355,
+    "w": 0.721,
+    "h": 0.065,
+    "style": "raised"
+   },
+   {
+    "t": "panel",
+    "x": 0.127,
+    "y": 0.57,
+    "w": 0.721,
+    "h": 0.065,
+    "style": "raised"
+   },
+   {
+    "t": "panel",
+    "x": 0.127,
+    "y": 0.792,
+    "w": 0.721,
+    "h": 0.058,
+    "style": "raised"
+   }
+  ],
+  "handle": {
+   "type": "none"
+  }
+ },
+ {
+  "id": "rda-hume-sor6",
+  "name": "Hume SOR6",
+  "range": "Hume semi-solid",
+  "desc": "Smooth door with a tall crescent-shaped moulding curving along the lock side.",
+  "glass": "",
+  "finish": "paint",
+  "color": "#f3f2ee",
+  "parts": [
+   {
+    "t": "groove",
+    "x1": 0.9,
+    "y1": 0.12,
+    "x2": 0.819,
+    "y2": 0.1717
+   },
+   {
+    "t": "groove",
+    "x1": 0.819,
+    "y1": 0.1717,
+    "x2": 0.7503,
+    "y2": 0.2241
+   },
+   {
+    "t": "groove",
+    "x1": 0.7503,
+    "y1": 0.2241,
+    "x2": 0.6939,
+    "y2": 0.277
+   },
+   {
+    "t": "groove",
+    "x1": 0.6939,
+    "y1": 0.277,
+    "x2": 0.6498,
+    "y2": 0.3306
+   },
+   {
+    "t": "groove",
+    "x1": 0.6498,
+    "y1": 0.3306,
+    "x2": 0.618,
+    "y2": 0.3848
+   },
+   {
+    "t": "groove",
+    "x1": 0.618,
+    "y1": 0.3848,
+    "x2": 0.5985,
+    "y2": 0.4396
+   },
+   {
+    "t": "groove",
+    "x1": 0.5985,
+    "y1": 0.4396,
+    "x2": 0.5913,
+    "y2": 0.495
+   },
+   {
+    "t": "groove",
+    "x1": 0.5913,
+    "y1": 0.495,
+    "x2": 0.5963,
+    "y2": 0.551
+   },
+   {
+    "t": "groove",
+    "x1": 0.5963,
+    "y1": 0.551,
+    "x2": 0.6137,
+    "y2": 0.6077
+   },
+   {
+    "t": "groove",
+    "x1": 0.6137,
+    "y1": 0.6077,
+    "x2": 0.6434,
+    "y2": 0.6649
+   },
+   {
+    "t": "groove",
+    "x1": 0.6434,
+    "y1": 0.6649,
+    "x2": 0.6853,
+    "y2": 0.7228
+   },
+   {
+    "t": "groove",
+    "x1": 0.6853,
+    "y1": 0.7228,
+    "x2": 0.7396,
+    "y2": 0.7812
+   },
+   {
+    "t": "groove",
+    "x1": 0.7396,
+    "y1": 0.7812,
+    "x2": 0.8061,
+    "y2": 0.8403
+   },
+   {
+    "t": "groove",
+    "x1": 0.8061,
+    "y1": 0.8403,
+    "x2": 0.885,
+    "y2": 0.9
+   },
+   {
+    "t": "groove",
+    "x1": 0.89,
+    "y1": 0.14,
+    "x2": 0.8489,
+    "y2": 0.1871
+   },
+   {
+    "t": "groove",
+    "x1": 0.8489,
+    "y1": 0.1871,
+    "x2": 0.814,
+    "y2": 0.2343
+   },
+   {
+    "t": "groove",
+    "x1": 0.814,
+    "y1": 0.2343,
+    "x2": 0.7854,
+    "y2": 0.2814
+   },
+   {
+    "t": "groove",
+    "x1": 0.7854,
+    "y1": 0.2814,
+    "x2": 0.7631,
+    "y2": 0.3286
+   },
+   {
+    "t": "groove",
+    "x1": 0.7631,
+    "y1": 0.3286,
+    "x2": 0.747,
+    "y2": 0.3757
+   },
+   {
+    "t": "groove",
+    "x1": 0.747,
+    "y1": 0.3757,
+    "x2": 0.7372,
+    "y2": 0.4229
+   },
+   {
+    "t": "groove",
+    "x1": 0.7372,
+    "y1": 0.4229,
+    "x2": 0.7337,
+    "y2": 0.47
+   },
+   {
+    "t": "groove",
+    "x1": 0.7337,
+    "y1": 0.47,
+    "x2": 0.7365,
+    "y2": 0.5171
+   },
+   {
+    "t": "groove",
+    "x1": 0.7365,
+    "y1": 0.5171,
+    "x2": 0.7456,
+    "y2": 0.5643
+   },
+   {
+    "t": "groove",
+    "x1": 0.7456,
+    "y1": 0.5643,
+    "x2": 0.7609,
+    "y2": 0.6114
+   },
+   {
+    "t": "groove",
+    "x1": 0.7609,
+    "y1": 0.6114,
+    "x2": 0.7825,
+    "y2": 0.6586
+   },
+   {
+    "t": "groove",
+    "x1": 0.7825,
+    "y1": 0.6586,
+    "x2": 0.8104,
+    "y2": 0.7057
+   },
+   {
+    "t": "groove",
+    "x1": 0.8104,
+    "y1": 0.7057,
+    "x2": 0.8446,
+    "y2": 0.7529
+   },
+   {
+    "t": "groove",
+    "x1": 0.8446,
+    "y1": 0.7529,
+    "x2": 0.885,
+    "y2": 0.8
+   },
+   {
+    "t": "groove",
+    "x1": 0.885,
+    "y1": 0.8,
+    "x2": 0.885,
+    "y2": 0.9
+   }
+  ],
+  "handle": {
+   "type": "none"
+  }
+ },
+ {
+  "id": "rda-hume-sor7",
+  "name": "Hume SOR7",
+  "range": "Hume semi-solid",
+  "desc": "Smooth door with four small square moulded panels stacked on the lock side.",
+  "glass": "",
+  "finish": "paint",
+  "color": "#f3f2ee",
+  "parts": [
+   {
+    "t": "panel",
+    "x": 0.481,
+    "y": 0.07,
+    "w": 0.373,
+    "h": 0.147,
+    "style": "raised"
+   },
+   {
+    "t": "panel",
+    "x": 0.481,
+    "y": 0.307,
+    "w": 0.373,
+    "h": 0.141,
+    "style": "raised"
+   },
+   {
+    "t": "panel",
+    "x": 0.481,
+    "y": 0.537,
+    "w": 0.373,
+    "h": 0.148,
+    "style": "raised"
+   },
+   {
+    "t": "panel",
+    "x": 0.481,
+    "y": 0.772,
+    "w": 0.373,
+    "h": 0.143,
+    "style": "raised"
+   }
+  ],
+  "handle": {
+   "type": "none"
+  }
+ },
+ {
+  "id": "rda-hume-sor8",
+  "name": "Hume SOR8",
+  "range": "Hume semi-solid",
+  "desc": "Smooth door with a tall upper and a shorter lower moulded panel.",
+  "glass": "",
+  "finish": "paint",
+  "color": "#f3f2ee",
+  "parts": [
+   {
+    "t": "panel",
+    "x": 0.115,
+    "y": 0.052,
+    "w": 0.731,
+    "h": 0.543,
+    "style": "raised"
+   },
+   {
+    "t": "panel",
+    "x": 0.115,
+    "y": 0.637,
+    "w": 0.731,
+    "h": 0.253,
+    "style": "raised"
+   }
+  ],
+  "handle": {
+   "type": "none"
+  }
+ },
+ {
+  "id": "rda-moda-american-oak",
+  "name": "Corinthian Moda American Oak",
+  "range": "Brand ranges",
+  "desc": "Flush American oak veneer door with a single vertical groove marking the lock stile.",
+  "glass": "",
+  "finish": "timber",
+  "wood": "oak",
+  "parts": [
+   {
+    "t": "groove",
+    "x1": 0.88,
+    "y1": 0,
+    "x2": 0.88,
+    "y2": 1
+   }
+  ],
+  "handle": {
+   "type": "none"
+  }
+ },
+ {
+  "id": "rda-moda-prime",
+  "name": "Corinthian Moda Prime",
+  "range": "Brand ranges",
+  "desc": "Primed flush door with grooves outlining a lock stile and a mid rail, giving a two-panel look.",
+  "glass": "",
+  "finish": "paint",
+  "color": "#f3f2ee",
+  "parts": [
+   {
+    "t": "groove",
+    "x1": 0.86,
+    "y1": 0,
+    "x2": 0.86,
+    "y2": 1
+   },
+   {
+    "t": "groove",
+    "x1": 0,
+    "y1": 0.54,
+    "x2": 0.86,
+    "y2": 0.54
+   },
+   {
+    "t": "groove",
+    "x1": 0,
+    "y1": 0.585,
+    "x2": 0.86,
+    "y2": 0.585
+   }
+  ],
+  "handle": {
+   "type": "none"
+  }
+ },
+ {
+  "id": "rda-hume-hmc",
+  "name": "Hume HMC Solid",
+  "range": "Brand ranges",
+  "desc": "Solid door with a tall upper moulded panel above a slim middle panel and a lower panel.",
+  "glass": "",
+  "finish": "paint",
+  "color": "#f3f2ee",
+  "parts": [
+   {
+    "t": "panel",
+    "x": 0.127,
+    "y": 0.052,
+    "w": 0.721,
+    "h": 0.46,
+    "style": "raised"
+   },
+   {
+    "t": "panel",
+    "x": 0.127,
+    "y": 0.575,
+    "w": 0.721,
+    "h": 0.077,
+    "style": "raised"
+   },
+   {
+    "t": "panel",
+    "x": 0.127,
+    "y": 0.723,
+    "w": 0.721,
+    "h": 0.162,
+    "style": "raised"
+   }
+  ],
+  "handle": {
+   "type": "none"
+  }
+ },
+ {
+  "id": "rda-hume-hampton",
+  "name": "Hume Hampton Solid",
+  "range": "Brand ranges",
+  "desc": "Solid flush door with stile grooves and evenly spaced rail grooves in a shaker pattern.",
+  "glass": "",
+  "finish": "paint",
+  "color": "#f3f2ee",
+  "parts": [
+   {
+    "t": "groove",
+    "x1": 0.12,
+    "y1": 0,
+    "x2": 0.12,
+    "y2": 1
+   },
+   {
+    "t": "groove",
+    "x1": 0.86,
+    "y1": 0,
+    "x2": 0.86,
+    "y2": 1
+   },
+   {
+    "t": "groove",
+    "x1": 0.12,
+    "y1": 0.05,
+    "x2": 0.86,
+    "y2": 0.05
+   },
+   {
+    "t": "groove",
+    "x1": 0.12,
+    "y1": 0.27,
+    "x2": 0.86,
+    "y2": 0.27
+   },
+   {
+    "t": "groove",
+    "x1": 0.12,
+    "y1": 0.49,
+    "x2": 0.86,
+    "y2": 0.49
+   },
+   {
+    "t": "groove",
+    "x1": 0.12,
+    "y1": 0.71,
+    "x2": 0.86,
+    "y2": 0.71
+   },
+   {
+    "t": "groove",
+    "x1": 0.12,
+    "y1": 0.9,
+    "x2": 0.86,
+    "y2": 0.9
+   }
+  ],
+  "handle": {
+   "type": "none"
+  }
+ },
+ {
+  "id": "rda-internal-glass",
+  "name": "Internal Glass Door",
+  "range": "Brand ranges",
+  "desc": "Timber door with ten clear glass lites arranged in two columns of five.",
+  "glass": "Clear",
+  "finish": "timber",
+  "wood": "meranti",
+  "parts": [
+   {
+    "t": "glass",
+    "x": 0.16,
+    "y": 0.06,
+    "w": 0.31,
+    "h": 0.145,
+    "style": "clear"
+   },
+   {
+    "t": "glass",
+    "x": 0.53,
+    "y": 0.06,
+    "w": 0.31,
+    "h": 0.145,
+    "style": "clear"
+   },
+   {
+    "t": "glass",
+    "x": 0.16,
+    "y": 0.23,
+    "w": 0.31,
+    "h": 0.145,
+    "style": "clear"
+   },
+   {
+    "t": "glass",
+    "x": 0.53,
+    "y": 0.23,
+    "w": 0.31,
+    "h": 0.145,
+    "style": "clear"
+   },
+   {
+    "t": "glass",
+    "x": 0.16,
+    "y": 0.4,
+    "w": 0.31,
+    "h": 0.145,
+    "style": "clear"
+   },
+   {
+    "t": "glass",
+    "x": 0.53,
+    "y": 0.4,
+    "w": 0.31,
+    "h": 0.145,
+    "style": "clear"
+   },
+   {
+    "t": "glass",
+    "x": 0.16,
+    "y": 0.57,
+    "w": 0.31,
+    "h": 0.145,
+    "style": "clear"
+   },
+   {
+    "t": "glass",
+    "x": 0.53,
+    "y": 0.57,
+    "w": 0.31,
+    "h": 0.145,
+    "style": "clear"
+   },
+   {
+    "t": "glass",
+    "x": 0.16,
+    "y": 0.74,
+    "w": 0.31,
+    "h": 0.145,
+    "style": "clear"
+   },
+   {
+    "t": "glass",
+    "x": 0.53,
+    "y": 0.74,
+    "w": 0.31,
+    "h": 0.145,
+    "style": "clear"
+   }
+  ],
+  "handle": {
+   "type": "none"
+  }
+ },
+ {
+  "id": "rda-moda-glass",
+  "name": "Corinthian Moda Glass",
+  "range": "Brand ranges",
+  "desc": "Oak-framed door with four clear glass lites separated by narrow rails.",
+  "glass": "Clear",
+  "finish": "timber",
+  "wood": "oak",
+  "parts": [
+   {
+    "t": "glass",
+    "x": 0.108,
+    "y": 0.05,
+    "w": 0.722,
+    "h": 0.165,
+    "style": "clear"
+   },
+   {
+    "t": "glass",
+    "x": 0.108,
+    "y": 0.273,
+    "w": 0.722,
+    "h": 0.197,
+    "style": "clear"
+   },
+   {
+    "t": "glass",
+    "x": 0.108,
+    "y": 0.52,
+    "w": 0.722,
+    "h": 0.228,
+    "style": "clear"
+   },
+   {
+    "t": "glass",
+    "x": 0.108,
+    "y": 0.807,
+    "w": 0.722,
+    "h": 0.115,
+    "style": "clear"
+   }
+  ],
+  "handle": {
+   "type": "none"
+  }
+ },
+ {
+  "id": "rda-hume-hampton-glass",
+  "name": "Hume Hampton Glass",
+  "range": "Brand ranges",
+  "desc": "White door with four clear glass lites between slim stiles and rails.",
+  "glass": "Clear",
+  "finish": "paint",
+  "color": "#f3f2ee",
+  "parts": [
+   {
+    "t": "glass",
+    "x": 0.12,
+    "y": 0.05,
+    "w": 0.74,
+    "h": 0.205,
+    "style": "clear"
+   },
+   {
+    "t": "glass",
+    "x": 0.12,
+    "y": 0.28,
+    "w": 0.74,
+    "h": 0.2,
+    "style": "clear"
+   },
+   {
+    "t": "glass",
+    "x": 0.12,
+    "y": 0.505,
+    "w": 0.74,
+    "h": 0.195,
+    "style": "clear"
+   },
+   {
+    "t": "glass",
+    "x": 0.12,
+    "y": 0.725,
+    "w": 0.74,
+    "h": 0.17,
+    "style": "clear"
+   }
+  ],
+  "handle": {
+   "type": "none"
+  }
+ },
+ {
+  "id": "rda-ent-sophia-4d",
+  "name": "Sophia 4D",
+  "range": "Builder Range",
+  "desc": "Timber entrance door with four slim horizontal glass slots spaced evenly down the face.",
+  "glass": "Translucent",
+  "material": "Timber",
+  "type": "Hinged",
+  "finish": "timber",
+  "wood": "oak",
+  "size": "wide",
+  "frame": {
+   "stile": 0.13,
+   "top": 0.05,
+   "bottom": 0.08
+  },
+  "parts": [
+   {
+    "t": "glass",
+    "x": 0.16,
+    "y": 0.18,
+    "w": 0.7,
+    "h": 0.035,
+    "style": "frosted"
+   },
+   {
+    "t": "glass",
+    "x": 0.16,
+    "y": 0.395,
+    "w": 0.7,
+    "h": 0.035,
+    "style": "frosted"
+   },
+   {
+    "t": "glass",
+    "x": 0.16,
+    "y": 0.61,
+    "w": 0.7,
+    "h": 0.035,
+    "style": "frosted"
+   },
+   {
+    "t": "glass",
+    "x": 0.16,
+    "y": 0.825,
+    "w": 0.7,
+    "h": 0.035,
+    "style": "frosted"
+   }
+  ],
+  "handle": {
+   "type": "none"
+  }
+ },
+ {
+  "id": "rda-ent-sophia-5d",
+  "name": "Sophia 5D",
+  "range": "Builder Range",
+  "desc": "Timber entrance door with five horizontal glass lites stacked between the stiles.",
+  "glass": "Translucent",
+  "material": "Timber",
+  "type": "Hinged",
+  "finish": "timber",
+  "wood": "meranti",
+  "size": "wide",
+  "frame": {
+   "stile": 0.13,
+   "top": 0.05,
+   "bottom": 0.08
+  },
+  "parts": [
+   {
+    "t": "glass",
+    "x": 0.16,
+    "y": 0.11,
+    "w": 0.7,
+    "h": 0.07,
+    "style": "frosted"
+   },
+   {
+    "t": "glass",
+    "x": 0.16,
+    "y": 0.2875,
+    "w": 0.7,
+    "h": 0.07,
+    "style": "frosted"
+   },
+   {
+    "t": "glass",
+    "x": 0.16,
+    "y": 0.465,
+    "w": 0.7,
+    "h": 0.07,
+    "style": "frosted"
+   },
+   {
+    "t": "glass",
+    "x": 0.16,
+    "y": 0.6425,
+    "w": 0.7,
+    "h": 0.07,
+    "style": "frosted"
+   },
+   {
+    "t": "glass",
+    "x": 0.16,
+    "y": 0.82,
+    "w": 0.7,
+    "h": 0.07,
+    "style": "frosted"
+   }
+  ],
+  "handle": {
+   "type": "none"
+  }
+ },
+ {
+  "id": "rda-ent-sophia-6d",
+  "name": "Sophia 6D",
+  "range": "Builder Range",
+  "desc": "Timber entrance door with six narrow horizontal glass slots.",
+  "glass": "Translucent",
+  "material": "Timber",
+  "type": "Hinged",
+  "finish": "timber",
+  "wood": "meranti",
+  "size": "wide",
+  "frame": {
+   "stile": 0.13,
+   "top": 0.05,
+   "bottom": 0.08
+  },
+  "parts": [
+   {
+    "t": "glass",
+    "x": 0.16,
+    "y": 0.15,
+    "w": 0.7,
+    "h": 0.025,
+    "style": "frosted"
+   },
+   {
+    "t": "glass",
+    "x": 0.16,
+    "y": 0.291,
+    "w": 0.7,
+    "h": 0.025,
+    "style": "frosted"
+   },
+   {
+    "t": "glass",
+    "x": 0.16,
+    "y": 0.432,
+    "w": 0.7,
+    "h": 0.025,
+    "style": "frosted"
+   },
+   {
+    "t": "glass",
+    "x": 0.16,
+    "y": 0.573,
+    "w": 0.7,
+    "h": 0.025,
+    "style": "frosted"
+   },
+   {
+    "t": "glass",
+    "x": 0.16,
+    "y": 0.714,
+    "w": 0.7,
+    "h": 0.025,
+    "style": "frosted"
+   },
+   {
+    "t": "glass",
+    "x": 0.16,
+    "y": 0.855,
+    "w": 0.7,
+    "h": 0.025,
+    "style": "frosted"
+   }
+  ],
+  "handle": {
+   "type": "none"
+  }
+ },
+ {
+  "id": "rda-ent-sophia-6d-big-glass",
+  "name": "Sophia 6D Big Glass",
+  "range": "Builder Range",
+  "desc": "Darker timber entrance door with six deep horizontal glass lites.",
+  "glass": "Translucent",
+  "material": "Timber",
+  "type": "Hinged",
+  "finish": "timber",
+  "wood": "walnut",
+  "size": "wide",
+  "frame": {
+   "stile": 0.13,
+   "top": 0.04,
+   "bottom": 0.05
+  },
+  "parts": [
+   {
+    "t": "glass",
+    "x": 0.15,
+    "y": 0.06,
+    "w": 0.71,
+    "h": 0.09,
+    "style": "frosted"
+   },
+   {
+    "t": "glass",
+    "x": 0.15,
+    "y": 0.217,
+    "w": 0.71,
+    "h": 0.09,
+    "style": "frosted"
+   },
+   {
+    "t": "glass",
+    "x": 0.15,
+    "y": 0.374,
+    "w": 0.71,
+    "h": 0.09,
+    "style": "frosted"
+   },
+   {
+    "t": "glass",
+    "x": 0.15,
+    "y": 0.531,
+    "w": 0.71,
+    "h": 0.09,
+    "style": "frosted"
+   },
+   {
+    "t": "glass",
+    "x": 0.15,
+    "y": 0.688,
+    "w": 0.71,
+    "h": 0.09,
+    "style": "frosted"
+   },
+   {
+    "t": "glass",
+    "x": 0.15,
+    "y": 0.845,
+    "w": 0.71,
+    "h": 0.09,
+    "style": "frosted"
+   }
+  ],
+  "handle": {
+   "type": "none"
+  }
+ },
+ {
+  "id": "rda-ent-sophia-7d",
+  "name": "Sophia 7D",
+  "range": "Builder Range",
+  "desc": "Timber entrance door with seven thin horizontal glass slots.",
+  "glass": "Translucent",
+  "material": "Timber",
+  "type": "Hinged",
+  "finish": "timber",
+  "wood": "meranti",
+  "size": "wide",
+  "frame": {
+   "stile": 0.13,
+   "top": 0.05,
+   "bottom": 0.08
+  },
+  "parts": [
+   {
+    "t": "glass",
+    "x": 0.16,
+    "y": 0.1,
+    "w": 0.7,
+    "h": 0.03,
+    "style": "frosted"
+   },
+   {
+    "t": "glass",
+    "x": 0.16,
+    "y": 0.2283,
+    "w": 0.7,
+    "h": 0.03,
+    "style": "frosted"
+   },
+   {
+    "t": "glass",
+    "x": 0.16,
+    "y": 0.3567,
+    "w": 0.7,
+    "h": 0.03,
+    "style": "frosted"
+   },
+   {
+    "t": "glass",
+    "x": 0.16,
+    "y": 0.485,
+    "w": 0.7,
+    "h": 0.03,
+    "style": "frosted"
+   },
+   {
+    "t": "glass",
+    "x": 0.16,
+    "y": 0.6133,
+    "w": 0.7,
+    "h": 0.03,
+    "style": "frosted"
+   },
+   {
+    "t": "glass",
+    "x": 0.16,
+    "y": 0.7417,
+    "w": 0.7,
+    "h": 0.03,
+    "style": "frosted"
+   },
+   {
+    "t": "glass",
+    "x": 0.16,
+    "y": 0.87,
+    "w": 0.7,
+    "h": 0.03,
+    "style": "frosted"
+   }
+  ],
+  "handle": {
+   "type": "none"
+  }
+ },
+ {
+  "id": "rda-ent-sophia-8d",
+  "name": "Sophia 8D",
+  "range": "Builder Range",
+  "desc": "Timber entrance door with eight horizontal glass slots in a ladder pattern.",
+  "glass": "Translucent",
+  "material": "Timber",
+  "type": "Hinged",
+  "finish": "timber",
+  "wood": "nyatoh",
+  "size": "wide",
+  "frame": {
+   "stile": 0.14,
+   "top": 0.04,
+   "bottom": 0.05
+  },
+  "parts": [
+   {
+    "t": "glass",
+    "x": 0.17,
+    "y": 0.1,
+    "w": 0.7,
+    "h": 0.045,
+    "style": "frosted"
+   },
+   {
+    "t": "glass",
+    "x": 0.17,
+    "y": 0.2114,
+    "w": 0.7,
+    "h": 0.045,
+    "style": "frosted"
+   },
+   {
+    "t": "glass",
+    "x": 0.17,
+    "y": 0.3229,
+    "w": 0.7,
+    "h": 0.045,
+    "style": "frosted"
+   },
+   {
+    "t": "glass",
+    "x": 0.17,
+    "y": 0.4343,
+    "w": 0.7,
+    "h": 0.045,
+    "style": "frosted"
+   },
+   {
+    "t": "glass",
+    "x": 0.17,
+    "y": 0.5457,
+    "w": 0.7,
+    "h": 0.045,
+    "style": "frosted"
+   },
+   {
+    "t": "glass",
+    "x": 0.17,
+    "y": 0.6571,
+    "w": 0.7,
+    "h": 0.045,
+    "style": "frosted"
+   },
+   {
+    "t": "glass",
+    "x": 0.17,
+    "y": 0.7686,
+    "w": 0.7,
+    "h": 0.045,
+    "style": "frosted"
+   },
+   {
+    "t": "glass",
+    "x": 0.17,
+    "y": 0.88,
+    "w": 0.7,
+    "h": 0.045,
+    "style": "frosted"
+   }
+  ],
+  "handle": {
+   "type": "none"
+  }
+ },
+ {
+  "id": "rda-ent-florence-4d",
+  "name": "Florence 4D",
+  "range": "Builder Range",
+  "desc": "Timber entrance door with four large rectangular glass panes stacked between wide rails.",
+  "glass": "Translucent",
+  "material": "Timber",
+  "type": "Hinged",
+  "finish": "timber",
+  "wood": "meranti",
+  "size": "wide",
+  "frame": {
+   "stile": 0.14,
+   "top": 0.07,
+   "bottom": 0.07
+  },
+  "parts": [
+   {
+    "t": "glass",
+    "x": 0.15,
+    "y": 0.08,
+    "w": 0.7,
+    "h": 0.16,
+    "style": "frosted"
+   },
+   {
+    "t": "glass",
+    "x": 0.15,
+    "y": 0.3067,
+    "w": 0.7,
+    "h": 0.16,
+    "style": "frosted"
+   },
+   {
+    "t": "glass",
+    "x": 0.15,
+    "y": 0.5333,
+    "w": 0.7,
+    "h": 0.16,
+    "style": "frosted"
+   },
+   {
+    "t": "glass",
+    "x": 0.15,
+    "y": 0.76,
+    "w": 0.7,
+    "h": 0.16,
+    "style": "frosted"
+   }
+  ],
+  "handle": {
+   "type": "none"
+  }
+ },
+ {
+  "id": "rda-ent-urban-2d",
+  "name": "Urban 2D",
+  "range": "Builder Range",
+  "desc": "Timber entrance door with two tall narrow vertical glass lites.",
+  "glass": "Translucent",
+  "material": "Timber",
+  "type": "Hinged",
+  "finish": "timber",
+  "wood": "meranti",
+  "size": "wide",
+  "parts": [
+   {
+    "t": "glass",
+    "x": 0.28,
+    "w": 0.13,
+    "y": 0.06,
+    "h": 0.87,
+    "style": "frosted"
+   },
+   {
+    "t": "glass",
+    "x": 0.6,
+    "w": 0.13,
+    "y": 0.06,
+    "h": 0.87,
+    "style": "frosted"
+   }
+  ],
+  "handle": {
+   "type": "none"
+  }
+ },
+ {
+  "id": "rda-ent-urban-3d",
+  "name": "Urban 3D",
+  "range": "Builder Range",
+  "desc": "Timber entrance door with three tall narrow vertical glass lites.",
+  "glass": "Translucent",
+  "material": "Timber",
+  "type": "Hinged",
+  "finish": "timber",
+  "wood": "meranti",
+  "size": "wide",
+  "parts": [
+   {
+    "t": "glass",
+    "x": 0.14,
+    "w": 0.13,
+    "y": 0.06,
+    "h": 0.87,
+    "style": "frosted"
+   },
+   {
+    "t": "glass",
+    "x": 0.435,
+    "w": 0.13,
+    "y": 0.06,
+    "h": 0.87,
+    "style": "frosted"
+   },
+   {
+    "t": "glass",
+    "x": 0.73,
+    "w": 0.13,
+    "y": 0.06,
+    "h": 0.87,
+    "style": "frosted"
+   }
+  ],
+  "handle": {
+   "type": "none"
+  }
+ },
+ {
+  "id": "rda-ent-urban-4d",
+  "name": "Urban 4D",
+  "range": "Builder Range",
+  "desc": "Timber entrance door with four tall narrow vertical glass lites.",
+  "glass": "Translucent",
+  "material": "Timber",
+  "type": "Hinged",
+  "finish": "timber",
+  "wood": "meranti",
+  "size": "wide",
+  "parts": [
+   {
+    "t": "glass",
+    "x": 0.13,
+    "w": 0.08,
+    "y": 0.06,
+    "h": 0.87,
+    "style": "frosted"
+   },
+   {
+    "t": "glass",
+    "x": 0.355,
+    "w": 0.08,
+    "y": 0.06,
+    "h": 0.87,
+    "style": "frosted"
+   },
+   {
+    "t": "glass",
+    "x": 0.575,
+    "w": 0.08,
+    "y": 0.06,
+    "h": 0.87,
+    "style": "frosted"
+   },
+   {
+    "t": "glass",
+    "x": 0.79,
+    "w": 0.08,
+    "y": 0.06,
+    "h": 0.87,
+    "style": "frosted"
+   }
+  ],
+  "handle": {
+   "type": "none"
+  }
+ },
+ {
+  "id": "rda-ent-urban-5d",
+  "name": "Urban 5D",
+  "range": "Builder Range",
+  "desc": "Timber entrance door with five evenly spaced tall vertical glass slots.",
+  "glass": "Translucent",
+  "material": "Timber",
+  "type": "Hinged",
+  "finish": "timber",
+  "wood": "alder",
+  "size": "wide",
+  "parts": [
+   {
+    "t": "glass",
+    "x": 0.15,
+    "w": 0.075,
+    "y": 0.06,
+    "h": 0.87,
+    "style": "frosted"
+   },
+   {
+    "t": "glass",
+    "x": 0.305,
+    "w": 0.075,
+    "y": 0.06,
+    "h": 0.87,
+    "style": "frosted"
+   },
+   {
+    "t": "glass",
+    "x": 0.46,
+    "w": 0.075,
+    "y": 0.06,
+    "h": 0.87,
+    "style": "frosted"
+   },
+   {
+    "t": "glass",
+    "x": 0.615,
+    "w": 0.075,
+    "y": 0.06,
+    "h": 0.87,
+    "style": "frosted"
+   },
+   {
+    "t": "glass",
+    "x": 0.77,
+    "w": 0.075,
+    "y": 0.06,
+    "h": 0.87,
+    "style": "frosted"
+   }
+  ],
+  "handle": {
+   "type": "none"
+  }
+ },
+ {
+  "id": "rda-ent-superior-2",
+  "name": "Superior 2",
+  "range": "Builder Range",
+  "desc": "Timber entrance door with a large translucent glass field framing a solid vertical timber centre panel.",
+  "glass": "Translucent",
+  "material": "Timber",
+  "type": "Hinged",
+  "finish": "timber",
+  "wood": "alder",
+  "size": "wide",
+  "frame": {
+   "stile": 0.125,
+   "top": 0.07,
+   "bottom": 0.07
+  },
+  "parts": [
+   {
+    "t": "glass",
+    "style": "frosted",
+    "pts": [
+     [
+      0.125,
+      0.07
+     ],
+     [
+      0.875,
+      0.07
+     ],
+     [
+      0.875,
+      0.15
+     ],
+     [
+      0.125,
+      0.15
+     ]
+    ]
+   },
+   {
+    "t": "glass",
+    "style": "frosted",
+    "pts": [
+     [
+      0.125,
+      0.85
+     ],
+     [
+      0.875,
+      0.85
+     ],
+     [
+      0.875,
+      0.93
+     ],
+     [
+      0.125,
+      0.93
+     ]
+    ]
+   },
+   {
+    "t": "glass",
+    "style": "frosted",
+    "pts": [
+     [
+      0.125,
+      0.15
+     ],
+     [
+      0.39,
+      0.15
+     ],
+     [
+      0.39,
+      0.85
+     ],
+     [
+      0.125,
+      0.85
+     ]
+    ]
+   },
+   {
+    "t": "glass",
+    "style": "frosted",
+    "pts": [
+     [
+      0.61,
+      0.15
+     ],
+     [
+      0.875,
+      0.15
+     ],
+     [
+      0.875,
+      0.85
+     ],
+     [
+      0.61,
+      0.85
+     ]
+    ]
+   }
+  ],
+  "handle": {
+   "type": "none"
+  }
+ },
+ {
+  "id": "rda-ent-superior-3",
+  "name": "Superior 3",
+  "range": "Builder Range",
+  "desc": "Timber entrance door with a large translucent glass field around a timber centre panel that holds a narrow glass slot.",
+  "glass": "Translucent",
+  "material": "Timber",
+  "type": "Hinged",
+  "finish": "timber",
+  "wood": "alder",
+  "size": "wide",
+  "frame": {
+   "stile": 0.125,
+   "top": 0.07,
+   "bottom": 0.07
+  },
+  "parts": [
+   {
+    "t": "glass",
+    "style": "frosted",
+    "pts": [
+     [
+      0.125,
+      0.07
+     ],
+     [
+      0.875,
+      0.07
+     ],
+     [
+      0.875,
+      0.15
+     ],
+     [
+      0.125,
+      0.15
+     ]
+    ]
+   },
+   {
+    "t": "glass",
+    "style": "frosted",
+    "pts": [
+     [
+      0.125,
+      0.85
+     ],
+     [
+      0.875,
+      0.85
+     ],
+     [
+      0.875,
+      0.93
+     ],
+     [
+      0.125,
+      0.93
+     ]
+    ]
+   },
+   {
+    "t": "glass",
+    "style": "frosted",
+    "pts": [
+     [
+      0.125,
+      0.15
+     ],
+     [
+      0.39,
+      0.15
+     ],
+     [
+      0.39,
+      0.85
+     ],
+     [
+      0.125,
+      0.85
+     ]
+    ]
+   },
+   {
+    "t": "glass",
+    "style": "frosted",
+    "pts": [
+     [
+      0.61,
+      0.15
+     ],
+     [
+      0.875,
+      0.15
+     ],
+     [
+      0.875,
+      0.85
+     ],
+     [
+      0.61,
+      0.85
+     ]
+    ]
+   },
+   {
+    "t": "glass",
+    "style": "frosted",
+    "x": 0.46,
+    "y": 0.22,
+    "w": 0.08,
+    "h": 0.56
+   }
+  ],
+  "handle": {
+   "type": "none"
+  }
+ },
+ {
+  "id": "rda-ent-superior-1",
+  "name": "Superior 1",
+  "range": "Builder Range",
+  "desc": "Timber entrance door with a large translucent glass field around a timber centre panel cut with a curved glass sliver.",
+  "glass": "Translucent",
+  "material": "Timber",
+  "type": "Hinged",
+  "finish": "timber",
+  "wood": "alder",
+  "size": "wide",
+  "frame": {
+   "stile": 0.125,
+   "top": 0.07,
+   "bottom": 0.07
+  },
+  "parts": [
+   {
+    "t": "glass",
+    "style": "frosted",
+    "pts": [
+     [
+      0.125,
+      0.07
+     ],
+     [
+      0.875,
+      0.07
+     ],
+     [
+      0.875,
+      0.15
+     ],
+     [
+      0.125,
+      0.15
+     ]
+    ]
+   },
+   {
+    "t": "glass",
+    "style": "frosted",
+    "pts": [
+     [
+      0.125,
+      0.87
+     ],
+     [
+      0.875,
+      0.87
+     ],
+     [
+      0.875,
+      0.93
+     ],
+     [
+      0.125,
+      0.93
+     ]
+    ]
+   },
+   {
+    "t": "glass",
+    "style": "frosted",
+    "pts": [
+     [
+      0.125,
+      0.15
+     ],
+     [
+      0.39,
+      0.15
+     ],
+     [
+      0.39,
+      0.87
+     ],
+     [
+      0.125,
+      0.87
+     ]
+    ]
+   },
+   {
+    "t": "glass",
+    "style": "frosted",
+    "pts": [
+     [
+      0.61,
+      0.15
+     ],
+     [
+      0.875,
+      0.15
+     ],
+     [
+      0.875,
+      0.87
+     ],
+     [
+      0.61,
+      0.87
+     ]
+    ]
+   },
+   {
+    "t": "glass",
+    "style": "frosted",
+    "pts": [
+     [
+      0.585,
+      0.2
+     ],
+     [
+      0.5561,
+      0.2429
+     ],
+     [
+      0.5286,
+      0.2857
+     ],
+     [
+      0.5039,
+      0.3286
+     ],
+     [
+      0.4834,
+      0.3714
+     ],
+     [
+      0.4679,
+      0.4143
+     ],
+     [
+      0.4583,
+      0.4571
+     ],
+     [
+      0.455,
+      0.5
+     ],
+     [
+      0.4583,
+      0.5429
+     ],
+     [
+      0.4679,
+      0.5857
+     ],
+     [
+      0.4834,
+      0.6286
+     ],
+     [
+      0.5039,
+      0.6714
+     ],
+     [
+      0.5286,
+      0.7143
+     ],
+     [
+      0.5561,
+      0.7571
+     ],
+     [
+      0.585,
+      0.8
+     ],
+     [
+      0.5661,
+      0.7571
+     ],
+     [
+      0.5481,
+      0.7143
+     ],
+     [
+      0.532,
+      0.6714
+     ],
+     [
+      0.5185,
+      0.6286
+     ],
+     [
+      0.5084,
+      0.5857
+     ],
+     [
+      0.5021,
+      0.5429
+     ],
+     [
+      0.5,
+      0.5
+     ],
+     [
+      0.5021,
+      0.4571
+     ],
+     [
+      0.5084,
+      0.4143
+     ],
+     [
+      0.5185,
+      0.3714
+     ],
+     [
+      0.532,
+      0.3286
+     ],
+     [
+      0.5481,
+      0.2857
+     ],
+     [
+      0.5661,
+      0.2429
+     ]
+    ]
+   }
+  ],
+  "handle": {
+   "type": "none"
+  }
+ },
+ {
+  "id": "rda-ent-ver1",
+  "name": "VER1",
+  "range": "Builder Range",
+  "desc": "Flush timber entrance door with a single slim vertical glass strip near the lock side.",
+  "glass": "Translucent",
+  "material": "Timber",
+  "type": "Hinged",
+  "finish": "timber",
+  "wood": "cedar",
+  "size": "wide",
+  "parts": [
+   {
+    "t": "glass",
+    "x": 0.72,
+    "y": 0.08,
+    "w": 0.045,
+    "h": 0.86,
+    "style": "frosted"
+   }
+  ],
+  "handle": {
+   "type": "none"
+  }
+ },
+ {
+  "id": "rda-ent-ver11",
+  "name": "VER11",
+  "range": "Builder Range",
+  "desc": "Flush timber entrance door with two slim parallel vertical glass strips toward the lock side.",
+  "glass": "Translucent",
+  "material": "Timber",
+  "type": "Hinged",
+  "finish": "timber",
+  "wood": "cedar",
+  "size": "wide",
+  "parts": [
+   {
+    "t": "glass",
+    "x": 0.59,
+    "y": 0.09,
+    "w": 0.045,
+    "h": 0.85,
+    "style": "frosted"
+   },
+   {
+    "t": "glass",
+    "x": 0.75,
+    "y": 0.09,
+    "w": 0.045,
+    "h": 0.85,
+    "style": "frosted"
+   }
+  ],
+  "handle": {
+   "type": "none"
+  }
+ },
+ {
+  "id": "rda-ent-xlr160",
+  "name": "XLR160",
+  "range": "Builder Range",
+  "desc": "Timber entrance door with horizontal grooves and a tall translucent glass strip toward the lock side.",
+  "glass": "Translucent",
+  "material": "Timber",
+  "type": "Hinged",
+  "finish": "timber",
+  "wood": "alder",
+  "size": "wide",
+  "parts": [
+   {
+    "t": "grooves",
+    "dir": "h",
+    "n": 4,
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 1
+   },
+   {
+    "t": "glass",
+    "x": 0.71,
+    "y": 0.08,
+    "w": 0.13,
+    "h": 0.84,
+    "style": "frosted"
+   }
+  ],
+  "handle": {
+   "type": "none"
+  }
+ },
+ {
+  "id": "rda-ent-full-clear-lite-door",
+  "name": "Full Clear Lite Door",
+  "range": "Builder Range",
+  "desc": "Timber entrance door with a single full-height clear glass pane inside a narrow frame.",
+  "glass": "Clear",
+  "material": "Timber",
+  "type": "Hinged",
+  "finish": "timber",
+  "wood": "alder",
+  "frame": {
+   "stile": 0.11,
+   "top": 0.06,
+   "bottom": 0.1
+  },
+  "parts": [
+   {
+    "t": "glass",
+    "x": 0.11,
+    "y": 0.06,
+    "w": 0.78,
+    "h": 0.84,
+    "style": "clear"
+   }
+  ],
+  "handle": {
+   "type": "none"
+  }
+ },
+ {
+  "id": "rda-ent-full-translucent-lite-door",
+  "name": "Full Translucent Lite Door",
+  "range": "Builder Range",
+  "desc": "Timber entrance door with a single full-height translucent glass pane inside a narrow frame.",
+  "glass": "Translucent",
+  "material": "Timber",
+  "type": "Hinged",
+  "finish": "timber",
+  "wood": "alder",
+  "frame": {
+   "stile": 0.11,
+   "top": 0.06,
+   "bottom": 0.1
+  },
+  "parts": [
+   {
+    "t": "glass",
+    "x": 0.11,
+    "y": 0.06,
+    "w": 0.78,
+    "h": 0.84,
+    "style": "frosted"
+   }
+  ],
+  "handle": {
+   "type": "none"
+  }
+ },
+ {
+  "id": "rda-ent-grange-fiber-glass-door",
+  "name": "Grange",
+  "range": "Gold Range (FIBER GLASS)",
+  "desc": "Black fibreglass pivot door with grooved lines forming a large arrow pointing to the lock side and a long black pull.",
+  "glass": "",
+  "material": "Fibreglass",
+  "type": "Pivot",
+  "finish": "paint",
+  "color": "#3e3f42",
+  "size": "wide",
+  "parts": [
+   {
+    "t": "groove",
+    "x1": 0.02,
+    "y1": 0.02,
+    "x2": 0.98,
+    "y2": 0.48
+   },
+   {
+    "t": "groove",
+    "x1": 0.02,
+    "y1": 0.98,
+    "x2": 0.98,
+    "y2": 0.54
+   }
+  ],
+  "handle": {
+   "type": "pull",
+   "side": "right",
+   "len": 0.62,
+   "y": 0.52,
+   "finish": "black"
+  }
+ },
+ {
+  "id": "rda-ent-carlton-fiber-glass-door",
+  "name": "Carlton",
+  "range": "Gold Range (FIBER GLASS)",
+  "desc": "Black fibreglass pivot door with three stacked chevron grooves and a long black pull.",
+  "glass": "",
+  "material": "Fibreglass",
+  "type": "Pivot",
+  "finish": "paint",
+  "color": "#3e3f42",
+  "size": "wide",
+  "parts": [
+   {
+    "t": "groove",
+    "x1": 0.5,
+    "y1": 0.02,
+    "x2": 0,
+    "y2": 0.29000000000000004
+   },
+   {
+    "t": "groove",
+    "x1": 0.5,
+    "y1": 0.02,
+    "x2": 1,
+    "y2": 0.29000000000000004
+   },
+   {
+    "t": "groove",
+    "x1": 0.5,
+    "y1": 0.4,
+    "x2": 0,
+    "y2": 0.67
+   },
+   {
+    "t": "groove",
+    "x1": 0.5,
+    "y1": 0.4,
+    "x2": 1,
+    "y2": 0.67
+   },
+   {
+    "t": "groove",
+    "x1": 0.5,
+    "y1": 0.74,
+    "x2": 0,
+    "y2": 1.01
+   },
+   {
+    "t": "groove",
+    "x1": 0.5,
+    "y1": 0.74,
+    "x2": 1,
+    "y2": 1.01
+   }
+  ],
+  "handle": {
+   "type": "pull",
+   "side": "right",
+   "len": 0.62,
+   "y": 0.52,
+   "finish": "black"
+  }
+ },
+ {
+  "id": "rda-ent-newport-fiber-glass-door",
+  "name": "Newport",
+  "range": "Gold Range (FIBER GLASS)",
+  "desc": "Charcoal fibreglass pivot door with crossing diagonal grooves and a long black pull on the hinge-side face.",
+  "glass": "",
+  "material": "Fibreglass",
+  "type": "Pivot",
+  "finish": "paint",
+  "color": "#4b4c50",
+  "size": "wide",
+  "parts": [
+   {
+    "t": "groove",
+    "x1": 0.64,
+    "y1": 0.01,
+    "x2": 0.28,
+    "y2": 0.56
+   },
+   {
+    "t": "groove",
+    "x1": 0.22,
+    "y1": 0.35,
+    "x2": 0.99,
+    "y2": 0.2
+   },
+   {
+    "t": "groove",
+    "x1": 0.3,
+    "y1": 0.36,
+    "x2": 0.99,
+    "y2": 0.74
+   },
+   {
+    "t": "groove",
+    "x1": 0.99,
+    "y1": 0.55,
+    "x2": 0.26,
+    "y2": 0.99
+   },
+   {
+    "t": "groove",
+    "x1": 0.01,
+    "y1": 0.24,
+    "x2": 0.2,
+    "y2": 0.36
+   }
+  ],
+  "handle": {
+   "type": "pull",
+   "side": "left",
+   "len": 0.6,
+   "y": 0.48,
+   "finish": "black"
+  }
+ },
+ {
+  "id": "rda-ent-devonport-fiber-glass-door",
+  "name": "Devonport",
+  "range": "Gold Range (FIBER GLASS)",
+  "desc": "Black fibreglass pivot door with a V-shaped groove meeting a large round pull plate.",
+  "glass": "",
+  "material": "Fibreglass",
+  "type": "Pivot",
+  "finish": "paint",
+  "color": "#3e3f42",
+  "size": "wide",
+  "parts": [
+   {
+    "t": "groove",
+    "x1": 0.99,
+    "y1": 0.23,
+    "x2": 0.46,
+    "y2": 0.53
+   },
+   {
+    "t": "groove",
+    "x1": 0.46,
+    "y1": 0.53,
+    "x2": 0.99,
+    "y2": 0.83
+   },
+   {
+    "t": "glass",
+    "pts": [
+     [
+      0.76,
+      0.53
+     ],
+     [
+      0.7583,
+      0.543
+     ],
+     [
+      0.7531,
+      0.5557
+     ],
+     [
+      0.7447,
+      0.5678
+     ],
+     [
+      0.7333,
+      0.5789
+     ],
+     [
+      0.719,
+      0.5888
+     ],
+     [
+      0.7023,
+      0.5973
+     ],
+     [
+      0.6836,
+      0.6041
+     ],
+     [
+      0.6633,
+      0.6091
+     ],
+     [
+      0.6419,
+      0.6121
+     ],
+     [
+      0.62,
+      0.6132
+     ],
+     [
+      0.5981,
+      0.6121
+     ],
+     [
+      0.5767,
+      0.6091
+     ],
+     [
+      0.5564,
+      0.6041
+     ],
+     [
+      0.5377,
+      0.5973
+     ],
+     [
+      0.521,
+      0.5888
+     ],
+     [
+      0.5067,
+      0.5789
+     ],
+     [
+      0.4953,
+      0.5678
+     ],
+     [
+      0.4869,
+      0.5557
+     ],
+     [
+      0.4817,
+      0.543
+     ],
+     [
+      0.48,
+      0.53
+     ],
+     [
+      0.4817,
+      0.517
+     ],
+     [
+      0.4869,
+      0.5043
+     ],
+     [
+      0.4953,
+      0.4922
+     ],
+     [
+      0.5067,
+      0.4811
+     ],
+     [
+      0.521,
+      0.4712
+     ],
+     [
+      0.5377,
+      0.4627
+     ],
+     [
+      0.5564,
+      0.4559
+     ],
+     [
+      0.5767,
+      0.4509
+     ],
+     [
+      0.5981,
+      0.4479
+     ],
+     [
+      0.62,
+      0.4468
+     ],
+     [
+      0.6419,
+      0.4479
+     ],
+     [
+      0.6633,
+      0.4509
+     ],
+     [
+      0.6836,
+      0.4559
+     ],
+     [
+      0.7023,
+      0.4627
+     ],
+     [
+      0.719,
+      0.4712
+     ],
+     [
+      0.7333,
+      0.4811
+     ],
+     [
+      0.7447,
+      0.4922
+     ],
+     [
+      0.7531,
+      0.5043
+     ],
+     [
+      0.7583,
+      0.517
+     ]
+    ],
+    "style": "tinted"
+   }
+  ],
+  "handle": {
+   "type": "none"
+  }
+ },
+ {
+  "id": "rda-ent-trend-fiber-glass-door",
+  "name": "Trend",
+  "range": "Gold Range (FIBER GLASS)",
+  "desc": "Black fibreglass pivot door with a scattered pattern of thin silver horizontal and vertical inlay lines.",
+  "glass": "",
+  "material": "Fibreglass",
+  "type": "Pivot",
+  "finish": "paint",
+  "color": "#2c2c2e",
+  "size": "wide",
+  "parts": [
+   {
+    "t": "inlay",
+    "x": 0.34,
+    "y": 0.04,
+    "w": 0.008,
+    "h": 0.94,
+    "color": "#c9c9c6"
+   },
+   {
+    "t": "inlay",
+    "x": 0.43,
+    "y": 0.1,
+    "w": 0.008,
+    "h": 0.52,
+    "color": "#c9c9c6"
+   },
+   {
+    "t": "inlay",
+    "x": 0.78,
+    "y": 0.07,
+    "w": 0.008,
+    "h": 0.48,
+    "color": "#c9c9c6"
+   },
+   {
+    "t": "inlay",
+    "x": 0.73,
+    "y": 0.76,
+    "w": 0.008,
+    "h": 0.14,
+    "color": "#c9c9c6"
+   },
+   {
+    "t": "inlay",
+    "x": 0.27,
+    "y": 0.18,
+    "w": 0.68,
+    "h": 0.005,
+    "color": "#c9c9c6"
+   },
+   {
+    "t": "inlay",
+    "x": 0.15,
+    "y": 0.3,
+    "w": 0.43,
+    "h": 0.005,
+    "color": "#c9c9c6"
+   },
+   {
+    "t": "inlay",
+    "x": 0.15,
+    "y": 0.75,
+    "w": 0.63,
+    "h": 0.005,
+    "color": "#c9c9c6"
+   },
+   {
+    "t": "inlay",
+    "x": 0.68,
+    "y": 0.83,
+    "w": 0.3,
+    "h": 0.005,
+    "color": "#c9c9c6"
+   }
+  ],
+  "handle": {
+   "type": "none"
+  }
+ },
+ {
+  "id": "rda-ent-hav44-solid-paint-finish-door",
+  "name": "HAV44",
+  "range": "Pearl Range",
+  "desc": "White painted door with four translucent glass lites above a single raised bottom panel.",
+  "glass": "Translucent",
+  "material": "Paint finish",
+  "type": "Hinged",
+  "parts": [
+   {
+    "t": "glass",
+    "x": 0.12,
+    "y": 0.06,
+    "w": 0.3675,
+    "h": 0.3275,
+    "style": "frosted"
+   },
+   {
+    "t": "glass",
+    "x": 0.5125,
+    "y": 0.06,
+    "w": 0.3675,
+    "h": 0.3275,
+    "style": "frosted"
+   },
+   {
+    "t": "glass",
+    "x": 0.12,
+    "y": 0.4125,
+    "w": 0.3675,
+    "h": 0.3275,
+    "style": "frosted"
+   },
+   {
+    "t": "glass",
+    "x": 0.5125,
+    "y": 0.4125,
+    "w": 0.3675,
+    "h": 0.3275,
+    "style": "frosted"
+   },
+   {
+    "t": "panel",
+    "x": 0.14,
+    "y": 0.785,
+    "w": 0.72,
+    "h": 0.125,
+    "style": "raised"
+   }
+  ],
+  "finish": "paint",
+  "color": "#eeeeeb",
+  "handle": {
+   "type": "none"
+  }
+ },
+ {
+  "id": "rda-ent-hav66-solid-paint-finish-door",
+  "name": "HAV66",
+  "range": "Pearl Range",
+  "desc": "White painted door with six translucent glass lites above a single raised bottom panel.",
+  "glass": "Translucent",
+  "material": "Paint finish",
+  "type": "Hinged",
+  "parts": [
+   {
+    "t": "glass",
+    "x": 0.12,
+    "y": 0.06,
+    "w": 0.3675,
+    "h": 0.21,
+    "style": "frosted"
+   },
+   {
+    "t": "glass",
+    "x": 0.5125,
+    "y": 0.06,
+    "w": 0.3675,
+    "h": 0.21,
+    "style": "frosted"
+   },
+   {
+    "t": "glass",
+    "x": 0.12,
+    "y": 0.295,
+    "w": 0.3675,
+    "h": 0.21,
+    "style": "frosted"
+   },
+   {
+    "t": "glass",
+    "x": 0.5125,
+    "y": 0.295,
+    "w": 0.3675,
+    "h": 0.21,
+    "style": "frosted"
+   },
+   {
+    "t": "glass",
+    "x": 0.12,
+    "y": 0.53,
+    "w": 0.3675,
+    "h": 0.21,
+    "style": "frosted"
+   },
+   {
+    "t": "glass",
+    "x": 0.5125,
+    "y": 0.53,
+    "w": 0.3675,
+    "h": 0.21,
+    "style": "frosted"
+   },
+   {
+    "t": "panel",
+    "x": 0.14,
+    "y": 0.785,
+    "w": 0.72,
+    "h": 0.125,
+    "style": "raised"
+   }
+  ],
+  "finish": "paint",
+  "color": "#eeeeeb",
+  "handle": {
+   "type": "none"
+  }
+ },
+ {
+  "id": "rda-ent-hav88-solid-paint-finish-door",
+  "name": "HAV88",
+  "range": "Pearl Range",
+  "desc": "White painted door with eight translucent glass lites above a single raised bottom panel.",
+  "glass": "Translucent",
+  "material": "Paint finish",
+  "type": "Hinged",
+  "parts": [
+   {
+    "t": "glass",
+    "x": 0.12,
+    "y": 0.06,
+    "w": 0.3675,
+    "h": 0.1512,
+    "style": "frosted"
+   },
+   {
+    "t": "glass",
+    "x": 0.5125,
+    "y": 0.06,
+    "w": 0.3675,
+    "h": 0.1512,
+    "style": "frosted"
+   },
+   {
+    "t": "glass",
+    "x": 0.12,
+    "y": 0.2362,
+    "w": 0.3675,
+    "h": 0.1512,
+    "style": "frosted"
+   },
+   {
+    "t": "glass",
+    "x": 0.5125,
+    "y": 0.2362,
+    "w": 0.3675,
+    "h": 0.1512,
+    "style": "frosted"
+   },
+   {
+    "t": "glass",
+    "x": 0.12,
+    "y": 0.4125,
+    "w": 0.3675,
+    "h": 0.1512,
+    "style": "frosted"
+   },
+   {
+    "t": "glass",
+    "x": 0.5125,
+    "y": 0.4125,
+    "w": 0.3675,
+    "h": 0.1512,
+    "style": "frosted"
+   },
+   {
+    "t": "glass",
+    "x": 0.12,
+    "y": 0.5887,
+    "w": 0.3675,
+    "h": 0.1512,
+    "style": "frosted"
+   },
+   {
+    "t": "glass",
+    "x": 0.5125,
+    "y": 0.5887,
+    "w": 0.3675,
+    "h": 0.1512,
+    "style": "frosted"
+   },
+   {
+    "t": "panel",
+    "x": 0.14,
+    "y": 0.785,
+    "w": 0.72,
+    "h": 0.125,
+    "style": "raised"
+   }
+  ],
+  "finish": "paint",
+  "color": "#eeeeeb",
+  "handle": {
+   "type": "none"
+  }
+ },
+ {
+  "id": "rda-ent-hav99-solid-paint-finish-door",
+  "name": "HAV99",
+  "range": "Pearl Range",
+  "desc": "White painted door with a prairie-style glass grid of a large centre lite ringed by narrow border lites, above a raised bottom panel.",
+  "glass": "Translucent",
+  "material": "Paint finish",
+  "type": "Hinged",
+  "finish": "paint",
+  "color": "#eeeeeb",
+  "parts": [
+   {
+    "t": "glass",
+    "x": 0.12,
+    "y": 0.06,
+    "w": 0.085,
+    "h": 0.075,
+    "style": "frosted"
+   },
+   {
+    "t": "glass",
+    "x": 0.12,
+    "y": 0.155,
+    "w": 0.085,
+    "h": 0.5,
+    "style": "frosted"
+   },
+   {
+    "t": "glass",
+    "x": 0.12,
+    "y": 0.675,
+    "w": 0.085,
+    "h": 0.065,
+    "style": "frosted"
+   },
+   {
+    "t": "glass",
+    "x": 0.225,
+    "y": 0.06,
+    "w": 0.55,
+    "h": 0.075,
+    "style": "frosted"
+   },
+   {
+    "t": "glass",
+    "x": 0.225,
+    "y": 0.155,
+    "w": 0.55,
+    "h": 0.5,
+    "style": "frosted"
+   },
+   {
+    "t": "glass",
+    "x": 0.225,
+    "y": 0.675,
+    "w": 0.55,
+    "h": 0.065,
+    "style": "frosted"
+   },
+   {
+    "t": "glass",
+    "x": 0.795,
+    "y": 0.06,
+    "w": 0.085,
+    "h": 0.075,
+    "style": "frosted"
+   },
+   {
+    "t": "glass",
+    "x": 0.795,
+    "y": 0.155,
+    "w": 0.085,
+    "h": 0.5,
+    "style": "frosted"
+   },
+   {
+    "t": "glass",
+    "x": 0.795,
+    "y": 0.675,
+    "w": 0.085,
+    "h": 0.065,
+    "style": "frosted"
+   },
+   {
+    "t": "panel",
+    "x": 0.14,
+    "y": 0.785,
+    "w": 0.72,
+    "h": 0.125,
+    "style": "raised"
+   }
+  ],
+  "handle": {
+   "type": "none"
+  }
+ },
+ {
+  "id": "rda-ent-hav100-solid-paint-finish-door",
+  "name": "HAV100",
+  "range": "Pearl Range",
+  "desc": "White painted door with one large translucent glass lite above a raised bottom panel.",
+  "glass": "Translucent",
+  "material": "Paint finish",
+  "type": "Hinged",
+  "finish": "paint",
+  "color": "#eeeeeb",
+  "parts": [
+   {
+    "t": "glass",
+    "x": 0.12,
+    "y": 0.06,
+    "w": 0.76,
+    "h": 0.68,
+    "style": "frosted"
+   },
+   {
+    "t": "panel",
+    "x": 0.14,
+    "y": 0.785,
+    "w": 0.72,
+    "h": 0.125,
+    "style": "raised"
+   }
+  ],
+  "handle": {
+   "type": "none"
+  }
+ },
+ {
+  "id": "rda-ent-hav4-solid-timber-finish-door",
+  "name": "HAV4",
+  "range": "Pearl Range",
+  "desc": "Timber door with four translucent glass lites above a single raised bottom panel.",
+  "glass": "Translucent",
+  "material": "Timber",
+  "type": "Hinged",
+  "parts": [
+   {
+    "t": "glass",
+    "x": 0.12,
+    "y": 0.06,
+    "w": 0.3675,
+    "h": 0.3275,
+    "style": "frosted"
+   },
+   {
+    "t": "glass",
+    "x": 0.5125,
+    "y": 0.06,
+    "w": 0.3675,
+    "h": 0.3275,
+    "style": "frosted"
+   },
+   {
+    "t": "glass",
+    "x": 0.12,
+    "y": 0.4125,
+    "w": 0.3675,
+    "h": 0.3275,
+    "style": "frosted"
+   },
+   {
+    "t": "glass",
+    "x": 0.5125,
+    "y": 0.4125,
+    "w": 0.3675,
+    "h": 0.3275,
+    "style": "frosted"
+   },
+   {
+    "t": "panel",
+    "x": 0.14,
+    "y": 0.785,
+    "w": 0.72,
+    "h": 0.125,
+    "style": "raised"
+   }
+  ],
+  "finish": "timber",
+  "wood": "alder",
+  "frame": {
+   "stile": 0.11,
+   "top": 0.05,
+   "bottom": 0.06,
+   "mid": [
+    0.765
+   ]
+  },
+  "handle": {
+   "type": "none"
+  }
+ },
+ {
+  "id": "rda-ent-hav6-solid-timber-finish-door",
+  "name": "HAV6",
+  "range": "Pearl Range",
+  "desc": "Timber door with six translucent glass lites above a single raised bottom panel.",
+  "glass": "Translucent",
+  "material": "Timber",
+  "type": "Hinged",
+  "parts": [
+   {
+    "t": "glass",
+    "x": 0.12,
+    "y": 0.06,
+    "w": 0.3675,
+    "h": 0.21,
+    "style": "frosted"
+   },
+   {
+    "t": "glass",
+    "x": 0.5125,
+    "y": 0.06,
+    "w": 0.3675,
+    "h": 0.21,
+    "style": "frosted"
+   },
+   {
+    "t": "glass",
+    "x": 0.12,
+    "y": 0.295,
+    "w": 0.3675,
+    "h": 0.21,
+    "style": "frosted"
+   },
+   {
+    "t": "glass",
+    "x": 0.5125,
+    "y": 0.295,
+    "w": 0.3675,
+    "h": 0.21,
+    "style": "frosted"
+   },
+   {
+    "t": "glass",
+    "x": 0.12,
+    "y": 0.53,
+    "w": 0.3675,
+    "h": 0.21,
+    "style": "frosted"
+   },
+   {
+    "t": "glass",
+    "x": 0.5125,
+    "y": 0.53,
+    "w": 0.3675,
+    "h": 0.21,
+    "style": "frosted"
+   },
+   {
+    "t": "panel",
+    "x": 0.14,
+    "y": 0.785,
+    "w": 0.72,
+    "h": 0.125,
+    "style": "raised"
+   }
+  ],
+  "finish": "timber",
+  "wood": "alder",
+  "frame": {
+   "stile": 0.11,
+   "top": 0.05,
+   "bottom": 0.06,
+   "mid": [
+    0.765
+   ]
+  },
+  "handle": {
+   "type": "none"
+  }
+ },
+ {
+  "id": "rda-ent-hav8-solid-timber-finish-door",
+  "name": "HAV8",
+  "range": "Pearl Range",
+  "desc": "Timber door with eight translucent glass lites above a single raised bottom panel.",
+  "glass": "Translucent",
+  "material": "Timber",
+  "type": "Hinged",
+  "parts": [
+   {
+    "t": "glass",
+    "x": 0.12,
+    "y": 0.06,
+    "w": 0.3675,
+    "h": 0.1512,
+    "style": "frosted"
+   },
+   {
+    "t": "glass",
+    "x": 0.5125,
+    "y": 0.06,
+    "w": 0.3675,
+    "h": 0.1512,
+    "style": "frosted"
+   },
+   {
+    "t": "glass",
+    "x": 0.12,
+    "y": 0.2362,
+    "w": 0.3675,
+    "h": 0.1512,
+    "style": "frosted"
+   },
+   {
+    "t": "glass",
+    "x": 0.5125,
+    "y": 0.2362,
+    "w": 0.3675,
+    "h": 0.1512,
+    "style": "frosted"
+   },
+   {
+    "t": "glass",
+    "x": 0.12,
+    "y": 0.4125,
+    "w": 0.3675,
+    "h": 0.1512,
+    "style": "frosted"
+   },
+   {
+    "t": "glass",
+    "x": 0.5125,
+    "y": 0.4125,
+    "w": 0.3675,
+    "h": 0.1512,
+    "style": "frosted"
+   },
+   {
+    "t": "glass",
+    "x": 0.12,
+    "y": 0.5887,
+    "w": 0.3675,
+    "h": 0.1512,
+    "style": "frosted"
+   },
+   {
+    "t": "glass",
+    "x": 0.5125,
+    "y": 0.5887,
+    "w": 0.3675,
+    "h": 0.1512,
+    "style": "frosted"
+   },
+   {
+    "t": "panel",
+    "x": 0.14,
+    "y": 0.785,
+    "w": 0.72,
+    "h": 0.125,
+    "style": "raised"
+   }
+  ],
+  "finish": "timber",
+  "wood": "alder",
+  "frame": {
+   "stile": 0.11,
+   "top": 0.05,
+   "bottom": 0.06,
+   "mid": [
+    0.765
+   ]
+  },
+  "handle": {
+   "type": "none"
+  }
+ },
+ {
+  "id": "rda-ent-xr4-solid-paint-finish-door",
+  "name": "XR4",
+  "range": "Pearl Range",
+  "desc": "White painted solid door with a tall moulded upper panel and a short moulded lower panel.",
+  "glass": "",
+  "material": "Paint finish",
+  "type": "Hinged",
+  "finish": "paint",
+  "color": "#eeeeeb",
+  "parts": [
+   {
+    "t": "panel",
+    "x": 0.14,
+    "y": 0.06,
+    "w": 0.72,
+    "h": 0.66,
+    "style": "raised"
+   },
+   {
+    "t": "panel",
+    "x": 0.21,
+    "y": 0.11,
+    "w": 0.58,
+    "h": 0.56,
+    "style": "flat"
+   },
+   {
+    "t": "panel",
+    "x": 0.14,
+    "y": 0.79,
+    "w": 0.72,
+    "h": 0.12,
+    "style": "raised"
+   },
+   {
+    "t": "panel",
+    "x": 0.21,
+    "y": 0.825,
+    "w": 0.58,
+    "h": 0.05,
+    "style": "flat"
+   }
+  ],
+  "handle": {
+   "type": "none"
+  }
+ },
+ {
+  "id": "rda-ent-1cedar",
+  "name": "Cedar 1",
+  "range": "Diamond Range (Cedar Door)",
+  "desc": "Wide cedar slab clad in horizontal boards of mixed natural tones with no visible hardware.",
+  "glass": "",
+  "material": "Cedar",
+  "type": "Pivot",
+  "finish": "timber",
+  "wood": "cedar",
+  "size": "wide",
+  "frame": {
+   "stile": 0,
+   "top": 0.5,
+   "bottom": 0.5
+  },
+  "parts": [
+   {
+    "t": "grooves",
+    "dir": "h",
+    "n": 15
+   }
+  ],
+  "handle": {
+   "type": "none"
+  }
+ },
+ {
+  "id": "rda-ent-2cedar",
+  "name": "Cedar 2",
+  "range": "Diamond Range (Cedar Door)",
+  "desc": "Cedar pivot door lined with narrow vertical battens and a full-height black pull on the left.",
+  "glass": "",
+  "material": "Cedar",
+  "type": "Pivot",
+  "finish": "timber",
+  "wood": "cedar",
+  "size": "wide",
+  "parts": [
+   {
+    "t": "slats",
+    "dir": "v",
+    "n": 22,
+    "x": 0.06,
+    "y": 0.0,
+    "w": 0.88,
+    "h": 1
+   }
+  ],
+  "handle": {
+   "type": "pull",
+   "side": "left",
+   "len": 0.72,
+   "y": 0.47,
+   "finish": "black"
+  }
+ },
+ {
+  "id": "rda-ent-3cedar",
+  "name": "Cedar 3",
+  "range": "Diamond Range (Cedar Door)",
+  "desc": "Cedar pivot door of wide vertical boards with a tall black bar pull on the left.",
+  "glass": "",
+  "material": "Cedar",
+  "type": "Pivot",
+  "finish": "timber",
+  "wood": "cedar",
+  "size": "wide",
+  "parts": [
+   {
+    "t": "grooves",
+    "dir": "v",
+    "n": 6
+   }
+  ],
+  "handle": {
+   "type": "pull",
+   "side": "left",
+   "len": 0.75,
+   "y": 0.47,
+   "finish": "black"
+  }
+ },
+ {
+  "id": "rda-ent-4cedar",
+  "name": "Cedar 4",
+  "range": "Diamond Range (Cedar Door)",
+  "desc": "Cedar door of four vertical boards with a square timber block pull.",
+  "glass": "",
+  "material": "Cedar",
+  "type": "Hinged",
+  "finish": "timber",
+  "wood": "cedar",
+  "size": "single",
+  "parts": [
+   {
+    "t": "grooves",
+    "dir": "v",
+    "n": 3
+   },
+   {
+    "t": "inlay",
+    "x": 0.14,
+    "y": 0.49,
+    "w": 0.24,
+    "h": 0.12,
+    "color": "#a8673e"
+   },
+   {
+    "t": "panel",
+    "x": 0.14,
+    "y": 0.49,
+    "w": 0.24,
+    "h": 0.12,
+    "style": "raised"
+   }
+  ],
+  "handle": {
+   "type": "none"
+  }
+ },
+ {
+  "id": "rda-ent-5cedar",
+  "name": "Cedar 5",
+  "range": "Diamond Range (Cedar Door)",
+  "desc": "Cedar pivot door in horizontal boards crossed by a full-height black strip carrying the pull.",
+  "glass": "",
+  "material": "Cedar",
+  "type": "Pivot",
+  "finish": "timber",
+  "wood": "cedar",
+  "size": "wide",
+  "frame": {
+   "stile": 0,
+   "top": 0.5,
+   "bottom": 0.5
+  },
+  "parts": [
+   {
+    "t": "grooves",
+    "dir": "h",
+    "n": 15
+   },
+   {
+    "t": "inlay",
+    "x": 0.6,
+    "y": 0,
+    "w": 0.08,
+    "h": 1,
+    "color": "#1a1a1b"
+   },
+   {
+    "t": "inlay",
+    "x": 0.625,
+    "y": 0.22,
+    "w": 0.03,
+    "h": 0.6,
+    "color": "#3a3a3c"
+   },
+   {
+    "t": "inlay",
+    "x": 0.84,
+    "y": 0.47,
+    "w": 0.035,
+    "h": 0.09,
+    "color": "#1b1b1c"
+   }
+  ],
+  "handle": {
+   "type": "none"
+  }
+ },
+ {
+  "id": "rda-ent-6cedar",
+  "name": "Cedar 6",
+  "range": "Diamond Range (Cedar Door)",
+  "desc": "Cedar pivot door with boards set in nested diamond rings around a small centre diamond.",
+  "glass": "",
+  "material": "Cedar",
+  "type": "Pivot",
+  "finish": "timber",
+  "wood": "cedar",
+  "size": "wide",
+  "parts": [
+   {
+    "t": "groove",
+    "x1": 0.5,
+    "y1": 0.0,
+    "x2": 1.0,
+    "y2": 0.5
+   },
+   {
+    "t": "groove",
+    "x1": 1.0,
+    "y1": 0.5,
+    "x2": 0.5,
+    "y2": 1.0
+   },
+   {
+    "t": "groove",
+    "x1": 0.5,
+    "y1": 1.0,
+    "x2": 0.0,
+    "y2": 0.5
+   },
+   {
+    "t": "groove",
+    "x1": 0.0,
+    "y1": 0.5,
+    "x2": 0.5,
+    "y2": 0.0
+   },
+   {
+    "t": "groove",
+    "x1": 0.5,
+    "y1": 0.1,
+    "x2": 0.9,
+    "y2": 0.5
+   },
+   {
+    "t": "groove",
+    "x1": 0.9,
+    "y1": 0.5,
+    "x2": 0.5,
+    "y2": 0.9
+   },
+   {
+    "t": "groove",
+    "x1": 0.5,
+    "y1": 0.9,
+    "x2": 0.1,
+    "y2": 0.5
+   },
+   {
+    "t": "groove",
+    "x1": 0.1,
+    "y1": 0.5,
+    "x2": 0.5,
+    "y2": 0.1
+   },
+   {
+    "t": "groove",
+    "x1": 0.5,
+    "y1": 0.19,
+    "x2": 0.81,
+    "y2": 0.5
+   },
+   {
+    "t": "groove",
+    "x1": 0.81,
+    "y1": 0.5,
+    "x2": 0.5,
+    "y2": 0.81
+   },
+   {
+    "t": "groove",
+    "x1": 0.5,
+    "y1": 0.81,
+    "x2": 0.19,
+    "y2": 0.5
+   },
+   {
+    "t": "groove",
+    "x1": 0.19,
+    "y1": 0.5,
+    "x2": 0.5,
+    "y2": 0.19
+   },
+   {
+    "t": "groove",
+    "x1": 0.5,
+    "y1": 0.28,
+    "x2": 0.72,
+    "y2": 0.5
+   },
+   {
+    "t": "groove",
+    "x1": 0.72,
+    "y1": 0.5,
+    "x2": 0.5,
+    "y2": 0.72
+   },
+   {
+    "t": "groove",
+    "x1": 0.5,
+    "y1": 0.72,
+    "x2": 0.28,
+    "y2": 0.5
+   },
+   {
+    "t": "groove",
+    "x1": 0.28,
+    "y1": 0.5,
+    "x2": 0.5,
+    "y2": 0.28
+   },
+   {
+    "t": "groove",
+    "x1": 0.5,
+    "y1": 0.365,
+    "x2": 0.635,
+    "y2": 0.5
+   },
+   {
+    "t": "groove",
+    "x1": 0.635,
+    "y1": 0.5,
+    "x2": 0.5,
+    "y2": 0.635
+   },
+   {
+    "t": "groove",
+    "x1": 0.5,
+    "y1": 0.635,
+    "x2": 0.365,
+    "y2": 0.5
+   },
+   {
+    "t": "groove",
+    "x1": 0.365,
+    "y1": 0.5,
+    "x2": 0.5,
+    "y2": 0.365
+   },
+   {
+    "t": "groove",
+    "x1": 0.5,
+    "y1": 0.44,
+    "x2": 0.56,
+    "y2": 0.5
+   },
+   {
+    "t": "groove",
+    "x1": 0.56,
+    "y1": 0.5,
+    "x2": 0.5,
+    "y2": 0.56
+   },
+   {
+    "t": "groove",
+    "x1": 0.5,
+    "y1": 0.56,
+    "x2": 0.44,
+    "y2": 0.5
+   },
+   {
+    "t": "groove",
+    "x1": 0.44,
+    "y1": 0.5,
+    "x2": 0.5,
+    "y2": 0.44
+   },
+   {
+    "t": "groove",
+    "x1": 0.4506,
+    "y1": 0.0,
+    "x2": 0.4795,
+    "y2": 0.0205
+   },
+   {
+    "t": "groove",
+    "x1": 0.3517,
+    "y1": 0.0,
+    "x2": 0.4385,
+    "y2": 0.0615
+   },
+   {
+    "t": "groove",
+    "x1": 0.2528,
+    "y1": 0.0,
+    "x2": 0.3975,
+    "y2": 0.1025
+   },
+   {
+    "t": "groove",
+    "x1": 0.1539,
+    "y1": 0.0,
+    "x2": 0.3565,
+    "y2": 0.1435
+   },
+   {
+    "t": "groove",
+    "x1": 0.055,
+    "y1": 0.0,
+    "x2": 0.3156,
+    "y2": 0.1844
+   },
+   {
+    "t": "groove",
+    "x1": 0.0,
+    "y1": 0.0311,
+    "x2": 0.2746,
+    "y2": 0.2254
+   },
+   {
+    "t": "groove",
+    "x1": 0.0,
+    "y1": 0.1011,
+    "x2": 0.2336,
+    "y2": 0.2664
+   },
+   {
+    "t": "groove",
+    "x1": 0.0,
+    "y1": 0.1711,
+    "x2": 0.1926,
+    "y2": 0.3074
+   },
+   {
+    "t": "groove",
+    "x1": 0.0,
+    "y1": 0.2411,
+    "x2": 0.1516,
+    "y2": 0.3484
+   },
+   {
+    "t": "groove",
+    "x1": 0.0,
+    "y1": 0.3111,
+    "x2": 0.1106,
+    "y2": 0.3894
+   },
+   {
+    "t": "groove",
+    "x1": 0.0,
+    "y1": 0.3811,
+    "x2": 0.0696,
+    "y2": 0.4304
+   },
+   {
+    "t": "groove",
+    "x1": 0.0,
+    "y1": 0.4511,
+    "x2": 0.0286,
+    "y2": 0.4714
+   },
+   {
+    "t": "groove",
+    "x1": 0.5205,
+    "y1": 0.0205,
+    "x2": 0.5494,
+    "y2": 0.0
+   },
+   {
+    "t": "groove",
+    "x1": 0.5615,
+    "y1": 0.0615,
+    "x2": 0.6483,
+    "y2": 0.0
+   },
+   {
+    "t": "groove",
+    "x1": 0.6025,
+    "y1": 0.1025,
+    "x2": 0.7472,
+    "y2": -0.0
+   },
+   {
+    "t": "groove",
+    "x1": 0.6435,
+    "y1": 0.1435,
+    "x2": 0.8461,
+    "y2": 0.0
+   },
+   {
+    "t": "groove",
+    "x1": 0.6844,
+    "y1": 0.1844,
+    "x2": 0.945,
+    "y2": 0.0
+   },
+   {
+    "t": "groove",
+    "x1": 0.7254,
+    "y1": 0.2254,
+    "x2": 1.0,
+    "y2": 0.0311
+   },
+   {
+    "t": "groove",
+    "x1": 0.7664,
+    "y1": 0.2664,
+    "x2": 1.0,
+    "y2": 0.1011
+   },
+   {
+    "t": "groove",
+    "x1": 0.8074,
+    "y1": 0.3074,
+    "x2": 1.0,
+    "y2": 0.1711
+   },
+   {
+    "t": "groove",
+    "x1": 0.8484,
+    "y1": 0.3484,
+    "x2": 1.0,
+    "y2": 0.2411
+   },
+   {
+    "t": "groove",
+    "x1": 0.8894,
+    "y1": 0.3894,
+    "x2": 1.0,
+    "y2": 0.3111
+   },
+   {
+    "t": "groove",
+    "x1": 0.9304,
+    "y1": 0.4304,
+    "x2": 1.0,
+    "y2": 0.3811
+   },
+   {
+    "t": "groove",
+    "x1": 0.9714,
+    "y1": 0.4714,
+    "x2": 1.0,
+    "y2": 0.4511
+   },
+   {
+    "t": "groove",
+    "x1": 0.9795,
+    "y1": 0.5205,
+    "x2": 1.0,
+    "y2": 0.535
+   },
+   {
+    "t": "groove",
+    "x1": 0.9385,
+    "y1": 0.5615,
+    "x2": 1.0,
+    "y2": 0.605
+   },
+   {
+    "t": "groove",
+    "x1": 0.8975,
+    "y1": 0.6025,
+    "x2": 1.0,
+    "y2": 0.675
+   },
+   {
+    "t": "groove",
+    "x1": 0.8565,
+    "y1": 0.6435,
+    "x2": 1.0,
+    "y2": 0.745
+   },
+   {
+    "t": "groove",
+    "x1": 0.8156,
+    "y1": 0.6844,
+    "x2": 1.0,
+    "y2": 0.815
+   },
+   {
+    "t": "groove",
+    "x1": 0.7746,
+    "y1": 0.7254,
+    "x2": 1.0,
+    "y2": 0.885
+   },
+   {
+    "t": "groove",
+    "x1": 0.7336,
+    "y1": 0.7664,
+    "x2": 1.0,
+    "y2": 0.955
+   },
+   {
+    "t": "groove",
+    "x1": 0.6926,
+    "y1": 0.8074,
+    "x2": 0.9646,
+    "y2": 1.0
+   },
+   {
+    "t": "groove",
+    "x1": 0.6516,
+    "y1": 0.8484,
+    "x2": 0.8657,
+    "y2": 1.0
+   },
+   {
+    "t": "groove",
+    "x1": 0.6106,
+    "y1": 0.8894,
+    "x2": 0.7668,
+    "y2": 1.0
+   },
+   {
+    "t": "groove",
+    "x1": 0.5696,
+    "y1": 0.9304,
+    "x2": 0.668,
+    "y2": 1.0
+   },
+   {
+    "t": "groove",
+    "x1": 0.5286,
+    "y1": 0.9714,
+    "x2": 0.5691,
+    "y2": 1.0
+   },
+   {
+    "t": "groove",
+    "x1": 0.0,
+    "y1": 0.535,
+    "x2": 0.0205,
+    "y2": 0.5205
+   },
+   {
+    "t": "groove",
+    "x1": 0.0,
+    "y1": 0.605,
+    "x2": 0.0615,
+    "y2": 0.5615
+   },
+   {
+    "t": "groove",
+    "x1": 0.0,
+    "y1": 0.675,
+    "x2": 0.1025,
+    "y2": 0.6025
+   },
+   {
+    "t": "groove",
+    "x1": -0.0,
+    "y1": 0.745,
+    "x2": 0.1435,
+    "y2": 0.6435
+   },
+   {
+    "t": "groove",
+    "x1": 0.0,
+    "y1": 0.815,
+    "x2": 0.1844,
+    "y2": 0.6844
+   },
+   {
+    "t": "groove",
+    "x1": 0.0,
+    "y1": 0.885,
+    "x2": 0.2254,
+    "y2": 0.7254
+   },
+   {
+    "t": "groove",
+    "x1": -0.0,
+    "y1": 0.955,
+    "x2": 0.2664,
+    "y2": 0.7664
+   },
+   {
+    "t": "groove",
+    "x1": 0.0354,
+    "y1": 1.0,
+    "x2": 0.3074,
+    "y2": 0.8074
+   },
+   {
+    "t": "groove",
+    "x1": 0.1343,
+    "y1": 1.0,
+    "x2": 0.3484,
+    "y2": 0.8484
+   },
+   {
+    "t": "groove",
+    "x1": 0.2332,
+    "y1": 1.0,
+    "x2": 0.3894,
+    "y2": 0.8894
+   },
+   {
+    "t": "groove",
+    "x1": 0.332,
+    "y1": 1.0,
+    "x2": 0.4304,
+    "y2": 0.9304
+   },
+   {
+    "t": "groove",
+    "x1": 0.4309,
+    "y1": 1.0,
+    "x2": 0.4714,
+    "y2": 0.9714
+   }
+  ],
+  "handle": {
+   "type": "pull",
+   "side": "right",
+   "len": 0.5,
+   "y": 0.5,
+   "finish": "black"
+  }
+ },
+ {
+  "id": "rda-ent-7cedar",
+  "name": "Cedar 7",
+  "range": "Diamond Range (Cedar Door)",
+  "desc": "Cedar pivot door of wide vertical boards with a tall black inset panel holding the pull.",
+  "glass": "",
+  "material": "Cedar",
+  "type": "Pivot",
+  "finish": "timber",
+  "wood": "cedar",
+  "size": "wide",
+  "parts": [
+   {
+    "t": "grooves",
+    "dir": "v",
+    "n": 3
+   },
+   {
+    "t": "inlay",
+    "x": 0.66,
+    "y": 0.07,
+    "w": 0.11,
+    "h": 0.84,
+    "color": "#1a1a1b"
+   },
+   {
+    "t": "inlay",
+    "x": 0.695,
+    "y": 0.2,
+    "w": 0.035,
+    "h": 0.6,
+    "color": "#3a3a3c"
+   },
+   {
+    "t": "inlay",
+    "x": 0.9,
+    "y": 0.48,
+    "w": 0.035,
+    "h": 0.09,
+    "color": "#1b1b1c"
+   }
+  ],
+  "handle": {
+   "type": "none"
+  }
+ },
+ {
+  "id": "rda-ent-8cedar",
+  "name": "Cedar 8",
+  "range": "Diamond Range (Cedar Door)",
+  "desc": "Cedar pivot door with fine horizontal shiplap boards and a long stainless pull.",
+  "glass": "",
+  "material": "Cedar",
+  "type": "Pivot",
+  "finish": "timber",
+  "wood": "cedar",
+  "size": "wide",
+  "parts": [
+   {
+    "t": "slats",
+    "dir": "h",
+    "n": 30,
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 1
+   }
+  ],
+  "handle": {
+   "type": "pull",
+   "side": "right",
+   "len": 0.5,
+   "y": 0.5,
+   "finish": "steel"
+  }
+ },
+ {
+  "id": "rda-ent-9cedar",
+  "name": "Cedar 9",
+  "range": "Diamond Range (Cedar Door)",
+  "desc": "Cedar door with lines stepping in nested right-angle frames towards the lower right, plus a black bar pull.",
+  "glass": "",
+  "material": "Cedar",
+  "type": "Hinged",
+  "finish": "timber",
+  "wood": "cedar",
+  "size": "single",
+  "parts": [
+   {
+    "t": "groove",
+    "x1": 0.22,
+    "y1": 0.03,
+    "x2": 0.22,
+    "y2": 1
+   },
+   {
+    "t": "groove",
+    "x1": 0.22,
+    "y1": 0.03,
+    "x2": 1,
+    "y2": 0.03
+   },
+   {
+    "t": "groove",
+    "x1": 0.2587,
+    "y1": 0.0713,
+    "x2": 0.2587,
+    "y2": 1
+   },
+   {
+    "t": "groove",
+    "x1": 0.2587,
+    "y1": 0.0713,
+    "x2": 1,
+    "y2": 0.0713
+   },
+   {
+    "t": "groove",
+    "x1": 0.2973,
+    "y1": 0.1127,
+    "x2": 0.2973,
+    "y2": 1
+   },
+   {
+    "t": "groove",
+    "x1": 0.2973,
+    "y1": 0.1127,
+    "x2": 1,
+    "y2": 0.1127
+   },
+   {
+    "t": "groove",
+    "x1": 0.336,
+    "y1": 0.154,
+    "x2": 0.336,
+    "y2": 1
+   },
+   {
+    "t": "groove",
+    "x1": 0.336,
+    "y1": 0.154,
+    "x2": 1,
+    "y2": 0.154
+   },
+   {
+    "t": "groove",
+    "x1": 0.3747,
+    "y1": 0.1953,
+    "x2": 0.3747,
+    "y2": 1
+   },
+   {
+    "t": "groove",
+    "x1": 0.3747,
+    "y1": 0.1953,
+    "x2": 1,
+    "y2": 0.1953
+   },
+   {
+    "t": "groove",
+    "x1": 0.4133,
+    "y1": 0.2367,
+    "x2": 0.4133,
+    "y2": 1
+   },
+   {
+    "t": "groove",
+    "x1": 0.4133,
+    "y1": 0.2367,
+    "x2": 1,
+    "y2": 0.2367
+   },
+   {
+    "t": "groove",
+    "x1": 0.452,
+    "y1": 0.278,
+    "x2": 0.452,
+    "y2": 1
+   },
+   {
+    "t": "groove",
+    "x1": 0.452,
+    "y1": 0.278,
+    "x2": 1,
+    "y2": 0.278
+   },
+   {
+    "t": "groove",
+    "x1": 0.4907,
+    "y1": 0.3193,
+    "x2": 0.4907,
+    "y2": 1
+   },
+   {
+    "t": "groove",
+    "x1": 0.4907,
+    "y1": 0.3193,
+    "x2": 1,
+    "y2": 0.3193
+   },
+   {
+    "t": "groove",
+    "x1": 0.5293,
+    "y1": 0.3607,
+    "x2": 0.5293,
+    "y2": 1
+   },
+   {
+    "t": "groove",
+    "x1": 0.5293,
+    "y1": 0.3607,
+    "x2": 1,
+    "y2": 0.3607
+   },
+   {
+    "t": "groove",
+    "x1": 0.568,
+    "y1": 0.402,
+    "x2": 0.568,
+    "y2": 1
+   },
+   {
+    "t": "groove",
+    "x1": 0.568,
+    "y1": 0.402,
+    "x2": 1,
+    "y2": 0.402
+   },
+   {
+    "t": "groove",
+    "x1": 0.6067,
+    "y1": 0.4433,
+    "x2": 0.6067,
+    "y2": 1
+   },
+   {
+    "t": "groove",
+    "x1": 0.6067,
+    "y1": 0.4433,
+    "x2": 1,
+    "y2": 0.4433
+   },
+   {
+    "t": "groove",
+    "x1": 0.6453,
+    "y1": 0.4847,
+    "x2": 0.6453,
+    "y2": 1
+   },
+   {
+    "t": "groove",
+    "x1": 0.6453,
+    "y1": 0.4847,
+    "x2": 1,
+    "y2": 0.4847
+   },
+   {
+    "t": "groove",
+    "x1": 0.684,
+    "y1": 0.526,
+    "x2": 0.684,
+    "y2": 1
+   },
+   {
+    "t": "groove",
+    "x1": 0.684,
+    "y1": 0.526,
+    "x2": 1,
+    "y2": 0.526
+   },
+   {
+    "t": "groove",
+    "x1": 0.7227,
+    "y1": 0.5673,
+    "x2": 0.7227,
+    "y2": 1
+   },
+   {
+    "t": "groove",
+    "x1": 0.7227,
+    "y1": 0.5673,
+    "x2": 1,
+    "y2": 0.5673
+   },
+   {
+    "t": "groove",
+    "x1": 0.7613,
+    "y1": 0.6087,
+    "x2": 0.7613,
+    "y2": 1
+   },
+   {
+    "t": "groove",
+    "x1": 0.7613,
+    "y1": 0.6087,
+    "x2": 1,
+    "y2": 0.6087
+   },
+   {
+    "t": "groove",
+    "x1": 0.8,
+    "y1": 0.65,
+    "x2": 0.8,
+    "y2": 1
+   },
+   {
+    "t": "groove",
+    "x1": 0.8,
+    "y1": 0.65,
+    "x2": 1,
+    "y2": 0.65
+   }
+  ],
+  "handle": {
+   "type": "pull",
+   "side": "left",
+   "len": 0.55,
+   "y": 0.45,
+   "finish": "black"
+  }
+ },
+ {
+  "id": "rda-ent-10cedar",
+  "name": "Cedar 10",
+  "range": "Diamond Range (Cedar Door)",
+  "desc": "Plain cedar pivot door with a narrow framed two-pane glass slot near the left edge.",
+  "glass": "Frosted",
+  "material": "Cedar",
+  "type": "Pivot",
+  "finish": "timber",
+  "wood": "cedar",
+  "size": "wide",
+  "parts": [
+   {
+    "t": "panel",
+    "x": 0.13,
+    "y": 0.04,
+    "w": 0.13,
+    "h": 0.92,
+    "style": "flat"
+   },
+   {
+    "t": "glass",
+    "x": 0.16,
+    "y": 0.06,
+    "w": 0.07,
+    "h": 0.42,
+    "style": "frosted"
+   },
+   {
+    "t": "glass",
+    "x": 0.16,
+    "y": 0.52,
+    "w": 0.07,
+    "h": 0.42,
+    "style": "frosted"
+   }
+  ],
+  "handle": {
+   "type": "none"
+  }
+ },
+ {
+  "id": "rda-ent-11cedar",
+  "name": "Cedar 11",
+  "range": "Diamond Range (Cedar Door)",
+  "desc": "Cedar pivot door of horizontal mixed-tone boards with a tall glass slot on the right.",
+  "glass": "Frosted",
+  "material": "Cedar",
+  "type": "Pivot",
+  "finish": "timber",
+  "wood": "cedar",
+  "size": "wide",
+  "frame": {
+   "stile": 0,
+   "top": 0.5,
+   "bottom": 0.5
+  },
+  "parts": [
+   {
+    "t": "grooves",
+    "dir": "h",
+    "n": 17
+   },
+   {
+    "t": "glass",
+    "x": 0.8,
+    "y": 0.11,
+    "w": 0.09,
+    "h": 0.78,
+    "style": "frosted"
+   }
+  ],
+  "handle": {
+   "type": "none"
+  }
+ },
+ {
+  "id": "rda-ent-12cedar",
+  "name": "Cedar 12",
+  "range": "Diamond Range (Cedar Door)",
+  "desc": "Double cedar entry with staggered block detailing and a tall clear glass slot in each leaf.",
+  "glass": "Clear",
+  "material": "Cedar",
+  "type": "Hinged",
+  "finish": "timber",
+  "wood": "cedar",
+  "size": "wide",
+  "parts": [
+   {
+    "t": "inlay",
+    "x": 0.497,
+    "y": 0,
+    "w": 0.006,
+    "h": 1,
+    "color": "#5a4a40"
+   },
+   {
+    "t": "panel",
+    "x": 0.03,
+    "y": 0.02,
+    "w": 0.44,
+    "h": 0.96,
+    "style": "flat"
+   },
+   {
+    "t": "inlay",
+    "x": 0.06,
+    "y": 0.05,
+    "w": 0.07,
+    "h": 0.05,
+    "color": "#c4875a"
+   },
+   {
+    "t": "inlay",
+    "x": 0.06,
+    "y": 0.125,
+    "w": 0.07,
+    "h": 0.05,
+    "color": "#94603f"
+   },
+   {
+    "t": "inlay",
+    "x": 0.06,
+    "y": 0.2,
+    "w": 0.07,
+    "h": 0.05,
+    "color": "#c4875a"
+   },
+   {
+    "t": "inlay",
+    "x": 0.06,
+    "y": 0.275,
+    "w": 0.07,
+    "h": 0.05,
+    "color": "#94603f"
+   },
+   {
+    "t": "inlay",
+    "x": 0.06,
+    "y": 0.35,
+    "w": 0.07,
+    "h": 0.05,
+    "color": "#c4875a"
+   },
+   {
+    "t": "inlay",
+    "x": 0.06,
+    "y": 0.425,
+    "w": 0.07,
+    "h": 0.05,
+    "color": "#94603f"
+   },
+   {
+    "t": "inlay",
+    "x": 0.06,
+    "y": 0.5,
+    "w": 0.07,
+    "h": 0.05,
+    "color": "#c4875a"
+   },
+   {
+    "t": "inlay",
+    "x": 0.06,
+    "y": 0.575,
+    "w": 0.07,
+    "h": 0.05,
+    "color": "#94603f"
+   },
+   {
+    "t": "inlay",
+    "x": 0.06,
+    "y": 0.65,
+    "w": 0.07,
+    "h": 0.05,
+    "color": "#c4875a"
+   },
+   {
+    "t": "inlay",
+    "x": 0.06,
+    "y": 0.725,
+    "w": 0.07,
+    "h": 0.05,
+    "color": "#94603f"
+   },
+   {
+    "t": "inlay",
+    "x": 0.06,
+    "y": 0.8,
+    "w": 0.07,
+    "h": 0.05,
+    "color": "#c4875a"
+   },
+   {
+    "t": "inlay",
+    "x": 0.06,
+    "y": 0.875,
+    "w": 0.07,
+    "h": 0.05,
+    "color": "#94603f"
+   },
+   {
+    "t": "inlay",
+    "x": 0.14,
+    "y": 0.085,
+    "w": 0.07,
+    "h": 0.05,
+    "color": "#94603f"
+   },
+   {
+    "t": "inlay",
+    "x": 0.14,
+    "y": 0.16,
+    "w": 0.07,
+    "h": 0.05,
+    "color": "#c4875a"
+   },
+   {
+    "t": "inlay",
+    "x": 0.14,
+    "y": 0.235,
+    "w": 0.07,
+    "h": 0.05,
+    "color": "#94603f"
+   },
+   {
+    "t": "inlay",
+    "x": 0.14,
+    "y": 0.31,
+    "w": 0.07,
+    "h": 0.05,
+    "color": "#c4875a"
+   },
+   {
+    "t": "inlay",
+    "x": 0.14,
+    "y": 0.385,
+    "w": 0.07,
+    "h": 0.05,
+    "color": "#94603f"
+   },
+   {
+    "t": "inlay",
+    "x": 0.14,
+    "y": 0.46,
+    "w": 0.07,
+    "h": 0.05,
+    "color": "#c4875a"
+   },
+   {
+    "t": "inlay",
+    "x": 0.14,
+    "y": 0.535,
+    "w": 0.07,
+    "h": 0.05,
+    "color": "#94603f"
+   },
+   {
+    "t": "inlay",
+    "x": 0.14,
+    "y": 0.61,
+    "w": 0.07,
+    "h": 0.05,
+    "color": "#c4875a"
+   },
+   {
+    "t": "inlay",
+    "x": 0.14,
+    "y": 0.685,
+    "w": 0.07,
+    "h": 0.05,
+    "color": "#94603f"
+   },
+   {
+    "t": "inlay",
+    "x": 0.14,
+    "y": 0.76,
+    "w": 0.07,
+    "h": 0.05,
+    "color": "#c4875a"
+   },
+   {
+    "t": "inlay",
+    "x": 0.14,
+    "y": 0.835,
+    "w": 0.07,
+    "h": 0.05,
+    "color": "#94603f"
+   },
+   {
+    "t": "inlay",
+    "x": 0.37,
+    "y": 0.05,
+    "w": 0.07,
+    "h": 0.05,
+    "color": "#c4875a"
+   },
+   {
+    "t": "inlay",
+    "x": 0.37,
+    "y": 0.125,
+    "w": 0.07,
+    "h": 0.05,
+    "color": "#94603f"
+   },
+   {
+    "t": "inlay",
+    "x": 0.37,
+    "y": 0.2,
+    "w": 0.07,
+    "h": 0.05,
+    "color": "#c4875a"
+   },
+   {
+    "t": "inlay",
+    "x": 0.37,
+    "y": 0.275,
+    "w": 0.07,
+    "h": 0.05,
+    "color": "#94603f"
+   },
+   {
+    "t": "inlay",
+    "x": 0.37,
+    "y": 0.35,
+    "w": 0.07,
+    "h": 0.05,
+    "color": "#c4875a"
+   },
+   {
+    "t": "inlay",
+    "x": 0.37,
+    "y": 0.425,
+    "w": 0.07,
+    "h": 0.05,
+    "color": "#94603f"
+   },
+   {
+    "t": "inlay",
+    "x": 0.37,
+    "y": 0.5,
+    "w": 0.07,
+    "h": 0.05,
+    "color": "#c4875a"
+   },
+   {
+    "t": "inlay",
+    "x": 0.37,
+    "y": 0.575,
+    "w": 0.07,
+    "h": 0.05,
+    "color": "#94603f"
+   },
+   {
+    "t": "inlay",
+    "x": 0.37,
+    "y": 0.65,
+    "w": 0.07,
+    "h": 0.05,
+    "color": "#c4875a"
+   },
+   {
+    "t": "inlay",
+    "x": 0.37,
+    "y": 0.725,
+    "w": 0.07,
+    "h": 0.05,
+    "color": "#94603f"
+   },
+   {
+    "t": "inlay",
+    "x": 0.37,
+    "y": 0.8,
+    "w": 0.07,
+    "h": 0.05,
+    "color": "#c4875a"
+   },
+   {
+    "t": "inlay",
+    "x": 0.37,
+    "y": 0.875,
+    "w": 0.07,
+    "h": 0.05,
+    "color": "#94603f"
+   },
+   {
+    "t": "glass",
+    "x": 0.25,
+    "y": 0.06,
+    "w": 0.06,
+    "h": 0.88,
+    "style": "clear"
+   },
+   {
+    "t": "panel",
+    "x": 0.53,
+    "y": 0.02,
+    "w": 0.44,
+    "h": 0.96,
+    "style": "flat"
+   },
+   {
+    "t": "inlay",
+    "x": 0.56,
+    "y": 0.05,
+    "w": 0.07,
+    "h": 0.05,
+    "color": "#c4875a"
+   },
+   {
+    "t": "inlay",
+    "x": 0.56,
+    "y": 0.125,
+    "w": 0.07,
+    "h": 0.05,
+    "color": "#94603f"
+   },
+   {
+    "t": "inlay",
+    "x": 0.56,
+    "y": 0.2,
+    "w": 0.07,
+    "h": 0.05,
+    "color": "#c4875a"
+   },
+   {
+    "t": "inlay",
+    "x": 0.56,
+    "y": 0.275,
+    "w": 0.07,
+    "h": 0.05,
+    "color": "#94603f"
+   },
+   {
+    "t": "inlay",
+    "x": 0.56,
+    "y": 0.35,
+    "w": 0.07,
+    "h": 0.05,
+    "color": "#c4875a"
+   },
+   {
+    "t": "inlay",
+    "x": 0.56,
+    "y": 0.425,
+    "w": 0.07,
+    "h": 0.05,
+    "color": "#94603f"
+   },
+   {
+    "t": "inlay",
+    "x": 0.56,
+    "y": 0.5,
+    "w": 0.07,
+    "h": 0.05,
+    "color": "#c4875a"
+   },
+   {
+    "t": "inlay",
+    "x": 0.56,
+    "y": 0.575,
+    "w": 0.07,
+    "h": 0.05,
+    "color": "#94603f"
+   },
+   {
+    "t": "inlay",
+    "x": 0.56,
+    "y": 0.65,
+    "w": 0.07,
+    "h": 0.05,
+    "color": "#c4875a"
+   },
+   {
+    "t": "inlay",
+    "x": 0.56,
+    "y": 0.725,
+    "w": 0.07,
+    "h": 0.05,
+    "color": "#94603f"
+   },
+   {
+    "t": "inlay",
+    "x": 0.56,
+    "y": 0.8,
+    "w": 0.07,
+    "h": 0.05,
+    "color": "#c4875a"
+   },
+   {
+    "t": "inlay",
+    "x": 0.56,
+    "y": 0.875,
+    "w": 0.07,
+    "h": 0.05,
+    "color": "#94603f"
+   },
+   {
+    "t": "inlay",
+    "x": 0.64,
+    "y": 0.085,
+    "w": 0.07,
+    "h": 0.05,
+    "color": "#94603f"
+   },
+   {
+    "t": "inlay",
+    "x": 0.64,
+    "y": 0.16,
+    "w": 0.07,
+    "h": 0.05,
+    "color": "#c4875a"
+   },
+   {
+    "t": "inlay",
+    "x": 0.64,
+    "y": 0.235,
+    "w": 0.07,
+    "h": 0.05,
+    "color": "#94603f"
+   },
+   {
+    "t": "inlay",
+    "x": 0.64,
+    "y": 0.31,
+    "w": 0.07,
+    "h": 0.05,
+    "color": "#c4875a"
+   },
+   {
+    "t": "inlay",
+    "x": 0.64,
+    "y": 0.385,
+    "w": 0.07,
+    "h": 0.05,
+    "color": "#94603f"
+   },
+   {
+    "t": "inlay",
+    "x": 0.64,
+    "y": 0.46,
+    "w": 0.07,
+    "h": 0.05,
+    "color": "#c4875a"
+   },
+   {
+    "t": "inlay",
+    "x": 0.64,
+    "y": 0.535,
+    "w": 0.07,
+    "h": 0.05,
+    "color": "#94603f"
+   },
+   {
+    "t": "inlay",
+    "x": 0.64,
+    "y": 0.61,
+    "w": 0.07,
+    "h": 0.05,
+    "color": "#c4875a"
+   },
+   {
+    "t": "inlay",
+    "x": 0.64,
+    "y": 0.685,
+    "w": 0.07,
+    "h": 0.05,
+    "color": "#94603f"
+   },
+   {
+    "t": "inlay",
+    "x": 0.64,
+    "y": 0.76,
+    "w": 0.07,
+    "h": 0.05,
+    "color": "#c4875a"
+   },
+   {
+    "t": "inlay",
+    "x": 0.64,
+    "y": 0.835,
+    "w": 0.07,
+    "h": 0.05,
+    "color": "#94603f"
+   },
+   {
+    "t": "inlay",
+    "x": 0.87,
+    "y": 0.05,
+    "w": 0.07,
+    "h": 0.05,
+    "color": "#c4875a"
+   },
+   {
+    "t": "inlay",
+    "x": 0.87,
+    "y": 0.125,
+    "w": 0.07,
+    "h": 0.05,
+    "color": "#94603f"
+   },
+   {
+    "t": "inlay",
+    "x": 0.87,
+    "y": 0.2,
+    "w": 0.07,
+    "h": 0.05,
+    "color": "#c4875a"
+   },
+   {
+    "t": "inlay",
+    "x": 0.87,
+    "y": 0.275,
+    "w": 0.07,
+    "h": 0.05,
+    "color": "#94603f"
+   },
+   {
+    "t": "inlay",
+    "x": 0.87,
+    "y": 0.35,
+    "w": 0.07,
+    "h": 0.05,
+    "color": "#c4875a"
+   },
+   {
+    "t": "inlay",
+    "x": 0.87,
+    "y": 0.425,
+    "w": 0.07,
+    "h": 0.05,
+    "color": "#94603f"
+   },
+   {
+    "t": "inlay",
+    "x": 0.87,
+    "y": 0.5,
+    "w": 0.07,
+    "h": 0.05,
+    "color": "#c4875a"
+   },
+   {
+    "t": "inlay",
+    "x": 0.87,
+    "y": 0.575,
+    "w": 0.07,
+    "h": 0.05,
+    "color": "#94603f"
+   },
+   {
+    "t": "inlay",
+    "x": 0.87,
+    "y": 0.65,
+    "w": 0.07,
+    "h": 0.05,
+    "color": "#c4875a"
+   },
+   {
+    "t": "inlay",
+    "x": 0.87,
+    "y": 0.725,
+    "w": 0.07,
+    "h": 0.05,
+    "color": "#94603f"
+   },
+   {
+    "t": "inlay",
+    "x": 0.87,
+    "y": 0.8,
+    "w": 0.07,
+    "h": 0.05,
+    "color": "#c4875a"
+   },
+   {
+    "t": "inlay",
+    "x": 0.87,
+    "y": 0.875,
+    "w": 0.07,
+    "h": 0.05,
+    "color": "#94603f"
+   },
+   {
+    "t": "glass",
+    "x": 0.75,
+    "y": 0.06,
+    "w": 0.06,
+    "h": 0.88,
+    "style": "clear"
+   },
+   {
+    "t": "inlay",
+    "x": 0.44,
+    "y": 0.48,
+    "w": 0.035,
+    "h": 0.09,
+    "color": "#1b1b1c"
+   }
+  ],
+  "handle": {
+   "type": "none"
+  }
+ },
+ {
+  "id": "rda-ent-13cedar",
+  "name": "Cedar 13",
+  "range": "Diamond Range (Cedar Door)",
+  "desc": "Cedar door with diagonal boards and three dark nested chevrons pointing left, with a long steel pull.",
+  "glass": "",
+  "material": "Cedar",
+  "type": "Hinged",
+  "finish": "timber",
+  "wood": "cedar",
+  "size": "single",
+  "parts": [
+   {
+    "t": "groove",
+    "x1": 0.0,
+    "y1": 0.0231,
+    "x2": 0.0953,
+    "y2": 0.0
+   },
+   {
+    "t": "groove",
+    "x1": 0.0,
+    "y1": 0.0693,
+    "x2": 0.2858,
+    "y2": 0.0
+   },
+   {
+    "t": "groove",
+    "x1": 0.0,
+    "y1": 0.1155,
+    "x2": 0.4764,
+    "y2": 0.0
+   },
+   {
+    "t": "groove",
+    "x1": 0.0,
+    "y1": 0.1617,
+    "x2": 0.667,
+    "y2": 0.0
+   },
+   {
+    "t": "groove",
+    "x1": 0.0,
+    "y1": 0.2078,
+    "x2": 0.8575,
+    "y2": 0.0
+   },
+   {
+    "t": "groove",
+    "x1": 0.0,
+    "y1": 0.254,
+    "x2": 1.0,
+    "y2": 0.0117
+   },
+   {
+    "t": "groove",
+    "x1": 0.0,
+    "y1": 0.3002,
+    "x2": 1.0,
+    "y2": 0.0578
+   },
+   {
+    "t": "groove",
+    "x1": 0.0,
+    "y1": 0.3464,
+    "x2": 1.0,
+    "y2": 0.104
+   },
+   {
+    "t": "groove",
+    "x1": 0.0,
+    "y1": 0.3926,
+    "x2": 1.0,
+    "y2": 0.1502
+   },
+   {
+    "t": "groove",
+    "x1": 0.0,
+    "y1": 0.4388,
+    "x2": 1.0,
+    "y2": 0.1964
+   },
+   {
+    "t": "groove",
+    "x1": 0.0,
+    "y1": 0.485,
+    "x2": 1.0,
+    "y2": 0.2426
+   },
+   {
+    "t": "groove",
+    "x1": 0.1286,
+    "y1": 0.5,
+    "x2": 1.0,
+    "y2": 0.2888
+   },
+   {
+    "t": "groove",
+    "x1": 0.3191,
+    "y1": 0.5,
+    "x2": 1.0,
+    "y2": 0.335
+   },
+   {
+    "t": "groove",
+    "x1": 0.5097,
+    "y1": 0.5,
+    "x2": 1.0,
+    "y2": 0.3812
+   },
+   {
+    "t": "groove",
+    "x1": 0.7003,
+    "y1": 0.5,
+    "x2": 1.0,
+    "y2": 0.4274
+   },
+   {
+    "t": "groove",
+    "x1": 0.8908,
+    "y1": 0.5,
+    "x2": 1.0,
+    "y2": 0.4735
+   },
+   {
+    "t": "groove",
+    "x1": 0.9047,
+    "y1": 0.5,
+    "x2": 1.0,
+    "y2": 0.5231
+   },
+   {
+    "t": "groove",
+    "x1": 0.7142,
+    "y1": 0.5,
+    "x2": 1.0,
+    "y2": 0.5693
+   },
+   {
+    "t": "groove",
+    "x1": 0.5236,
+    "y1": 0.5,
+    "x2": 1.0,
+    "y2": 0.6155
+   },
+   {
+    "t": "groove",
+    "x1": 0.333,
+    "y1": 0.5,
+    "x2": 1.0,
+    "y2": 0.6617
+   },
+   {
+    "t": "groove",
+    "x1": 0.1425,
+    "y1": 0.5,
+    "x2": 1.0,
+    "y2": 0.7078
+   },
+   {
+    "t": "groove",
+    "x1": -0.0,
+    "y1": 0.5117,
+    "x2": 1.0,
+    "y2": 0.754
+   },
+   {
+    "t": "groove",
+    "x1": 0.0,
+    "y1": 0.5578,
+    "x2": 1.0,
+    "y2": 0.8002
+   },
+   {
+    "t": "groove",
+    "x1": 0.0,
+    "y1": 0.604,
+    "x2": 1.0,
+    "y2": 0.8464
+   },
+   {
+    "t": "groove",
+    "x1": 0.0,
+    "y1": 0.6502,
+    "x2": 1.0,
+    "y2": 0.8926
+   },
+   {
+    "t": "groove",
+    "x1": 0.0,
+    "y1": 0.6964,
+    "x2": 1.0,
+    "y2": 0.9388
+   },
+   {
+    "t": "groove",
+    "x1": 0.0,
+    "y1": 0.7426,
+    "x2": 1.0,
+    "y2": 0.985
+   },
+   {
+    "t": "groove",
+    "x1": 0.0,
+    "y1": 0.7888,
+    "x2": 0.8714,
+    "y2": 1.0
+   },
+   {
+    "t": "groove",
+    "x1": 0.0,
+    "y1": 0.835,
+    "x2": 0.6809,
+    "y2": 1.0
+   },
+   {
+    "t": "groove",
+    "x1": 0.0,
+    "y1": 0.8812,
+    "x2": 0.4903,
+    "y2": 1.0
+   },
+   {
+    "t": "groove",
+    "x1": 0.0,
+    "y1": 0.9274,
+    "x2": 0.2997,
+    "y2": 1.0
+   },
+   {
+    "t": "groove",
+    "x1": 0.0,
+    "y1": 0.9735,
+    "x2": 0.1092,
+    "y2": 1.0
+   },
+   {
+    "t": "glass",
+    "pts": [
+     [
+      0.0164,
+      0.5058
+     ],
+     [
+      1.0164,
+      0.0058
+     ],
+     [
+      0.9836,
+      -0.0058
+     ],
+     [
+      -0.0164,
+      0.4942
+     ]
+    ],
+    "style": "tinted"
+   },
+   {
+    "t": "glass",
+    "pts": [
+     [
+      -0.0164,
+      0.5058
+     ],
+     [
+      0.9836,
+      1.0058
+     ],
+     [
+      1.0164,
+      0.9942
+     ],
+     [
+      0.0164,
+      0.4942
+     ]
+    ],
+    "style": "tinted"
+   },
+   {
+    "t": "glass",
+    "pts": [
+     [
+      0.467,
+      0.5255
+     ],
+     [
+      1.017,
+      0.2255
+     ],
+     [
+      0.983,
+      0.2145
+     ],
+     [
+      0.433,
+      0.5145
+     ]
+    ],
+    "style": "tinted"
+   },
+   {
+    "t": "glass",
+    "pts": [
+     [
+      0.433,
+      0.5255
+     ],
+     [
+      0.983,
+      0.8255
+     ],
+     [
+      1.017,
+      0.8145
+     ],
+     [
+      0.467,
+      0.5145
+     ]
+    ],
+    "style": "tinted"
+   },
+   {
+    "t": "glass",
+    "pts": [
+     [
+      0.7667,
+      0.5557
+     ],
+     [
+      1.0167,
+      0.4257
+     ],
+     [
+      0.9833,
+      0.4143
+     ],
+     [
+      0.7333,
+      0.5443
+     ]
+    ],
+    "style": "tinted"
+   },
+   {
+    "t": "glass",
+    "pts": [
+     [
+      0.7333,
+      0.5557
+     ],
+     [
+      0.9833,
+      0.6857
+     ],
+     [
+      1.0167,
+      0.6743
+     ],
+     [
+      0.7667,
+      0.5443
+     ]
+    ],
+    "style": "tinted"
+   }
+  ],
+  "handle": {
+   "type": "pull",
+   "side": "right",
+   "len": 0.62,
+   "y": 0.5,
+   "finish": "steel"
+  }
+ },
+ {
+  "id": "rda-ent-cedar14",
+  "name": "Cedar 14",
+  "range": "Diamond Range (Cedar Door)",
+  "desc": "Cedar door in a herringbone pattern meeting at a centre spine, with a round timber pull.",
+  "glass": "",
+  "material": "Cedar",
+  "type": "Hinged",
+  "finish": "timber",
+  "wood": "cedar",
+  "size": "single",
+  "parts": [
+   {
+    "t": "groove",
+    "x1": 0.5,
+    "y1": 0,
+    "x2": 0.5,
+    "y2": 1
+   },
+   {
+    "t": "groove",
+    "x1": 0.4074,
+    "y1": -0.0,
+    "x2": 0.5,
+    "y2": 0.0326
+   },
+   {
+    "t": "groove",
+    "x1": 0.2221,
+    "y1": 0.0,
+    "x2": 0.5,
+    "y2": 0.0979
+   },
+   {
+    "t": "groove",
+    "x1": 0.0368,
+    "y1": -0.0,
+    "x2": 0.5,
+    "y2": 0.1632
+   },
+   {
+    "t": "groove",
+    "x1": 0.0,
+    "y1": 0.0523,
+    "x2": 0.5,
+    "y2": 0.2284
+   },
+   {
+    "t": "groove",
+    "x1": 0.0,
+    "y1": 0.1176,
+    "x2": 0.5,
+    "y2": 0.2937
+   },
+   {
+    "t": "groove",
+    "x1": 0.0,
+    "y1": 0.1829,
+    "x2": 0.5,
+    "y2": 0.359
+   },
+   {
+    "t": "groove",
+    "x1": 0.0,
+    "y1": 0.2481,
+    "x2": 0.5,
+    "y2": 0.4243
+   },
+   {
+    "t": "groove",
+    "x1": 0.0,
+    "y1": 0.3134,
+    "x2": 0.5,
+    "y2": 0.4895
+   },
+   {
+    "t": "groove",
+    "x1": 0.0,
+    "y1": 0.3787,
+    "x2": 0.5,
+    "y2": 0.5548
+   },
+   {
+    "t": "groove",
+    "x1": 0.0,
+    "y1": 0.4439,
+    "x2": 0.5,
+    "y2": 0.6201
+   },
+   {
+    "t": "groove",
+    "x1": 0.0,
+    "y1": 0.5092,
+    "x2": 0.5,
+    "y2": 0.6853
+   },
+   {
+    "t": "groove",
+    "x1": 0.0,
+    "y1": 0.5745,
+    "x2": 0.5,
+    "y2": 0.7506
+   },
+   {
+    "t": "groove",
+    "x1": 0.0,
+    "y1": 0.6398,
+    "x2": 0.5,
+    "y2": 0.8159
+   },
+   {
+    "t": "groove",
+    "x1": 0.0,
+    "y1": 0.705,
+    "x2": 0.5,
+    "y2": 0.8811
+   },
+   {
+    "t": "groove",
+    "x1": 0.0,
+    "y1": 0.7703,
+    "x2": 0.5,
+    "y2": 0.9464
+   },
+   {
+    "t": "groove",
+    "x1": 0.0,
+    "y1": 0.8356,
+    "x2": 0.4668,
+    "y2": 1.0
+   },
+   {
+    "t": "groove",
+    "x1": 0.0,
+    "y1": 0.9008,
+    "x2": 0.2815,
+    "y2": 1.0
+   },
+   {
+    "t": "groove",
+    "x1": 0.0,
+    "y1": 0.9661,
+    "x2": 0.0962,
+    "y2": 1.0
+   },
+   {
+    "t": "groove",
+    "x1": 0.5,
+    "y1": 0.0326,
+    "x2": 0.5926,
+    "y2": 0.0
+   },
+   {
+    "t": "groove",
+    "x1": 0.5,
+    "y1": 0.0979,
+    "x2": 0.7779,
+    "y2": 0.0
+   },
+   {
+    "t": "groove",
+    "x1": 0.5,
+    "y1": 0.1632,
+    "x2": 0.9632,
+    "y2": 0.0
+   },
+   {
+    "t": "groove",
+    "x1": 0.5,
+    "y1": 0.2284,
+    "x2": 1.0,
+    "y2": 0.0523
+   },
+   {
+    "t": "groove",
+    "x1": 0.5,
+    "y1": 0.2937,
+    "x2": 1.0,
+    "y2": 0.1176
+   },
+   {
+    "t": "groove",
+    "x1": 0.5,
+    "y1": 0.359,
+    "x2": 1.0,
+    "y2": 0.1829
+   },
+   {
+    "t": "groove",
+    "x1": 0.5,
+    "y1": 0.4243,
+    "x2": 1.0,
+    "y2": 0.2481
+   },
+   {
+    "t": "groove",
+    "x1": 0.5,
+    "y1": 0.4895,
+    "x2": 1.0,
+    "y2": 0.3134
+   },
+   {
+    "t": "groove",
+    "x1": 0.5,
+    "y1": 0.5548,
+    "x2": 1.0,
+    "y2": 0.3787
+   },
+   {
+    "t": "groove",
+    "x1": 0.5,
+    "y1": 0.6201,
+    "x2": 1.0,
+    "y2": 0.4439
+   },
+   {
+    "t": "groove",
+    "x1": 0.5,
+    "y1": 0.6853,
+    "x2": 1.0,
+    "y2": 0.5092
+   },
+   {
+    "t": "groove",
+    "x1": 0.5,
+    "y1": 0.7506,
+    "x2": 1.0,
+    "y2": 0.5745
+   },
+   {
+    "t": "groove",
+    "x1": 0.5,
+    "y1": 0.8159,
+    "x2": 1.0,
+    "y2": 0.6398
+   },
+   {
+    "t": "groove",
+    "x1": 0.5,
+    "y1": 0.8811,
+    "x2": 1.0,
+    "y2": 0.705
+   },
+   {
+    "t": "groove",
+    "x1": 0.5,
+    "y1": 0.9464,
+    "x2": 1.0,
+    "y2": 0.7703
+   },
+   {
+    "t": "groove",
+    "x1": 0.5332,
+    "y1": 1.0,
+    "x2": 1.0,
+    "y2": 0.8356
+   },
+   {
+    "t": "groove",
+    "x1": 0.7185,
+    "y1": 1.0,
+    "x2": 1.0,
+    "y2": 0.9008
+   },
+   {
+    "t": "groove",
+    "x1": 0.9038,
+    "y1": 1.0,
+    "x2": 1.0,
+    "y2": 0.9661
+   }
+  ],
+  "handle": {
+   "type": "knob",
+   "side": "left",
+   "y": 0.55,
+   "finish": "copper"
+  }
+ },
+ {
+  "id": "rda-ent-cedar15",
+  "name": "Cedar 15",
+  "range": "Diamond Range (Cedar Door)",
+  "desc": "Cedar pivot door with boards laid in broad diagonal bands that change direction, plus a short black pull.",
+  "glass": "",
+  "material": "Cedar",
+  "type": "Pivot",
+  "finish": "timber",
+  "wood": "cedar",
+  "size": "wide",
+  "parts": [
+   {
+    "t": "groove",
+    "x1": 0.4845,
+    "y1": 0.0,
+    "x2": 0.5252,
+    "y2": 0.0203
+   },
+   {
+    "t": "groove",
+    "x1": 0.3536,
+    "y1": 0.0,
+    "x2": 0.4756,
+    "y2": 0.0608
+   },
+   {
+    "t": "groove",
+    "x1": 0.2226,
+    "y1": 0.0,
+    "x2": 0.4261,
+    "y2": 0.1014
+   },
+   {
+    "t": "groove",
+    "x1": 0.0917,
+    "y1": -0.0,
+    "x2": 0.3765,
+    "y2": 0.142
+   },
+   {
+    "t": "groove",
+    "x1": 0.0,
+    "y1": 0.0196,
+    "x2": 0.3269,
+    "y2": 0.1825
+   },
+   {
+    "t": "groove",
+    "x1": 0.0,
+    "y1": 0.0848,
+    "x2": 0.2773,
+    "y2": 0.2231
+   },
+   {
+    "t": "groove",
+    "x1": 0.0,
+    "y1": 0.1501,
+    "x2": 0.2278,
+    "y2": 0.2636
+   },
+   {
+    "t": "groove",
+    "x1": 0.0,
+    "y1": 0.2154,
+    "x2": 0.1782,
+    "y2": 0.3042
+   },
+   {
+    "t": "groove",
+    "x1": 0.0,
+    "y1": 0.2806,
+    "x2": 0.1286,
+    "y2": 0.3448
+   },
+   {
+    "t": "groove",
+    "x1": 0.0,
+    "y1": 0.3459,
+    "x2": 0.0791,
+    "y2": 0.3853
+   },
+   {
+    "t": "groove",
+    "x1": 0.0,
+    "y1": 0.4112,
+    "x2": 0.0295,
+    "y2": 0.4259
+   },
+   {
+    "t": "groove",
+    "x1": 0.4479,
+    "y1": 0.0835,
+    "x2": 0.6155,
+    "y2": 0.0
+   },
+   {
+    "t": "groove",
+    "x1": 0.2438,
+    "y1": 0.2506,
+    "x2": 0.7464,
+    "y2": 0.0
+   },
+   {
+    "t": "groove",
+    "x1": 0.0396,
+    "y1": 0.4176,
+    "x2": 0.8774,
+    "y2": 0.0
+   },
+   {
+    "t": "groove",
+    "x1": -0.0,
+    "y1": 0.5026,
+    "x2": 1.0,
+    "y2": 0.0041
+   },
+   {
+    "t": "groove",
+    "x1": 0.0,
+    "y1": 0.5679,
+    "x2": 1.0,
+    "y2": 0.0694
+   },
+   {
+    "t": "groove",
+    "x1": 0.0,
+    "y1": 0.6331,
+    "x2": 1.0,
+    "y2": 0.1347
+   },
+   {
+    "t": "groove",
+    "x1": 0.0,
+    "y1": 0.6984,
+    "x2": 1.0,
+    "y2": 0.1999
+   },
+   {
+    "t": "groove",
+    "x1": 0.0,
+    "y1": 0.7637,
+    "x2": 0.9245,
+    "y2": 0.3028
+   },
+   {
+    "t": "groove",
+    "x1": 0.0,
+    "y1": 0.829,
+    "x2": 0.6006,
+    "y2": 0.5296
+   },
+   {
+    "t": "groove",
+    "x1": 0.0,
+    "y1": 0.8942,
+    "x2": 0.2767,
+    "y2": 0.7563
+   },
+   {
+    "t": "groove",
+    "x1": 0.9728,
+    "y1": 0.2691,
+    "x2": 1.0,
+    "y2": 0.2826
+   },
+   {
+    "t": "groove",
+    "x1": 0.9183,
+    "y1": 0.3072,
+    "x2": 1.0,
+    "y2": 0.3479
+   },
+   {
+    "t": "groove",
+    "x1": 0.8638,
+    "y1": 0.3453,
+    "x2": 1.0,
+    "y2": 0.4132
+   },
+   {
+    "t": "groove",
+    "x1": 0.8094,
+    "y1": 0.3834,
+    "x2": 1.0,
+    "y2": 0.4784
+   },
+   {
+    "t": "groove",
+    "x1": 0.7549,
+    "y1": 0.4216,
+    "x2": 1.0,
+    "y2": 0.5437
+   },
+   {
+    "t": "groove",
+    "x1": 0.7005,
+    "y1": 0.4597,
+    "x2": 1.0,
+    "y2": 0.609
+   },
+   {
+    "t": "groove",
+    "x1": 0.646,
+    "y1": 0.4978,
+    "x2": 1.0,
+    "y2": 0.6743
+   },
+   {
+    "t": "groove",
+    "x1": 0.5915,
+    "y1": 0.5359,
+    "x2": 1.0,
+    "y2": 0.7395
+   },
+   {
+    "t": "groove",
+    "x1": 0.5371,
+    "y1": 0.574,
+    "x2": 1.0,
+    "y2": 0.8048
+   },
+   {
+    "t": "groove",
+    "x1": 0.4826,
+    "y1": 0.6122,
+    "x2": 1.0,
+    "y2": 0.8701
+   },
+   {
+    "t": "groove",
+    "x1": 0.4282,
+    "y1": 0.6503,
+    "x2": 1.0,
+    "y2": 0.9353
+   },
+   {
+    "t": "groove",
+    "x1": 0.3737,
+    "y1": 0.6884,
+    "x2": 0.9988,
+    "y2": 1.0
+   },
+   {
+    "t": "groove",
+    "x1": 0.3192,
+    "y1": 0.7265,
+    "x2": 0.8678,
+    "y2": 1.0
+   },
+   {
+    "t": "groove",
+    "x1": 0.2648,
+    "y1": 0.7647,
+    "x2": 0.7369,
+    "y2": 1.0
+   },
+   {
+    "t": "groove",
+    "x1": 0.2103,
+    "y1": 0.8028,
+    "x2": 0.606,
+    "y2": 1.0
+   },
+   {
+    "t": "groove",
+    "x1": 0.1559,
+    "y1": 0.8409,
+    "x2": 0.475,
+    "y2": 1.0
+   },
+   {
+    "t": "groove",
+    "x1": 0.1014,
+    "y1": 0.879,
+    "x2": 0.3441,
+    "y2": 1.0
+   },
+   {
+    "t": "groove",
+    "x1": 0.0469,
+    "y1": 0.9171,
+    "x2": 0.2131,
+    "y2": 1.0
+   },
+   {
+    "t": "groove",
+    "x1": -0.0,
+    "y1": 0.959,
+    "x2": 0.0822,
+    "y2": 1.0
+   },
+   {
+    "t": "groove",
+    "x1": 0.55,
+    "y1": 0,
+    "x2": 0,
+    "y2": 0.45
+   },
+   {
+    "t": "groove",
+    "x1": 1,
+    "y1": 0.25,
+    "x2": 0,
+    "y2": 0.95
+   }
+  ],
+  "handle": {
+   "type": "pull",
+   "side": "right",
+   "len": 0.28,
+   "y": 0.5,
+   "finish": "black"
+  }
+ },
+ {
+  "id": "rda-ent-cedar16",
+  "name": "Cedar 16",
+  "range": "Diamond Range (Cedar Door)",
+  "desc": "Cedar pivot door with a large diamond of diagonal boards set against boards running the other way.",
+  "glass": "",
+  "material": "Cedar",
+  "type": "Pivot",
+  "finish": "timber",
+  "wood": "cedar",
+  "size": "wide",
+  "parts": [
+   {
+    "t": "groove",
+    "x1": 0.4776,
+    "y1": 0.0415,
+    "x2": 0.5707,
+    "y2": 0.0879
+   },
+   {
+    "t": "groove",
+    "x1": 0.4329,
+    "y1": 0.0844,
+    "x2": 0.7121,
+    "y2": 0.2236
+   },
+   {
+    "t": "groove",
+    "x1": 0.3881,
+    "y1": 0.1274,
+    "x2": 0.8536,
+    "y2": 0.3594
+   },
+   {
+    "t": "groove",
+    "x1": 0.3434,
+    "y1": 0.1704,
+    "x2": 0.995,
+    "y2": 0.4952
+   },
+   {
+    "t": "groove",
+    "x1": 0.2986,
+    "y1": 0.2133,
+    "x2": 0.9568,
+    "y2": 0.5414
+   },
+   {
+    "t": "groove",
+    "x1": 0.2539,
+    "y1": 0.2563,
+    "x2": 0.9121,
+    "y2": 0.5844
+   },
+   {
+    "t": "groove",
+    "x1": 0.2091,
+    "y1": 0.2993,
+    "x2": 0.8673,
+    "y2": 0.6274
+   },
+   {
+    "t": "groove",
+    "x1": 0.1644,
+    "y1": 0.3422,
+    "x2": 0.8226,
+    "y2": 0.6703
+   },
+   {
+    "t": "groove",
+    "x1": 0.1196,
+    "y1": 0.3852,
+    "x2": 0.7778,
+    "y2": 0.7133
+   },
+   {
+    "t": "groove",
+    "x1": 0.0749,
+    "y1": 0.4281,
+    "x2": 0.7331,
+    "y2": 0.7562
+   },
+   {
+    "t": "groove",
+    "x1": 0.0301,
+    "y1": 0.4711,
+    "x2": 0.6883,
+    "y2": 0.7992
+   },
+   {
+    "t": "groove",
+    "x1": 0.0463,
+    "y1": 0.5445,
+    "x2": 0.6436,
+    "y2": 0.8422
+   },
+   {
+    "t": "groove",
+    "x1": 0.1877,
+    "y1": 0.6802,
+    "x2": 0.5988,
+    "y2": 0.8851
+   },
+   {
+    "t": "groove",
+    "x1": 0.3292,
+    "y1": 0.816,
+    "x2": 0.5541,
+    "y2": 0.9281
+   },
+   {
+    "t": "groove",
+    "x1": 0.4706,
+    "y1": 0.9518,
+    "x2": 0.5093,
+    "y2": 0.9711
+   },
+   {
+    "t": "groove",
+    "x1": 0.0,
+    "y1": 0.0326,
+    "x2": 0.0606,
+    "y2": 0.0024
+   },
+   {
+    "t": "groove",
+    "x1": 0.0,
+    "y1": 0.0979,
+    "x2": 0.1818,
+    "y2": 0.0073
+   },
+   {
+    "t": "groove",
+    "x1": 0.0,
+    "y1": 0.1632,
+    "x2": 0.303,
+    "y2": 0.0121
+   },
+   {
+    "t": "groove",
+    "x1": 0.0,
+    "y1": 0.2284,
+    "x2": 0.4242,
+    "y2": 0.017
+   },
+   {
+    "t": "groove",
+    "x1": 0.0,
+    "y1": 0.2937,
+    "x2": 0.447,
+    "y2": 0.0709
+   },
+   {
+    "t": "groove",
+    "x1": 0.0,
+    "y1": 0.359,
+    "x2": 0.3055,
+    "y2": 0.2067
+   },
+   {
+    "t": "groove",
+    "x1": 0.0,
+    "y1": 0.4243,
+    "x2": 0.1641,
+    "y2": 0.3425
+   },
+   {
+    "t": "groove",
+    "x1": 0.0,
+    "y1": 0.4895,
+    "x2": 0.0227,
+    "y2": 0.4782
+   },
+   {
+    "t": "groove",
+    "x1": 0.5224,
+    "y1": 0.0415,
+    "x2": 0.5712,
+    "y2": 0.0172
+   },
+   {
+    "t": "groove",
+    "x1": 0.5671,
+    "y1": 0.0844,
+    "x2": 0.7135,
+    "y2": 0.0115
+   },
+   {
+    "t": "groove",
+    "x1": 0.6119,
+    "y1": 0.1274,
+    "x2": 0.8559,
+    "y2": 0.0058
+   },
+   {
+    "t": "groove",
+    "x1": 0.6566,
+    "y1": 0.1704,
+    "x2": 0.9983,
+    "y2": 0.0001
+   },
+   {
+    "t": "groove",
+    "x1": 0.7014,
+    "y1": 0.2133,
+    "x2": 1.0,
+    "y2": 0.0645
+   },
+   {
+    "t": "groove",
+    "x1": 0.7461,
+    "y1": 0.2563,
+    "x2": 1.0,
+    "y2": 0.1297
+   },
+   {
+    "t": "groove",
+    "x1": 0.7909,
+    "y1": 0.2993,
+    "x2": 1.0,
+    "y2": 0.195
+   },
+   {
+    "t": "groove",
+    "x1": 0.8356,
+    "y1": 0.3422,
+    "x2": 1.0,
+    "y2": 0.2603
+   },
+   {
+    "t": "groove",
+    "x1": 0.8804,
+    "y1": 0.3852,
+    "x2": 1.0,
+    "y2": 0.3256
+   },
+   {
+    "t": "groove",
+    "x1": 0.9251,
+    "y1": 0.4281,
+    "x2": 1.0,
+    "y2": 0.3908
+   },
+   {
+    "t": "groove",
+    "x1": 0.9699,
+    "y1": 0.4711,
+    "x2": 1.0,
+    "y2": 0.4561
+   },
+   {
+    "t": "groove",
+    "x1": 0.9293,
+    "y1": 0.5679,
+    "x2": 1.0,
+    "y2": 0.5326
+   },
+   {
+    "t": "groove",
+    "x1": 0.7879,
+    "y1": 0.7036,
+    "x2": 1.0,
+    "y2": 0.5979
+   },
+   {
+    "t": "groove",
+    "x1": 0.6464,
+    "y1": 0.8394,
+    "x2": 1.0,
+    "y2": 0.6632
+   },
+   {
+    "t": "groove",
+    "x1": 0.505,
+    "y1": 0.9752,
+    "x2": 1.0,
+    "y2": 0.7284
+   },
+   {
+    "t": "groove",
+    "x1": 0.6169,
+    "y1": 0.9847,
+    "x2": 1.0,
+    "y2": 0.7937
+   },
+   {
+    "t": "groove",
+    "x1": 0.7381,
+    "y1": 0.9895,
+    "x2": 1.0,
+    "y2": 0.859
+   },
+   {
+    "t": "groove",
+    "x1": 0.8593,
+    "y1": 0.9944,
+    "x2": 1.0,
+    "y2": 0.9243
+   },
+   {
+    "t": "groove",
+    "x1": 0.9806,
+    "y1": 0.9992,
+    "x2": 1.0,
+    "y2": 0.9895
+   },
+   {
+    "t": "groove",
+    "x1": 0.0,
+    "y1": 0.5326,
+    "x2": 0.0224,
+    "y2": 0.5215
+   },
+   {
+    "t": "groove",
+    "x1": 0.0,
+    "y1": 0.5979,
+    "x2": 0.0671,
+    "y2": 0.5644
+   },
+   {
+    "t": "groove",
+    "x1": 0.0,
+    "y1": 0.6632,
+    "x2": 0.1119,
+    "y2": 0.6074
+   },
+   {
+    "t": "groove",
+    "x1": 0.0,
+    "y1": 0.7284,
+    "x2": 0.1566,
+    "y2": 0.6504
+   },
+   {
+    "t": "groove",
+    "x1": -0.0,
+    "y1": 0.7937,
+    "x2": 0.2014,
+    "y2": 0.6933
+   },
+   {
+    "t": "groove",
+    "x1": 0.0,
+    "y1": 0.859,
+    "x2": 0.2461,
+    "y2": 0.7363
+   },
+   {
+    "t": "groove",
+    "x1": 0.0,
+    "y1": 0.9243,
+    "x2": 0.2909,
+    "y2": 0.7793
+   },
+   {
+    "t": "groove",
+    "x1": 0.0,
+    "y1": 0.9895,
+    "x2": 0.3356,
+    "y2": 0.8222
+   },
+   {
+    "t": "groove",
+    "x1": 0.1195,
+    "y1": 0.9952,
+    "x2": 0.3804,
+    "y2": 0.8652
+   },
+   {
+    "t": "groove",
+    "x1": 0.2619,
+    "y1": 0.9895,
+    "x2": 0.4251,
+    "y2": 0.9081
+   },
+   {
+    "t": "groove",
+    "x1": 0.4043,
+    "y1": 0.9838,
+    "x2": 0.4699,
+    "y2": 0.9511
+   },
+   {
+    "t": "groove",
+    "x1": 0.5,
+    "y1": 0.02,
+    "x2": 1.0,
+    "y2": 0.5
+   },
+   {
+    "t": "groove",
+    "x1": 1.0,
+    "y1": 0.5,
+    "x2": 0.5,
+    "y2": 0.98
+   },
+   {
+    "t": "groove",
+    "x1": 0.5,
+    "y1": 0.98,
+    "x2": 0.0,
+    "y2": 0.5
+   },
+   {
+    "t": "groove",
+    "x1": 0.0,
+    "y1": 0.5,
+    "x2": 0.5,
+    "y2": 0.02
+   },
+   {
+    "t": "inlay",
+    "x": 0.9,
+    "y": 0.42,
+    "w": 0.035,
+    "h": 0.09,
+    "color": "#1b1b1c"
+   }
+  ],
+  "handle": {
+   "type": "none"
+  }
+ },
+ {
+  "id": "rda-ent-3d-cedar",
+  "name": "Cedar 3D",
+  "range": "Diamond Range (Cedar Door)",
+  "desc": "Cedar door with a field of short stacked blocks at varying depths inside a plain border.",
+  "glass": "",
+  "material": "Cedar",
+  "type": "Hinged",
+  "finish": "timber",
+  "wood": "cedar",
+  "size": "single",
+  "parts": [
+   {
+    "t": "slats",
+    "dir": "h",
+    "n": 30,
+    "x": 0.12,
+    "y": 0.03,
+    "w": 0.76,
+    "h": 0.94
+   },
+   {
+    "t": "groove",
+    "x1": 0.2057,
+    "y1": 0.034,
+    "x2": 0.2057,
+    "y2": 0.0573
+   },
+   {
+    "t": "groove",
+    "x1": 0.4237,
+    "y1": 0.034,
+    "x2": 0.4237,
+    "y2": 0.0573
+   },
+   {
+    "t": "groove",
+    "x1": 0.6102,
+    "y1": 0.034,
+    "x2": 0.6102,
+    "y2": 0.0573
+   },
+   {
+    "t": "groove",
+    "x1": 0.839,
+    "y1": 0.034,
+    "x2": 0.839,
+    "y2": 0.0573
+   },
+   {
+    "t": "groove",
+    "x1": 0.1798,
+    "y1": 0.0653,
+    "x2": 0.1798,
+    "y2": 0.0887
+   },
+   {
+    "t": "groove",
+    "x1": 0.3022,
+    "y1": 0.0653,
+    "x2": 0.3022,
+    "y2": 0.0887
+   },
+   {
+    "t": "groove",
+    "x1": 0.5729,
+    "y1": 0.0653,
+    "x2": 0.5729,
+    "y2": 0.0887
+   },
+   {
+    "t": "groove",
+    "x1": 0.7396,
+    "y1": 0.0653,
+    "x2": 0.7396,
+    "y2": 0.0887
+   },
+   {
+    "t": "groove",
+    "x1": 0.3193,
+    "y1": 0.0967,
+    "x2": 0.3193,
+    "y2": 0.12
+   },
+   {
+    "t": "groove",
+    "x1": 0.524,
+    "y1": 0.0967,
+    "x2": 0.524,
+    "y2": 0.12
+   },
+   {
+    "t": "groove",
+    "x1": 0.7946,
+    "y1": 0.0967,
+    "x2": 0.7946,
+    "y2": 0.12
+   },
+   {
+    "t": "groove",
+    "x1": 0.2659,
+    "y1": 0.128,
+    "x2": 0.2659,
+    "y2": 0.1513
+   },
+   {
+    "t": "groove",
+    "x1": 0.413,
+    "y1": 0.128,
+    "x2": 0.413,
+    "y2": 0.1513
+   },
+   {
+    "t": "groove",
+    "x1": 0.6472,
+    "y1": 0.128,
+    "x2": 0.6472,
+    "y2": 0.1513
+   },
+   {
+    "t": "groove",
+    "x1": 0.2485,
+    "y1": 0.1593,
+    "x2": 0.2485,
+    "y2": 0.1827
+   },
+   {
+    "t": "groove",
+    "x1": 0.5019,
+    "y1": 0.1593,
+    "x2": 0.5019,
+    "y2": 0.1827
+   },
+   {
+    "t": "groove",
+    "x1": 0.7428,
+    "y1": 0.1593,
+    "x2": 0.7428,
+    "y2": 0.1827
+   },
+   {
+    "t": "groove",
+    "x1": 0.2837,
+    "y1": 0.1907,
+    "x2": 0.2837,
+    "y2": 0.214
+   },
+   {
+    "t": "groove",
+    "x1": 0.5101,
+    "y1": 0.1907,
+    "x2": 0.5101,
+    "y2": 0.214
+   },
+   {
+    "t": "groove",
+    "x1": 0.6844,
+    "y1": 0.1907,
+    "x2": 0.6844,
+    "y2": 0.214
+   },
+   {
+    "t": "groove",
+    "x1": 0.8099,
+    "y1": 0.1907,
+    "x2": 0.8099,
+    "y2": 0.214
+   },
+   {
+    "t": "groove",
+    "x1": 0.2409,
+    "y1": 0.222,
+    "x2": 0.2409,
+    "y2": 0.2453
+   },
+   {
+    "t": "groove",
+    "x1": 0.4903,
+    "y1": 0.222,
+    "x2": 0.4903,
+    "y2": 0.2453
+   },
+   {
+    "t": "groove",
+    "x1": 0.7685,
+    "y1": 0.222,
+    "x2": 0.7685,
+    "y2": 0.2453
+   },
+   {
+    "t": "groove",
+    "x1": 0.3082,
+    "y1": 0.2533,
+    "x2": 0.3082,
+    "y2": 0.2767
+   },
+   {
+    "t": "groove",
+    "x1": 0.4993,
+    "y1": 0.2533,
+    "x2": 0.4993,
+    "y2": 0.2767
+   },
+   {
+    "t": "groove",
+    "x1": 0.7634,
+    "y1": 0.2533,
+    "x2": 0.7634,
+    "y2": 0.2767
+   },
+   {
+    "t": "groove",
+    "x1": 0.3103,
+    "y1": 0.2847,
+    "x2": 0.3103,
+    "y2": 0.308
+   },
+   {
+    "t": "groove",
+    "x1": 0.5885,
+    "y1": 0.2847,
+    "x2": 0.5885,
+    "y2": 0.308
+   },
+   {
+    "t": "groove",
+    "x1": 0.7261,
+    "y1": 0.2847,
+    "x2": 0.7261,
+    "y2": 0.308
+   },
+   {
+    "t": "groove",
+    "x1": 0.2025,
+    "y1": 0.316,
+    "x2": 0.2025,
+    "y2": 0.3393
+   },
+   {
+    "t": "groove",
+    "x1": 0.4963,
+    "y1": 0.316,
+    "x2": 0.4963,
+    "y2": 0.3393
+   },
+   {
+    "t": "groove",
+    "x1": 0.6948,
+    "y1": 0.316,
+    "x2": 0.6948,
+    "y2": 0.3393
+   },
+   {
+    "t": "groove",
+    "x1": 0.2152,
+    "y1": 0.3473,
+    "x2": 0.2152,
+    "y2": 0.3707
+   },
+   {
+    "t": "groove",
+    "x1": 0.4265,
+    "y1": 0.3473,
+    "x2": 0.4265,
+    "y2": 0.3707
+   },
+   {
+    "t": "groove",
+    "x1": 0.6159,
+    "y1": 0.3473,
+    "x2": 0.6159,
+    "y2": 0.3707
+   },
+   {
+    "t": "groove",
+    "x1": 0.7991,
+    "y1": 0.3473,
+    "x2": 0.7991,
+    "y2": 0.3707
+   },
+   {
+    "t": "groove",
+    "x1": 0.2576,
+    "y1": 0.3787,
+    "x2": 0.2576,
+    "y2": 0.402
+   },
+   {
+    "t": "groove",
+    "x1": 0.5404,
+    "y1": 0.3787,
+    "x2": 0.5404,
+    "y2": 0.402
+   },
+   {
+    "t": "groove",
+    "x1": 0.7832,
+    "y1": 0.3787,
+    "x2": 0.7832,
+    "y2": 0.402
+   },
+   {
+    "t": "groove",
+    "x1": 0.2985,
+    "y1": 0.41,
+    "x2": 0.2985,
+    "y2": 0.4333
+   },
+   {
+    "t": "groove",
+    "x1": 0.5968,
+    "y1": 0.41,
+    "x2": 0.5968,
+    "y2": 0.4333
+   },
+   {
+    "t": "groove",
+    "x1": 0.8377,
+    "y1": 0.41,
+    "x2": 0.8377,
+    "y2": 0.4333
+   },
+   {
+    "t": "groove",
+    "x1": 0.2991,
+    "y1": 0.4413,
+    "x2": 0.2991,
+    "y2": 0.4647
+   },
+   {
+    "t": "groove",
+    "x1": 0.5927,
+    "y1": 0.4413,
+    "x2": 0.5927,
+    "y2": 0.4647
+   },
+   {
+    "t": "groove",
+    "x1": 0.2554,
+    "y1": 0.4727,
+    "x2": 0.2554,
+    "y2": 0.496
+   },
+   {
+    "t": "groove",
+    "x1": 0.5039,
+    "y1": 0.4727,
+    "x2": 0.5039,
+    "y2": 0.496
+   },
+   {
+    "t": "groove",
+    "x1": 0.6619,
+    "y1": 0.4727,
+    "x2": 0.6619,
+    "y2": 0.496
+   },
+   {
+    "t": "groove",
+    "x1": 0.256,
+    "y1": 0.504,
+    "x2": 0.256,
+    "y2": 0.5273
+   },
+   {
+    "t": "groove",
+    "x1": 0.4273,
+    "y1": 0.504,
+    "x2": 0.4273,
+    "y2": 0.5273
+   },
+   {
+    "t": "groove",
+    "x1": 0.5587,
+    "y1": 0.504,
+    "x2": 0.5587,
+    "y2": 0.5273
+   },
+   {
+    "t": "groove",
+    "x1": 0.8325,
+    "y1": 0.504,
+    "x2": 0.8325,
+    "y2": 0.5273
+   },
+   {
+    "t": "groove",
+    "x1": 0.1833,
+    "y1": 0.5353,
+    "x2": 0.1833,
+    "y2": 0.5587
+   },
+   {
+    "t": "groove",
+    "x1": 0.4474,
+    "y1": 0.5353,
+    "x2": 0.4474,
+    "y2": 0.5587
+   },
+   {
+    "t": "groove",
+    "x1": 0.6413,
+    "y1": 0.5353,
+    "x2": 0.6413,
+    "y2": 0.5587
+   },
+   {
+    "t": "groove",
+    "x1": 0.7884,
+    "y1": 0.5353,
+    "x2": 0.7884,
+    "y2": 0.5587
+   },
+   {
+    "t": "groove",
+    "x1": 0.2853,
+    "y1": 0.5667,
+    "x2": 0.2853,
+    "y2": 0.59
+   },
+   {
+    "t": "groove",
+    "x1": 0.5624,
+    "y1": 0.5667,
+    "x2": 0.5624,
+    "y2": 0.59
+   },
+   {
+    "t": "groove",
+    "x1": 0.6904,
+    "y1": 0.5667,
+    "x2": 0.6904,
+    "y2": 0.59
+   },
+   {
+    "t": "groove",
+    "x1": 0.1767,
+    "y1": 0.598,
+    "x2": 0.1767,
+    "y2": 0.6213
+   },
+   {
+    "t": "groove",
+    "x1": 0.4261,
+    "y1": 0.598,
+    "x2": 0.4261,
+    "y2": 0.6213
+   },
+   {
+    "t": "groove",
+    "x1": 0.6056,
+    "y1": 0.598,
+    "x2": 0.6056,
+    "y2": 0.6213
+   },
+   {
+    "t": "groove",
+    "x1": 0.3171,
+    "y1": 0.6293,
+    "x2": 0.3171,
+    "y2": 0.6527
+   },
+   {
+    "t": "groove",
+    "x1": 0.5281,
+    "y1": 0.6293,
+    "x2": 0.5281,
+    "y2": 0.6527
+   },
+   {
+    "t": "groove",
+    "x1": 0.8278,
+    "y1": 0.6293,
+    "x2": 0.8278,
+    "y2": 0.6527
+   },
+   {
+    "t": "groove",
+    "x1": 0.1815,
+    "y1": 0.6607,
+    "x2": 0.1815,
+    "y2": 0.684
+   },
+   {
+    "t": "groove",
+    "x1": 0.4095,
+    "y1": 0.6607,
+    "x2": 0.4095,
+    "y2": 0.684
+   },
+   {
+    "t": "groove",
+    "x1": 0.5352,
+    "y1": 0.6607,
+    "x2": 0.5352,
+    "y2": 0.684
+   },
+   {
+    "t": "groove",
+    "x1": 0.6907,
+    "y1": 0.6607,
+    "x2": 0.6907,
+    "y2": 0.684
+   },
+   {
+    "t": "groove",
+    "x1": 0.2616,
+    "y1": 0.692,
+    "x2": 0.2616,
+    "y2": 0.7153
+   },
+   {
+    "t": "groove",
+    "x1": 0.4097,
+    "y1": 0.692,
+    "x2": 0.4097,
+    "y2": 0.7153
+   },
+   {
+    "t": "groove",
+    "x1": 0.5373,
+    "y1": 0.692,
+    "x2": 0.5373,
+    "y2": 0.7153
+   },
+   {
+    "t": "groove",
+    "x1": 0.8135,
+    "y1": 0.692,
+    "x2": 0.8135,
+    "y2": 0.7153
+   },
+   {
+    "t": "groove",
+    "x1": 0.3138,
+    "y1": 0.7233,
+    "x2": 0.3138,
+    "y2": 0.7467
+   },
+   {
+    "t": "groove",
+    "x1": 0.5952,
+    "y1": 0.7233,
+    "x2": 0.5952,
+    "y2": 0.7467
+   },
+   {
+    "t": "groove",
+    "x1": 0.7832,
+    "y1": 0.7233,
+    "x2": 0.7832,
+    "y2": 0.7467
+   },
+   {
+    "t": "groove",
+    "x1": 0.248,
+    "y1": 0.7547,
+    "x2": 0.248,
+    "y2": 0.778
+   },
+   {
+    "t": "groove",
+    "x1": 0.4839,
+    "y1": 0.7547,
+    "x2": 0.4839,
+    "y2": 0.778
+   },
+   {
+    "t": "groove",
+    "x1": 0.7111,
+    "y1": 0.7547,
+    "x2": 0.7111,
+    "y2": 0.778
+   },
+   {
+    "t": "groove",
+    "x1": 0.263,
+    "y1": 0.786,
+    "x2": 0.263,
+    "y2": 0.8093
+   },
+   {
+    "t": "groove",
+    "x1": 0.5523,
+    "y1": 0.786,
+    "x2": 0.5523,
+    "y2": 0.8093
+   },
+   {
+    "t": "groove",
+    "x1": 0.7636,
+    "y1": 0.786,
+    "x2": 0.7636,
+    "y2": 0.8093
+   },
+   {
+    "t": "groove",
+    "x1": 0.278,
+    "y1": 0.8173,
+    "x2": 0.278,
+    "y2": 0.8407
+   },
+   {
+    "t": "groove",
+    "x1": 0.4408,
+    "y1": 0.8173,
+    "x2": 0.4408,
+    "y2": 0.8407
+   },
+   {
+    "t": "groove",
+    "x1": 0.615,
+    "y1": 0.8173,
+    "x2": 0.615,
+    "y2": 0.8407
+   },
+   {
+    "t": "groove",
+    "x1": 0.2482,
+    "y1": 0.8487,
+    "x2": 0.2482,
+    "y2": 0.872
+   },
+   {
+    "t": "groove",
+    "x1": 0.4669,
+    "y1": 0.8487,
+    "x2": 0.4669,
+    "y2": 0.872
+   },
+   {
+    "t": "groove",
+    "x1": 0.5889,
+    "y1": 0.8487,
+    "x2": 0.5889,
+    "y2": 0.872
+   },
+   {
+    "t": "groove",
+    "x1": 0.7837,
+    "y1": 0.8487,
+    "x2": 0.7837,
+    "y2": 0.872
+   },
+   {
+    "t": "groove",
+    "x1": 0.173,
+    "y1": 0.88,
+    "x2": 0.173,
+    "y2": 0.9033
+   },
+   {
+    "t": "groove",
+    "x1": 0.4039,
+    "y1": 0.88,
+    "x2": 0.4039,
+    "y2": 0.9033
+   },
+   {
+    "t": "groove",
+    "x1": 0.6376,
+    "y1": 0.88,
+    "x2": 0.6376,
+    "y2": 0.9033
+   },
+   {
+    "t": "groove",
+    "x1": 0.7685,
+    "y1": 0.88,
+    "x2": 0.7685,
+    "y2": 0.9033
+   },
+   {
+    "t": "groove",
+    "x1": 0.2399,
+    "y1": 0.9113,
+    "x2": 0.2399,
+    "y2": 0.9347
+   },
+   {
+    "t": "groove",
+    "x1": 0.4822,
+    "y1": 0.9113,
+    "x2": 0.4822,
+    "y2": 0.9347
+   },
+   {
+    "t": "groove",
+    "x1": 0.6657,
+    "y1": 0.9113,
+    "x2": 0.6657,
+    "y2": 0.9347
+   },
+   {
+    "t": "groove",
+    "x1": 0.2807,
+    "y1": 0.9427,
+    "x2": 0.2807,
+    "y2": 0.966
+   },
+   {
+    "t": "groove",
+    "x1": 0.4047,
+    "y1": 0.9427,
+    "x2": 0.4047,
+    "y2": 0.966
+   },
+   {
+    "t": "groove",
+    "x1": 0.5356,
+    "y1": 0.9427,
+    "x2": 0.5356,
+    "y2": 0.966
+   },
+   {
+    "t": "groove",
+    "x1": 0.7773,
+    "y1": 0.9427,
+    "x2": 0.7773,
+    "y2": 0.966
+   },
+   {
+    "t": "inlay",
+    "x": 0.03,
+    "y": 0.44,
+    "w": 0.035,
+    "h": 0.09,
+    "color": "#1b1b1c"
+   }
+  ],
+  "handle": {
+   "type": "none"
+  }
+ },
+ {
+  "id": "rda-ent-cedar17",
+  "name": "Cedar 17",
+  "range": "Diamond Range (Cedar Door)",
+  "desc": "Cedar door of horizontal mixed-tone boards crossed by black vertical and horizontal strips.",
+  "glass": "",
+  "material": "Cedar",
+  "type": "Hinged",
+  "finish": "timber",
+  "wood": "cedar",
+  "size": "single",
+  "frame": {
+   "stile": 0,
+   "top": 0.5,
+   "bottom": 0.5
+  },
+  "parts": [
+   {
+    "t": "grooves",
+    "dir": "h",
+    "n": 15
+   },
+   {
+    "t": "inlay",
+    "x": 0.7,
+    "y": 0,
+    "w": 0.07,
+    "h": 1,
+    "color": "#1a1a1b"
+   },
+   {
+    "t": "inlay",
+    "x": 0,
+    "y": 0.69,
+    "w": 1,
+    "h": 0.03,
+    "color": "#1a1a1b"
+   },
+   {
+    "t": "inlay",
+    "x": 0.88,
+    "y": 0.53,
+    "w": 0.035,
+    "h": 0.09,
+    "color": "#1b1b1c"
+   }
+  ],
+  "handle": {
+   "type": "none"
+  }
+ },
+ {
+  "id": "rda-ent-cedar18",
+  "name": "Cedar 18",
+  "range": "Diamond Range (Cedar Door)",
+  "desc": "Cedar pivot door with boards framed in nested mitred rectangles closing to a point, and a slim brass pull.",
+  "glass": "",
+  "material": "Cedar",
+  "type": "Pivot",
+  "finish": "timber",
+  "wood": "cedar",
+  "size": "wide",
+  "parts": [
+   {
+    "t": "grooves",
+    "dir": "v",
+    "n": 4,
+    "x": 0,
+    "y": 0,
+    "w": 0.18,
+    "h": 1
+   },
+   {
+    "t": "groove",
+    "x1": 0.18,
+    "y1": 0.08,
+    "x2": 1.0,
+    "y2": 0.08
+   },
+   {
+    "t": "groove",
+    "x1": 0.18,
+    "y1": 0.92,
+    "x2": 1.0,
+    "y2": 0.92
+   },
+   {
+    "t": "groove",
+    "x1": 0.18,
+    "y1": 0.08,
+    "x2": 0.18,
+    "y2": 0.92
+   },
+   {
+    "t": "groove",
+    "x1": 0.2291,
+    "y1": 0.1182,
+    "x2": 0.9745,
+    "y2": 0.1182
+   },
+   {
+    "t": "groove",
+    "x1": 0.2291,
+    "y1": 0.8818,
+    "x2": 0.9745,
+    "y2": 0.8818
+   },
+   {
+    "t": "groove",
+    "x1": 0.2291,
+    "y1": 0.1182,
+    "x2": 0.2291,
+    "y2": 0.8818
+   },
+   {
+    "t": "groove",
+    "x1": 0.2782,
+    "y1": 0.1564,
+    "x2": 0.9491,
+    "y2": 0.1564
+   },
+   {
+    "t": "groove",
+    "x1": 0.2782,
+    "y1": 0.8436,
+    "x2": 0.9491,
+    "y2": 0.8436
+   },
+   {
+    "t": "groove",
+    "x1": 0.2782,
+    "y1": 0.1564,
+    "x2": 0.2782,
+    "y2": 0.8436
+   },
+   {
+    "t": "groove",
+    "x1": 0.3273,
+    "y1": 0.1945,
+    "x2": 0.9236,
+    "y2": 0.1945
+   },
+   {
+    "t": "groove",
+    "x1": 0.3273,
+    "y1": 0.8055,
+    "x2": 0.9236,
+    "y2": 0.8055
+   },
+   {
+    "t": "groove",
+    "x1": 0.3273,
+    "y1": 0.1945,
+    "x2": 0.3273,
+    "y2": 0.8055
+   },
+   {
+    "t": "groove",
+    "x1": 0.3764,
+    "y1": 0.2327,
+    "x2": 0.8982,
+    "y2": 0.2327
+   },
+   {
+    "t": "groove",
+    "x1": 0.3764,
+    "y1": 0.7673,
+    "x2": 0.8982,
+    "y2": 0.7673
+   },
+   {
+    "t": "groove",
+    "x1": 0.3764,
+    "y1": 0.2327,
+    "x2": 0.3764,
+    "y2": 0.7673
+   },
+   {
+    "t": "groove",
+    "x1": 0.4255,
+    "y1": 0.2709,
+    "x2": 0.8727,
+    "y2": 0.2709
+   },
+   {
+    "t": "groove",
+    "x1": 0.4255,
+    "y1": 0.7291,
+    "x2": 0.8727,
+    "y2": 0.7291
+   },
+   {
+    "t": "groove",
+    "x1": 0.4255,
+    "y1": 0.2709,
+    "x2": 0.4255,
+    "y2": 0.7291
+   },
+   {
+    "t": "groove",
+    "x1": 0.4745,
+    "y1": 0.3091,
+    "x2": 0.8473,
+    "y2": 0.3091
+   },
+   {
+    "t": "groove",
+    "x1": 0.4745,
+    "y1": 0.6909,
+    "x2": 0.8473,
+    "y2": 0.6909
+   },
+   {
+    "t": "groove",
+    "x1": 0.4745,
+    "y1": 0.3091,
+    "x2": 0.4745,
+    "y2": 0.6909
+   },
+   {
+    "t": "groove",
+    "x1": 0.5236,
+    "y1": 0.3473,
+    "x2": 0.8218,
+    "y2": 0.3473
+   },
+   {
+    "t": "groove",
+    "x1": 0.5236,
+    "y1": 0.6527,
+    "x2": 0.8218,
+    "y2": 0.6527
+   },
+   {
+    "t": "groove",
+    "x1": 0.5236,
+    "y1": 0.3473,
+    "x2": 0.5236,
+    "y2": 0.6527
+   },
+   {
+    "t": "groove",
+    "x1": 0.5727,
+    "y1": 0.3855,
+    "x2": 0.7964,
+    "y2": 0.3855
+   },
+   {
+    "t": "groove",
+    "x1": 0.5727,
+    "y1": 0.6145,
+    "x2": 0.7964,
+    "y2": 0.6145
+   },
+   {
+    "t": "groove",
+    "x1": 0.5727,
+    "y1": 0.3855,
+    "x2": 0.5727,
+    "y2": 0.6145
+   },
+   {
+    "t": "groove",
+    "x1": 0.6218,
+    "y1": 0.4236,
+    "x2": 0.7709,
+    "y2": 0.4236
+   },
+   {
+    "t": "groove",
+    "x1": 0.6218,
+    "y1": 0.5764,
+    "x2": 0.7709,
+    "y2": 0.5764
+   },
+   {
+    "t": "groove",
+    "x1": 0.6218,
+    "y1": 0.4236,
+    "x2": 0.6218,
+    "y2": 0.5764
+   },
+   {
+    "t": "groove",
+    "x1": 0.6709,
+    "y1": 0.4618,
+    "x2": 0.7455,
+    "y2": 0.4618
+   },
+   {
+    "t": "groove",
+    "x1": 0.6709,
+    "y1": 0.5382,
+    "x2": 0.7455,
+    "y2": 0.5382
+   },
+   {
+    "t": "groove",
+    "x1": 0.6709,
+    "y1": 0.4618,
+    "x2": 0.6709,
+    "y2": 0.5382
+   },
+   {
+    "t": "groove",
+    "x1": 0.18,
+    "y1": 0.08,
+    "x2": 0.72,
+    "y2": 0.5
+   },
+   {
+    "t": "groove",
+    "x1": 0.18,
+    "y1": 0.92,
+    "x2": 0.72,
+    "y2": 0.5
+   },
+   {
+    "t": "inlay",
+    "x": 0.02,
+    "y": 0.4,
+    "w": 0.035,
+    "h": 0.09,
+    "color": "#1b1b1c"
+   }
+  ],
+  "handle": {
+   "type": "pull",
+   "side": "left",
+   "len": 0.75,
+   "y": 0.5,
+   "finish": "brass"
+  }
+ },
+ {
+  "id": "rda-ent-cedar19",
+  "name": "Cedar 19",
+  "range": "Diamond Range (Cedar Door)",
+  "desc": "Cedar pivot door with a plain left stile and closely spaced vertical fins across the rest of the face.",
+  "glass": "",
+  "material": "Cedar",
+  "type": "Pivot",
+  "finish": "timber",
+  "wood": "cedar",
+  "size": "wide",
+  "parts": [
+   {
+    "t": "slats",
+    "dir": "v",
+    "n": 18,
+    "x": 0.3,
+    "y": 0,
+    "w": 0.7,
+    "h": 1
+   },
+   {
+    "t": "inlay",
+    "x": 0.05,
+    "y": 0.42,
+    "w": 0.035,
+    "h": 0.09,
+    "color": "#1b1b1c"
+   }
+  ],
+  "handle": {
+   "type": "none"
+  }
+ },
+ {
+  "id": "rda-ent-cedar20",
+  "name": "Cedar 20",
+  "range": "Diamond Range (Cedar Door)",
+  "desc": "Cedar pivot door in a herringbone of fine boards set in alternating horizontal bands.",
+  "glass": "",
+  "material": "Cedar",
+  "type": "Pivot",
+  "finish": "timber",
+  "wood": "cedar",
+  "size": "wide",
+  "parts": [
+   {
+    "t": "groove",
+    "x1": 0.9486,
+    "y1": 0.0,
+    "x2": 1.0,
+    "y2": 0.0214
+   },
+   {
+    "t": "groove",
+    "x1": 0.8459,
+    "y1": 0.0,
+    "x2": 1.0,
+    "y2": 0.0641
+   },
+   {
+    "t": "groove",
+    "x1": 0.7432,
+    "y1": 0.0,
+    "x2": 1.0,
+    "y2": 0.1068
+   },
+   {
+    "t": "groove",
+    "x1": 0.6405,
+    "y1": 0.0,
+    "x2": 1.0,
+    "y2": 0.1495
+   },
+   {
+    "t": "groove",
+    "x1": 0.5378,
+    "y1": 0.0,
+    "x2": 1.0,
+    "y2": 0.1923
+   },
+   {
+    "t": "groove",
+    "x1": 0.4351,
+    "y1": -0.0,
+    "x2": 0.9159,
+    "y2": 0.2
+   },
+   {
+    "t": "groove",
+    "x1": 0.3323,
+    "y1": 0.0,
+    "x2": 0.8131,
+    "y2": 0.2
+   },
+   {
+    "t": "groove",
+    "x1": 0.2296,
+    "y1": 0.0,
+    "x2": 0.7104,
+    "y2": 0.2
+   },
+   {
+    "t": "groove",
+    "x1": 0.1269,
+    "y1": 0.0,
+    "x2": 0.6077,
+    "y2": 0.2
+   },
+   {
+    "t": "groove",
+    "x1": 0.0242,
+    "y1": 0.0,
+    "x2": 0.505,
+    "y2": 0.2
+   },
+   {
+    "t": "groove",
+    "x1": -0.0,
+    "y1": 0.0327,
+    "x2": 0.4023,
+    "y2": 0.2
+   },
+   {
+    "t": "groove",
+    "x1": 0.0,
+    "y1": 0.0754,
+    "x2": 0.2996,
+    "y2": 0.2
+   },
+   {
+    "t": "groove",
+    "x1": -0.0,
+    "y1": 0.1181,
+    "x2": 0.1968,
+    "y2": 0.2
+   },
+   {
+    "t": "groove",
+    "x1": 0.0,
+    "y1": 0.1609,
+    "x2": 0.0941,
+    "y2": 0.2
+   },
+   {
+    "t": "groove",
+    "x1": 0.0,
+    "y1": 0.2214,
+    "x2": 0.0514,
+    "y2": 0.2
+   },
+   {
+    "t": "groove",
+    "x1": 0.0,
+    "y1": 0.2641,
+    "x2": 0.1541,
+    "y2": 0.2
+   },
+   {
+    "t": "groove",
+    "x1": 0.0,
+    "y1": 0.3068,
+    "x2": 0.2568,
+    "y2": 0.2
+   },
+   {
+    "t": "groove",
+    "x1": 0.0,
+    "y1": 0.3495,
+    "x2": 0.3595,
+    "y2": 0.2
+   },
+   {
+    "t": "groove",
+    "x1": 0.0,
+    "y1": 0.3923,
+    "x2": 0.4622,
+    "y2": 0.2
+   },
+   {
+    "t": "groove",
+    "x1": 0.0841,
+    "y1": 0.4,
+    "x2": 0.5649,
+    "y2": 0.2
+   },
+   {
+    "t": "groove",
+    "x1": 0.1869,
+    "y1": 0.4,
+    "x2": 0.6677,
+    "y2": 0.2
+   },
+   {
+    "t": "groove",
+    "x1": 0.2896,
+    "y1": 0.4,
+    "x2": 0.7704,
+    "y2": 0.2
+   },
+   {
+    "t": "groove",
+    "x1": 0.3923,
+    "y1": 0.4,
+    "x2": 0.8731,
+    "y2": 0.2
+   },
+   {
+    "t": "groove",
+    "x1": 0.495,
+    "y1": 0.4,
+    "x2": 0.9758,
+    "y2": 0.2
+   },
+   {
+    "t": "groove",
+    "x1": 0.5977,
+    "y1": 0.4,
+    "x2": 1.0,
+    "y2": 0.2327
+   },
+   {
+    "t": "groove",
+    "x1": 0.7004,
+    "y1": 0.4,
+    "x2": 1.0,
+    "y2": 0.2754
+   },
+   {
+    "t": "groove",
+    "x1": 0.8032,
+    "y1": 0.4,
+    "x2": 1.0,
+    "y2": 0.3181
+   },
+   {
+    "t": "groove",
+    "x1": 0.9059,
+    "y1": 0.4,
+    "x2": 1.0,
+    "y2": 0.3609
+   },
+   {
+    "t": "groove",
+    "x1": 0,
+    "y1": 0.2,
+    "x2": 1,
+    "y2": 0.2
+   },
+   {
+    "t": "groove",
+    "x1": 0.9486,
+    "y1": 0.4,
+    "x2": 1.0,
+    "y2": 0.4214
+   },
+   {
+    "t": "groove",
+    "x1": 0.8459,
+    "y1": 0.4,
+    "x2": 1.0,
+    "y2": 0.4641
+   },
+   {
+    "t": "groove",
+    "x1": 0.7432,
+    "y1": 0.4,
+    "x2": 1.0,
+    "y2": 0.5068
+   },
+   {
+    "t": "groove",
+    "x1": 0.6405,
+    "y1": 0.4,
+    "x2": 1.0,
+    "y2": 0.5495
+   },
+   {
+    "t": "groove",
+    "x1": 0.5378,
+    "y1": 0.4,
+    "x2": 1.0,
+    "y2": 0.5923
+   },
+   {
+    "t": "groove",
+    "x1": 0.4351,
+    "y1": 0.4,
+    "x2": 0.9159,
+    "y2": 0.6
+   },
+   {
+    "t": "groove",
+    "x1": 0.3323,
+    "y1": 0.4,
+    "x2": 0.8131,
+    "y2": 0.6
+   },
+   {
+    "t": "groove",
+    "x1": 0.2296,
+    "y1": 0.4,
+    "x2": 0.7104,
+    "y2": 0.6
+   },
+   {
+    "t": "groove",
+    "x1": 0.1269,
+    "y1": 0.4,
+    "x2": 0.6077,
+    "y2": 0.6
+   },
+   {
+    "t": "groove",
+    "x1": 0.0242,
+    "y1": 0.4,
+    "x2": 0.505,
+    "y2": 0.6
+   },
+   {
+    "t": "groove",
+    "x1": 0.0,
+    "y1": 0.4327,
+    "x2": 0.4023,
+    "y2": 0.6
+   },
+   {
+    "t": "groove",
+    "x1": 0.0,
+    "y1": 0.4754,
+    "x2": 0.2996,
+    "y2": 0.6
+   },
+   {
+    "t": "groove",
+    "x1": 0.0,
+    "y1": 0.5181,
+    "x2": 0.1968,
+    "y2": 0.6
+   },
+   {
+    "t": "groove",
+    "x1": 0.0,
+    "y1": 0.5609,
+    "x2": 0.0941,
+    "y2": 0.6
+   },
+   {
+    "t": "groove",
+    "x1": 0,
+    "y1": 0.4,
+    "x2": 1,
+    "y2": 0.4
+   },
+   {
+    "t": "groove",
+    "x1": 0.0,
+    "y1": 0.6214,
+    "x2": 0.0514,
+    "y2": 0.6
+   },
+   {
+    "t": "groove",
+    "x1": 0.0,
+    "y1": 0.6641,
+    "x2": 0.1541,
+    "y2": 0.6
+   },
+   {
+    "t": "groove",
+    "x1": 0.0,
+    "y1": 0.7068,
+    "x2": 0.2568,
+    "y2": 0.6
+   },
+   {
+    "t": "groove",
+    "x1": 0.0,
+    "y1": 0.7495,
+    "x2": 0.3595,
+    "y2": 0.6
+   },
+   {
+    "t": "groove",
+    "x1": 0.0,
+    "y1": 0.7923,
+    "x2": 0.4622,
+    "y2": 0.6
+   },
+   {
+    "t": "groove",
+    "x1": 0.0841,
+    "y1": 0.8,
+    "x2": 0.5649,
+    "y2": 0.6
+   },
+   {
+    "t": "groove",
+    "x1": 0.1869,
+    "y1": 0.8,
+    "x2": 0.6677,
+    "y2": 0.6
+   },
+   {
+    "t": "groove",
+    "x1": 0.2896,
+    "y1": 0.8,
+    "x2": 0.7704,
+    "y2": 0.6
+   },
+   {
+    "t": "groove",
+    "x1": 0.3923,
+    "y1": 0.8,
+    "x2": 0.8731,
+    "y2": 0.6
+   },
+   {
+    "t": "groove",
+    "x1": 0.495,
+    "y1": 0.8,
+    "x2": 0.9758,
+    "y2": 0.6
+   },
+   {
+    "t": "groove",
+    "x1": 0.5977,
+    "y1": 0.8,
+    "x2": 1.0,
+    "y2": 0.6327
+   },
+   {
+    "t": "groove",
+    "x1": 0.7004,
+    "y1": 0.8,
+    "x2": 1.0,
+    "y2": 0.6754
+   },
+   {
+    "t": "groove",
+    "x1": 0.8032,
+    "y1": 0.8,
+    "x2": 1.0,
+    "y2": 0.7181
+   },
+   {
+    "t": "groove",
+    "x1": 0.9059,
+    "y1": 0.8,
+    "x2": 1.0,
+    "y2": 0.7609
+   },
+   {
+    "t": "groove",
+    "x1": 0,
+    "y1": 0.6,
+    "x2": 1,
+    "y2": 0.6
+   },
+   {
+    "t": "groove",
+    "x1": 0.9486,
+    "y1": 0.8,
+    "x2": 1.0,
+    "y2": 0.8214
+   },
+   {
+    "t": "groove",
+    "x1": 0.8459,
+    "y1": 0.8,
+    "x2": 1.0,
+    "y2": 0.8641
+   },
+   {
+    "t": "groove",
+    "x1": 0.7432,
+    "y1": 0.8,
+    "x2": 1.0,
+    "y2": 0.9068
+   },
+   {
+    "t": "groove",
+    "x1": 0.6405,
+    "y1": 0.8,
+    "x2": 1.0,
+    "y2": 0.9495
+   },
+   {
+    "t": "groove",
+    "x1": 0.5378,
+    "y1": 0.8,
+    "x2": 1.0,
+    "y2": 0.9923
+   },
+   {
+    "t": "groove",
+    "x1": 0.4351,
+    "y1": 0.8,
+    "x2": 0.9159,
+    "y2": 1.0
+   },
+   {
+    "t": "groove",
+    "x1": 0.3323,
+    "y1": 0.8,
+    "x2": 0.8131,
+    "y2": 1.0
+   },
+   {
+    "t": "groove",
+    "x1": 0.2296,
+    "y1": 0.8,
+    "x2": 0.7104,
+    "y2": 1.0
+   },
+   {
+    "t": "groove",
+    "x1": 0.1269,
+    "y1": 0.8,
+    "x2": 0.6077,
+    "y2": 1.0
+   },
+   {
+    "t": "groove",
+    "x1": 0.0242,
+    "y1": 0.8,
+    "x2": 0.505,
+    "y2": 1.0
+   },
+   {
+    "t": "groove",
+    "x1": 0.0,
+    "y1": 0.8327,
+    "x2": 0.4023,
+    "y2": 1.0
+   },
+   {
+    "t": "groove",
+    "x1": 0.0,
+    "y1": 0.8754,
+    "x2": 0.2996,
+    "y2": 1.0
+   },
+   {
+    "t": "groove",
+    "x1": 0.0,
+    "y1": 0.9181,
+    "x2": 0.1968,
+    "y2": 1.0
+   },
+   {
+    "t": "groove",
+    "x1": 0.0,
+    "y1": 0.9609,
+    "x2": 0.0941,
+    "y2": 1.0
+   },
+   {
+    "t": "groove",
+    "x1": 0,
+    "y1": 0.8,
+    "x2": 1,
+    "y2": 0.8
+   },
+   {
+    "t": "inlay",
+    "x": 0.03,
+    "y": 0.43,
+    "w": 0.035,
+    "h": 0.09,
+    "color": "#1b1b1c"
+   }
+  ],
+  "handle": {
+   "type": "none"
+  }
+ },
+ {
+  "id": "rda-ent-cedar21",
+  "name": "Cedar 21",
+  "range": "Diamond Range (Cedar Door)",
+  "desc": "Cedar door with six vertical boards of varying tone set inside a plain frame, with a lever handle.",
+  "glass": "",
+  "material": "Cedar",
+  "type": "Hinged",
+  "finish": "timber",
+  "wood": "cedar",
+  "size": "wide",
+  "parts": [
+   {
+    "t": "slats",
+    "dir": "v",
+    "n": 6,
+    "x": 0.1,
+    "y": 0.06,
+    "w": 0.8,
+    "h": 0.89
+   }
+  ],
+  "handle": {
+   "type": "lever",
+   "side": "left",
+   "y": 0.48,
+   "finish": "steel"
+  }
+ },
+ {
+  "id": "rda-ent-titan",
+  "name": "Titan",
+  "range": "Silver Range",
+  "desc": "Timber door with an open grid of eleven rectangular glass lights in mixed sizes.",
+  "glass": "Clear",
+  "material": "Timber",
+  "type": "Hinged",
+  "finish": "timber",
+  "wood": "oak",
+  "size": "wide",
+  "parts": [
+   {
+    "t": "glass",
+    "x": 0.16,
+    "y": 0.07,
+    "w": 0.16,
+    "h": 0.31,
+    "style": "clear"
+   },
+   {
+    "t": "glass",
+    "x": 0.42,
+    "y": 0.07,
+    "w": 0.15,
+    "h": 0.13,
+    "style": "clear"
+   },
+   {
+    "t": "glass",
+    "x": 0.67,
+    "y": 0.07,
+    "w": 0.16,
+    "h": 0.13,
+    "style": "clear"
+   },
+   {
+    "t": "glass",
+    "x": 0.42,
+    "y": 0.24,
+    "w": 0.41,
+    "h": 0.14,
+    "style": "clear"
+   },
+   {
+    "t": "glass",
+    "x": 0.16,
+    "y": 0.42,
+    "w": 0.16,
+    "h": 0.12,
+    "style": "clear"
+   },
+   {
+    "t": "glass",
+    "x": 0.42,
+    "y": 0.42,
+    "w": 0.15,
+    "h": 0.12,
+    "style": "clear"
+   },
+   {
+    "t": "glass",
+    "x": 0.67,
+    "y": 0.42,
+    "w": 0.16,
+    "h": 0.3,
+    "style": "clear"
+   },
+   {
+    "t": "glass",
+    "x": 0.16,
+    "y": 0.58,
+    "w": 0.41,
+    "h": 0.14,
+    "style": "clear"
+   },
+   {
+    "t": "glass",
+    "x": 0.16,
+    "y": 0.76,
+    "w": 0.16,
+    "h": 0.14,
+    "style": "clear"
+   },
+   {
+    "t": "glass",
+    "x": 0.42,
+    "y": 0.76,
+    "w": 0.15,
+    "h": 0.14,
+    "style": "clear"
+   },
+   {
+    "t": "glass",
+    "x": 0.67,
+    "y": 0.76,
+    "w": 0.16,
+    "h": 0.14,
+    "style": "clear"
+   }
+  ],
+  "handle": {
+   "type": "none"
+  }
+ },
+ {
+  "id": "rda-ent-sunburst",
+  "name": "Sunburst",
+  "range": "Silver Range",
+  "desc": "Timber door with glass segments fanning out from the lower right corner.",
+  "glass": "Clear",
+  "material": "Timber",
+  "type": "Hinged",
+  "finish": "timber",
+  "wood": "oak",
+  "size": "wide",
+  "parts": [
+   {
+    "t": "glass",
+    "pts": [
+     [
+      0.17,
+      0.067
+     ],
+     [
+      0.84,
+      0.067
+     ],
+     [
+      0.84,
+      0.12
+     ],
+     [
+      0.17,
+      0.13
+     ]
+    ],
+    "style": "clear"
+   },
+   {
+    "t": "glass",
+    "pts": [
+     [
+      0.17,
+      0.21
+     ],
+     [
+      0.84,
+      0.19
+     ],
+     [
+      0.84,
+      0.29
+     ],
+     [
+      0.17,
+      0.4
+     ]
+    ],
+    "style": "clear"
+   },
+   {
+    "t": "glass",
+    "pts": [
+     [
+      0.17,
+      0.5
+     ],
+     [
+      0.84,
+      0.35
+     ],
+     [
+      0.84,
+      0.5
+     ],
+     [
+      0.17,
+      0.79
+     ]
+    ],
+    "style": "clear"
+   },
+   {
+    "t": "glass",
+    "pts": [
+     [
+      0.33,
+      0.9
+     ],
+     [
+      0.84,
+      0.56
+     ],
+     [
+      0.84,
+      0.75
+     ],
+     [
+      0.6,
+      0.9
+     ]
+    ],
+    "style": "clear"
+   },
+   {
+    "t": "glass",
+    "pts": [
+     [
+      0.7,
+      0.9
+     ],
+     [
+      0.84,
+      0.8
+     ],
+     [
+      0.84,
+      0.9
+     ]
+    ],
+    "style": "clear"
+   }
+  ],
+  "handle": {
+   "type": "none"
+  }
+ },
+ {
+  "id": "rda-ent-wave-4d",
+  "name": "Wave 4D",
+  "range": "Silver Range",
+  "desc": "Timber door with four frosted glass bands shaped in a gentle wave.",
+  "glass": "Frosted",
+  "material": "Timber",
+  "type": "Hinged",
+  "finish": "timber",
+  "wood": "hemlock",
+  "size": "wide",
+  "parts": [
+   {
+    "t": "glass",
+    "pts": [
+     [
+      0.17,
+      0.0869
+     ],
+     [
+      0.1975,
+      0.0928
+     ],
+     [
+      0.225,
+      0.097
+     ],
+     [
+      0.2525,
+      0.0995
+     ],
+     [
+      0.28,
+      0.0999
+     ],
+     [
+      0.3075,
+      0.0983
+     ],
+     [
+      0.335,
+      0.0948
+     ],
+     [
+      0.3625,
+      0.0895
+     ],
+     [
+      0.39,
+      0.083
+     ],
+     [
+      0.4175,
+      0.0755
+     ],
+     [
+      0.445,
+      0.0677
+     ],
+     [
+      0.4725,
+      0.06
+     ],
+     [
+      0.5,
+      0.0531
+     ],
+     [
+      0.5275,
+      0.0472
+     ],
+     [
+      0.555,
+      0.043
+     ],
+     [
+      0.5825,
+      0.0405
+     ],
+     [
+      0.61,
+      0.0401
+     ],
+     [
+      0.6375,
+      0.0417
+     ],
+     [
+      0.665,
+      0.0452
+     ],
+     [
+      0.6925,
+      0.0505
+     ],
+     [
+      0.72,
+      0.057
+     ],
+     [
+      0.7475,
+      0.0645
+     ],
+     [
+      0.775,
+      0.0723
+     ],
+     [
+      0.8025,
+      0.08
+     ],
+     [
+      0.83,
+      0.0869
+     ],
+     [
+      0.83,
+      0.2069
+     ],
+     [
+      0.8025,
+      0.2
+     ],
+     [
+      0.775,
+      0.1923
+     ],
+     [
+      0.7475,
+      0.1845
+     ],
+     [
+      0.72,
+      0.177
+     ],
+     [
+      0.6925,
+      0.1705
+     ],
+     [
+      0.665,
+      0.1652
+     ],
+     [
+      0.6375,
+      0.1617
+     ],
+     [
+      0.61,
+      0.1601
+     ],
+     [
+      0.5825,
+      0.1605
+     ],
+     [
+      0.555,
+      0.163
+     ],
+     [
+      0.5275,
+      0.1672
+     ],
+     [
+      0.5,
+      0.1731
+     ],
+     [
+      0.4725,
+      0.18
+     ],
+     [
+      0.445,
+      0.1877
+     ],
+     [
+      0.4175,
+      0.1955
+     ],
+     [
+      0.39,
+      0.203
+     ],
+     [
+      0.3625,
+      0.2095
+     ],
+     [
+      0.335,
+      0.2148
+     ],
+     [
+      0.3075,
+      0.2183
+     ],
+     [
+      0.28,
+      0.2199
+     ],
+     [
+      0.2525,
+      0.2195
+     ],
+     [
+      0.225,
+      0.217
+     ],
+     [
+      0.1975,
+      0.2128
+     ],
+     [
+      0.17,
+      0.2069
+     ]
+    ],
+    "style": "frosted"
+   },
+   {
+    "t": "glass",
+    "pts": [
+     [
+      0.17,
+      0.3269
+     ],
+     [
+      0.1975,
+      0.3328
+     ],
+     [
+      0.225,
+      0.337
+     ],
+     [
+      0.2525,
+      0.3395
+     ],
+     [
+      0.28,
+      0.3399
+     ],
+     [
+      0.3075,
+      0.3383
+     ],
+     [
+      0.335,
+      0.3348
+     ],
+     [
+      0.3625,
+      0.3295
+     ],
+     [
+      0.39,
+      0.323
+     ],
+     [
+      0.4175,
+      0.3155
+     ],
+     [
+      0.445,
+      0.3077
+     ],
+     [
+      0.4725,
+      0.3
+     ],
+     [
+      0.5,
+      0.2931
+     ],
+     [
+      0.5275,
+      0.2872
+     ],
+     [
+      0.555,
+      0.283
+     ],
+     [
+      0.5825,
+      0.2805
+     ],
+     [
+      0.61,
+      0.2801
+     ],
+     [
+      0.6375,
+      0.2817
+     ],
+     [
+      0.665,
+      0.2852
+     ],
+     [
+      0.6925,
+      0.2905
+     ],
+     [
+      0.72,
+      0.297
+     ],
+     [
+      0.7475,
+      0.3045
+     ],
+     [
+      0.775,
+      0.3123
+     ],
+     [
+      0.8025,
+      0.32
+     ],
+     [
+      0.83,
+      0.3269
+     ],
+     [
+      0.83,
+      0.4469
+     ],
+     [
+      0.8025,
+      0.44
+     ],
+     [
+      0.775,
+      0.4323
+     ],
+     [
+      0.7475,
+      0.4245
+     ],
+     [
+      0.72,
+      0.417
+     ],
+     [
+      0.6925,
+      0.4105
+     ],
+     [
+      0.665,
+      0.4052
+     ],
+     [
+      0.6375,
+      0.4017
+     ],
+     [
+      0.61,
+      0.4001
+     ],
+     [
+      0.5825,
+      0.4005
+     ],
+     [
+      0.555,
+      0.403
+     ],
+     [
+      0.5275,
+      0.4072
+     ],
+     [
+      0.5,
+      0.4131
+     ],
+     [
+      0.4725,
+      0.42
+     ],
+     [
+      0.445,
+      0.4277
+     ],
+     [
+      0.4175,
+      0.4355
+     ],
+     [
+      0.39,
+      0.443
+     ],
+     [
+      0.3625,
+      0.4495
+     ],
+     [
+      0.335,
+      0.4548
+     ],
+     [
+      0.3075,
+      0.4583
+     ],
+     [
+      0.28,
+      0.4599
+     ],
+     [
+      0.2525,
+      0.4595
+     ],
+     [
+      0.225,
+      0.457
+     ],
+     [
+      0.1975,
+      0.4528
+     ],
+     [
+      0.17,
+      0.4469
+     ]
+    ],
+    "style": "frosted"
+   },
+   {
+    "t": "glass",
+    "pts": [
+     [
+      0.17,
+      0.5669
+     ],
+     [
+      0.1975,
+      0.5728
+     ],
+     [
+      0.225,
+      0.577
+     ],
+     [
+      0.2525,
+      0.5795
+     ],
+     [
+      0.28,
+      0.5799
+     ],
+     [
+      0.3075,
+      0.5783
+     ],
+     [
+      0.335,
+      0.5748
+     ],
+     [
+      0.3625,
+      0.5695
+     ],
+     [
+      0.39,
+      0.563
+     ],
+     [
+      0.4175,
+      0.5555
+     ],
+     [
+      0.445,
+      0.5477
+     ],
+     [
+      0.4725,
+      0.54
+     ],
+     [
+      0.5,
+      0.5331
+     ],
+     [
+      0.5275,
+      0.5272
+     ],
+     [
+      0.555,
+      0.523
+     ],
+     [
+      0.5825,
+      0.5205
+     ],
+     [
+      0.61,
+      0.5201
+     ],
+     [
+      0.6375,
+      0.5217
+     ],
+     [
+      0.665,
+      0.5252
+     ],
+     [
+      0.6925,
+      0.5305
+     ],
+     [
+      0.72,
+      0.537
+     ],
+     [
+      0.7475,
+      0.5445
+     ],
+     [
+      0.775,
+      0.5523
+     ],
+     [
+      0.8025,
+      0.56
+     ],
+     [
+      0.83,
+      0.5669
+     ],
+     [
+      0.83,
+      0.6869
+     ],
+     [
+      0.8025,
+      0.68
+     ],
+     [
+      0.775,
+      0.6723
+     ],
+     [
+      0.7475,
+      0.6645
+     ],
+     [
+      0.72,
+      0.657
+     ],
+     [
+      0.6925,
+      0.6505
+     ],
+     [
+      0.665,
+      0.6452
+     ],
+     [
+      0.6375,
+      0.6417
+     ],
+     [
+      0.61,
+      0.6401
+     ],
+     [
+      0.5825,
+      0.6405
+     ],
+     [
+      0.555,
+      0.643
+     ],
+     [
+      0.5275,
+      0.6472
+     ],
+     [
+      0.5,
+      0.6531
+     ],
+     [
+      0.4725,
+      0.66
+     ],
+     [
+      0.445,
+      0.6677
+     ],
+     [
+      0.4175,
+      0.6755
+     ],
+     [
+      0.39,
+      0.683
+     ],
+     [
+      0.3625,
+      0.6895
+     ],
+     [
+      0.335,
+      0.6948
+     ],
+     [
+      0.3075,
+      0.6983
+     ],
+     [
+      0.28,
+      0.6999
+     ],
+     [
+      0.2525,
+      0.6995
+     ],
+     [
+      0.225,
+      0.697
+     ],
+     [
+      0.1975,
+      0.6928
+     ],
+     [
+      0.17,
+      0.6869
+     ]
+    ],
+    "style": "frosted"
+   },
+   {
+    "t": "glass",
+    "pts": [
+     [
+      0.17,
+      0.8069
+     ],
+     [
+      0.1975,
+      0.8128
+     ],
+     [
+      0.225,
+      0.817
+     ],
+     [
+      0.2525,
+      0.8195
+     ],
+     [
+      0.28,
+      0.8199
+     ],
+     [
+      0.3075,
+      0.8183
+     ],
+     [
+      0.335,
+      0.8148
+     ],
+     [
+      0.3625,
+      0.8095
+     ],
+     [
+      0.39,
+      0.803
+     ],
+     [
+      0.4175,
+      0.7955
+     ],
+     [
+      0.445,
+      0.7877
+     ],
+     [
+      0.4725,
+      0.78
+     ],
+     [
+      0.5,
+      0.7731
+     ],
+     [
+      0.5275,
+      0.7672
+     ],
+     [
+      0.555,
+      0.763
+     ],
+     [
+      0.5825,
+      0.7605
+     ],
+     [
+      0.61,
+      0.7601
+     ],
+     [
+      0.6375,
+      0.7617
+     ],
+     [
+      0.665,
+      0.7652
+     ],
+     [
+      0.6925,
+      0.7705
+     ],
+     [
+      0.72,
+      0.777
+     ],
+     [
+      0.7475,
+      0.7845
+     ],
+     [
+      0.775,
+      0.7923
+     ],
+     [
+      0.8025,
+      0.8
+     ],
+     [
+      0.83,
+      0.8069
+     ],
+     [
+      0.83,
+      0.9269
+     ],
+     [
+      0.8025,
+      0.92
+     ],
+     [
+      0.775,
+      0.9123
+     ],
+     [
+      0.7475,
+      0.9045
+     ],
+     [
+      0.72,
+      0.897
+     ],
+     [
+      0.6925,
+      0.8905
+     ],
+     [
+      0.665,
+      0.8852
+     ],
+     [
+      0.6375,
+      0.8817
+     ],
+     [
+      0.61,
+      0.8801
+     ],
+     [
+      0.5825,
+      0.8805
+     ],
+     [
+      0.555,
+      0.883
+     ],
+     [
+      0.5275,
+      0.8872
+     ],
+     [
+      0.5,
+      0.8931
+     ],
+     [
+      0.4725,
+      0.9
+     ],
+     [
+      0.445,
+      0.9077
+     ],
+     [
+      0.4175,
+      0.9155
+     ],
+     [
+      0.39,
+      0.923
+     ],
+     [
+      0.3625,
+      0.9295
+     ],
+     [
+      0.335,
+      0.9348
+     ],
+     [
+      0.3075,
+      0.9383
+     ],
+     [
+      0.28,
+      0.9399
+     ],
+     [
+      0.2525,
+      0.9395
+     ],
+     [
+      0.225,
+      0.937
+     ],
+     [
+      0.1975,
+      0.9328
+     ],
+     [
+      0.17,
+      0.9269
+     ]
+    ],
+    "style": "frosted"
+   }
+  ],
+  "handle": {
+   "type": "none"
+  }
+ },
+ {
+  "id": "rda-ent-regal-8p",
+  "name": "Regal 8P",
+  "range": "Silver Range",
+  "desc": "Solid timber door with eight raised panels in two columns.",
+  "glass": "",
+  "material": "Timber",
+  "type": "Hinged",
+  "finish": "timber",
+  "wood": "meranti",
+  "size": "wide",
+  "parts": [
+   {
+    "t": "panel",
+    "x": 0.135,
+    "y": 0.04,
+    "w": 0.34,
+    "h": 0.22,
+    "style": "shaker"
+   },
+   {
+    "t": "panel",
+    "x": 0.16999999999999998,
+    "y": 0.062,
+    "w": 0.27,
+    "h": 0.176,
+    "style": "raised"
+   },
+   {
+    "t": "panel",
+    "x": 0.525,
+    "y": 0.04,
+    "w": 0.34,
+    "h": 0.22,
+    "style": "shaker"
+   },
+   {
+    "t": "panel",
+    "x": 0.56,
+    "y": 0.062,
+    "w": 0.27,
+    "h": 0.176,
+    "style": "raised"
+   },
+   {
+    "t": "panel",
+    "x": 0.135,
+    "y": 0.27,
+    "w": 0.34,
+    "h": 0.22,
+    "style": "shaker"
+   },
+   {
+    "t": "panel",
+    "x": 0.16999999999999998,
+    "y": 0.29200000000000004,
+    "w": 0.27,
+    "h": 0.176,
+    "style": "raised"
+   },
+   {
+    "t": "panel",
+    "x": 0.525,
+    "y": 0.27,
+    "w": 0.34,
+    "h": 0.22,
+    "style": "shaker"
+   },
+   {
+    "t": "panel",
+    "x": 0.56,
+    "y": 0.29200000000000004,
+    "w": 0.27,
+    "h": 0.176,
+    "style": "raised"
+   },
+   {
+    "t": "panel",
+    "x": 0.135,
+    "y": 0.5,
+    "w": 0.34,
+    "h": 0.22,
+    "style": "shaker"
+   },
+   {
+    "t": "panel",
+    "x": 0.16999999999999998,
+    "y": 0.522,
+    "w": 0.27,
+    "h": 0.176,
+    "style": "raised"
+   },
+   {
+    "t": "panel",
+    "x": 0.525,
+    "y": 0.5,
+    "w": 0.34,
+    "h": 0.22,
+    "style": "shaker"
+   },
+   {
+    "t": "panel",
+    "x": 0.56,
+    "y": 0.522,
+    "w": 0.27,
+    "h": 0.176,
+    "style": "raised"
+   },
+   {
+    "t": "panel",
+    "x": 0.135,
+    "y": 0.73,
+    "w": 0.34,
+    "h": 0.22,
+    "style": "shaker"
+   },
+   {
+    "t": "panel",
+    "x": 0.16999999999999998,
+    "y": 0.752,
+    "w": 0.27,
+    "h": 0.176,
+    "style": "raised"
+   },
+   {
+    "t": "panel",
+    "x": 0.525,
+    "y": 0.73,
+    "w": 0.34,
+    "h": 0.22,
+    "style": "shaker"
+   },
+   {
+    "t": "panel",
+    "x": 0.56,
+    "y": 0.752,
+    "w": 0.27,
+    "h": 0.176,
+    "style": "raised"
+   }
+  ],
+  "handle": {
+   "type": "none"
+  }
+ },
+ {
+  "id": "rda-ent-fs-h8g",
+  "name": "FS-H8G",
+  "range": "Silver Range",
+  "desc": "Timber door with horizontal grooved boards and eight small glass slots stacked on the left.",
+  "glass": "Frosted",
+  "material": "Timber",
+  "type": "Hinged",
+  "finish": "timber",
+  "wood": "meranti",
+  "size": "wide",
+  "frame": {
+   "stile": 0.1,
+   "top": 0.5,
+   "bottom": 0.5
+  },
+  "parts": [
+   {
+    "t": "grooves",
+    "dir": "h",
+    "n": 15,
+    "x": 0.1,
+    "y": 0.04,
+    "w": 0.8,
+    "h": 0.91
+   },
+   {
+    "t": "glass",
+    "x": 0.12,
+    "y": 0.07,
+    "w": 0.17,
+    "h": 0.04,
+    "style": "frosted"
+   },
+   {
+    "t": "glass",
+    "x": 0.12,
+    "y": 0.18,
+    "w": 0.17,
+    "h": 0.04,
+    "style": "frosted"
+   },
+   {
+    "t": "glass",
+    "x": 0.12,
+    "y": 0.29,
+    "w": 0.17,
+    "h": 0.04,
+    "style": "frosted"
+   },
+   {
+    "t": "glass",
+    "x": 0.12,
+    "y": 0.4,
+    "w": 0.17,
+    "h": 0.04,
+    "style": "frosted"
+   },
+   {
+    "t": "glass",
+    "x": 0.12,
+    "y": 0.51,
+    "w": 0.17,
+    "h": 0.04,
+    "style": "frosted"
+   },
+   {
+    "t": "glass",
+    "x": 0.12,
+    "y": 0.62,
+    "w": 0.17,
+    "h": 0.04,
+    "style": "frosted"
+   },
+   {
+    "t": "glass",
+    "x": 0.12,
+    "y": 0.73,
+    "w": 0.17,
+    "h": 0.04,
+    "style": "frosted"
+   },
+   {
+    "t": "glass",
+    "x": 0.12,
+    "y": 0.84,
+    "w": 0.17,
+    "h": 0.04,
+    "style": "frosted"
+   }
+  ],
+  "handle": {
+   "type": "none"
+  }
+ },
+ {
+  "id": "rda-ent-fs-hg",
+  "name": "FS-HG",
+  "range": "Silver Range",
+  "desc": "Timber door with a tall glass slot on the left and horizontal grooved boards beside it.",
+  "glass": "Frosted",
+  "material": "Timber",
+  "type": "Hinged",
+  "finish": "timber",
+  "wood": "meranti",
+  "size": "wide",
+  "frame": {
+   "stile": 0.1,
+   "top": 0.5,
+   "bottom": 0.5
+  },
+  "parts": [
+   {
+    "t": "grooves",
+    "dir": "h",
+    "n": 15,
+    "x": 0.35,
+    "y": 0.04,
+    "w": 0.55,
+    "h": 0.91
+   },
+   {
+    "t": "groove",
+    "x1": 0.35,
+    "y1": 0.05,
+    "x2": 0.35,
+    "y2": 0.92
+   },
+   {
+    "t": "glass",
+    "x": 0.15,
+    "y": 0.08,
+    "w": 0.11,
+    "h": 0.84,
+    "style": "frosted"
+   }
+  ],
+  "handle": {
+   "type": "none"
+  }
+ },
+ {
+  "id": "rda-ent-fs-vg",
+  "name": "FS-VG",
+  "range": "Silver Range",
+  "desc": "Timber door with a tall glass slot on the left and vertical grooved boards beside it.",
+  "glass": "Frosted",
+  "material": "Timber",
+  "type": "Hinged",
+  "finish": "timber",
+  "wood": "meranti",
+  "size": "wide",
+  "frame": {
+   "stile": 0.12,
+   "top": 0.05,
+   "bottom": 0.08
+  },
+  "parts": [
+   {
+    "t": "grooves",
+    "dir": "v",
+    "n": 6,
+    "x": 0.33,
+    "y": 0.05,
+    "w": 0.57,
+    "h": 0.87
+   },
+   {
+    "t": "groove",
+    "x1": 0.33,
+    "y1": 0.05,
+    "x2": 0.33,
+    "y2": 0.92
+   },
+   {
+    "t": "glass",
+    "x": 0.15,
+    "y": 0.08,
+    "w": 0.11,
+    "h": 0.84,
+    "style": "frosted"
+   }
+  ],
+  "handle": {
+   "type": "none"
+  }
+ },
+ {
+  "id": "rda-ent-fs-h",
+  "name": "FS-H",
+  "range": "Silver Range",
+  "desc": "Solid timber door with evenly spaced horizontal grooved boards inside a frame.",
+  "glass": "",
+  "material": "Timber",
+  "type": "Hinged",
+  "finish": "timber",
+  "wood": "meranti",
+  "size": "wide",
+  "frame": {
+   "stile": 0.1,
+   "top": 0.5,
+   "bottom": 0.5
+  },
+  "parts": [
+   {
+    "t": "grooves",
+    "dir": "h",
+    "n": 15,
+    "x": 0.1,
+    "y": 0.04,
+    "w": 0.8,
+    "h": 0.91
+   }
+  ],
+  "handle": {
+   "type": "none"
+  }
+ },
+ {
+  "id": "rda-ent-fs-v",
+  "name": "FS-V",
+  "range": "Silver Range",
+  "desc": "Solid timber door with vertical grooved boards inside a frame.",
+  "glass": "",
+  "material": "Timber",
+  "type": "Hinged",
+  "finish": "timber",
+  "wood": "meranti",
+  "size": "wide",
+  "frame": {
+   "stile": 0.12,
+   "top": 0.05,
+   "bottom": 0.08
+  },
+  "parts": [
+   {
+    "t": "grooves",
+    "dir": "v",
+    "n": 7,
+    "x": 0.1,
+    "y": 0.05,
+    "w": 0.8,
+    "h": 0.87
+   }
+  ],
+  "handle": {
+   "type": "none"
+  }
+ },
+ {
+  "id": "rda-ent-owt-055g",
+  "name": "OWT-055G",
+  "range": "Silver Range",
+  "desc": "Timber door with a curved crescent of glass on the left and a framed two-panel layout on the right.",
+  "glass": "Frosted",
+  "material": "Timber",
+  "type": "Hinged",
+  "finish": "timber",
+  "wood": "meranti",
+  "size": "wide",
+  "frame": {
+   "stile": 0.1,
+   "top": 0.04,
+   "bottom": 0.06
+  },
+  "parts": [
+   {
+    "t": "glass",
+    "pts": [
+     [
+      0.38,
+      0.05
+     ],
+     [
+      0.3393,
+      0.095
+     ],
+     [
+      0.2997,
+      0.14
+     ],
+     [
+      0.262,
+      0.185
+     ],
+     [
+      0.2272,
+      0.23
+     ],
+     [
+      0.1962,
+      0.275
+     ],
+     [
+      0.1697,
+      0.32
+     ],
+     [
+      0.1483,
+      0.365
+     ],
+     [
+      0.1327,
+      0.41
+     ],
+     [
+      0.1232,
+      0.455
+     ],
+     [
+      0.12,
+      0.5
+     ],
+     [
+      0.1232,
+      0.545
+     ],
+     [
+      0.1327,
+      0.59
+     ],
+     [
+      0.1483,
+      0.635
+     ],
+     [
+      0.1697,
+      0.68
+     ],
+     [
+      0.1962,
+      0.725
+     ],
+     [
+      0.2272,
+      0.77
+     ],
+     [
+      0.262,
+      0.815
+     ],
+     [
+      0.2997,
+      0.86
+     ],
+     [
+      0.3393,
+      0.905
+     ],
+     [
+      0.38,
+      0.95
+     ],
+     [
+      0.38,
+      0.95
+     ],
+     [
+      0.3565,
+      0.905
+     ],
+     [
+      0.3336,
+      0.86
+     ],
+     [
+      0.3119,
+      0.815
+     ],
+     [
+      0.2918,
+      0.77
+     ],
+     [
+      0.2739,
+      0.725
+     ],
+     [
+      0.2586,
+      0.68
+     ],
+     [
+      0.2463,
+      0.635
+     ],
+     [
+      0.2373,
+      0.59
+     ],
+     [
+      0.2318,
+      0.545
+     ],
+     [
+      0.23,
+      0.5
+     ],
+     [
+      0.2318,
+      0.455
+     ],
+     [
+      0.2373,
+      0.41
+     ],
+     [
+      0.2463,
+      0.365
+     ],
+     [
+      0.2586,
+      0.32
+     ],
+     [
+      0.2739,
+      0.275
+     ],
+     [
+      0.2918,
+      0.23
+     ],
+     [
+      0.3119,
+      0.185
+     ],
+     [
+      0.3336,
+      0.14
+     ],
+     [
+      0.3565,
+      0.095
+     ],
+     [
+      0.38,
+      0.05
+     ]
+    ],
+    "style": "frosted"
+   },
+   {
+    "t": "groove",
+    "x1": 0.46,
+    "y1": 0.05,
+    "x2": 0.46,
+    "y2": 0.93
+   },
+   {
+    "t": "groove",
+    "x1": 0.46,
+    "y1": 0.47,
+    "x2": 0.88,
+    "y2": 0.47
+   },
+   {
+    "t": "groove",
+    "x1": 0.46,
+    "y1": 0.51,
+    "x2": 0.88,
+    "y2": 0.51
+   },
+   {
+    "t": "panel",
+    "x": 0.5,
+    "y": 0.06,
+    "w": 0.36,
+    "h": 0.38,
+    "style": "flat"
+   },
+   {
+    "t": "panel",
+    "x": 0.5,
+    "y": 0.54,
+    "w": 0.36,
+    "h": 0.38,
+    "style": "flat"
+   }
+  ],
+  "handle": {
+   "type": "none"
+  }
+ },
+ {
+  "id": "rda-ent-owt-ahg",
+  "name": "OWT-AHG",
+  "range": "Silver Range",
+  "desc": "Flush timber door with four thin metal strips across the face and a tall glass slot on the left.",
+  "glass": "Frosted",
+  "material": "Timber",
+  "type": "Hinged",
+  "finish": "timber",
+  "wood": "meranti",
+  "size": "wide",
+  "parts": [
+   {
+    "t": "inlay",
+    "x": 0,
+    "y": 0.2,
+    "w": 1,
+    "h": 0.004,
+    "color": "#c8cacc"
+   },
+   {
+    "t": "inlay",
+    "x": 0,
+    "y": 0.4,
+    "w": 1,
+    "h": 0.004,
+    "color": "#c8cacc"
+   },
+   {
+    "t": "inlay",
+    "x": 0,
+    "y": 0.6,
+    "w": 1,
+    "h": 0.004,
+    "color": "#c8cacc"
+   },
+   {
+    "t": "inlay",
+    "x": 0,
+    "y": 0.8,
+    "w": 1,
+    "h": 0.004,
+    "color": "#c8cacc"
+   },
+   {
+    "t": "glass",
+    "x": 0.15,
+    "y": 0.09,
+    "w": 0.1,
+    "h": 0.81,
+    "style": "frosted"
+   }
+  ],
+  "handle": {
+   "type": "none"
+  }
+ },
+ {
+  "id": "rda-ent-owt-ah",
+  "name": "OWT-AH",
+  "range": "Silver Range",
+  "desc": "Flush timber door with four thin metal strips running across the face.",
+  "glass": "",
+  "material": "Timber",
+  "type": "Hinged",
+  "finish": "timber",
+  "wood": "meranti",
+  "size": "wide",
+  "parts": [
+   {
+    "t": "inlay",
+    "x": 0,
+    "y": 0.2,
+    "w": 1,
+    "h": 0.004,
+    "color": "#c8cacc"
+   },
+   {
+    "t": "inlay",
+    "x": 0,
+    "y": 0.4,
+    "w": 1,
+    "h": 0.004,
+    "color": "#c8cacc"
+   },
+   {
+    "t": "inlay",
+    "x": 0,
+    "y": 0.6,
+    "w": 1,
+    "h": 0.004,
+    "color": "#c8cacc"
+   },
+   {
+    "t": "inlay",
+    "x": 0,
+    "y": 0.8,
+    "w": 1,
+    "h": 0.004,
+    "color": "#c8cacc"
+   }
+  ],
+  "handle": {
+   "type": "none"
+  }
+ },
+ {
+  "id": "rda-ent-regal-4p",
+  "name": "Regal 4P",
+  "range": "Silver Range",
+  "desc": "Solid timber door with four wide raised panels stacked vertically.",
+  "glass": "",
+  "material": "Timber",
+  "type": "Hinged",
+  "finish": "timber",
+  "wood": "meranti",
+  "size": "wide",
+  "parts": [
+   {
+    "t": "panel",
+    "x": 0.12,
+    "y": 0.032,
+    "w": 0.76,
+    "h": 0.206,
+    "style": "shaker"
+   },
+   {
+    "t": "panel",
+    "x": 0.16,
+    "y": 0.055,
+    "w": 0.68,
+    "h": 0.16,
+    "style": "raised"
+   },
+   {
+    "t": "panel",
+    "x": 0.12,
+    "y": 0.267,
+    "w": 0.76,
+    "h": 0.206,
+    "style": "shaker"
+   },
+   {
+    "t": "panel",
+    "x": 0.16,
+    "y": 0.29000000000000004,
+    "w": 0.68,
+    "h": 0.16,
+    "style": "raised"
+   },
+   {
+    "t": "panel",
+    "x": 0.12,
+    "y": 0.502,
+    "w": 0.76,
+    "h": 0.206,
+    "style": "shaker"
+   },
+   {
+    "t": "panel",
+    "x": 0.16,
+    "y": 0.525,
+    "w": 0.68,
+    "h": 0.16,
+    "style": "raised"
+   },
+   {
+    "t": "panel",
+    "x": 0.12,
+    "y": 0.737,
+    "w": 0.76,
+    "h": 0.206,
+    "style": "shaker"
+   },
+   {
+    "t": "panel",
+    "x": 0.16,
+    "y": 0.76,
+    "w": 0.68,
+    "h": 0.16,
+    "style": "raised"
+   }
+  ],
+  "handle": {
+   "type": "none"
+  }
+ },
+ {
+  "id": "rda-ent-diamond-door",
+  "name": "Diamond Door",
+  "range": "Silver Range",
+  "desc": "Light timber door with diagonal boards meeting at a centre line to form a diamond, and a long black pull.",
+  "glass": "",
+  "material": "Timber",
+  "type": "Hinged",
+  "finish": "timber",
+  "wood": "hemlock",
+  "size": "wide",
+  "parts": [
+   {
+    "t": "groove",
+    "x1": 0.5,
+    "y1": 0,
+    "x2": 0.5,
+    "y2": 1
+   },
+   {
+    "t": "groove",
+    "x1": 0.0,
+    "y1": 0.0305,
+    "x2": 0.0734,
+    "y2": 0.0
+   },
+   {
+    "t": "groove",
+    "x1": 0.0,
+    "y1": 0.0916,
+    "x2": 0.2201,
+    "y2": 0.0
+   },
+   {
+    "t": "groove",
+    "x1": 0.0,
+    "y1": 0.1526,
+    "x2": 0.3669,
+    "y2": 0.0
+   },
+   {
+    "t": "groove",
+    "x1": 0.0,
+    "y1": 0.2136,
+    "x2": 0.5,
+    "y2": 0.0057
+   },
+   {
+    "t": "groove",
+    "x1": 0.0,
+    "y1": 0.2747,
+    "x2": 0.5,
+    "y2": 0.0667
+   },
+   {
+    "t": "groove",
+    "x1": 0.0,
+    "y1": 0.3357,
+    "x2": 0.5,
+    "y2": 0.1277
+   },
+   {
+    "t": "groove",
+    "x1": 0.0,
+    "y1": 0.3968,
+    "x2": 0.5,
+    "y2": 0.1888
+   },
+   {
+    "t": "groove",
+    "x1": 0.0,
+    "y1": 0.4578,
+    "x2": 0.5,
+    "y2": 0.2498
+   },
+   {
+    "t": "groove",
+    "x1": 0.0453,
+    "y1": 0.5,
+    "x2": 0.5,
+    "y2": 0.3108
+   },
+   {
+    "t": "groove",
+    "x1": 0.192,
+    "y1": 0.5,
+    "x2": 0.5,
+    "y2": 0.3719
+   },
+   {
+    "t": "groove",
+    "x1": 0.3387,
+    "y1": 0.5,
+    "x2": 0.5,
+    "y2": 0.4329
+   },
+   {
+    "t": "groove",
+    "x1": 0.4855,
+    "y1": 0.5,
+    "x2": 0.5,
+    "y2": 0.494
+   },
+   {
+    "t": "groove",
+    "x1": 0.9266,
+    "y1": 0.0,
+    "x2": 1.0,
+    "y2": 0.0305
+   },
+   {
+    "t": "groove",
+    "x1": 0.7799,
+    "y1": 0.0,
+    "x2": 1.0,
+    "y2": 0.0916
+   },
+   {
+    "t": "groove",
+    "x1": 0.6331,
+    "y1": -0.0,
+    "x2": 1.0,
+    "y2": 0.1526
+   },
+   {
+    "t": "groove",
+    "x1": 0.5,
+    "y1": 0.0057,
+    "x2": 1.0,
+    "y2": 0.2136
+   },
+   {
+    "t": "groove",
+    "x1": 0.5,
+    "y1": 0.0667,
+    "x2": 1.0,
+    "y2": 0.2747
+   },
+   {
+    "t": "groove",
+    "x1": 0.5,
+    "y1": 0.1277,
+    "x2": 1.0,
+    "y2": 0.3357
+   },
+   {
+    "t": "groove",
+    "x1": 0.5,
+    "y1": 0.1888,
+    "x2": 1.0,
+    "y2": 0.3968
+   },
+   {
+    "t": "groove",
+    "x1": 0.5,
+    "y1": 0.2498,
+    "x2": 1.0,
+    "y2": 0.4578
+   },
+   {
+    "t": "groove",
+    "x1": 0.5,
+    "y1": 0.3108,
+    "x2": 0.9547,
+    "y2": 0.5
+   },
+   {
+    "t": "groove",
+    "x1": 0.5,
+    "y1": 0.3719,
+    "x2": 0.808,
+    "y2": 0.5
+   },
+   {
+    "t": "groove",
+    "x1": 0.5,
+    "y1": 0.4329,
+    "x2": 0.6613,
+    "y2": 0.5
+   },
+   {
+    "t": "groove",
+    "x1": 0.5,
+    "y1": 0.494,
+    "x2": 0.5145,
+    "y2": 0.5
+   },
+   {
+    "t": "groove",
+    "x1": 0.4266,
+    "y1": 0.5,
+    "x2": 0.5,
+    "y2": 0.5305
+   },
+   {
+    "t": "groove",
+    "x1": 0.2799,
+    "y1": 0.5,
+    "x2": 0.5,
+    "y2": 0.5916
+   },
+   {
+    "t": "groove",
+    "x1": 0.1331,
+    "y1": 0.5,
+    "x2": 0.5,
+    "y2": 0.6526
+   },
+   {
+    "t": "groove",
+    "x1": 0.0,
+    "y1": 0.5057,
+    "x2": 0.5,
+    "y2": 0.7136
+   },
+   {
+    "t": "groove",
+    "x1": 0.0,
+    "y1": 0.5667,
+    "x2": 0.5,
+    "y2": 0.7747
+   },
+   {
+    "t": "groove",
+    "x1": 0.0,
+    "y1": 0.6277,
+    "x2": 0.5,
+    "y2": 0.8357
+   },
+   {
+    "t": "groove",
+    "x1": 0.0,
+    "y1": 0.6888,
+    "x2": 0.5,
+    "y2": 0.8968
+   },
+   {
+    "t": "groove",
+    "x1": 0.0,
+    "y1": 0.7498,
+    "x2": 0.5,
+    "y2": 0.9578
+   },
+   {
+    "t": "groove",
+    "x1": 0.0,
+    "y1": 0.8108,
+    "x2": 0.4547,
+    "y2": 1.0
+   },
+   {
+    "t": "groove",
+    "x1": -0.0,
+    "y1": 0.8719,
+    "x2": 0.308,
+    "y2": 1.0
+   },
+   {
+    "t": "groove",
+    "x1": 0.0,
+    "y1": 0.9329,
+    "x2": 0.1613,
+    "y2": 1.0
+   },
+   {
+    "t": "groove",
+    "x1": 0.0,
+    "y1": 0.994,
+    "x2": 0.0145,
+    "y2": 1.0
+   },
+   {
+    "t": "groove",
+    "x1": 0.5,
+    "y1": 0.5305,
+    "x2": 0.5734,
+    "y2": 0.5
+   },
+   {
+    "t": "groove",
+    "x1": 0.5,
+    "y1": 0.5916,
+    "x2": 0.7201,
+    "y2": 0.5
+   },
+   {
+    "t": "groove",
+    "x1": 0.5,
+    "y1": 0.6526,
+    "x2": 0.8669,
+    "y2": 0.5
+   },
+   {
+    "t": "groove",
+    "x1": 0.5,
+    "y1": 0.7136,
+    "x2": 1.0,
+    "y2": 0.5057
+   },
+   {
+    "t": "groove",
+    "x1": 0.5,
+    "y1": 0.7747,
+    "x2": 1.0,
+    "y2": 0.5667
+   },
+   {
+    "t": "groove",
+    "x1": 0.5,
+    "y1": 0.8357,
+    "x2": 1.0,
+    "y2": 0.6277
+   },
+   {
+    "t": "groove",
+    "x1": 0.5,
+    "y1": 0.8968,
+    "x2": 1.0,
+    "y2": 0.6888
+   },
+   {
+    "t": "groove",
+    "x1": 0.5,
+    "y1": 0.9578,
+    "x2": 1.0,
+    "y2": 0.7498
+   },
+   {
+    "t": "groove",
+    "x1": 0.5453,
+    "y1": 1.0,
+    "x2": 1.0,
+    "y2": 0.8108
+   },
+   {
+    "t": "groove",
+    "x1": 0.692,
+    "y1": 1.0,
+    "x2": 1.0,
+    "y2": 0.8719
+   },
+   {
+    "t": "groove",
+    "x1": 0.8387,
+    "y1": 1.0,
+    "x2": 1.0,
+    "y2": 0.9329
+   },
+   {
+    "t": "groove",
+    "x1": 0.9855,
+    "y1": 1.0,
+    "x2": 1.0,
+    "y2": 0.994
+   },
+   {
+    "t": "groove",
+    "x1": 0,
+    "y1": 0.5,
+    "x2": 1,
+    "y2": 0.5
+   }
+  ],
+  "handle": {
+   "type": "pull",
+   "side": "left",
+   "len": 0.62,
+   "y": 0.47,
+   "finish": "black"
+  }
+ },
+ {
+  "id": "rda-ent-vertical-wave",
+  "name": "Vertical Wave",
+  "range": "Silver Range",
+  "desc": "Timber door of vertical boards with six narrow glass lights whose tops and bottoms step in a curve.",
+  "glass": "Frosted",
+  "material": "Timber",
+  "type": "Hinged",
+  "finish": "timber",
+  "wood": "meranti",
+  "size": "wide",
+  "parts": [
+   {
+    "t": "grooves",
+    "dir": "v",
+    "n": 6,
+    "x": 0.04,
+    "y": 0.03,
+    "w": 0.92,
+    "h": 0.94
+   },
+   {
+    "t": "glass",
+    "pts": [
+     [
+      0.12000000000000001,
+      0.28500000000000003
+     ],
+     [
+      0.21000000000000002,
+      0.27
+     ],
+     [
+      0.21000000000000002,
+      0.85
+     ],
+     [
+      0.12000000000000001,
+      0.87
+     ]
+    ],
+    "style": "frosted"
+   },
+   {
+    "t": "glass",
+    "pts": [
+     [
+      0.25,
+      0.275
+     ],
+     [
+      0.34,
+      0.26
+     ],
+     [
+      0.34,
+      0.84
+     ],
+     [
+      0.25,
+      0.86
+     ]
+    ],
+    "style": "frosted"
+   },
+   {
+    "t": "glass",
+    "pts": [
+     [
+      0.39,
+      0.245
+     ],
+     [
+      0.48,
+      0.23
+     ],
+     [
+      0.48,
+      0.7999999999999999
+     ],
+     [
+      0.39,
+      0.82
+     ]
+    ],
+    "style": "frosted"
+   },
+   {
+    "t": "glass",
+    "pts": [
+     [
+      0.52,
+      0.20500000000000002
+     ],
+     [
+      0.62,
+      0.19
+     ],
+     [
+      0.62,
+      0.74
+     ],
+     [
+      0.52,
+      0.76
+     ]
+    ],
+    "style": "frosted"
+   },
+   {
+    "t": "glass",
+    "pts": [
+     [
+      0.67,
+      0.16499999999999998
+     ],
+     [
+      0.76,
+      0.15
+     ],
+     [
+      0.76,
+      0.69
+     ],
+     [
+      0.67,
+      0.71
+     ]
+    ],
+    "style": "frosted"
+   },
+   {
+    "t": "glass",
+    "pts": [
+     [
+      0.8,
+      0.135
+     ],
+     [
+      0.89,
+      0.12
+     ],
+     [
+      0.89,
+      0.58
+     ],
+     [
+      0.8,
+      0.6
+     ]
+    ],
+    "style": "frosted"
+   }
+  ],
+  "handle": {
+   "type": "none"
+  }
+ }
+]

@@ -318,3 +318,8 @@ p.stk{display:inline-block;font-size:13px;font-weight:700;padding:4px 12px;borde
 .pthumbs button{border:2px solid #e3d6c8;background:#fff;padding:2px;border-radius:6px;cursor:pointer;width:64px;height:80px}
 .pthumbs button.on{border-color:var(--cu)}
 .pthumbs img{width:100%;height:100%;object-fit:contain}
+/* Product range: grouped, only the open range lists its items */
+.range-g{margin:0;padding:8px 14px 4px;border-top:1px solid var(--line);font-size:11.5px;text-transform:uppercase;letter-spacing:1px;color:var(--mut);background:#fbf8f4}
+.range nav>a small{float:right;color:var(--mut);font-size:12px;font-weight:400}
+.range ul{max-height:420px;overflow:auto}
+.more-l{margin:18px 0 0;font-weight:600}

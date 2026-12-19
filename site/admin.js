@@ -147,16 +147,27 @@
   }
 
   // ── doors ────────────────────────────────────────────────────────────────────
-  function vDoors() {
+  function vDoors(sel) {
     var ko = {}; C.categories.forEach(function (k, i) { ko[k.id] = i; });
     var kn = {}; C.categories.forEach(function (k) { kn[k.id] = k.name; });
-    var ds = C.doors.slice().sort(function (a, b) { return ((ko[a.category] == null ? 99 : ko[a.category]) - (ko[b.category] == null ? 99 : ko[b.category])) || (a.order || 0) - (b.order || 0) || String(a.code).localeCompare(b.code); });
-    shell('<div class="bar"><h1>Doors <small>' + ds.length + '</small></h1><a class="primary" href="#door/new">+ Add a door</a></div><table class="list doorlist"><tr><th></th><th>Door</th><th>Range</th><th>Sizes</th><th>Shown as</th><th></th></tr>' +
+    var all = C.doors.slice().sort(function (a, b) { return ((ko[a.category] == null ? 99 : ko[a.category]) - (ko[b.category] == null ? 99 : ko[b.category])) || (a.order || 0) - (b.order || 0) || String(a.code).localeCompare(b.code); });
+    sel = typeof sel === 'string' && kn[sel] ? sel : '';
+    shell('<div class="bar"><h1>Doors & hardware <small>' + all.length + '</small></h1><a class="primary" href="#door/new">+ Add a product</a></div>' +
+      '<div class="tools"><select id="rf" aria-label="Range"><option value="">All ranges</option>' + C.categories.map(function (k) { return '<option value="' + esc(k.id) + '"' + (k.id === sel ? ' selected' : '') + '>' + esc(k.name) + ' (' + all.filter(function (d) { return d.category === k.id; }).length + ')</option>'; }).join('') + '</select>' +
+      '<input class="search" id="q" type="search" placeholder="Search code or name" aria-label="Search"></div><div id="dl"></div>');
+    function draw() {
+      var r = $('#rf').value, t = $('#q').value.trim().toLowerCase();
+      var ds = all.filter(function (d) { return (!r || d.category === r) && (!t || (d.code + ' ' + d.name).toLowerCase().indexOf(t) > -1); });
+      $('#dl').innerHTML = '<p class="muted">' + ds.length + ' shown</p><table class="list doorlist"><tr><th></th><th>Product</th><th>Range</th><th>Sizes</th><th>Shown as</th><th></th></tr>' +
       ds.map(function (d) {
         var flags = [d.popular && 'Popular', d.new && 'New', d.hidden && 'Hidden', { in_stock: 'In stock', made_to_order: 'Made to order', unavailable: 'Unavailable' }[d.stock]].filter(Boolean).join(', ');
-        return '<tr' + (d.hidden ? ' class="hid"' : '') + '><td><img src="' + esc(img(d.photo)) + '" alt="" class="mini"></td><td><a href="#door/' + esc(d.id) + '"><b>' + esc(d.code) + '</b></a><br>' + esc(d.name) + '</td><td>' + esc(kn[d.category] || d.category) + '</td><td>' + (d.sizes || []).length + '</td><td>' + esc(flags) + '</td>' +
+        return '<tr' + (d.hidden ? ' class="hid"' : '') + '><td><img src="' + esc(img(d.photo)) + '" alt="" class="mini" loading="lazy"></td><td><a href="#door/' + esc(d.id) + '"><b>' + esc(d.code) + '</b></a><br>' + esc(d.name) + '</td><td>' + esc(kn[d.category] || d.category) + '</td><td>' + (d.sizes || []).length + '</td><td>' + esc(flags) + '</td>' +
           '<td><a class="btnl" href="#door/' + esc(d.id) + '">Edit</a> <a class="btnl" href="' + BASE + '/door/' + esc(d.id) + '/" target="_blank">View ↗</a></td></tr>';
-      }).join('') + '</table>');
+      }).join('') + '</table>';
+    }
+    $('#rf').onchange = function () { history.replaceState(null, '', this.value ? '#doors/' + this.value : '#doors'); draw(); };
+    $('#q').oninput = draw;
+    draw();
   }
   function vDoor(id) {
     var isNew = id === 'new';
@@ -175,6 +186,9 @@
       '<datalist id="types">' + ['Hinged', 'Pivot', 'Sliding', 'Cavity slider', 'Barn', 'Bi-fold', 'French (pair)', 'Stacker'].map(function (x) { return '<option value="' + x + '">'; }).join('') + '</datalist>' +
       '<datalist id="glasses">' + ['Frosted', 'Clear', 'Tinted', 'Laminated', 'Double glazed', 'Leadlight', 'Reeded'].map(function (x) { return '<option value="' + x + '">'; }).join('') + '</datalist>' +
       '<label>Extra details <small>one per line: label | value, e.g. Fire rating | 30 minutes. Shown under Specifications</small><textarea name="details" rows="3" placeholder="Hardware | Stainless pull handle, 1200 mm">' + esc((d.details || []).map(function (x) { return x[0] + ' | ' + x[1]; }).join('\n')) + '</textarea></label>' +
+      '<div class="two"><label>Finishes <small>one per line, e.g. Paint grade, Matt black. Leave empty to offer the timbers below</small><textarea name="finishes" rows="4">' + esc((d.finishes || []).join('\n')) + '</textarea></label>' +
+        '<div class="stack"><label>Options <small>one per line, e.g. Hollow core, Solid core. Customers pick one</small><textarea name="options" rows="3">' + esc((d.options || []).join('\n')) + '</textarea></label>' +
+        '<label>Options heading <small>e.g. Core, Function</small><input name="options_label" maxlength="40" value="' + esc(d.options_label) + '" placeholder="Option"></label></div></div>' +
       '<fieldset><legend>Timbers available <small>tick none to offer all timbers</small></legend>' + C.timbers.map(function (t) { return '<label class="chk"><input type="checkbox" name="timbers" value="' + esc(t.id) + '"' + ck((d.timbers || []).indexOf(t.id) > -1) + '> ' + esc(t.name) + '</label>'; }).join('') +
         '<label>A timber that is not listed? <small>type its name and it is added (add a swatch photo later under Timbers)</small><input name="new_timber" maxlength="60" placeholder="e.g. Spotted Gum"></label></fieldset>' +
       '<fieldset><legend>Photo</legend><img class="thumb" id="prev" src="' + esc(img(d.photo)) + '" alt=""><label>Take or choose a new photo <small>a straight-on shot on a plain background looks best</small><input type="file" name="photo" accept="image/*"></label>' +
@@ -200,7 +214,9 @@
           sizes: val(f, 'sizes').split('\n').map(function (x) { return x.trim(); }).filter(Boolean),
           timbers: $$('input[name=timbers]:checked').map(function (x) { return x.value; }), photo_note: val(f, 'photo_note'),
           popular: checked(f, 'popular'), new: checked(f, 'new'), hidden: checked(f, 'hidden'), stock: val(f, 'stock'), order: parseInt(val(f, 'order'), 10) || 0,
-          type: val(f, 'type'), photos: extra,
+          type: val(f, 'type'), photos: extra, options_label: val(f, 'options_label'),
+          finishes: val(f, 'finishes').split('\n').map(function (x) { return x.trim(); }).filter(Boolean).slice(0, 40),
+          options: val(f, 'options').split('\n').map(function (x) { return x.trim(); }).filter(Boolean).slice(0, 40),
           details: val(f, 'details').split('\n').map(function (l) { var i = l.indexOf('|'); return i < 0 ? [l.trim(), ''] : [l.slice(0, i).trim(), l.slice(i + 1).trim()]; }).filter(function (x) { return x[0]; }).slice(0, 30) };
         if (photoUrl) fields.photo = photoUrl;
         return save(function (data) {
@@ -226,7 +242,7 @@
           }
           Object.keys(fields).forEach(function (k) { x[k] = fields[k]; });
         }, (isNew ? 'Added ' : 'Saved ') + fields.code + '. The website is updated.');
-      }).then(function () { goTo('#doors'); }).catch(function (e2) { busy(b, false); fail(e2); });
+      }).then(function () { goTo('#doors/' + (fields.category || '')); }).catch(function (e2) { busy(b, false); fail(e2); });
     };
     var del = $('#del');
     if (del) del.onclick = function () {
@@ -312,7 +328,7 @@
   function enqCard(e) {
     var rows = [['Name', esc(e.name)], ['Phone', e.phone ? '<a href="tel:' + esc(String(e.phone).replace(/[^0-9+]/g, '')) + '">' + esc(e.phone) + '</a>' : ''], ['Email', e.email ? '<a href="mailto:' + esc(encodeURIComponent(e.email)) + '">' + esc(e.email) + '</a>' : ''], ['Suburb', esc(e.suburb)], ['Business', esc(e.business)], ['ABN', esc(e.abn)]]
       .filter(function (x) { return x[1]; }).map(function (x) { return '<tr><th>' + x[0] + '</th><td>' + x[1] + '</td></tr>'; }).join('');
-    var items = (Array.isArray(e.items) ? e.items : []).map(function (x) { x = x || {}; return '<li>' + esc(x.qty || 1) + ' × ' + esc([String((x.code || '') + ' ' + (x.name || '')).trim(), x.size, x.timber].filter(Boolean).join(', ')) + '</li>'; }).join('');
+    var items = (Array.isArray(e.items) ? e.items : []).map(function (x) { x = x || {}; return '<li>' + esc(x.qty || 1) + ' × ' + esc([String((x.code || '') + ' ' + (x.name || '')).trim(), x.option, x.size, x.timber].filter(Boolean).join(', ')) + '</li>'; }).join('');
     var tl = (Array.isArray(e.log) ? e.log : []).map(function (x) { return esc(SNAME[x.status] || x.status) + ' <span>' + esc(day(x.at)) + '</span>'; }).join(' → ');
     var q = e.quote && e.quote.lines ? qtot(e.quote) : null;
     return '<article class="enq st-' + esc(e.status) + '" id="e' + e.id + '"><div class="eh"><h2>' + esc(e.kind) + ' <small>#' + e.id + ' · ' + esc(when(e.created_at)) + '</small></h2>' + pill(e.status) +
@@ -428,7 +444,7 @@
       var e = r.data; if (!e) { flash = 'That order was not found.'; return goTo('#orders'); }
       var s = C.settings || {};
       var q = e.quote || { no: 'Q-' + String(e.id).padStart(5, '0'), date: today(), valid_days: parseInt(s.quote_valid_days, 10) || 30, delivery: '', notes: s.quote_terms || '',
-        lines: (Array.isArray(e.items) && e.items.length ? e.items : [{}]).map(function (x) { return { desc: x.code ? [x.code + ' ' + (x.name || ''), x.size, x.timber].filter(Boolean).join(', ') : '', qty: x.qty || 1, unit: x.code ? priceOf(x.code) : '' }; }) };
+        lines: (Array.isArray(e.items) && e.items.length ? e.items : [{}]).map(function (x) { return { desc: x.code ? [x.code + ' ' + (x.name || ''), x.option, x.size, x.timber].filter(Boolean).join(', ') : '', qty: x.qty || 1, unit: x.code ? priceOf(x.code) : '' }; }) };
       function read() {
         var f = $('#qf');
         q.lines = $$('[data-l]').map(function (row) { return { desc: row.querySelector('[name=desc]').value.slice(0, 300), qty: row.querySelector('[name=qty]').value, unit: row.querySelector('[name=unit]').value }; }).slice(0, 60);
@@ -556,16 +572,17 @@
     shell('<h1>Ranges</h1><form class="aform" id="f">' + C.categories.map(function (k, i) {
       var n = C.doors.filter(function (d) { return d.category === k.id; }).length;
       return '<fieldset><legend>' + esc(k.name) + ' <small>' + n + ' doors</small></legend><div class="two"><label>Name<input name="name" data-i="' + i + '" value="' + esc(k.name) + '"></label><label>Intro<input name="intro" data-i="' + i + '" value="' + esc(k.intro) + '"></label></div>' +
+        '<label class="short2">Shown under<select name="group" data-i="' + i + '"><option value="">Doors</option><option value="hardware"' + (k.group === 'hardware' ? ' selected' : '') + '>Hardware</option></select></label>' +
         (n ? '' : '<label class="chk"><input type="checkbox" name="remove" data-i="' + i + '"> Remove this range</label>') + '</fieldset>';
     }).join('') + '<fieldset><legend>Add a new range</legend><div class="two"><label>Name<input name="new_name" placeholder="e.g. Barn Doors"></label><label>Intro<input name="new_intro"></label></div></fieldset>' +
       '<div class="actions"><button class="primary">Save</button></div></form><p class="muted">A range can be removed once no doors are in it.</p>');
     var fm = $('#f');
     fm.onsubmit = function (e) {
       e.preventDefault(); var b = fm.querySelector('button'); busy(b, true);
-      var edits = C.categories.map(function (k, i) { var q = function (n) { return fm.querySelector('[name=' + n + '][data-i="' + i + '"]'); }; return { id: k.id, name: q('name').value.trim(), intro: q('intro').value.trim(), remove: !!(q('remove') && q('remove').checked) }; });
+      var edits = C.categories.map(function (k, i) { var q = function (n) { return fm.querySelector('[name=' + n + '][data-i="' + i + '"]'); }; return { id: k.id, name: q('name').value.trim(), intro: q('intro').value.trim(), group: q('group').value, remove: !!(q('remove') && q('remove').checked) }; });
       var nn = val(fm, 'new_name'), ni = val(fm, 'new_intro');
       save(function (data) {
-        edits.forEach(function (x) { data.categories.forEach(function (k) { if (k.id === x.id && x.name) { k.name = x.name; k.intro = x.intro; } }); });
+        edits.forEach(function (x) { data.categories.forEach(function (k) { if (k.id === x.id && x.name) { k.name = x.name; k.intro = x.intro; if (x.group) k.group = x.group; else delete k.group; } }); });
         data.categories = data.categories.filter(function (k) { var x = edits.filter(function (y) { return y.id === k.id; })[0]; return !(x && x.remove && !data.doors.some(function (d) { return d.category === k.id; })); });
         if (nn && !data.categories.some(function (k) { return k.id === slug(nn); })) data.categories.push({ id: slug(nn), name: nn, intro: ni });
       }).then(route).catch(function (e2) { busy(b, false); fail(e2); });
@@ -623,6 +640,7 @@
     if ((m = h.match(/^quote\/(\d+)$/))) return vQuote(m[1]);
     if ((m = h.match(/^orders\/c\/(.+)$/))) { try { return vOrders('c/' + decodeURIComponent(m[1])); } catch (x) { return vOrders(); } }
     if ((m = h.match(/^orders\/([a-z]+)$/))) return vOrders(m[1]);
+    if ((m = h.match(/^doors\/([a-z0-9-]+)$/))) return vDoors(m[1]);
     var v = { orders: vOrders, enquiries: vOrders, customers: vCustomers, numbers: vNumbers, doors: vDoors, work: vWork, settings: vSettings, ranges: vRanges, timbers: vTimbers, history: vHistory }[h];
     (v || vOrders)();
   }

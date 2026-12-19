@@ -129,3 +129,6 @@ button.btnl{background:#fff;font:inherit;font-size:14px;cursor:pointer}
 .stack{display:grid;gap:12px;align-content:start}
 .gis.small{grid-template-columns:repeat(auto-fill,minmax(110px,1fr))}.gis.small .gi img{aspect-ratio:3/4;object-fit:contain}
 [hidden]{display:none!important}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 10px}
+.tools select{padding:8px 10px;border:1px solid #ccc;border-radius:6px;font:inherit;max-width:100%}
+.tools .search{margin:0;flex:1;min-width:180px}

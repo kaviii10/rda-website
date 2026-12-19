@@ -1,0 +1,467 @@
+[
+ {
+  "id": "rda-hw-madrid-pull",
+  "kind": "pull",
+  "len": 800,
+  "profile": "square",
+  "posts": "square",
+  "wood": "none",
+  "finish": "steel"
+ },
+ {
+  "id": "rda-hw-tim-pull",
+  "kind": "pull",
+  "len": 1000,
+  "profile": "square",
+  "thick": 1.2,
+  "posts": "square",
+  "wood": "full",
+  "finish": "black"
+ },
+ {
+  "id": "rda-hw-trend-pull",
+  "kind": "pull",
+  "len": 800,
+  "profile": "square",
+  "posts": "square",
+  "wood": "none",
+  "finish": "steel"
+ },
+ {
+  "id": "rda-hw-boston-pull",
+  "kind": "pull",
+  "len": 800,
+  "profile": "round",
+  "posts": "round",
+  "wood": "none",
+  "finish": "steel"
+ },
+ {
+  "id": "rda-hw-gilchrist-pull",
+  "kind": "pull",
+  "len": 1200,
+  "profile": "square",
+  "thick": 1.5,
+  "posts": "square",
+  "finish": "steel"
+ },
+ {
+  "id": "rda-hw-mason-pull",
+  "kind": "pull",
+  "len": 800,
+  "profile": "square",
+  "posts": "angled",
+  "finish": "steel"
+ },
+ {
+  "id": "rda-hw-glasgow-pull",
+  "kind": "pull",
+  "len": 800,
+  "profile": "tapered",
+  "posts": "round",
+  "finish": "steel"
+ },
+ {
+  "id": "rda-hw-hills-pull",
+  "kind": "pull",
+  "len": 800,
+  "profile": "round",
+  "thick": 1.15,
+  "posts": "round",
+  "finish": "steel"
+ },
+ {
+  "id": "rda-hw-kiev-pull",
+  "kind": "pull",
+  "len": 800,
+  "profile": "tapered",
+  "posts": "square",
+  "finish": "steel"
+ },
+ {
+  "id": "rda-hw-mario-pull",
+  "kind": "pull",
+  "len": 600,
+  "profile": "round",
+  "thick": 0.8,
+  "posts": "round",
+  "finish": "steel"
+ },
+ {
+  "id": "rda-hw-kent-pull",
+  "kind": "pull",
+  "len": 800,
+  "profile": "round",
+  "thick": 0.7,
+  "posts": "round",
+  "finish": "steel"
+ },
+ {
+  "id": "rda-hw-jim-pull",
+  "kind": "pull",
+  "len": 800,
+  "profile": "round",
+  "thick": 0.85,
+  "posts": "round",
+  "finish": "steel"
+ },
+ {
+  "id": "rda-hw-trouble-pull",
+  "kind": "pull",
+  "len": 600,
+  "profile": "round",
+  "posts": "round",
+  "finish": "steel"
+ },
+ {
+  "id": "rda-hw-maple-pull",
+  "kind": "pull",
+  "len": 800,
+  "profile": "round",
+  "posts": "round",
+  "finish": "steel"
+ },
+ {
+  "id": "rda-hw-superior-pull",
+  "kind": "pull",
+  "len": 800,
+  "profile": "round",
+  "posts": "round",
+  "finish": "steel"
+ },
+ {
+  "id": "rda-hw-cooper-pull",
+  "kind": "pull",
+  "len": 600,
+  "profile": "round",
+  "posts": "round",
+  "finish": "steel"
+ },
+ {
+  "id": "rda-hw-vogue-pull",
+  "kind": "pull",
+  "len": 600,
+  "profile": "oval",
+  "thick": 1.1,
+  "posts": "round",
+  "finish": "steel"
+ },
+ {
+  "id": "rda-hw-greg-pull",
+  "kind": "pull",
+  "len": 400,
+  "profile": "square",
+  "thick": 1.4,
+  "posts": "square",
+  "finish": "steel"
+ },
+ {
+  "id": "rda-hw-atlanta-pull",
+  "kind": "pull",
+  "len": 800,
+  "profile": "square",
+  "thick": 0.8,
+  "posts": "square",
+  "finish": "steel"
+ },
+ {
+  "id": "rda-hw-sam-pull",
+  "kind": "pull",
+  "len": 800,
+  "profile": "square",
+  "thick": 0.75,
+  "posts": "square",
+  "finish": "steel"
+ },
+ {
+  "id": "rda-hw-todd-pull",
+  "kind": "pull",
+  "len": 400,
+  "profile": "square",
+  "posts": "plate",
+  "finish": "steel"
+ },
+ {
+  "id": "rda-hw-brooks-pull",
+  "kind": "pull",
+  "len": 600,
+  "profile": "round",
+  "posts": "round",
+  "finish": "steel"
+ },
+ {
+  "id": "rda-hw-gus-pull",
+  "kind": "pull",
+  "len": 600,
+  "profile": "tapered",
+  "posts": "round",
+  "finish": "steel"
+ },
+ {
+  "id": "rda-hw-gaige-pull",
+  "kind": "pull",
+  "len": 800,
+  "profile": "round",
+  "thick": 0.8,
+  "posts": "angled",
+  "finish": "steel"
+ },
+ {
+  "id": "rda-hw-chicago-pull",
+  "kind": "pull",
+  "len": 800,
+  "profile": "round",
+  "thick": 0.7,
+  "posts": "square",
+  "finish": "steel"
+ },
+ {
+  "id": "rda-hw-albert-pull",
+  "kind": "pull",
+  "len": 800,
+  "profile": "flat",
+  "thick": 1.8,
+  "posts": "round",
+  "finish": "steel"
+ },
+ {
+  "id": "rda-hw-dunkin-pull",
+  "kind": "pull",
+  "len": 800,
+  "profile": "square",
+  "thick": 0.9,
+  "posts": "square",
+  "finish": "steel"
+ },
+ {
+  "id": "rda-hw-bryson-pull",
+  "kind": "pull",
+  "len": 800,
+  "profile": "flat",
+  "thick": 1.6,
+  "posts": "round",
+  "finish": "steel"
+ },
+ {
+  "id": "rda-hw-kate-pull",
+  "kind": "pull",
+  "len": 800,
+  "profile": "round",
+  "thick": 0.65,
+  "posts": "square",
+  "finish": "steel"
+ },
+ {
+  "id": "rda-hw-kobe-pull",
+  "kind": "pull",
+  "len": 800,
+  "profile": "round",
+  "posts": "round",
+  "finish": "steel"
+ },
+ {
+  "id": "rda-hw-suprano-pull",
+  "kind": "pull",
+  "len": 800,
+  "profile": "tapered",
+  "posts": "round",
+  "finish": "steel"
+ },
+ {
+  "id": "rda-hw-fox-pull",
+  "kind": "pull",
+  "len": 800,
+  "profile": "round",
+  "posts": "round",
+  "finish": "steel"
+ },
+ {
+  "id": "rda-hw-roxy-pull",
+  "kind": "pull",
+  "len": 800,
+  "profile": "round",
+  "thick": 1.5,
+  "posts": "round",
+  "finish": "steel"
+ },
+ {
+  "id": "rda-hw-dixon-pull",
+  "kind": "pull",
+  "len": 800,
+  "profile": "round",
+  "thick": 0.7,
+  "posts": "round",
+  "finish": "steel"
+ },
+ {
+  "id": "rda-hw-carlos-pull",
+  "kind": "pull",
+  "len": 800,
+  "profile": "round",
+  "thick": 0.8,
+  "posts": "round",
+  "finish": "steel"
+ },
+ {
+  "id": "rda-hw-williams-pull",
+  "kind": "pull",
+  "len": 800,
+  "profile": "square",
+  "thick": 0.75,
+  "posts": "square",
+  "finish": "steel"
+ },
+ {
+  "id": "rda-hw-charles",
+  "kind": "plate",
+  "shape": "round",
+  "size": 245,
+  "bar": false,
+  "finish": "steel"
+ },
+ {
+  "id": "rda-hw-blair",
+  "kind": "plate",
+  "shape": "half",
+  "size": 300,
+  "bar": false,
+  "finish": "copper"
+ },
+ {
+  "id": "rda-hw-dallas-half",
+  "kind": "plate",
+  "shape": "half",
+  "size": 250,
+  "bar": false,
+  "finish": "brass"
+ },
+ {
+  "id": "rda-hw-carter-half",
+  "kind": "plate",
+  "shape": "half",
+  "size": 250,
+  "bar": false,
+  "finish": "brass"
+ },
+ {
+  "id": "rda-hw-horbat-pull",
+  "kind": "pull",
+  "len": 245,
+  "profile": "flat",
+  "thick": 3.0,
+  "posts": "none",
+  "finish": "black"
+ },
+ {
+  "id": "rda-hw-yuma",
+  "kind": "plate",
+  "shape": "square",
+  "size": 200,
+  "stone": false,
+  "bar": false,
+  "finish": "brass"
+ },
+ {
+  "id": "rda-hw-carter-round",
+  "kind": "plate",
+  "shape": "round",
+  "size": 220,
+  "bar": false,
+  "finish": "brass"
+ },
+ {
+  "id": "rda-hw-lons-square",
+  "kind": "lever",
+  "rose": "square",
+  "lever": "square",
+  "function": "passage",
+  "finish": "black"
+ },
+ {
+  "id": "rda-hw-fancy-square",
+  "kind": "lever",
+  "rose": "square",
+  "lever": "curved",
+  "function": "passage",
+  "finish": "black"
+ },
+ {
+  "id": "rda-hw-messey-square",
+  "kind": "lever",
+  "rose": "square",
+  "lever": "straight",
+  "function": "passage",
+  "finish": "black"
+ },
+ {
+  "id": "rda-hw-sun-square",
+  "kind": "lever",
+  "rose": "square",
+  "lever": "tapered",
+  "function": "passage",
+  "finish": "black"
+ },
+ {
+  "id": "rda-hw-boston-round",
+  "kind": "lever",
+  "rose": "round",
+  "lever": "straight",
+  "function": "passage",
+  "finish": "black"
+ },
+ {
+  "id": "rda-hw-denmark-round",
+  "kind": "lever",
+  "rose": "round",
+  "lever": "square",
+  "function": "passage",
+  "finish": "black"
+ },
+ {
+  "id": "rda-hw-standard-hinge",
+  "kind": "hinge",
+  "w": 100,
+  "h": 75,
+  "type": "standard",
+  "finish": "steel"
+ },
+ {
+  "id": "rda-hw-lift-off-hinge",
+  "kind": "hinge",
+  "w": 85,
+  "h": 60,
+  "type": "lift-off",
+  "finish": "steel"
+ },
+ {
+  "id": "rda-hw-non-mortice-hinge",
+  "kind": "hinge",
+  "w": 100,
+  "h": 75,
+  "type": "non-mortice",
+  "finish": "steel"
+ },
+ {
+  "id": "rda-hw-radius-hinge",
+  "kind": "hinge",
+  "w": 100,
+  "h": 75,
+  "type": "radius",
+  "finish": "steel"
+ },
+ {
+  "id": "rda-hw-square-set-cavity",
+  "kind": "cavity",
+  "type": "square-set"
+ },
+ {
+  "id": "rda-hw-shadow-line-cavity",
+  "kind": "cavity",
+  "type": "shadow-line"
+ },
+ {
+  "id": "rda-hw-standard-cavity",
+  "kind": "cavity",
+  "type": "standard"
+ }
+]

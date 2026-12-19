@@ -57,7 +57,7 @@ def build(out, base='', noindex=False):
     sb = cfg.get('url', '')
     page = shell(base, s, noindex, f'{s.get("short", "Royal Doors Australia")} | {s.get("tagline", "")}', sb=sb)
     # Every page is the same small file; the script draws the right page for the address.
-    routes = ['', 'doors', 'timbers', 'gallery', 'about', 'delivery', 'terms', 'contact', 'trade-account', 'where-to-buy', 'quote', 'search', 'thanks']
+    routes = ['', 'doors', 'hardware', 'timbers', 'gallery', 'about', 'delivery', 'terms', 'contact', 'trade-account', 'where-to-buy', 'quote', 'search', 'thanks']
     routes += ['doors/' + k['id'] for k in cat['categories']] + ['door/' + d['id'] for d in cat['doors']]
     for r in routes:
         d = os.path.join(out, r); os.makedirs(d, exist_ok=True)

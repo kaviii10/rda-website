@@ -1,0 +1,942 @@
+[
+ {
+  "id": "rda-hw-madrid-pull",
+  "name": "Madrid pull handle",
+  "range": "Pull handles",
+  "desc": "Square-section bar forming a closed rectangular frame with square stand-off legs.",
+  "sizes": [
+   "300 mm",
+   "400 mm",
+   "600 mm",
+   "800 mm",
+   "1000 mm",
+   "1200 mm",
+   "1500 mm",
+   "1800 mm"
+  ],
+  "finishes": [
+   "Chrome",
+   "Stainless steel",
+   "Matte black",
+   "Timber and stainless steel",
+   "Brass"
+  ],
+  "options": [
+   "Single",
+   "Pair"
+  ]
+ },
+ {
+  "id": "rda-hw-tim-pull",
+  "name": "Tim timber pull handle",
+  "range": "Pull handles",
+  "desc": "Square-section timber bar on dark square stand-off legs.",
+  "sizes": [
+   "1000 mm"
+  ],
+  "finishes": [
+   "Timber"
+  ],
+  "options": [
+   "Pair"
+  ]
+ },
+ {
+  "id": "rda-hw-trend-pull",
+  "name": "Trend pull handle",
+  "range": "Pull handles",
+  "desc": "Straight square-section bar with square stand-offs set in from the ends.",
+  "sizes": [
+   "300 mm",
+   "400 mm",
+   "600 mm",
+   "800 mm",
+   "1000 mm"
+  ],
+  "finishes": [
+   "Matte black",
+   "Stainless steel",
+   "Timber and stainless steel",
+   "Chrome"
+  ],
+  "options": [
+   "Single",
+   "Pair"
+  ]
+ },
+ {
+  "id": "rda-hw-boston-pull",
+  "name": "Boston pull handle",
+  "range": "Pull handles",
+  "desc": "Straight round bar on round stand-offs set in from the ends.",
+  "sizes": [
+   "400 mm",
+   "600 mm",
+   "800 mm",
+   "1000 mm",
+   "1500 mm"
+  ],
+  "finishes": [
+   "Stainless steel",
+   "Red timber and stainless steel",
+   "Matte black",
+   "Brass",
+   "Timber and stainless steel",
+   "Stainless steel with timber bars"
+  ],
+  "options": [
+   "Single",
+   "Pair"
+  ]
+ },
+ {
+  "id": "rda-hw-gilchrist-pull",
+  "name": "Gilchrist pull handle",
+  "range": "Pull handles",
+  "desc": "Wide rectangular-section bar with square legs forming a deep D shape.",
+  "sizes": [
+   "800 mm",
+   "1200 mm"
+  ],
+  "finishes": [
+   "Stainless steel",
+   "Matte black"
+  ],
+  "options": [
+   "Pair"
+  ]
+ },
+ {
+  "id": "rda-hw-mason-pull",
+  "name": "Mason pull handle",
+  "range": "Pull handles",
+  "desc": "Square-section bar with angled-cut legs at each end.",
+  "sizes": [
+   "600 mm",
+   "800 mm",
+   "1500 mm"
+  ],
+  "finishes": [
+   "Stainless steel",
+   "Matte black"
+  ],
+  "options": [
+   "Single",
+   "Pair"
+  ]
+ },
+ {
+  "id": "rda-hw-glasgow-pull",
+  "name": "Glasgow pull handle",
+  "range": "Pull handles",
+  "desc": "Round bar that narrows towards both ends, on round stand-offs.",
+  "sizes": [
+   "400 mm",
+   "600 mm",
+   "800 mm"
+  ],
+  "finishes": [
+   "Stainless steel",
+   "Matte black"
+  ],
+  "options": [
+   "Single",
+   "Pair"
+  ]
+ },
+ {
+  "id": "rda-hw-hills-pull",
+  "name": "Hills pull handle",
+  "range": "Pull handles",
+  "desc": "Straight round bar held by round stand-offs with collar mounts.",
+  "sizes": [
+   "400 mm",
+   "600 mm",
+   "800 mm"
+  ],
+  "finishes": [
+   "Stainless steel"
+  ],
+  "options": [
+   "Single",
+   "Pair"
+  ]
+ },
+ {
+  "id": "rda-hw-kiev-pull",
+  "name": "Kiev pull handle",
+  "range": "Pull handles",
+  "desc": "Round bar with tapered ends on block stand-offs.",
+  "sizes": [
+   "400 mm",
+   "600 mm",
+   "800 mm"
+  ],
+  "finishes": [
+   "Stainless steel"
+  ],
+  "options": [
+   "Single",
+   "Pair"
+  ]
+ },
+ {
+  "id": "rda-hw-mario-pull",
+  "name": "Mario pull handle",
+  "range": "Pull handles",
+  "desc": "Slim straight round bar on small round stand-offs.",
+  "sizes": [
+   "400 mm",
+   "600 mm",
+   "800 mm"
+  ],
+  "finishes": [
+   "Stainless steel"
+  ],
+  "options": [
+   "Single"
+  ]
+ },
+ {
+  "id": "rda-hw-kent-pull",
+  "name": "Kent pull handle",
+  "range": "Pull handles",
+  "desc": "Thin round bar with decorative collars and round stand-offs.",
+  "sizes": [
+   "400 mm",
+   "600 mm",
+   "800 mm"
+  ],
+  "finishes": [
+   "Stainless steel"
+  ],
+  "options": [
+   "Single",
+   "Pair"
+  ]
+ },
+ {
+  "id": "rda-hw-jim-pull",
+  "name": "Jim pull handle",
+  "range": "Pull handles",
+  "desc": "Round bar with banded sections on round stand-offs.",
+  "sizes": [
+   "400 mm",
+   "600 mm",
+   "800 mm"
+  ],
+  "finishes": [
+   "Stainless steel"
+  ],
+  "options": [
+   "Single",
+   "Pair"
+  ]
+ },
+ {
+  "id": "rda-hw-trouble-pull",
+  "name": "Trouble pull handle",
+  "range": "Pull handles",
+  "desc": "Straight round bar on round stand-offs with domed caps.",
+  "sizes": [
+   "400 mm",
+   "600 mm",
+   "800 mm"
+  ],
+  "finishes": [
+   "Stainless steel"
+  ],
+  "options": [
+   "Single",
+   "Pair"
+  ]
+ },
+ {
+  "id": "rda-hw-maple-pull",
+  "name": "Maple curved pull handle",
+  "range": "Pull handles",
+  "desc": "Gently bowed round bar on round stand-offs.",
+  "sizes": [
+   "400 mm",
+   "600 mm",
+   "800 mm"
+  ],
+  "finishes": [
+   "Stainless steel",
+   "Matte black"
+  ],
+  "options": [
+   "Pair"
+  ]
+ },
+ {
+  "id": "rda-hw-superior-pull",
+  "name": "Superior wave pull handle",
+  "range": "Pull handles",
+  "desc": "S-curved round bar on round stand-offs.",
+  "sizes": [
+   "400 mm",
+   "600 mm",
+   "800 mm"
+  ],
+  "finishes": [
+   "Stainless steel"
+  ],
+  "options": [
+   "Pair"
+  ]
+ },
+ {
+  "id": "rda-hw-cooper-pull",
+  "name": "Cooper D pull handle",
+  "range": "Pull handles",
+  "desc": "Round bar bent at both ends into a rounded D shape.",
+  "sizes": [
+   "400 mm",
+   "600 mm",
+   "800 mm"
+  ],
+  "finishes": [
+   "Stainless steel"
+  ],
+  "options": [
+   "Single",
+   "Pair"
+  ]
+ },
+ {
+  "id": "rda-hw-vogue-pull",
+  "name": "Vogue loop pull handle",
+  "range": "Pull handles",
+  "desc": "Round bar formed into an elongated closed oval loop.",
+  "sizes": [
+   "400 mm",
+   "600 mm"
+  ],
+  "finishes": [
+   "Stainless steel"
+  ],
+  "options": [
+   "Pair"
+  ]
+ },
+ {
+  "id": "rda-hw-greg-pull",
+  "name": "Greg pull handle",
+  "range": "Pull handles",
+  "desc": "Broad rectangular-section bar with square legs in a D shape.",
+  "sizes": [
+   "400 mm"
+  ],
+  "finishes": [
+   "Stainless steel"
+  ],
+  "options": [
+   "Single"
+  ]
+ },
+ {
+  "id": "rda-hw-atlanta-pull",
+  "name": "Atlanta pull handle",
+  "range": "Pull handles",
+  "desc": "Slim square-section bar with square legs in a D shape.",
+  "sizes": [
+   "400 mm",
+   "800 mm"
+  ],
+  "finishes": [
+   "Stainless steel"
+  ],
+  "options": [
+   "Single",
+   "Pair"
+  ]
+ },
+ {
+  "id": "rda-hw-sam-pull",
+  "name": "Sam pull handle",
+  "range": "Pull handles",
+  "desc": "Slim square-section D handle with square legs.",
+  "sizes": [
+   "400 mm",
+   "600 mm",
+   "800 mm"
+  ],
+  "finishes": [
+   "Stainless steel"
+  ],
+  "options": [
+   "Single",
+   "Pair"
+  ]
+ },
+ {
+  "id": "rda-hw-todd-pull",
+  "name": "Todd pull handle",
+  "range": "Pull handles",
+  "desc": "Square-section bar on chunky block stand-offs.",
+  "sizes": [
+   "400 mm"
+  ],
+  "finishes": [
+   "Stainless steel",
+   "Matte black"
+  ],
+  "options": [
+   "Single"
+  ]
+ },
+ {
+  "id": "rda-hw-brooks-pull",
+  "name": "Brooks curved pull handle",
+  "range": "Pull handles",
+  "desc": "Curved round bar on round stand-offs.",
+  "sizes": [
+   "600 mm"
+  ],
+  "finishes": [
+   "Stainless steel"
+  ],
+  "options": [
+   "Pair"
+  ]
+ },
+ {
+  "id": "rda-hw-gus-pull",
+  "name": "Gus pull handle",
+  "range": "Pull handles",
+  "desc": "Round bar tapering at both ends on round stand-offs.",
+  "sizes": [
+   "600 mm",
+   "800 mm"
+  ],
+  "finishes": [
+   "Stainless steel"
+  ],
+  "options": [
+   "Single",
+   "Pair"
+  ]
+ },
+ {
+  "id": "rda-hw-gaige-pull",
+  "name": "Gaige pull handle",
+  "range": "Pull handles",
+  "desc": "Slim round bar on angled round stand-offs.",
+  "sizes": [
+   "600 mm",
+   "800 mm"
+  ],
+  "finishes": [
+   "Stainless steel"
+  ],
+  "options": [
+   "Single",
+   "Pair"
+  ]
+ },
+ {
+  "id": "rda-hw-chicago-pull",
+  "name": "Chicago pull handle",
+  "range": "Pull handles",
+  "desc": "Slim round bar on small square stand-offs.",
+  "sizes": [
+   "600 mm",
+   "800 mm"
+  ],
+  "finishes": [
+   "Stainless steel"
+  ],
+  "options": [
+   "Single"
+  ]
+ },
+ {
+  "id": "rda-hw-albert-pull",
+  "name": "Albert pull handle",
+  "range": "Pull handles",
+  "desc": "Flat bar with angled-cut ends on round stand-offs.",
+  "sizes": [
+   "600 mm",
+   "800 mm"
+  ],
+  "finishes": [
+   "Stainless steel"
+  ],
+  "options": [
+   "Single"
+  ]
+ },
+ {
+  "id": "rda-hw-dunkin-pull",
+  "name": "Dunkin pull handle",
+  "range": "Pull handles",
+  "desc": "Square-section bar on square stand-offs.",
+  "sizes": [
+   "600 mm",
+   "800 mm"
+  ],
+  "finishes": [
+   "Stainless steel"
+  ],
+  "options": [
+   "Single"
+  ]
+ },
+ {
+  "id": "rda-hw-bryson-pull",
+  "name": "Bryson pull handle",
+  "range": "Pull handles",
+  "desc": "Flat bar with slanted ends on round stand-offs.",
+  "sizes": [
+   "600 mm",
+   "800 mm"
+  ],
+  "finishes": [
+   "Stainless steel"
+  ],
+  "options": [
+   "Single"
+  ]
+ },
+ {
+  "id": "rda-hw-kate-pull",
+  "name": "Kate pull handle",
+  "range": "Pull handles",
+  "desc": "Thin round bar on small square stand-offs.",
+  "sizes": [
+   "600 mm",
+   "800 mm"
+  ],
+  "finishes": [
+   "Stainless steel"
+  ],
+  "options": [
+   "Single"
+  ]
+ },
+ {
+  "id": "rda-hw-kobe-pull",
+  "name": "Kobe curved pull handle",
+  "range": "Pull handles",
+  "desc": "Curved round bar on round stand-offs.",
+  "sizes": [
+   "600 mm",
+   "800 mm"
+  ],
+  "finishes": [
+   "Stainless steel"
+  ],
+  "options": [
+   "Single"
+  ]
+ },
+ {
+  "id": "rda-hw-suprano-pull",
+  "name": "Suprano bow pull handle",
+  "range": "Pull handles",
+  "desc": "Bowed round bar that thins towards the ends.",
+  "sizes": [
+   "600 mm",
+   "800 mm"
+  ],
+  "finishes": [
+   "Stainless steel"
+  ],
+  "options": [
+   "Single"
+  ]
+ },
+ {
+  "id": "rda-hw-fox-pull",
+  "name": "Fox arc pull handle",
+  "range": "Pull handles",
+  "desc": "Round bar bent into a wide arc with round ends.",
+  "sizes": [
+   "600 mm",
+   "800 mm"
+  ],
+  "finishes": [
+   "Stainless steel"
+  ],
+  "options": [
+   "Pair"
+  ]
+ },
+ {
+  "id": "rda-hw-roxy-pull",
+  "name": "Roxy pull handle",
+  "range": "Pull handles",
+  "desc": "Thick round bar with large-radius bends forming a D or closed loop.",
+  "sizes": [
+   "600 mm",
+   "800 mm"
+  ],
+  "finishes": [
+   "Stainless steel"
+  ],
+  "options": [
+   "Single",
+   "Pair"
+  ]
+ },
+ {
+  "id": "rda-hw-dixon-pull",
+  "name": "Dixon D pull handle",
+  "range": "Pull handles",
+  "desc": "Thin round bar bent into a narrow D shape.",
+  "sizes": [
+   "600 mm",
+   "800 mm"
+  ],
+  "finishes": [
+   "Stainless steel"
+  ],
+  "options": [
+   "Single",
+   "Pair"
+  ]
+ },
+ {
+  "id": "rda-hw-carlos-pull",
+  "name": "Carlos pull handle",
+  "range": "Pull handles",
+  "desc": "Slim round bar on small round stand-offs.",
+  "sizes": [
+   "600 mm",
+   "800 mm"
+  ],
+  "finishes": [
+   "Stainless steel"
+  ],
+  "options": [
+   "Pair"
+  ]
+ },
+ {
+  "id": "rda-hw-williams-pull",
+  "name": "Williams pull handle",
+  "range": "Pull handles",
+  "desc": "Thin square-section bar with square legs in a D shape.",
+  "sizes": [
+   "800 mm"
+  ],
+  "finishes": [
+   "Stainless steel"
+  ],
+  "options": [
+   "Single",
+   "Pair"
+  ]
+ },
+ {
+  "id": "rda-hw-charles",
+  "name": "Charles split-ring plate pull",
+  "range": "Plate pulls",
+  "desc": "Aluminium ring-shaped plate pull with a split, mounted in pairs.",
+  "sizes": [
+   "245 mm"
+  ],
+  "finishes": [
+   "Matte silver",
+   "Matte black"
+  ],
+  "options": []
+ },
+ {
+  "id": "rda-hw-blair",
+  "name": "Blair lattice plate pull",
+  "range": "Plate pulls",
+  "desc": "Half-circle plate with an open lattice pattern.",
+  "sizes": [
+   "300 mm"
+  ],
+  "finishes": [
+   "Copper"
+  ],
+  "options": []
+ },
+ {
+  "id": "rda-hw-dallas-half",
+  "name": "Dallas half-circle plate",
+  "range": "Plate pulls",
+  "desc": "Textured half-circle plate with the grip along its straight edge.",
+  "sizes": [
+   "250 mm"
+  ],
+  "finishes": [
+   "Brass",
+   "Matte black"
+  ],
+  "options": [
+   "Pair"
+  ]
+ },
+ {
+  "id": "rda-hw-carter-half",
+  "name": "Carter half-circle plate",
+  "range": "Plate pulls",
+  "desc": "Plain half-circle plate with the grip along its straight edge.",
+  "sizes": [
+   "250 mm",
+   "300 mm"
+  ],
+  "finishes": [
+   "Brass",
+   "Matte black"
+  ],
+  "options": []
+ },
+ {
+  "id": "rda-hw-horbat-pull",
+  "name": "Horbat aluminium pull",
+  "range": "Pull handles",
+  "desc": "Curved aluminium sheet pull forming a shallow scoop.",
+  "sizes": [
+   "245 mm"
+  ],
+  "finishes": [
+   "Matte black"
+  ],
+  "options": [
+   "Single",
+   "Pair"
+  ]
+ },
+ {
+  "id": "rda-hw-yuma",
+  "name": "Yuma square plate pull",
+  "range": "Plate pulls",
+  "desc": "Square plate with a raised border, plain or with a black stone inlay.",
+  "sizes": [
+   "200 mm"
+  ],
+  "finishes": [
+   "Brass",
+   "Matte black"
+  ],
+  "options": [
+   "Plain",
+   "With black stone"
+  ]
+ },
+ {
+  "id": "rda-hw-carter-round",
+  "name": "Carter round plate pull",
+  "range": "Plate pulls",
+  "desc": "Flat round disc mounted on a short spindle, sold singly or in pairs.",
+  "sizes": [
+   "100 mm",
+   "150 mm",
+   "220 mm",
+   "280 mm"
+  ],
+  "finishes": [
+   "Brass",
+   "Marigold",
+   "Matte black"
+  ],
+  "options": [
+   "Single",
+   "Pair"
+  ]
+ },
+ {
+  "id": "rda-hw-lons-square",
+  "name": "LONS square lever set",
+  "range": "Lever sets",
+  "desc": "Square rose with a flat rectangular lever.",
+  "sizes": [],
+  "finishes": [
+   "Matte black"
+  ],
+  "options": [
+   "Passage",
+   "Privacy",
+   "Entrance",
+   "Dummy",
+   "Combination",
+   "Deadbolt"
+  ]
+ },
+ {
+  "id": "rda-hw-fancy-square",
+  "name": "Fancy square lever set",
+  "range": "Lever sets",
+  "desc": "Square rose with a curved lever.",
+  "sizes": [],
+  "finishes": [
+   "Matte black"
+  ],
+  "options": [
+   "Passage",
+   "Privacy",
+   "Entrance",
+   "Dummy",
+   "Combination"
+  ]
+ },
+ {
+  "id": "rda-hw-messey-square",
+  "name": "Messey square lever set",
+  "range": "Lever sets",
+  "desc": "Square rose with a straight round-bar lever.",
+  "sizes": [],
+  "finishes": [
+   "Matte black"
+  ],
+  "options": [
+   "Passage",
+   "Privacy",
+   "Entrance",
+   "Dummy",
+   "Combination"
+  ]
+ },
+ {
+  "id": "rda-hw-sun-square",
+  "name": "Sun square lever set",
+  "range": "Lever sets",
+  "desc": "Square rose with a wave-shaped lever that tapers to the tip.",
+  "sizes": [],
+  "finishes": [
+   "Matte black"
+  ],
+  "options": [
+   "Passage",
+   "Privacy",
+   "Entrance",
+   "Dummy",
+   "Combination"
+  ]
+ },
+ {
+  "id": "rda-hw-boston-round",
+  "name": "Boston round lever set",
+  "range": "Lever sets",
+  "desc": "Round rose with a straight round-bar lever.",
+  "sizes": [],
+  "finishes": [
+   "Matte black"
+  ],
+  "options": [
+   "Passage",
+   "Privacy",
+   "Entrance",
+   "Dummy",
+   "Combination"
+  ]
+ },
+ {
+  "id": "rda-hw-denmark-round",
+  "name": "Denmark round lever set",
+  "range": "Lever sets",
+  "desc": "Round rose with a flat rectangular lever.",
+  "sizes": [],
+  "finishes": [
+   "Matte black"
+  ],
+  "options": [
+   "Passage",
+   "Privacy",
+   "Entrance",
+   "Dummy",
+   "Combination",
+   "Deadbolt"
+  ]
+ },
+ {
+  "id": "rda-hw-standard-hinge",
+  "name": "Standard butt hinge",
+  "range": "Hinges",
+  "desc": "Two rectangular leaves on a fixed knuckle pin, each with three screw holes.",
+  "sizes": [
+   "85 x 60 mm",
+   "100 x 75 mm",
+   "100 x 100 mm"
+  ],
+  "finishes": [
+   "Stainless steel",
+   "Matte black",
+   "Satin brass",
+   "Gun metal"
+  ],
+  "options": []
+ },
+ {
+  "id": "rda-hw-lift-off-hinge",
+  "name": "Lift-off hinge",
+  "range": "Hinges",
+  "desc": "Two-part hinge whose leaves separate at the knuckle so the door can be lifted off.",
+  "sizes": [
+   "85 x 60 mm"
+  ],
+  "finishes": [
+   "Stainless steel",
+   "Matte black"
+  ],
+  "options": [
+   "Left",
+   "Right"
+  ]
+ },
+ {
+  "id": "rda-hw-non-mortice-hinge",
+  "name": "Non-mortice hinge",
+  "range": "Hinges",
+  "desc": "Thin hinge with one leaf nesting inside the other so no mortice is needed.",
+  "sizes": [
+   "100 x 75 mm"
+  ],
+  "finishes": [
+   "Stainless steel",
+   "Matte black"
+  ],
+  "options": []
+ },
+ {
+  "id": "rda-hw-radius-hinge",
+  "name": "Radius hinge",
+  "range": "Hinges",
+  "desc": "Butt hinge with rounded leaf corners to suit routed hinge recesses.",
+  "sizes": [],
+  "finishes": [],
+  "options": []
+ },
+ {
+  "id": "rda-hw-square-set-cavity",
+  "name": "Square set cavity slider",
+  "range": "Cavity sliders",
+  "desc": "In-wall cavity unit for a sliding door, finished square to the plaster with no architrave.",
+  "sizes": [],
+  "finishes": [],
+  "options": [
+   "Flush-jamb",
+   "Flush-pull"
+  ]
+ },
+ {
+  "id": "rda-hw-shadow-line-cavity",
+  "name": "Shadow line cavity slider",
+  "range": "Cavity sliders",
+  "desc": "In-wall cavity unit for a sliding door with a recessed shadow-line edge at the opening.",
+  "sizes": [],
+  "finishes": [],
+  "options": [
+   "Flush-jamb",
+   "Flush-pull"
+  ]
+ },
+ {
+  "id": "rda-hw-standard-cavity",
+  "name": "Standard cavity slider for architrave",
+  "range": "Cavity sliders",
+  "desc": "In-wall cavity unit for a sliding door, trimmed with architraves around the opening.",
+  "sizes": [],
+  "finishes": [],
+  "options": [
+   "Flush-jamb",
+   "Flush-pull"
+  ]
+ }
+]
