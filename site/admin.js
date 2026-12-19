@@ -205,6 +205,7 @@
     f.onsubmit = function (e) {
       e.preventDefault(); var b = f.querySelector('button.primary'); busy(b, true);
       var file = f.elements.photo.files[0], newCat = val(f, 'new_category'), newTim = val(f, 'new_timber');
+      var back = '#doors';
       if (val(f, 'category') === '__new' && !newCat) { busy(b, false); return alert('Type a name for the new range.'); }
       var keep = (d.photos || []).filter(function (x, i) { return !$$('input[name=rmphoto]:checked').some(function (c) { return +c.value === i; }); });
       var more = Array.prototype.slice.call(f.elements.more.files).slice(0, Math.max(0, 8 - keep.length));
@@ -241,8 +242,9 @@
             if (!x) throw new Error('This door was deleted on another device.');
           }
           Object.keys(fields).forEach(function (k) { x[k] = fields[k]; });
+          back = '#doors/' + fields.category;
         }, (isNew ? 'Added ' : 'Saved ') + fields.code + '. The website is updated.');
-      }).then(function () { goTo('#doors/' + (fields.category || '')); }).catch(function (e2) { busy(b, false); fail(e2); });
+      }).then(function () { goTo(back); }).catch(function (e2) { busy(b, false); fail(e2); });
     };
     var del = $('#del');
     if (del) del.onclick = function () {
@@ -318,8 +320,9 @@
   function isOpen(e) { return OPEN.indexOf(e.status) > -1; }
   function overdue(e) { return isOpen(e) && e.due_date && e.due_date < today(); }
   function loadEnq(then) {
-    shell('<p class="loading">Loading…</p>');
+    shell('<p class="loading">Loading…</p>'); var at = location.hash;
     sb.from('enquiries').select(ECOLS).order('created_at', { ascending: false }).limit(2000).then(function (r) {
+      if (location.hash !== at) return; // moved to another page while this was loading
       if (r.error) { shell('<h1>Orders</h1><p class="err">Could not load the orders: ' + esc(r.error.message) + '</p><p><button class="primary" id="retry">Try again</button></p>'); $('#retry').onclick = route; return; }
       then(r.data || []);
     });
@@ -612,8 +615,9 @@
 
   // ── history (undo) ───────────────────────────────────────────────────────────
   function vHistory() {
-    shell('<h1>History</h1><p class="muted">Loading…</p>');
+    shell('<h1>History</h1><p class="muted">Loading…</p>'); var at = location.hash;
     sb.from('site_history').select('id,saved_at,saved_by').order('id', { ascending: false }).limit(50).then(function (r) {
+      if (location.hash !== at) return;
       if (r.error) return fail(r.error);
       shell('<h1>History</h1><p>Every save keeps the version before it (the last 50). Restore one to undo a mistake. Restoring also keeps the current version here, so you can change your mind.</p>' +
         (!r.data.length ? '<p class="muted">No changes yet.</p>' : '<table class="list"><tr><th>Version from</th><th>Saved by</th><th></th></tr>' + r.data.map(function (h) {
