@@ -10,7 +10,7 @@ Door spec (all positions are fractions of the door: x from the left edge, y from
   "finish": "timber" | "paint",            # paint = smooth solid colour
   "wood": "meranti" | "merbau" | "cedar" | "oak" | "walnut" | "maple" | "hemlock"  (timber only)
   "color": "#f2f1ec",                      # paint colour (paint only, optional)
-  "size": "single" | "wide",               # wide = 1200 mm pivot-style slab (optional)
+  "size": "single" | "wide" | "narrow",    # wide = 1200 mm pivot-style slab, narrow = sidelight (optional)
   "frame": {"stile": 0.12, "top": 0.08, "bottom": 0.12, "mid": [0.5]},   # faint stile/rail joints (optional)
   "parts": [
     {"t": "glass", "x": .2, "y": .1, "w": .6, "h": .3, "style": "frosted|clear|tinted|reeded|leadlight|satin-lines"},
@@ -20,12 +20,14 @@ Door spec (all positions are fractions of the door: x from the left edge, y from
     {"t": "grooves", "dir": "h|v", "n": 8, "x": 0, "y": 0, "w": 1, "h": 1},            # evenly spaced grooves
     {"t": "slats", "dir": "h|v", "n": 12, "x": .1, "y": .05, "w": .8, "h": .9},          # slats with dark gaps
     {"t": "inlay", "x": .45, "y": .1, "w": .02, "h": .8, "color": "#222"},              # flat strip (metal/black)
-    {"t": "arch", "x": .2, "y": .1, "w": .6, "h": .35, "style": "frosted"}              # glass with a round top
+    {"t": "arch", "x": .2, "y": .1, "w": .6, "h": .35, "style": "frosted"},             # glass with a round top
+    {"t": "brace", "pts": [[.1,.1],[.9,.9]], "w": .09}                                  # diagonal board (barn Z / X brace)
   ],
+  "track": true,                           # barn door: draws the sliding track and hangers above (optional)
   "handle": {"type": "pull|lever|knob|none", "side": "left|right", "len": 0.4, "y": 0.5, "finish": "steel|black|brass|timber"}
 }
 """
-import json, math, os, sys
+import json, math, os, sys, zlib
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
@@ -107,9 +109,10 @@ class Door:
     def __init__(self, spec):
         self.s = spec
         wide = spec.get('size') == 'wide'
-        self.dw = int((300 if wide else 212) * S); self.dh = int(505 * S)
+        self.dw = int((300 if wide else 112 if spec.get('size') == 'narrow' else 212) * S); self.dh = int(505 * S)
         self.x0 = (W - self.dw) // 2; self.y0 = (H - self.dh) // 2 + 4 * S
-        self.seed = abs(hash(spec.get('id', 'x'))) % 10000
+        self.seed = zlib.crc32(spec.get('id', 'x').encode()) % 10000
+        if spec.get('track'): self.dh = int(470 * S); self.y0 = (H - self.dh) // 2 + 26 * S
 
     def X(self, f): return self.x0 + int(round(f * self.dw))
     def Y(self, f): return self.y0 + int(round(f * self.dh))
@@ -150,9 +153,31 @@ class Door:
         for i, p in enumerate(self.s.get('parts', [])):
             getattr(self, 'p_' + p.get('t', 'x').replace('-', '_'), lambda *a: None)(img, p, i)
         self.handle(img)
+        if self.s.get('track'):  # barn door: flat black rail above, two strap hangers with wheels
+            d = ImageDraw.Draw(img); ty = self.y0 - 34 * S; tx1, tx2 = self.x0 - int(self.dw * 0.55), self.x0 + self.dw + int(self.dw * 0.25)
+            d.rounded_rectangle([tx1, ty, tx2, ty + 10 * S], radius=3 * S, fill=(34, 34, 36))
+            for f in (0.15, 0.85):
+                hx = self.X(f); d.ellipse([hx - 13 * S, ty - 8 * S, hx + 13 * S, ty + 18 * S], fill=(46, 46, 48), outline=(20, 20, 22), width=S)
+                d.rectangle([hx - 5 * S, ty + 4 * S, hx + 5 * S, self.y0 + 40 * S], fill=(30, 30, 32))
+                d.ellipse([hx - 3 * S, self.y0 + 26 * S, hx + 3 * S, self.y0 + 32 * S], fill=(90, 90, 92))
+            for x in (tx1 + 8 * S, tx2 - 8 * S): d.ellipse([x - 4 * S, ty + 1 * S, x + 4 * S, ty + 9 * S], fill=(80, 80, 82))
         # door edge
         ImageDraw.Draw(img).rectangle([self.x0, self.y0, self.x0 + self.dw - 1, self.y0 + self.dh - 1], outline=shade(self.base_color(), 0.72), width=S)
         return img.resize((W // S, H // S), Image.LANCZOS)
+
+    def p_brace(self, img, p, i):
+        (ax, ay), (bx, by) = p.get('pts', [[0, 0], [1, 1]]); w = p.get('w', 0.09) * self.dw / 2
+        x1, y1, x2, y2 = self.X(ax), self.Y(ay), self.X(bx), self.Y(by)
+        L = max(1.0, math.hypot(x2 - x1, y2 - y1)); nx, ny = -(y2 - y1) / L * w, (x2 - x1) / L * w
+        poly = [(x1 + nx, y1 + ny), (x2 + nx, y2 + ny), (x2 - nx, y2 - ny), (x1 - nx, y1 - ny)]
+        m = Image.new('L', (W, H), 0); ImageDraw.Draw(m).polygon(poly, fill=255)
+        m = Image.composite(m, Image.new('L', (W, H), 0), Image.new('L', (W, H), 0).point(lambda v: 0)) if False else m
+        clip = Image.new('L', (W, H), 0); ImageDraw.Draw(clip).rectangle([self.x0, self.y0, self.x0 + self.dw - 1, self.y0 + self.dh - 1], fill=255)
+        from PIL import ImageChops
+        m = ImageChops.multiply(m, clip)
+        img.paste(self.surface(W, H, vertical=False, seed=31 + i), (0, 0), m)
+        d = ImageDraw.Draw(img); edge = shade(self.base_color(), 0.7)
+        d.line([poly[0], poly[1]], fill=edge, width=2 * S); d.line([poly[2], poly[3]], fill=shade(self.base_color(), 0.84), width=S)
 
     def box(self, p):
         return self.X(p.get('x', 0)), self.Y(p.get('y', 0)), self.X(p.get('x', 0) + p.get('w', 0)), self.Y(p.get('y', 0) + p.get('h', 0))

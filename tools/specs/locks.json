@@ -1,0 +1,14 @@
+[
+ {"id": "rda-hw-lons-square", "push": true, "turn": true, "deadlock": true},
+ {"id": "rda-hw-fancy-square", "push": true},
+ {"id": "rda-hw-messey-square", "push": true, "turn": true},
+ {"id": "rda-hw-sun-square", "push": true},
+ {"id": "rda-hw-boston-round", "push": true, "turn": true, "deadlock": true},
+ {"id": "rda-hw-denmark-round", "push": true, "turn": true, "deadlock": true},
+ {"id": "rda-hw-vigo-square", "name": "Vigo square lever set", "turn": true, "desc": "Slim straight lever with a square end on a square rose.", "render": {"kind": "lever", "rose": "square", "lever": "tapered", "function": "passage", "finish": "steel"}},
+ {"id": "rda-hw-madrid-round", "name": "Madrid round lever set", "turn": true, "desc": "Gently curved lever on a round rose.", "render": {"kind": "lever", "rose": "round", "lever": "curved", "function": "passage", "finish": "steel"}},
+ {"id": "rda-hw-milton-round", "name": "Milton round lever set", "turn": true, "deadlock": true, "desc": "Straight round-bar lever on a round rose.", "render": {"kind": "lever", "rose": "round", "lever": "straight", "function": "passage", "finish": "steel"}},
+ {"id": "rda-hw-brighton-round", "name": "Brighton round lever set", "turn": true, "desc": "Tapered lever on a round rose.", "render": {"kind": "lever", "rose": "round", "lever": "tapered", "function": "passage", "finish": "steel"}},
+ {"id": "rda-hw-hampton-round", "name": "Hampton round lever set", "turn": true, "desc": "Flat square-edged lever on a round rose.", "render": {"kind": "lever", "rose": "round", "lever": "square", "function": "passage", "finish": "steel"}},
+ {"id": "rda-hw-colorado-round", "name": "Colorado round lever set", "turn": true, "deadlock": true, "desc": "Curved lever with a rounded end on a round rose.", "render": {"kind": "lever", "rose": "round", "lever": "curved", "function": "entrance", "finish": "steel"}}
+]

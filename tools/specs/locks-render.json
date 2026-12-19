@@ -1,0 +1,82 @@
+[
+ {
+  "kind": "lever",
+  "rose": "square",
+  "lever": "tapered",
+  "function": "passage",
+  "finish": "steel",
+  "id": "rda-hw-vigo-square"
+ },
+ {
+  "kind": "lever",
+  "rose": "round",
+  "lever": "curved",
+  "function": "passage",
+  "finish": "steel",
+  "id": "rda-hw-madrid-round"
+ },
+ {
+  "kind": "lever",
+  "rose": "round",
+  "lever": "straight",
+  "function": "passage",
+  "finish": "steel",
+  "id": "rda-hw-milton-round"
+ },
+ {
+  "kind": "lever",
+  "rose": "round",
+  "lever": "tapered",
+  "function": "passage",
+  "finish": "steel",
+  "id": "rda-hw-brighton-round"
+ },
+ {
+  "kind": "lever",
+  "rose": "round",
+  "lever": "square",
+  "function": "passage",
+  "finish": "steel",
+  "id": "rda-hw-hampton-round"
+ },
+ {
+  "kind": "lever",
+  "rose": "round",
+  "lever": "curved",
+  "function": "entrance",
+  "finish": "steel",
+  "id": "rda-hw-colorado-round"
+ },
+ {
+  "id": "rda-hw-lons-square-ss",
+  "kind": "lever",
+  "rose": "square",
+  "lever": "square",
+  "function": "passage",
+  "finish": "steel"
+ },
+ {
+  "id": "rda-hw-messey-square-ss",
+  "kind": "lever",
+  "rose": "square",
+  "lever": "straight",
+  "function": "passage",
+  "finish": "steel"
+ },
+ {
+  "id": "rda-hw-boston-round-ss",
+  "kind": "lever",
+  "rose": "round",
+  "lever": "straight",
+  "function": "passage",
+  "finish": "steel"
+ },
+ {
+  "id": "rda-hw-denmark-round-ss",
+  "kind": "lever",
+  "rose": "round",
+  "lever": "square",
+  "function": "passage",
+  "finish": "steel"
+ }
+]

@@ -575,7 +575,7 @@
     shell('<h1>Ranges</h1><form class="aform" id="f">' + C.categories.map(function (k, i) {
       var n = C.doors.filter(function (d) { return d.category === k.id; }).length;
       return '<fieldset><legend>' + esc(k.name) + ' <small>' + n + ' doors</small></legend><div class="two"><label>Name<input name="name" data-i="' + i + '" value="' + esc(k.name) + '"></label><label>Intro<input name="intro" data-i="' + i + '" value="' + esc(k.intro) + '"></label></div>' +
-        '<label class="short2">Shown under<select name="group" data-i="' + i + '"><option value="">Doors</option><option value="hardware"' + (k.group === 'hardware' ? ' selected' : '') + '>Hardware</option></select></label>' +
+        '<label class="short2">Shown under<select name="group" data-i="' + i + '"><option value="">Doors</option><option value="hardware"' + (k.group === 'hardware' ? ' selected' : '') + '>Hardware</option><option value="timber"' + (k.group === 'timber' ? ' selected' : '') + '>Mouldings</option></select></label>' +
         (n ? '' : '<label class="chk"><input type="checkbox" name="remove" data-i="' + i + '"> Remove this range</label>') + '</fieldset>';
     }).join('') + '<fieldset><legend>Add a new range</legend><div class="two"><label>Name<input name="new_name" placeholder="e.g. Barn Doors"></label><label>Intro<input name="new_intro"></label></div></fieldset>' +
       '<div class="actions"><button class="primary">Save</button></div></form><p class="muted">A range can be removed once no doors are in it.</p>');
