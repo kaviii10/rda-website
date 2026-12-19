@@ -70,8 +70,9 @@
   function codeTag(d) { var c = norm(d.code), n = norm(d.name); return c && n.indexOf(c) < 0 && c.indexOf(n) < 0 ? d.code : ''; }
   function unit(g, n) { return n + ' ' + (g === 'doors' ? 'design' : g === 'timber' ? 'profile' : 'item') + (n === 1 ? '' : 's'); }
   function openGroup(active) { var ad = findDoor(active), open = ad ? ad.category : active, k = findCat(open); return [open, k ? grp(k) : active === 'timbers' ? 'timber' : 'doors', ad]; }
-  // The product range: one calm list, each group folds open, the current range shows its items. Sticky on wide
-  // screens (it scrolls inside itself); on phones it becomes a sheet that slides up from the "All ranges" chip.
+  // The product range: one calm list of ranges (the designs themselves are in the grid), each group folds open.
+  // Each range has its own dot colour, close to how its doors look. Under the list, the quote list in a small navy panel.
+  // Sticky on wide screens; on phones it becomes a sheet that slides up from the "All ranges" chip.
   function sidebar(active) {
     var og = openGroup(active), open = og[0], ad = og[2];
     var h = '<aside class="range" id="range" aria-label="Product range"><div class="range-hd"><p class="range-t">Product range</p><button type="button" class="range-x" data-range="0" aria-label="Close the product range">' + XI + '</button></div><nav class="range-sc">';
@@ -81,14 +82,18 @@
       h += '<details class="rx-g"' + (og[1] === g[0] ? ' open' : '') + '><summary><span>' + g[1] + '</span><small>' + n + '</small>' + CHEV + '</summary><div class="rx-b">';
       ks.forEach(function (k) {
         var ds = doors(k.id), on = open === k.id;
-        h += '<a class="rx-k ' + toneOf(k) + (on ? ' on' : '') + '" href="' + u('/doors/' + esc(k.id) + '/') + '"' + (on && !ad ? ' aria-current="page"' : '') + '><i class="rx-dot"></i><span>' + esc(k.name) + '</span><small>' + ds.length + '</small></a>';
-        if (on) h += '<ul class="rx-l">' + ds.map(function (d) { var c = codeTag(d); return '<li><a' + (active === d.id ? ' class="on" aria-current="page"' : '') + ' href="' + u('/door/' + esc(d.id) + '/') + '"><span>' + esc(d.name) + '</span>' + (c ? '<small>' + esc(c) + '</small>' : '') + '</a></li>'; }).join('') + '</ul>';
+        h += '<a class="rx-k ' + toneOf(k) + (on ? ' on' : '') + '" href="' + u('/doors/' + esc(k.id) + '/') + '"' + (on && !ad ? ' aria-current="page"' : '') + '><i class="rx-dot ' + dotOf(k) + '"></i><span>' + esc(k.name) + '</span><small>' + ds.length + '</small></a>';
       });
-      if (g[0] === 'timber') h += '<a class="rx-k t-cedar' + (active === 'timbers' ? ' on' : '') + '" href="' + u('/timbers/') + '"' + (active === 'timbers' ? ' aria-current="page"' : '') + '><i class="rx-dot"></i><span>Timber species</span><small>' + (C.timbers || []).length + '</small></a>';
+      if (g[0] === 'timber') h += '<a class="rx-k t-cedar' + (active === 'timbers' ? ' on' : '') + '" href="' + u('/timbers/') + '"' + (active === 'timbers' ? ' aria-current="page"' : '') + '><i class="rx-dot dc-species"></i><span>Timber species</span><small>' + (C.timbers || []).length + '</small></a>';
       h += '</div></details>';
     });
-    return h + '</nav></aside>';
+    return h + '</nav><a class="rq" href="' + u('/quote/') + '"><span class="rq-t">Your quote list</span><span class="rq-n"><b class="qn">0</b> <span class="rq-u">on your list</span></span><span class="rq-p">Add doors as you browse. Send one list; we reply with prices.</span><span class="rq-go">Review and send <i>' + ARR + '</i></span></a></aside>';
   }
+  // Dot colours per range (sidebar): close to how the doors in that range look. Painted and primed ranges share a
+  // pale primer dot; hardware is navy; mouldings sage. Ranges added later fall back to their group's colour.
+  var DOTS = { cedar: 'cedar', premium: 'premium', entrance: 'entrance', builder: 'builder', barn: 'barn', 'glass-lite': 'primed', grooved: 'primed', 'solid-core': 'primed',
+    'semi-solid': 'primed', brand: 'primed', laundry: 'primed', fibreglass: 'fibre', feature: 'feature', interior: 'interior', french: 'french', moda: 'moda' };
+  function dotOf(k) { return 'dc-' + (DOTS[k.id] || (grp(k) === 'hardware' ? 'hw' : grp(k) === 'timber' ? 'mould' : 'stone')); }
   // Phones: the ranges next to this one as a row of chips, and a chip that opens the whole range.
   function chips(active) {
     var og = openGroup(active), list = cats(og[1]).map(function (k) { return '<a class="chip' + (og[0] === k.id ? ' on' : '') + '" href="' + u('/doors/' + esc(k.id) + '/') + '">' + esc(k.name) + '</a>'; });
@@ -112,7 +117,7 @@
     var nav = [['/doors/', 'Doors'], ['/hardware/', 'Hardware'], ['/mouldings/', 'Timber'], ['/gallery/', 'Our work'], ['/about/', 'About us'], ['/contact/', 'Contact us']];
     var withSide = side !== 'full' && side !== false;
     body = body.replace('<!--chips-->', withSide ? chips(active) : '');
-    var main = side === 'full' ? '<main id="main" class="home">' + body + '</main>' : !withSide ? '<div class="wx pg"><main id="main">' + crumbs(crumb) + body + '</main></div>'
+    var main = side === 'full' ? '<main id="main" class="home">' + body + '</main>' : !withSide ? (band ? '<main id="main">' + band.replace('<!--crumbs-->', crumbs(crumb)) + '<div class="wx pg pg-a">' + body + '</div></main>' : '<div class="wx pg"><main id="main">' + crumbs(crumb) + body + '</main></div>')
       : (band ? band.replace('<!--crumbs-->', crumbs(crumb)) : '') + '<div class="wx pg cols' + (band ? ' pg-b' : '') + '"><div class="side">' + sidebar(active) + '</div><div class="rx-bd" data-range="0" aria-hidden="true"></div><main id="main">' + (band ? '' : crumbs(crumb)) + body + '</main></div>';
     var addr = esc(s.address || '').replace(', ', '<br>');
     document.documentElement.classList.remove('range-open', 'menu-open');
@@ -135,26 +140,54 @@
       '<nav class="ms-n" aria-label="Menu">' + nav.map(function (n) { return '<a href="' + u(n[0]) + '"' + (here(n[0]) ? ' class="on"' : '') + '>' + n[1] + ARR + '</a>'; }).join('') + '</nav>' +
       '<p class="ms-s"><a href="' + u('/where-to-buy/') + '">Where to buy</a><a href="' + u('/trade-account/') + '">Trade enquiries</a><a href="' + u('/delivery/') + '">Delivery</a><a href="' + u('/terms/') + '">Terms &amp; warranty</a></p>' +
       '<p class="ms-c"><a href="tel:' + esc(tel(s.phone)) + '">' + esc(s.phone) + '</a><br><a href="mailto:' + esc(s.email) + '">' + esc(s.email) + '</a></p></div>';
-    count(); reveal();
+    count(); reveal(); films();
     var l = document.querySelectorAll('.sc'); for (var i = 0; i < l.length; i++) scEdges(l[i]);
     var ims = app.querySelectorAll('img.pi'); for (i = 0; i < ims.length; i++) if (ims[i].complete) tone(ims[i]);
     // Bring the current range (or door) into view inside the sticky list and the chip row, without moving the page.
-    var rs = app.querySelector('.range-sc'), ro = rs && rs.querySelector('.rx-l a.on') || rs && rs.querySelector('.rx-k.on');
+    var rs = app.querySelector('.range-sc'), ro = rs && rs.querySelector('.rx-k.on');
     if (ro) rs.scrollTop = Math.max(0, ro.offsetTop - rs.clientHeight / 3);
     var rc = app.querySelector('.rchips-sc .on'); if (rc) rc.parentNode.scrollLeft = Math.max(0, rc.offsetLeft - 14);
   }
   // Door pictures sit on a warm studio backdrop. Drawings on plain white melt into it; drawings on black get a dark
   // backdrop; studio renders (already on the warm tone) are shown as they are. Each picture fades in once it is ready.
+  // Painted and primed doors are drawn off-white on white: multiplied into the wall they would vanish. Those are cut
+  // out instead (the white around the door becomes see-through, its soft shadow kept) and shown on a darker well.
   function tone(im) {
+    if (im._cut) { im._cut = 0; im.classList.add('t'); return; }
     if (im.classList.contains('t')) return;
     var fr = im.parentNode;
     try {
       var c = document.createElement('canvas'); c.width = 2; c.height = 1; var x = c.getContext('2d');
       x.drawImage(im, 0, 0, 6, 6, 0, 0, 1, 1); x.drawImage(im, im.naturalWidth - 6, 0, 6, 6, 1, 0, 1, 1);
       var p = x.getImageData(0, 0, 2, 1).data, lo = Math.min(p[0], p[1], p[2], p[4], p[5], p[6]), hi = Math.max(p[0], p[1], p[2], p[4], p[5], p[6]);
-      if (lo > 244) fr.classList.add('pf-w'); else if (hi < 40) fr.classList.add('pf-k');
+      if (lo > 244) { if (pale(im) && cutOut(im)) { fr.classList.add('pf-p'); return; } fr.classList.add('pf-w'); } else if (hi < 40) fr.classList.add('pf-k');
     } catch (e) {}
     im.classList.add('t');
+  }
+  // Is the door itself pale? Count light and dark pixels that are not the white page around it.
+  function pale(im) {
+    var w = 40, h = 52, c = document.createElement('canvas'); c.width = w; c.height = h; var x = c.getContext('2d');
+    x.drawImage(im, 0, 0, w, h); var p = x.getImageData(0, 0, w, h).data, li = 0, dk = 0;
+    for (var i = 0; i < p.length; i += 4) { var v = Math.min(p[i], p[i + 1], p[i + 2]); if (v >= 248) continue; if (v >= 205) li++; else dk++; }
+    return li > 120 && li > dk * 2.5;
+  }
+  function cutOut(im) {
+    var w = im.naturalWidth, h = im.naturalHeight, sc = Math.min(1, 1000 / Math.max(w, h)); w = Math.round(w * sc); h = Math.round(h * sc);
+    var c = document.createElement('canvas'); c.width = w; c.height = h; var x = c.getContext('2d'); x.drawImage(im, 0, 0, w, h);
+    var d = x.getImageData(0, 0, w, h), p = d.data, n = w * h, v = new Uint8Array(n), seen = new Uint8Array(n), st = new Int32Array(n), sp = 0, i, k, q;
+    for (i = 0; i < n; i++) v[i] = Math.min(p[i * 4], p[i * 4 + 1], p[i * 4 + 2]);
+    function push(j, t) { if (!seen[j] && v[j] >= t) { seen[j] = 1; st[sp++] = j; } }
+    for (i = 0; i < w; i++) { push(i, 247); push(n - w + i, 247); }
+    for (i = 0; i < h; i++) { push(i * w, 247); push(i * w + w - 1, 247); }
+    while (sp) { k = st[--sp]; q = k % w; if (q > 0) push(k - 1, 247); if (q < w - 1) push(k + 1, 247); if (k >= w) push(k - w, 247); if (k < n - w) push(k + w, 247); }
+    for (var r = 2; r < 4; r++) { // reach two pixels further into the soft edge, never through the door's outline
+      for (k = 0; k < n; k++) if (seen[k] === r - 1 || (r === 2 && seen[k] === 1)) { q = k % w; [q > 0 ? k - 1 : -1, q < w - 1 ? k + 1 : -1, k >= w ? k - w : -1, k < n - w ? k + w : -1].forEach(function (j) { if (j > -1 && !seen[j] && v[j] >= 236) seen[j] = r; }); }
+    }
+    for (k = 0; k < n; k++) if (seen[k]) { i = k * 4; p[i] = 40; p[i + 1] = 28; p[i + 2] = 18; p[i + 3] = Math.min(255, (255 - v[k]) * 1.6); }
+    x.putImageData(d, 0, 0);
+    if (!c.toBlob) return false;
+    c.toBlob(function (b) { if (!b) { im.classList.add('t'); return; } if (im._blob) URL.revokeObjectURL(im._blob); im._blob = URL.createObjectURL(b); im._cut = 1; im.src = im._blob; }, 'image/png');
+    return true;
   }
   document.addEventListener('load', function (e) { if (e.target.classList && e.target.classList.contains('pi')) tone(e.target); }, true);
   document.addEventListener('error', function (e) { if (e.target.classList && e.target.classList.contains('pi')) e.target.classList.add('t'); }, true);
@@ -245,6 +278,39 @@
   var TONES = { premium: 'merbau', entrance: 'redoak', builder: 'whiteoak', 'glass-lite': 'stone', feature: 'whiteoak', cedar: 'cedar', fibreglass: 'grey', interior: 'walnut', french: 'whiteoak', moda: 'whiteoak', barn: 'whiteoak' };
   function toneOf(k) { return 't-' + (k && TONES[k.id] || (k && grp(k) === 'hardware' ? 'navy' : k && grp(k) === 'timber' ? 'sage' : 'stone')); }
   var MOOD = '<span class="mood">Mood photo</span>';
+  // Mood footage (free stock, tagged as such): muted, inline, nothing loaded until it is on screen, and only the still
+  // when the visitor asks for less motion or to save data. Several clips play one after another; a button pauses.
+  var CALM = REDUCE || !!(navigator.connection && navigator.connection.saveData);
+  var PAUSE = '<svg class="i-pa" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8.5 5.5v13M15.5 5.5v13" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>';
+  var PLAY = '<svg class="i-pl" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>';
+  function filmBtn() { return CALM ? '' : '<button type="button" class="film-p" aria-label="Pause the footage">' + PAUSE + PLAY + '</button>'; }
+  function film(srcs, poster, cls, nobtn) {
+    var V = u('/static/video/');
+    return '<span class="film ' + (cls || '') + '"><video muted playsinline preload="none" poster="' + V + poster + '" data-srcs="' + srcs.map(function (x) { return V + x; }).join(' ') + '"' + (srcs.length === 1 ? ' loop' : '') + ' aria-hidden="true"></video>' +
+      '<span class="mood">Mood footage</span>' + (nobtn ? '' : filmBtn()) + '</span>';
+  }
+  var filmSeen = window.IntersectionObserver && !CALM ? new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      var v = e.target;
+      if (e.isIntersecting) { if (v._user) return; if (!v.getAttribute('src')) v.src = v.getAttribute('data-srcs').split(' ')[0]; v.muted = true; var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
+      else if (!v.paused) v.pause();
+    });
+  }, { threshold: 0.35 }) : null;
+  function films() {
+    if (!filmSeen) return;
+    Array.prototype.forEach.call(app.querySelectorAll('.film video'), function (v) {
+      var l = v.getAttribute('data-srcs').split(' '), at = 0;
+      if (l.length > 1) v.addEventListener('ended', function () { at = (at + 1) % l.length; v.src = l[at]; var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); });
+      filmSeen.observe(v);
+    });
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.film-p'); if (!b) return;
+    e.preventDefault(); e.stopPropagation();
+    var v = b.parentNode.querySelector('video'), stop = !v.paused || (!v._user && !v.getAttribute('src'));
+    if (stop) { v._user = 1; v.pause(); } else { v._user = 0; if (!v.getAttribute('src')) v.src = v.getAttribute('data-srcs').split(' ')[0]; var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
+    b.classList.toggle('off', stop); b.setAttribute('aria-label', stop ? 'Play the footage' : 'Pause the footage');
+  });
   function pic(p, alt, extra) { return '<span class="pf' + (extra ? ' ' + extra : '') + '"><img class="pi" src="' + esc(img(p)) + '" alt="' + esc(alt) + '" loading="lazy" width="400" height="520"></span>'; }
   // A door card: the picture on its backdrop, the name under it, the code small beside it when it says something new.
   // Under the name: the finishes as small colour dots, and the door type (only what the catalogue says).
@@ -258,8 +324,8 @@
   }
   // One photo tile among the cards: hands on a door, linking to the hardware. Stock photo, tagged as mood.
   function moodTile() {
-    return '<a class="card mtile" href="' + u('/hardware/') + '" data-rv="c"><span class="mt-i"><img src="' + u('/static/img/mood/hand-lever.jpg') + '" alt="" loading="lazy" width="800" height="1200">' + MOOD + '</span>' +
-      '<span class="mt-t"><span class="pg-ey">In the hand</span><b>The part you touch every day.</b><span class="tl">See handles and locks <i>' + ARR + '</i></span></span></a>';
+    return '<div class="card mtile" data-rv="c"><a class="mt-l" href="' + u('/hardware/') + '"><span class="mt-i">' + film(['hand-brass.mp4'], 'hand-brass.jpg', '', 1) + '</span>' +
+      '<span class="mt-t"><span class="pg-ey">In the hand</span><b>The part you touch every day.</b><span class="tl">See handles and locks <i>' + ARR + '</i></span></span></a>' + filmBtn() + '</div>';
   }
   function grid(ds, empty) { return ds.length ? '<div class="grid">' + ds.map(card).join('') + '</div>' : '<p class="empty">' + (empty || 'Nothing here yet. Call us and we can tell you what we have.') + '</p>'; }
   function fig(g) {
@@ -295,9 +361,19 @@
     var title = s.hero_title && s.hero_title !== 'Entrance Doors' ? esc(s.hero_title) : 'Timber doors,<br>made for your job.';
     var pic = s.hero_photo ? '<img src="' + esc(img(s.hero_photo)) + '" alt="" fetchpriority="high">'
       : '<picture><source media="(max-width:700px)" srcset="' + H + 'hero-s.jpg"><img src="' + H + 'hero.jpg" alt="" width="2000" height="1334" fetchpriority="high"></picture>';
-    var hero = '<section class="hh"><div class="hh-img">' + pic + '</div><div class="wx hh-t"><p class="ey">Girraween, Sydney' + (s.years_in_trade ? ' · ' + esc(s.years_in_trade) + ' years in the trade' : '') + '</p>' +
+    var ey = '<p class="ey">Girraween, Sydney' + (s.years_in_trade ? ' · ' + esc(s.years_in_trade) + ' years in the trade' : '') + '</p>';
+    var hero = '<section class="hh"><div class="hh-img">' + pic + '</div><div class="wx hh-t">' + ey +
       '<h1>' + title + '</h1><p class="hh-p">' + esc(s.hero_text) + '</p>' +
-      '<p class="pills"><a class="pill pw" href="' + u('/doors/') + '">Browse the range <i>' + ARR + '</i></a><a class="pill po" href="' + u('/contact/') + '">Visit the warehouse</a></p>' + qtile(s) + '</div>' + (s.hero_photo ? '' : MOOD) + '</section>';
+      '<p class="pills"><a class="pill pw" href="' + u('/doors/') + '">Browse the range <i>' + ARR + '</i></a><a class="pill po" href="' + u('/contact/') + '">Visit the warehouse</a></p></div><div class="wx hh-q">' + qtile(s) + '</div>' + (s.hero_photo ? '' : MOOD) + '</section>';
+    // A second opening, offered as a choice (open the home page with ?hero=door): RDA's own Cedar 5 render in a
+    // doorway on the cedar tint. After a moment (or on hover) the door swings a few degrees on its hinge.
+    var c5 = findDoor('rda-ent-5cedar');
+    if (/[?&]hero=door\b/.test(location.search) && !s.hero_photo && c5) {
+      hero = '<section class="hd"><div class="wx hd-g"><div class="hd-t">' + ey + '<h1>' + title + '</h1><p class="hh-p">' + esc(s.hero_text) + '</p>' +
+        '<p class="pills"><a class="pill pk" href="' + u('/doors/') + '">Browse the range <i>' + ARR + '</i></a><a class="pill pl" href="' + u('/contact/') + '">Visit the warehouse</a></p></div>' +
+        '<a class="hd-st" href="' + u('/door/' + c5.id + '/') + '" aria-label="' + esc(c5.name + ', ' + (findCat(c5.category) || {}).name) + '"><span class="hd-op"><span class="hd-in"></span><img class="hd-door" src="' + H + 'cedar5-door.jpg" alt="" width="326" height="635"></span><span class="hd-cap">' + esc(c5.name) + ' <i>' + ARR + '</i></span></a>' +
+        '<div class="hh-q">' + qtile(s) + '</div></div></section>';
+    }
 
     // 2. Every range, as a row of small door pictures with how many designs each has.
     var rows = cats('doors').map(function (k) { var ds = doors(k.id); return ds.length && [u('/doors/' + k.id + '/'), ds[0].photo, k.name, ds.length + (ds.length === 1 ? ' design' : ' designs')]; }).filter(Boolean);
@@ -306,27 +382,24 @@
       if (n) rows.push([u(g[2]), ph, g[1], n + g[3]]);
     });
     var range = '<section class="wx hsec">' + sh('Find your door.', all.length + ' designs across every range.', 'sc-range') +
-      '<div class="sc" id="sc-range"' + RV + '>' + rows.map(function (r) { return '<a class="rg" href="' + esc(r[0]) + '"><span class="rg-i"><img src="' + esc(img(r[1])) + '" alt="" loading="lazy" width="250" height="325"></span><b>' + esc(r[2]) + '</b><small>' + esc(r[3]) + '</small></a>'; }).join('') + '</div></section>';
+      '<div class="sc" id="sc-range"' + RV + '>' + rows.map(function (r) { return '<a class="rg" href="' + esc(r[0]) + '"><span class="rg-i"><img class="pi" src="' + esc(img(r[1])) + '" alt="" loading="lazy" width="250" height="325"></span><b>' + esc(r[2]) + '</b><small>' + esc(r[3]) + '</small></a>'; }).join('') + '</div></section>';
 
     // 3. Shop by the job you're doing (photos of rooms; free-to-use stock, not RDA jobs).
     var jobs = [['entrance', 'job-entry', 'Front entry'], ['grooved', 'job-hall', 'Hallways & bedrooms'], ['laundry', 'job-laundry', 'Laundry & back doors'], ['barn', 'job-barn', 'Sliding & barn'], ['french', 'job-patio', 'Patio & garden']]
       .map(function (j) { var k = findCat(j[0]); return k && doors(k.id).length && '<a class="job" href="' + u('/doors/' + k.id + '/') + '"><img src="' + H + j[1] + '.jpg" alt="" loading="lazy" width="800" height="533">' + MOOD + '<em>' + esc(k.name) + '</em><span class="pill pw">' + esc(j[2]) + ' <i>' + ARR + '</i></span></a>'; }).filter(Boolean);
     var job = jobs.length ? '<section class="wx hsec">' + sh('Shop by job.', 'Start with the room you\u2019re working on.', 'sc-job') + '<div class="sc" id="sc-job"' + RV + '>' + jobs.join('') + '</div></section>' : '';
 
-    // 4. A few doors worth a closer look, on soft colour cards.
-    var feat = [['rda-ent-5cedar', 'Cedar pivot door, made to your opening', H + 'cedar5-3d.jpg'], ['rda-moda-1', 'Shaker frame, one full-height panel'], ['rda-hpk', 'Hardwood slats, long stainless pull'], ['rda-fr-french-10-lite', 'Ten clear panes, two across and five down']]
-      .map(function (f) { var d = findDoor(f[0]); return d && [d, f[1], f[2]]; }).filter(Boolean);
-    if (feat.length < 2) feat = all.filter(function (d) { return d.popular; }).slice(0, 4).map(function (d) { return [d, '']; });
+    // 4. The timbers, each on a card in its own colour with RDA's swatch underneath.
     var ndoors = 0; cats('doors').forEach(function (k) { ndoors += doors(k.id).length; });
-    var featured = feat.length ? '<section class="wx hsec">' + sh('Featured.', 'A few doors worth a closer look.', 'sc-ft') + '<div class="sc" id="sc-ft"' + RV + '>' +
-      feat.map(function (f, i) { var d = f[0], k = findCat(d.category); return '<a class="ft ft' + i % 4 + '" href="' + u('/door/' + esc(d.id) + '/') + '"><span class="ft-ey">' + esc(k ? k.name : '') + '</span><b>' + esc(d.name) + '</b>' + (f[1] ? '<span class="ft-s">' + esc(f[1]) + '</span>' : '') +
-        '<img' + (f[2] ? ' class="ft-3d"' : '') + ' src="' + esc(f[2] || img(d.photo)) + '" alt="' + esc(d.code + ' ' + d.name) + '" loading="lazy" width="500" height="650"><i class="go">' + ARR + '</i></a>'; }).join('') +
-      '<a class="ft ftx" href="' + u('/doors/') + '"><span class="ft-ey">The full range</span><b>See all ' + ndoors + ' doors</b><span class="ft-s">Entrance, internal, barn, laundry and more.</span><i class="go">' + ARR + '</i></a></div></section>' : '';
+    var tl = (C.timbers || []).filter(function (t) { return t.photo; });
+    var featured = tl.length ? '<section class="wx hsec">' + sh('In your timber.', tl.length + ' species, depending on the design.', 'sc-ft') + '<div class="sc" id="sc-ft"' + RV + '>' +
+      tl.map(function (t) { return '<a class="tc tc-' + esc(t.id) + '" href="' + u('/timbers/') + '"><span class="tc-ey">Timber</span><b>' + esc(t.name) + '</b><span class="tc-p">' + esc(t.note) + '</span><span class="tc-sw"><img src="' + esc(img(t.photo)) + '" alt="" loading="lazy" width="165" height="161"></span><i class="go">' + ARR + '</i></a>'; }).join('') +
+      '<a class="tc tcx" href="' + u('/doors/') + '"><span class="tc-ey">The full range</span><b>See all ' + ndoors + ' doors</b><span class="tc-p">Entrance, internal, barn, laundry and more.</span><i class="go">' + ARR + '</i></a></div></section>' : '';
 
     // 5. The story: who we are and how it works (stock photos set the mood; Bala's own photo belongs on About us).
     var tims = (C.timbers || []).map(function (t) { return t.name; });
     var story = '<section class="story"><div class="wx"><div class="st-top"' + RV + '><h2>How it works. <span>Made to order, collected from Girraween.</span></h2><p>' +
-      (s.years_in_trade ? 'More than ' + esc(String(s.years_in_trade).replace(/\+$/, '')) + ' years in the timber door trade. ' : '') + esc(paraList[1] || paraList[0] || '') + '</p></div><div class="st-row"' + RV + '>' +
+      (s.years_in_trade ? 'More than ' + esc(String(s.years_in_trade).replace(/\+$/, '')) + ' years in the timber door trade. ' : '') + esc(paraList[1] || paraList[0] || '') + '</p></div>' + '<div class="st-film"' + RV + '>' + film(['craft-sander.mp4', 'craft-grinder.mp4'], 'craft-sander.jpg', 'fb') + '</div><div class="st-row"' + RV + '>' +
       [['/timbers/', 'story-timber', 'Choose your timber', tims.length ? tims.slice(0, 3).join(', ') + ' and more, depending on the design.' : 'A choice of hardwoods, depending on the design.'],
        ['/delivery/', 'story-made', 'Made to order', 'Every door is made for your job.' + (s.lead_time ? ' Lead time is ' + s.lead_time + ' from your purchase order.' : '')],
        ['/contact/', 'story-yard', 'Pick up in Girraween', 'Collect from our warehouse on Gilba Road, or talk to us about delivery.']]
@@ -348,6 +421,7 @@
       '<div class="arch"' + RV + '><img src="' + H + 'end.jpg" alt="" loading="lazy" width="1000" height="562">' + LOGO_LINE + MOOD + '</div></div></section>';
 
     frame('', hero + range + job + featured + story + easy + end, null, null, 'full');
+    var st = app.querySelector('.hd-st'); if (st && !REDUCE) setTimeout(function () { st.classList.add('sw'); }, 1200);
   };
   // A range card: the first design's picture, the range name and how many designs it has.
   function rangeGrid(g) {
@@ -381,7 +455,7 @@
     var facts = [unit(g, ds.length), types.length ? orList(types) : '', g === 'doors' ? (glass === ds.length ? 'All with glass' : glass ? 'With or without glass' : 'Solid, no glass') : '',
       g !== 'doors' && fins.length > 1 ? fins.length + ' finishes' : '', g === 'doors' && s.lead_time ? s.lead_time + ' lead time' : ''].filter(Boolean);
     var pick = ds.length > 2 ? [ds[0], ds[Math.floor(ds.length / 2)], ds[ds.length - 1]] : ds;
-    var band = '<section class="band ' + tn + ' band-' + g + '"><div class="wx band-in"><div class="band-t"><!--crumbs--><p class="pg-ey"><a href="' + u(gt[2]) + '">' + gt[1] + '</a></p><h1>' + esc(k.name) + '</h1>' +
+    var band = '<section class="band ' + tn + ' band-' + g + (g === 'doors' && pick.length ? ' band-fl' : '') + '"><div class="wx band-in"><div class="band-t"><!--crumbs--><p class="pg-ey"><a href="' + u(gt[2]) + '">' + gt[1] + '</a></p><h1>' + esc(k.name) + '</h1>' +
       (k.intro ? '<p class="pg-l">' + esc(k.intro) + '</p>' : '') + '<ul class="band-f">' + facts.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') + '</ul></div>' +
       (g === 'timber' ? '' : '<div class="band-d" aria-hidden="true">' + pick.map(function (d) { return pic(d.photo, '', 'pf-band'); }).join('') + '</div>') + '</div></section>';
     // Filters, only where the range really differs: by type, and by glass.
@@ -441,10 +515,10 @@
     var pics = [d.photo].concat(Array.isArray(d.photos) ? d.photos : []).filter(Boolean);
     var work = (C.gallery || []).filter(function (x) { return x.door === d.id; });
     var all = doors(d.category), rel = all.filter(function (x) { return x.id !== d.id; }).slice(0, 12);
-    var note = d.photo_note ? '<span class="pf-note">' + esc(d.photo_note) + '</span>' : '';
+    var note = d.photo_note ? '<p class="pd-cap">' + esc(d.photo_note) + '</p>' : '';
     var arrows = '<div class="arw"><button class="sc-b" data-sc="sc-more" data-dir="-1" aria-label="Scroll back" disabled>' + ARL + '</button><button class="sc-b" data-sc="sc-more" data-dir="1" aria-label="Scroll on">' + ARR + '</button></div>';
     frame(d.name + (c ? ' (' + d.code + ')' : ''), '<!--chips--><div class="pd ' + toneOf(k) + '">' +
-      '<div class="pd-media"><div class="pf pf-lg' + (hw ? '' : ' pf-door') + '"><img class="pi" id="mainpic" src="' + esc(img(d.photo)) + '" alt="' + esc(d.name + ', ' + d.code) + '" width="800" height="1040" fetchpriority="high">' + note + '</div>' +
+      '<div class="pd-media"><div class="pf pf-lg' + (hw ? '' : ' pf-door') + '"><img class="pi" id="mainpic" src="' + esc(img(d.photo)) + '" alt="' + esc(d.name + ', ' + d.code) + '" width="800" height="1040" fetchpriority="high"></div>' + note +
       (pics.length > 1 ? '<div class="pthumbs">' + pics.map(function (p2, i) { return '<button type="button" data-pic="' + esc(img(p2)) + '"' + (i ? '' : ' class="on"') + ' aria-label="Picture ' + (i + 1) + ' of ' + pics.length + '">' + pic(p2, '') + '</button>'; }).join('') + '</div>' : '') + '</div>' +
       '<div class="pd-info"><div class="pd-in"><p class="pg-ey"><a href="' + u('/doors/' + esc(k.id) + '/') + '">' + esc(k.name) + '</a></p><h1>' + esc(d.name) + '</h1>' +
       '<p class="pd-c"><span>' + esc(d.code) + '</span><i></i>' + esc(d.price || 'Price on request') + (STOCK[d.stock] ? '<i></i>' + STOCK[d.stock] : '') + (d.new ? '<i></i>New' : '') + '</p><div class="pd-d">' + paras(d.description) + '</div>' +
@@ -466,7 +540,7 @@
       var im = app.querySelector('#mainpic'); if (!im || im.getAttribute('src') === src) return;
       im.classList.add('fade');
       setTimeout(function () {
-        var done = function () { im.removeEventListener('load', done); im.removeEventListener('error', done); im.parentNode.classList.remove('pf-w', 'pf-k'); im.classList.remove('t'); tone(im); im.classList.remove('fade'); };
+        var done = function () { im.removeEventListener('load', done); im.removeEventListener('error', done); im.parentNode.classList.remove('pf-w', 'pf-k', 'pf-p'); im.classList.remove('t'); tone(im); im.classList.remove('fade'); };
         im.addEventListener('load', done); im.addEventListener('error', done); im.src = src;
       }, REDUCE ? 0 : 180);
       Array.prototype.forEach.call(app.querySelectorAll('[data-pic]'), function (x) { x.classList.toggle('on', x.getAttribute('data-pic') === src); });
@@ -510,7 +584,7 @@
     ks = ks.filter(function (h) { return first.test(h.id); }).concat(ks.filter(function (h) { return !first.test(h.id); })).slice(0, 8);
     var arrows = '<div class="arw"><button class="sc-b" data-sc="sc-hw" data-dir="-1" aria-label="Scroll back" disabled>' + ARL + '</button><button class="sc-b" data-sc="sc-hw" data-dir="1" aria-label="Scroll on">' + ARR + '</button></div>';
     return '<section class="pg-sec pd-hw"><div class="sh" data-rv><h2>' + (inside ? 'Finish the room.' : 'Finish the entrance.') + ' <span>' + (inside ? 'Locks, hinges and sliders.' : 'Handles, locks and hinges.') + '</span></h2>' + arrows + '</div><div class="sc sc-in" id="sc-hw" data-rv>' +
-      '<a class="card mtile mt-s" href="' + u('/hardware/') + '"><span class="mt-i"><img src="' + u('/static/img/mood/hand-handle.jpg') + '" alt="" loading="lazy" width="1200" height="800">' + MOOD + '</span><span class="mt-t"><span class="pg-ey">In the hand</span><b>The part you touch every day.</b><span class="tl">All hardware <i>' + ARR + '</i></span></span></a>' +
+      '<div class="card mtile mt-s"><a class="mt-l" href="' + u('/hardware/') + '"><span class="mt-i">' + film(['hand-brass.mp4'], 'hand-brass.jpg', '', 1) + '</span><span class="mt-t"><span class="pg-ey">In the hand</span><b>The part you touch every day.</b><span class="tl">All hardware <i>' + ARR + '</i></span></span></a>' + filmBtn() + '</div>' +
       ks.map(function (h) { var ds = doors(h.id); return '<a class="card cat ' + toneOf(h) + '" href="' + u('/doors/' + esc(h.id) + '/') + '">' + pic(ds[0].photo, '') + '<span class="cd-t"><b>' + esc(h.name) + '</b><small>' + unit('hardware', ds.length) + '</small></span><i class="cd-go" aria-hidden="true">' + ARR + '</i></a>'; }).join('') + '</div></section>';
   }
   P.timbers = function () {
@@ -533,27 +607,51 @@
   function textPage(key, title, ey) {
     return function () {
       var ps = plist(S()[key]);
-      frame(title, head(ey, esc(title), esc(ps[0] || '')) + '<div class="doc"><div class="prose" data-rv>' + (ps.length > 1 ? '<ul class="pts pts-l">' + ps.slice(1).map(function (x) { return '<li>' + esc(x).replace(/\n/g, '<br>') + '</li>'; }).join('') + '</ul>' : '') + '<p class="pills">' + (key === 'terms' ? link('/delivery/', 'Delivery and lead times') : link('/terms/', 'Terms and warranty')) + '</p></div>' + reach() + '</div>', [[title]], null, false);
+      frame(title, head(ey, esc(title), esc(ps[0] || '')) + '<div class="doc"><div class="prose" data-rv>' + (ps.length > 1 ? '<ul class="pts pts-l">' + ps.slice(1).map(function (x) { return '<li>' + esc(x).replace(/\n/g, '<br>') + '</li>'; }).join('') + '</ul>' : '') + '<p class="pills">' + (key === 'terms' ? link('/delivery/', 'Delivery and lead times') : link('/terms/', 'Terms and warranty')) + '</p>' + (key === 'terms' ? CREDITS : '') + '</div>' + reach() + '</div>', [[title]], null, false);
     };
   }
   P.delivery = textPage('delivery', 'Delivery', 'Customer service'); P.terms = textPage('terms', 'Terms & warranty', 'Customer service');
+  // Who made the mood photos and footage: stock, not RDA's work. Shown on About and on Terms.
+  var CREDITS = '<p class="credits">Photos and footage tagged “Mood photo” or “Mood footage” are free stock, used to set the scene: they show other people’s homes and workshops, not Royal Doors Australia’s work. ' +
+    'Footage from Pexels: <a href="https://www.pexels.com/video/a-person-using-a-grinding-machine-to-smoothen-the-wooden-surface-4957770/" rel="noopener" target="_blank">sanding an edge</a>, ' +
+    '<a href="https://www.pexels.com/video/close-up-shot-of-man-grinding-the-wood-5759882/" rel="noopener" target="_blank">sanding a panel</a>, <a href="https://www.pexels.com/video/a-person-opening-a-door-4376879/" rel="noopener" target="_blank">a hand on a brass knob</a> (Zhenxin).</p>';
+  // The navy block with the warehouse address, a line drawing of a door, and directions.
+  function visit(s, ey) {
+    return '<div class="nv" data-rv><p class="pg-ey">' + (ey || 'Come and see the doors') + '</p><h2>' + esc(s.address || '').replace(', ', ',<br>') + '</h2><p>Touch the timber before you choose it.</p>' +
+      '<a class="pill pw" href="' + esc(directions(s.company || '', s.address || '')) + '" target="_blank" rel="noopener">Get directions <i>' + ARR + '</i></a>' +
+      '<svg class="nv-d" viewBox="0 0 240 180" aria-hidden="true"><path d="M8 178h232M60 178V62h70v116M130 178V22h80v156M82 178v-78h32v78" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="108" cy="140" r="3" fill="currentColor"/></svg></div>';
+  }
   P.about = function () {
-    var s = S(), ps = plist(s.about);
-    var facts = [s.years_in_trade ? [s.years_in_trade, 'years in the timber door trade'] : null, s.lead_time ? [s.lead_time, 'lead time, from your purchase order'] : null,
-      s.warranty_years ? [s.warranty_years + ' year', 'warranty against manufacturing defects'] : null, [String(C.doors ? doors().length : ''), 'designs across every range']].filter(function (x) { return x && x[0]; });
-    frame('About us', head('About us', 'Royal Doors Australia. <span>Timber doors from Girraween, Sydney.</span>', '') +
-      '<div class="ab"><div class="ab-i" data-rv><img src="' + u('/static/img/home/') + 'story-timber.jpg" alt="" width="900" height="600" loading="lazy">' + MOOD + '</div><div class="prose" data-rv>' + (ps[0] ? '<p class="big">' + esc(ps[0]) + '</p>' : '') + paras(ps.slice(1).join('\n\n')) +
-      '<p class="pills"><a class="pill pk" href="' + u('/doors/') + '">Browse the range <i>' + ARR + '</i></a><a class="pill pl" href="' + u('/contact/') + '">Visit the warehouse</a></p></div></div>' +
-      (facts.length ? '<dl class="facts" data-rv>' + facts.map(function (x) { return '<div><dt>' + esc(x[0]) + '</dt><dd>' + esc(x[1]) + '</dd></div>'; }).join('') + '</dl>' : ''), [['About us']], null, false);
+    var s = S(), ps = plist(s.about), n = C.doors ? doors().length : 0;
+    var facts = [s.years_in_trade ? [s.years_in_trade, 'years in the timber door trade'] : null, n ? [String(n), 'listings: doors, hardware, mouldings'] : null,
+      s.lead_time ? (/\s*weeks$/.test(s.lead_time) ? [s.lead_time.replace(/\s*weeks$/, ''), 'weeks from purchase order'] : [s.lead_time, 'from purchase order']) : null,
+      s.warranty_years ? [s.warranty_years + ' year' + (+s.warranty_years === 1 ? '' : 's'), 'warranty against manufacturing defects'] : null].filter(Boolean);
+    var tims = (C.timbers || []);
+    var band = '<section class="abf">' + film(['craft-sander.mp4', 'craft-grinder.mp4'], 'craft-sander.jpg', 'abf-v', 1) + '<div class="wx abf-t"><!--crumbs--><p class="pg-ey">About Royal Doors</p>' +
+      '<h1>Behind the door. <span>Timber doors from Girraween.</span></h1>' + (ps[0] ? '<p class="abf-p">' + esc(ps[0]) + '</p>' : '') +
+      '<p class="pills"><a class="pill pw" href="' + u('/doors/') + '">Browse the range <i>' + ARR + '</i></a><a class="pill po" href="' + u('/contact/') + '">Visit the warehouse</a></p></div>' + filmBtn() +
+      (facts.length ? '<div class="wx"><dl class="abf-n">' + facts.map(function (x) { return '<div><dt>' + esc(x[0]) + '</dt><dd>' + esc(x[1]) + '</dd></div>'; }).join('') + '</dl></div>' : '') + '</section>';
+    var stepsHow = [['Choose your design and timber', tims.length ? tims.slice(0, 4).map(function (t) { return t.name; }).join(', ') + ' and more, depending on the design. Every design in the catalogue, with its finishes and sizes.' : 'Every design in the catalogue, with its finishes and sizes.', 1],
+      ['Made to order', 'Every door is made for your opening.' + (s.lead_time ? ' Lead time is ' + s.lead_time + ' from your purchase order.' : ''), 0],
+      ['Collect, or talk to us about delivery', 'Pick up from the warehouse on Gilba Road, Girraween, or ask us about delivery to your job.', 0]];
+    var how = '<section class="ab3"><h2 class="pg-h2" data-rv>How a door gets to your job. <span>Three steps.</span></h2><ol class="ab3-l">' + stepsHow.map(function (x, i) {
+      return '<li data-rv="c"><i>' + (i + 1) + '</i><b>' + esc(x[0]) + '</b><p>' + esc(x[1]) + '</p>' + (x[2] && tims.length ? '<span class="ab3-sw">' + tims.slice(0, 6).filter(function (t) { return t.photo; }).map(function (t) { return '<img src="' + esc(img(t.photo)) + '" alt="' + esc(t.name) + '" title="' + esc(t.name) + '" width="44" height="44" loading="lazy">'; }).join('') + '</span>' : '') + '</li>';
+    }).join('') + '</ol></section>';
+    var more = ps.length > 1 ? '<section class="ab-more" data-rv><div class="prose">' + paras(ps.slice(1).join('\n\n')) + '</div></section>' : '';
+    var who = '<div class="ab2"><div class="sand" data-rv><p class="pg-ey">Who you’ll talk to</p><h2>Call ' + esc(s.contact_name || 'us') + ' directly.</h2><p>Ask about a design, a size or a timber' + (s.contact_name ? '; ' + esc(s.contact_name) + ' can tell you what suits your job.' : '.') + '</p>' +
+      '<a class="pill pk" href="tel:' + esc(tel(s.phone)) + '">' + PHONE + esc(s.phone) + '</a></div>' + visit(s) + '</div>';
+    frame('About us', how + more + who + CREDITS, [['About us']], null, false, band);
   };
   function directions(name, addr) { return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(name + ', ' + addr); }
   P.contact = function () {
     var s = S();
-    var info = [['Warehouse', esc(s.address) + '<br><a class="tl" href="' + esc(directions(s.company || '', s.address || '')) + '" target="_blank" rel="noopener">Get directions <i>' + ARR + '</i></a>'],
-      ['Phone', '<a href="tel:' + esc(tel(s.phone)) + '">' + esc(s.phone) + '</a>' + (s.contact_name ? '<br><span class="muted">Ask for ' + esc(s.contact_name) + '</span>' : '')], ['Email', '<a href="mailto:' + esc(s.email) + '">' + esc(s.email) + '</a>']];
+    var info = [['Phone', '<a href="tel:' + esc(tel(s.phone)) + '">' + esc(s.phone) + '</a>' + (s.contact_name ? '<br><span class="muted">Ask for ' + esc(s.contact_name) + '</span>' : '')], ['Email', '<a href="mailto:' + esc(s.email) + '">' + esc(s.email) + '</a>']];
     if (s.hours) info.push(['Hours', esc(s.hours)]);
-    frame('Contact us', head('Contact us', 'Come and see the doors.', 'Visit the warehouse in Girraween, call, or send us a message and we will get back to you.') +
-      '<div class="two-col"><dl class="ct" data-rv>' + info.map(function (x) { return '<div><dt>' + x[0] + '</dt><dd>' + x[1] + '</dd></div>'; }).join('') + '</dl>' +
+    var next = [['We read your message or list', 'Tell us the doors, sizes and timber you have in mind, or just the job.'], ['We call or email you with prices', 'Prices for exactly what you asked for. Ask us anything along the way.'],
+      ['Your doors are made', 'Every door is made to order' + (s.lead_time ? ', ' + s.lead_time + ' from your purchase order.' : '.')]];
+    frame('Contact us', head('Contact us', 'Come and see the doors.', 'Visit the warehouse in Girraween, call, or send us a message.') +
+      '<div class="two-col ctc"><div><section class="nx" data-rv><h2 class="pg-h2">What happens next.</h2><ol>' + next.map(function (x, i) { return '<li><i>' + (i + 1) + '</i><b>' + esc(x[0]) + '</b><span>' + esc(x[1]) + '</span></li>'; }).join('') + '</ol></section>' +
+      '<dl class="ct" data-rv>' + info.map(function (x) { return '<div><dt>' + x[0] + '</dt><dd>' + x[1] + '</dd></div>'; }).join('') + '</dl>' + visit(s, 'The warehouse') + '</div>' +
       '<div class="fcard" data-rv><h2>Send us a message</h2>' + form('Contact') + '</div></div>', [['Contact us']], null, false);
     wireForm();
   };

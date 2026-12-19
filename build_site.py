@@ -14,7 +14,7 @@ E = lambda s: html.escape(str(s or ''), quote=True)
 def csp(sb):
     """Browser security policy: only this site's own files run, and only Supabase is contacted."""
     return ("default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob: " + sb + "; "
-            "connect-src 'self' " + sb + "; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'")
+            "connect-src 'self' " + sb + "; media-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'")
 
 
 def shell(base, s, noindex, title, admin=False, sb=''):
