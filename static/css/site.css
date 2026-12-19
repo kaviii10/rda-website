@@ -1417,3 +1417,148 @@ html:not(.rv-on) .tl-b i{transform:none}
 .pl-300{--ph:15%}.pl-400{--ph:20.1%}.pl-600{--ph:30.1%}.pl-800{--ph:40.1%}.pl-1000{--ph:50.1%}.pl-1200{--ph:60.2%}.pl-1500{--ph:75.2%}.pl-1800{--ph:90.2%}
 @media (max-width:1180px){.pd-spec dl{column-gap:36px}.pd-spec dl>div,.pd-spec dl>div:first-child{grid-template-columns:104px minmax(0,1fr);gap:14px}}
 @media (max-width:900px){.pp-g .mtile{grid-column:1/-1}.pp-g .mt-i{min-height:220px}}
+/* Round 6: the stage picture is trimmed to the door plus 6% below for its shadow, whatever the source framing */
+.pst-i{height:calc(var(--H) * .8235);margin-top:0}
+.pst-gh{margin-top:0}
+.pst.raw .pst-i{height:var(--H);margin-top:calc(var(--H) * -.1169)}
+.pf-lift img{filter:brightness(1.037)}
+
+/* Round 6: hardware grouped by type, each group on its own tone band */
+.t-brass{--td:#8a6a2e;--tt:#f3ead8}
+.hgs{display:grid;gap:22px}
+.hg{padding:30px 30px 34px;border-radius:24px;background:var(--tt)}
+.hg-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 20px;margin-bottom:22px}
+.hg-h h2{margin:0;font-size:26px;letter-spacing:-.02em;font-weight:700;color:var(--ink)}
+.hg-h p{display:flex;align-items:center;gap:10px;margin:0;font-size:14px;color:color-mix(in srgb,var(--td) 70%,#4a423a)}
+.hg-h p i{width:3px;height:3px;border-radius:50%;background:currentColor;opacity:.6}
+.hg .grid.cats{margin:0}
+.hg .card .pf{--wall:color-mix(in srgb,var(--td) 9%,#f6f2ec)}
+/* One hand-height line across the door face (1000 mm of 2040), the same on every tile */
+.pf-pl{background-image:repeating-linear-gradient(90deg,rgba(90,60,35,.28) 0 5px,transparent 5px 10px);background-size:66% 1px;background-position:0 50.9%;background-repeat:no-repeat}
+.pl-plate{--ph:17.6%}.pl-lever{--ph:10.2%}
+.pl-lever img{left:4%}
+/* Cavity slider, drawn: a wall, the pocket, the track and the door half slid in */
+.pf-draw{display:grid;place-items:center;background:color-mix(in srgb,var(--td) 9%,#f6f2ec)}
+.pf-draw::after{display:none}
+.cav{width:72%;height:auto;fill:none;stroke:var(--td);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cav .cv-w{fill:color-mix(in srgb,var(--td) 6%,#fbf9f6);stroke-opacity:.55}
+.cav .cv-p{stroke-dasharray:5 5;stroke-opacity:.7}
+.cav .cv-t{stroke-width:3}
+.cav .cv-d{fill:color-mix(in srgb,var(--td) 22%,#fbf9f6)}
+.cav .cv-h{stroke-width:3}
+.cav .cv-a{stroke-opacity:.6}
+.cav .cv-f{stroke-opacity:.35}
+@media (max-width:900px){.hg{padding:22px 16px 24px;border-radius:20px;margin:0 -4px}.hg-h h2{font-size:22px}}
+.cav .cv-r{stroke-width:7;stroke:color-mix(in srgb,var(--td) 30%,#fff);stroke-linejoin:miter}
+.cav .cv-s{stroke-width:3;stroke:#2c2826;stroke-opacity:.8}
+/* Hardware item: Picture / On a door */
+.hwv{position:relative}
+.hwv .hst{display:none}
+.hwv.v1 .pst-hw{display:none}
+.hwv.v1 .hst{display:block}
+.hst{height:auto;aspect-ratio:10/13;max-height:720px}
+.hst-o{position:absolute;left:50%;bottom:var(--fl);transform:translateX(-50%);z-index:1}
+.hst-dr{position:relative;display:block;height:calc(var(--H0) * .7769);width:calc(var(--H0) * .7769 * .4);background:linear-gradient(90deg,#f7f2eb,#efe8de);border-radius:1px 1px 0 0;
+ box-shadow:inset -7px 0 0 #e2d8cb,inset -8px 0 0 rgba(60,40,20,.12),0 0 0 1px rgba(60,40,20,.12),10px 16px 30px -14px rgba(60,40,20,.35)}
+.hst-dr::after{content:'';position:absolute;left:-8%;right:-8%;bottom:-9px;height:18px;z-index:-1;background:radial-gradient(closest-side,rgba(48,28,14,.4),rgba(48,28,14,0))}
+.hst-ln{position:absolute;left:-36px;right:-118px;top:50.98%;border-top:1px dashed rgba(90,60,35,.45)}
+.hst-ln b{position:absolute;right:0;top:-20px;font-size:11.5px;font-weight:600;color:#6f5a48;white-space:nowrap}
+.hst-i{position:absolute;right:15%;top:50.98%;height:calc(var(--H0) * .7769 * var(--L, 300) / 2040);width:auto;max-width:none;transform:translateY(-50%);filter:drop-shadow(2px 3px 2px rgba(30,20,10,.28));opacity:0;transition:opacity .3s}
+.hst.on .hst-i{opacity:1}
+.hst.raw .hst-i{mix-blend-mode:multiply;filter:none}
+.hk-lever .hst-i{right:5%;transform:translateY(-50%) scaleX(-1)}
+.hk-plate .hst-i{right:11%}
+.hst .pst-nt{opacity:1;right:24px}
+.L-lever{--L:58}.L-100{--L:100}.L-150{--L:150}.L-200{--L:200}.L-220{--L:220}.L-245{--L:245}.L-250{--L:250}.L-280{--L:280}.L-300{--L:300}
+.L-400{--L:400}.L-600{--L:600}.L-800{--L:800}.L-1000{--L:1000}.L-1200{--L:1200}.L-1500{--L:1500}.L-1800{--L:1800}
+
+/* Round 6: timber species as a swatch library */
+.sp-j{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 34px}
+.sp-j a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid #e0d8cd;background:#fff;font-size:14px;font-weight:500;color:#4a423a;text-decoration:none;transition:border-color .25s,color .25s}
+.sp-j a:hover{border-color:var(--td);color:var(--ink)}
+.sp-j i{width:10px;height:10px;border-radius:50%;background:var(--td)}
+.sps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.sp{display:grid;grid-template-columns:240px minmax(0,1fr);border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px rgba(30,20,10,.06);scroll-margin-top:130px}
+.sp-w{display:grid;place-items:center;min-height:240px;background:var(--td)}
+.sp-s{display:block;width:165px;height:161px;border-radius:6px;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.35),0 10px 24px rgba(20,10,5,.28)}
+.sp-s img{display:block;width:165px;height:161px;image-rendering:auto}
+.sp-t{padding:26px 28px;display:flex;flex-direction:column;justify-content:center}
+.sp-t h2{margin:0 0 8px;font-size:24px;letter-spacing:-.02em;font-weight:700}
+.sp-t p{margin:0;font-size:15px;line-height:1.55;color:#5b5249}
+.sp-l{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-top:16px;min-height:44px;font-weight:600;font-size:14.5px;color:var(--ink);text-decoration:none}
+.sp-l span{font-weight:400;color:#7a6f63}
+.sp-l i{display:inline-flex;color:var(--td)}
+.sp:target{box-shadow:0 0 0 2px var(--td)}
+.sp-r{margin-top:90px}
+.sp-rg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:24px}
+.sp-rc{display:grid;gap:10px;color:var(--ink);text-decoration:none}
+.sp-rc span{display:grid}.sp-rc b{font-size:15px;font-weight:600}.sp-rc small{font-size:13px;color:#7a6f63}
+@media (max-width:1180px){.sps{grid-template-columns:1fr}.sp-rg{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:900px){
+ .sp-j{flex-wrap:nowrap;overflow-x:auto;margin:0 -18px 26px;padding:2px 18px;scrollbar-width:none}.sp-j::-webkit-scrollbar{display:none}.sp-j a{flex:none}
+ .sp{grid-template-columns:1fr;scroll-margin-top:80px}.sp-w{min-height:210px}
+ .sp-t{padding:20px 20px 22px}
+ .sp-rg{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+}
+
+/* Round 6: mouldings as a calm profile row */
+.grid.prs{display:grid;grid-template-columns:1fr;gap:0;border-top:1px solid var(--hair)}
+.pr{display:grid;grid-template-columns:132px minmax(0,1.2fr) minmax(0,1.3fr) minmax(0,.9fr) 40px;align-items:center;gap:26px;padding:18px 4px;border-bottom:1px solid var(--hair);transition:background .3s}
+.pr:hover{background:rgba(255,255,255,.6)}
+.pr .pr-i{width:132px;border-radius:14px}
+.pr-t{display:grid;gap:3px}
+.pr-t b{font-size:16.5px;font-weight:600;letter-spacing:-.01em}
+.pr-t small{font-size:12px;letter-spacing:.06em;color:#8a8076;font-weight:600}
+.pr-d{margin-top:4px;font-size:14px;line-height:1.5;color:#6f665c}
+.pr-z{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.pr-z i{font-style:normal;font-size:13px;font-weight:500;padding:6px 10px;border-radius:14px;background:#f1ece5;color:#4a423a;white-space:nowrap}
+.pr-z small{flex-basis:100%;font-size:12px;color:#8a8076;margin-top:2px}
+.pr-f{display:grid;gap:6px;font-size:13px;color:#5b5249}
+.pr-f span{display:inline-flex;align-items:center;gap:8px}
+.pr .cd-go{position:static;opacity:1;transform:none;justify-self:end;background:#f1ece5}
+.pr:hover .cd-go{background:var(--ink);color:#fff}
+@media (max-width:1180px){.pr{grid-template-columns:110px minmax(0,1fr) minmax(0,1fr);gap:18px}.pr .pr-i{width:110px}.pr-f,.pr .cd-go{display:none}}
+@media (max-width:900px){.pr{grid-template-columns:96px minmax(0,1fr);gap:4px 16px;padding:16px 0;align-items:start}.pr .pr-i{width:96px;grid-row:span 2}.pr-z{grid-column:2}.pr-d{display:none}}
+
+/* Round 6 phone pass: every tap target at least 44 px */
+@media (max-width:900px){
+ .logo{min-height:44px;display:inline-flex;align-items:center}
+ .promo-b,.film-p,.tk-p{min-width:44px;min-height:44px;width:44px;height:44px}
+ .crumbs a{display:inline-block;padding:12px 0;margin:-12px 0}
+ .chip,.rchips .chip{min-height:44px}
+ .ch-b{min-height:44px}
+ .pst-tg button{min-height:44px}
+ .pd-r a{display:inline-block;padding:11px 0;margin:-11px 0;background-position:0 calc(100% - 10px)}
+ .pd-r{row-gap:4px}.pd-cd{margin-left:0;flex-basis:100%}
+ .qty{height:56px}.qty button{width:44px;height:44px}.qty input{height:44px}
+ .tl{min-height:44px;align-items:center;background-position:0 calc(50% + 11px)}
+ .search input,.search.big input{min-height:44px}
+ .gal figcaption a{display:inline-block;padding:13px 0;margin:-13px 0}
+ .crumbs a{padding:12px 4px;margin:-12px -4px}
+ .qty input{width:48px}
+ .rx-k{min-height:44px;align-items:center}
+ .ms-s{gap:0 18px}.ms-s a{display:inline-flex;align-items:center;min-height:44px}
+ .ms-c{line-height:1.3}.ms-c a{display:inline-flex;align-items:center;min-height:44px}
+ .foot-in>div+div p br{display:none}
+ .foot-in>div+div p a{display:flex;align-items:center;min-height:46px;border-bottom:1px solid #2b2522}
+ .foot-in>div:first-child p a{display:inline-block;padding:12px 0;margin:-12px 0}
+}
+
+/* Round 6: same-range strip under the stage, phone only */
+.rs{display:none}
+@media (max-width:900px){
+ .rs{display:block;margin:18px 0 0}
+ .rs-h{margin:0 0 10px;font-size:13px;color:#7a6f64}.rs-h b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+ .rs-sc{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;margin:0 -18px;padding:2px 18px 4px;-webkit-overflow-scrolling:touch}
+ .rs-sc::-webkit-scrollbar{display:none}
+ .rs-k{flex:0 0 52px;scroll-snap-align:center;border-radius:11px}
+ .rs-k .pf{border-radius:11px;box-shadow:0 0 0 1px transparent;transition:box-shadow .3s}
+ .rs-k.on .pf{box-shadow:0 0 0 2px var(--ink)}
+ .rs-k:not(.on) .pf{opacity:.86}
+}
+@media (prefers-reduced-motion:reduce){.rs-k .pf{transition:none}}
+
+/* Round 6: profile shots on black, cut out onto a calm warm tone */
+.pf.pf-kc,.card:hover .pf.pf-kc{background-color:#ede6dc}.pf-kc::after{display:none}
+.og .pf.pf-kc{background-color:#e7dfd3}
+.pf-kc img{filter:drop-shadow(0 8px 10px rgba(40,28,18,.2))}
