@@ -55,7 +55,7 @@ fieldset .chk{display:inline-flex;margin-right:16px}
 code{background:#eee;padding:1px 5px;border-radius:3px}
 @media (max-width:640px){
  .two{grid-template-columns:1fr}
- .list th:nth-child(3),.list td:nth-child(3),.list th:nth-child(4),.list td:nth-child(4){display:none}
+ .doorlist th:nth-child(3),.doorlist td:nth-child(3),.doorlist th:nth-child(4),.doorlist td:nth-child(4){display:none}
  .aform{padding:14px}
 }
 .enq.done{opacity:.6}

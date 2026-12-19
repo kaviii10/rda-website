@@ -1,6 +1,38 @@
 # Royal Doors Australia: website and admin
 
-A simple door catalogue in the style Bala asked for: product range on the left, door cards, a page for each door and a quote list. There are no prices and no animations. It also has an **admin** where Bala can add, change and remove doors and upload photos of real orders himself, with no coding.
+A simple door catalogue in the style Bala asked for: product range on the left, door cards, a page for each door, a quote list, and an **Our work** page of real orders. No prices shown, no animations.
+
+## How it works
+
+- **Website:** https://kaviii10.github.io/rda-website/ (GitHub Pages, free). Every push to `main` republishes it (`.github/workflows/pages.yml` runs `build_site.py`).
+- **Bala's admin:** https://kaviii10.github.io/rda-website/admin/ . Works on a phone. Log in with the business email. Changes show on the website straight away.
+- **Data:** Supabase, free plan (project `zlxjnkdacriaiysuduqj`). It holds the doors, ranges, timbers, Our work photos, business details, customer enquiries and the last 50 versions (History). Photos go to the `photos` storage bucket, made smaller on the phone first.
+- **Security:** anyone can read the catalogue and send an enquiry. Only emails in the `admins` table can change anything or read enquiries. Sign-ups are switched off. `supabase/setup.sql` has all the rules (safe to run again).
+- `supabase/config.json` holds the project address and the **publishable** key. That key is meant to be public; the rules above decide what it can do. Never put the *secret* or *service_role* key in this repo.
+
+## What Bala can do in the admin
+
+| Page | What it does |
+|---|---|
+| **Doors** | Add, change or delete a door: code, name, range, description, sizes (one per line), timbers, glass, optional price (empty shows “Price on request”), photo (take it with the phone), Most popular / New / Hide. |
+| **Our work** | Upload photos of real orders from the phone camera, with a caption, the door and a date. They show on *Our work* and on that door's page. The computer renders are marked “Render”; tick the box to remove them when the first real photos go up. |
+| **Enquiries** | Quote requests and messages from the website, newest first, with the doors, sizes and timbers. Tap the phone number to call. Mark answered, or delete. |
+| **Business details** | Phone, email, address, hours, ABN, lead time, warranty, banner text and photo, About/Delivery/Terms/Trade text, resellers. |
+| **Ranges, Timbers** | Rename or add ranges and timbers. |
+| **History** | Every save keeps the version before it. Restore one to undo a mistake. |
+| **Password** | Change the admin password. |
+
+**First login:** Bala logs in with `royaldoorsaustralia@hotmail.com` and the temporary password he was given, and the admin makes him choose his own password straight away.
+
+**Adding another admin** (for example a staff member): in Supabase, go to *Authentication → Users → Add user* (tick *Auto confirm*), then in the *SQL editor* run `insert into public.admins (email) values ('their@email');`.
+
+**Forgot password:** Supabase's free email only sends to members of the Supabase team, so the “forgot password” email will not reach Bala unless his email is added to the team in Supabase (*Organization → Team*) or an email service is set up under *Authentication → SMTP*. Until then, whoever manages the site sets a new temporary password with the Supabase admin API (`PUT /auth/v1/admin/users/<id>` with the secret key, plus `"user_metadata": {"must_change_password": true}` so the admin asks for a new one at login).
+
+**Free plan notes:** about 1 GB of photos (thousands of order photos) and 5 GB of downloads a month. A free project that goes a week with no activity is paused; open the Supabase dashboard and press *Restore* if that happens. While paused, visitors still see the last copy their browser saved.
+
+## The offline version (no Supabase)
+
+`rda.py` is the same catalogue with its own admin that runs on one computer or any Python host (no Supabase needed). It reads `data/catalogue.json`. The rest of this file is about that version.
 
 ## Try it on a computer
 

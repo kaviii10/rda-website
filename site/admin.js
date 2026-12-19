@@ -20,6 +20,7 @@
   function val(f, n) { return f.elements[n] ? String(f.elements[n].value).trim() : ''; }
   function checked(f, n) { return !!(f.elements[n] && f.elements[n].checked); }
   function ck(b) { return b ? ' checked' : ''; }
+  function goTo(h) { if (location.hash === h) route(); else location.hash = h; } // hashchange draws the page once
   function fail(e) { alert('That did not work: ' + (e && (e.message || e.error_description) || e) + '\n\nCheck the internet connection and try again.'); }
   function busy(btn, on) { if (btn) { btn.disabled = on; if (on) { btn.dataset.t = btn.textContent; btn.textContent = 'Saving…'; } else if (btn.dataset.t) btn.textContent = btn.dataset.t; } }
 
@@ -27,7 +28,7 @@
     var nav = me ? '<nav class="anav"><a href="#doors">Doors</a><a href="#work">Our work</a><a href="#enquiries">Enquiries</a><a href="#settings">Business details</a><a href="#ranges">Ranges</a><a href="#timbers">Timbers</a><a href="#history">History</a><a href="#password">Password</a><a href="' + BASE + '/" target="_blank">View website ↗</a><button id="logout">Log out</button></nav>' : '';
     root.innerHTML = '<header class="ah"><a href="#doors" class="alogo"><span>rda</span> Website admin</a>' + nav + '</header><main class="am">' + (flash ? '<p class="msg" role="status">' + esc(flash) + '</p>' : '') + body + '</main>';
     flash = '';
-    var lo = $('#logout'); if (lo) lo.onclick = function () { sb.auth.signOut().then(function () { location.hash = ''; start(); }); };
+    var lo = $('#logout'); if (lo) lo.onclick = function () { sb.auth.signOut().then(function () { history.replaceState(null, '', location.pathname); start(); }); };
     window.scrollTo(0, 0);
   }
 
@@ -106,9 +107,9 @@
       e.preventDefault(); var f = this;
       if (f.elements.pw.value !== f.elements.pw2.value) return alert('The two passwords are different.');
       var b = f.querySelector('button'); busy(b, true);
-      sb.auth.updateUser({ password: f.elements.pw.value }).then(function (r) {
+      sb.auth.updateUser({ password: f.elements.pw.value, data: { must_change_password: false } }).then(function (r) {
         busy(b, false); if (r.error) return fail(r.error);
-        flash = 'Password saved.'; recovering = false; location.hash = '#doors'; start();
+        flash = 'Password saved.'; recovering = false; if (r.data && r.data.user) me = r.data.user; history.replaceState(null, '', location.pathname + '#doors'); start();
       });
     };
   }
@@ -118,7 +119,7 @@
     var ko = {}; C.categories.forEach(function (k, i) { ko[k.id] = i; });
     var kn = {}; C.categories.forEach(function (k) { kn[k.id] = k.name; });
     var ds = C.doors.slice().sort(function (a, b) { return ((ko[a.category] == null ? 99 : ko[a.category]) - (ko[b.category] == null ? 99 : ko[b.category])) || (a.order || 0) - (b.order || 0) || String(a.code).localeCompare(b.code); });
-    shell('<div class="bar"><h1>Doors <small>' + ds.length + '</small></h1><a class="primary" href="#door/new">+ Add a door</a></div><table class="list"><tr><th></th><th>Door</th><th>Range</th><th>Sizes</th><th>Shown as</th><th></th></tr>' +
+    shell('<div class="bar"><h1>Doors <small>' + ds.length + '</small></h1><a class="primary" href="#door/new">+ Add a door</a></div><table class="list doorlist"><tr><th></th><th>Door</th><th>Range</th><th>Sizes</th><th>Shown as</th><th></th></tr>' +
       ds.map(function (d) {
         var flags = [d.popular && 'Popular', d.new && 'New', d.hidden && 'Hidden'].filter(Boolean).join(' ');
         return '<tr' + (d.hidden ? ' class="hid"' : '') + '><td><img src="' + esc(img(d.photo)) + '" alt="" class="mini"></td><td><a href="#door/' + esc(d.id) + '"><b>' + esc(d.code) + '</b></a><br>' + esc(d.name) + '</td><td>' + esc(kn[d.category] || d.category) + '</td><td>' + (d.sizes || []).length + '</td><td>' + esc(flags) + '</td>' +
@@ -129,7 +130,7 @@
     var isNew = id === 'new';
     var d = isNew ? { code: '', name: '', category: (C.categories[0] || {}).id, description: '', sizes: [], timbers: [], glass: '', price: '', photo: '', photo_note: '', popular: false, new: true, hidden: false, order: C.doors.length } :
       C.doors.filter(function (x) { return x.id === id; })[0];
-    if (!d) { flash = 'That door was not found.'; location.hash = '#doors'; return; }
+    if (!d) { flash = 'That door was not found.'; goTo('#doors'); return; }
     shell('<h1>' + (isNew ? 'Add a door' : 'Edit ' + esc(d.code)) + '</h1><form class="aform" id="f">' +
       '<div class="two"><label>Code <small>shown on the site, e.g. RDA 3V</small><input name="code" required value="' + esc(d.code) + '"></label><label>Name<input name="name" required value="' + esc(d.name) + '"></label></div>' +
       '<div class="two"><label>Range<select name="category">' + C.categories.map(function (k) { return '<option value="' + esc(k.id) + '"' + (k.id === d.category ? ' selected' : '') + '>' + esc(k.name) + '</option>'; }).join('') + '</select></label>' +
@@ -167,13 +168,13 @@
           }
           Object.keys(fields).forEach(function (k) { x[k] = fields[k]; });
         }, (isNew ? 'Added ' : 'Saved ') + fields.code + '. The website is updated.');
-      }).then(function () { location.hash = '#doors'; route(); }).catch(function (e2) { busy(b, false); fail(e2); });
+      }).then(function () { goTo('#doors'); }).catch(function (e2) { busy(b, false); fail(e2); });
     };
     var del = $('#del');
     if (del) del.onclick = function () {
       if (!confirm('Delete ' + d.code + ' for good? (You can bring it back from History.)')) return;
       save(function (data) { data.doors = data.doors.filter(function (y) { return y.id !== id; }); }, 'Deleted ' + d.code + '.')
-        .then(function () { location.hash = '#doors'; route(); }).catch(fail);
+        .then(function () { goTo('#doors'); }).catch(fail);
     };
   }
 
@@ -328,7 +329,7 @@
           sb.from('site_history').select('data').eq('id', b.dataset.r).single().then(function (r2) {
             if (r2.error) throw r2.error;
             return save(function (data) { Object.keys(data).forEach(function (k) { delete data[k]; }); Object.keys(r2.data.data).forEach(function (k) { data[k] = r2.data.data[k]; }); }, 'Restored. The website is updated.');
-          }).then(function () { location.hash = '#doors'; route(); }).catch(fail);
+          }).then(function () { goTo('#doors'); }).catch(fail);
         };
       });
     });
@@ -351,6 +352,7 @@
         if (a.error) throw a.error;
         if (!a.data) { me = null; shell('<h1>Not an admin</h1><p>' + esc(sess.user.email) + ' is logged in but is not on the admin list.</p><p><button class="primary" id="out">Log out</button></p>'); $('#out').onclick = function () { sb.auth.signOut().then(start); }; return; }
         me = sess.user;
+        if (me.user_metadata && me.user_metadata.must_change_password) { recovering = true; return load().then(function () { flash = 'Welcome. Please choose your own password first.'; vPassword(true); }); }
         return load().then(route);
       });
     }).catch(function (e) { shell('<h1>Could not connect</h1><p>' + esc(e.message || e) + '</p><p><button class="primary" onclick="location.reload()">Try again</button></p>'); });

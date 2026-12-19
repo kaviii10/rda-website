@@ -27,7 +27,7 @@
   function fromCache() { try { var c = JSON.parse(localStorage.getItem(CACHE)); return c && c.data ? c : null; } catch (e) { return null; } }
   function fetchLive() {
     if (!SB) return Promise.reject(new Error('no supabase'));
-    return fetch(CFG.supabaseUrl + '/rest/v1/site?id=eq.1&select=data,updated_at', { headers: { apikey: CFG.supabaseKey, Authorization: 'Bearer ' + CFG.supabaseKey } })
+    return fetch(CFG.supabaseUrl + '/rest/v1/site?id=eq.1&select=data,updated_at', { headers: { apikey: CFG.supabaseKey } })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (rows) { if (!rows.length) throw new Error('empty'); return rows[0]; });
   }
@@ -205,7 +205,7 @@
         btn.disabled = false;
       };
       if (!SB) return byEmail();
-      fetch(CFG.supabaseUrl + '/rest/v1/enquiries', { method: 'POST', headers: { apikey: CFG.supabaseKey, Authorization: 'Bearer ' + CFG.supabaseKey, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify(row) })
+      fetch(CFG.supabaseUrl + '/rest/v1/enquiries', { method: 'POST', headers: { apikey: CFG.supabaseKey, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify(row) })
         .then(function (r) { if (!r.ok) throw new Error(r.status); done(); })
         .catch(function () { err.textContent = 'Sorry, that did not send. Your email app will open with the details instead.'; err.hidden = false; byEmail(); });
     });
