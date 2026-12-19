@@ -261,8 +261,8 @@
   // ── enquiries ────────────────────────────────────────────────────────────────
   function vEnquiries() {
     shell('<h1>Enquiries</h1><p class="muted">Loading…</p>');
-    sb.from('enquiries').select('*').order('created_at', { ascending: false }).limit(300).then(function (r) {
-      if (r.error) return fail(r.error);
+    sb.from('enquiries').select('id, created_at, kind, name, phone, email, suburb, business, abn, message, items, done').order('created_at', { ascending: false }).limit(300).then(function (r) {
+      if (r.error) { shell('<h1>Enquiries</h1><p class="err">Could not load the enquiries: ' + esc(r.error.message) + '</p>'); return; }
       var es = r.data, open = es.filter(function (e) { return !e.done; }).length;
       shell('<h1>Enquiries <small>' + open + ' to answer, ' + es.length + ' in all</small></h1>' + (!es.length ? '<p class="muted">No enquiries yet. Messages and quote requests from the website appear here.</p>' : es.map(function (e) {
         var when = new Date(e.created_at).toLocaleString('en-AU', { dateStyle: 'medium', timeStyle: 'short' });
