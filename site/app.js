@@ -443,6 +443,24 @@
       : '<a class="qtile" href="' + u('/doors/') + '"><span class="qt-ey">Quote list, not a cart</span><b>Start a quote</b><span class="qt-p">Add doors as you browse, send us one list, and we reply with prices.</span><span class="qt-go">Start with the doors <i>' + ARR + '</i></span>' +
         (s.address ? '<span class="qtl-f">Warehouse: ' + esc(s.address.replace(/,.*/, '')) + ', Girraween</span>' : '') + '</a>';
   }
+  // Shop by job: a range for each room, as a flat colour block holding one real door from it.
+  var JOBS = [['entrance', 'job-entry', 'Front entry', 'merbau', 'rda-1l'], ['grooved', 'job-hall', 'Hallways & bedrooms', 'sage', 'rda-int-minto'], ['laundry', 'job-laundry', 'Laundry & back doors', 'navy', 'rda-laundry-belrose'], ['barn', 'job-barn', 'Sliding & barn', 'sand'], ['french', 'job-patio', 'Patio & garden', 'cedar', 'rda-fr-french-8-lite']];
+  function jobBlocks(max) {
+    return JOBS.map(function (j) {
+      var k = findCat(j[0]), ds = k ? doors(k.id) : []; if (!ds.length) return '';
+      var d = (j[4] && ds.filter(function (x) { return x.id === j[4]; })[0]) || ds[0];
+      return '<a class="jb jb-' + j[3] + '" href="' + u('/doors/' + k.id + '/') + '"><span class="jb-t"><b>' + esc(j[2]) + '</b><small>' + esc(k.name) + ' · ' + unit('doors', ds.length) + '</small></span>' + pic(d.photo, '', 'pf-job') + '<span class="pill pw">See the range <i>' + ARR + '</i></span></a>';
+    }).filter(Boolean).slice(0, max || 9);
+  }
+  // The picture for a finish (and option), where the catalogue has one; and the stain drawn over the natural
+  // picture for the few pairs where that looks true. Shared by the door page and the quote list.
+  var LOOKS = { 'cedar-dark': 1, 'cedar-raw': 1, 'oak-white': 1 };
+  function vphoto(d, fn, on) { var vp = d.variant_photos && typeof d.variant_photos === 'object' ? d.variant_photos : {}; return [fn + ' | ' + on, fn, on].map(function (k) { return typeof vp[k] === 'string' ? vp[k] : ''; }).filter(Boolean)[0] || ''; }
+  function lookOf(d, fn, on) {
+    var fins = (Array.isArray(d.finishes) ? d.finishes : []).filter(Boolean);
+    if (!fins.length || !fn || fn === fins[0] || vphoto(d, fn, on)) return '';
+    var b = fkey(fins[0]), k = fkey(fn); return LOOKS[b + '-' + k] ? 'lk-' + b + '-' + k : '';
+  }
   P.home = function () {
     var s = S(), all = doors(), H = u('/static/img/home/'), RV = ' data-rv';
     var paraList = String(s.about || '').split(/\n\s*\n/).map(function (x) { return x.trim(); }).filter(Boolean);
@@ -486,13 +504,12 @@
 
     // 3. Shop by the job you're doing. Default: room photos (free stock, one label for the row). The pitch: flat colour
     // blocks, each with a real door from that range standing on a darker floor.
-    var JOBS = [['entrance', 'job-entry', 'Front entry', 'merbau', 'rda-1l'], ['grooved', 'job-hall', 'Hallways & bedrooms', 'sage', 'rda-int-minto'], ['laundry', 'job-laundry', 'Laundry & back doors', 'navy', 'rda-laundry-belrose'], ['barn', 'job-barn', 'Sliding & barn', 'sand'], ['french', 'job-patio', 'Patio & garden', 'cedar', 'rda-fr-french-8-lite']];
     var jobs = JOBS.map(function (j) {
       var k = findCat(j[0]), ds = k ? doors(k.id) : []; if (!ds.length) return '';
       if (!V2) return '<a class="job" href="' + u('/doors/' + k.id + '/') + '"><img src="' + H + j[1] + '.jpg" alt="" loading="lazy" width="800" height="533"><em>' + esc(k.name) + '</em><span class="pill pw">' + esc(j[2]) + ' <i>' + ARR + '</i></span></a>';
-      var d = (j[4] && ds.filter(function (x) { return x.id === j[4]; })[0]) || ds[0];
-      return '<a class="jb jb-' + j[3] + '" href="' + u('/doors/' + k.id + '/') + '"><span class="jb-t"><b>' + esc(j[2]) + '</b><small>' + esc(k.name) + ' · ' + unit('doors', ds.length) + '</small></span>' + pic(d.photo, '', 'pf-job') + '<span class="pill pw">See the range <i>' + ARR + '</i></span></a>';
+      return null;
     }).filter(Boolean);
+    if (V2) jobs = jobBlocks();
     var job = jobs.length ? '<section class="wx hsec">' + sh('Shop by job.', 'Start with the room you\u2019re working on.', 'sc-job') + (V2 ? '' : '<p class="sh-n"' + RV + '><span class="mood">Mood photos</span> Room photos are free stock, to set the scene. Not RDA jobs.</p>') + '<div class="sc' + (V2 ? ' jbs' : '') + '" id="sc-job"' + RV + '>' + jobs.join('') + '</div></section>' : '';
 
     // 4. The timbers: each on a flat card in its colour, with RDA's swatch as a crisp chip at its own size. Cedar has
@@ -922,13 +939,28 @@
     return '<aside class="reach" data-rv><p class="pg-ey">' + esc(title || 'Talk to us') + '</p><p class="reach-n"><a href="tel:' + esc(tel(s.phone)) + '">' + esc(s.phone) + '</a></p><p><a href="mailto:' + esc(s.email) + '">' + esc(s.email) + '</a></p><p class="muted">' + esc(s.address) + '</p>' +
       (s.hours ? '<p class="muted">' + esc(s.hours) + '</p>' : '') + '<p class="pills"><a class="pill pk" href="' + u('/contact/') + '">Contact us <i>' + ARR + '</i></a></p></aside>';
   }
-  function textPage(key, title, ey) {
-    return function () {
-      var ps = plist(S()[key]);
-      frame(title, head(ey, esc(title), esc(ps[0] || '')) + '<div class="doc"><div class="prose" data-rv>' + (ps.length > 1 ? '<ul class="pts pts-l">' + ps.slice(1).map(function (x) { return '<li>' + esc(x).replace(/\n/g, '<br>') + '</li>'; }).join('') + '</ul>' : '') + '<p class="pills">' + (key === 'terms' ? link('/delivery/', 'Delivery and lead times') : link('/terms/', 'Terms and warranty')) + '</p>' + (key === 'terms' ? CREDITS : '') + '</div>' + reach() + '</div>', [[title]], null, false);
-    };
-  }
-  P.delivery = textPage('delivery', 'Delivery', 'Customer service'); P.terms = textPage('terms', 'Terms & warranty', 'Customer service');
+
+  // Terms: the text exactly as written, one section per paragraph, with a contents list that stays in view.
+  P.terms = function () {
+    var ps = plist(S().terms), used = {};
+    var lab = function (x, i) { var t = /warrant/i.test(x) ? 'Warranty' : /lead time|made to order/i.test(x) ? 'Lead time' : /price/i.test(x) ? 'Prices' : /deliver|pick/i.test(x) ? 'Delivery' : 'Note ' + (i + 1); if (used[t]) t += ' ' + (i + 1); used[t] = 1; return t; };
+    var sec = ps.map(function (x, i) { var t = lab(x, i); return { id: 't-' + t.toLowerCase().replace(/[^a-z0-9]+/g, '-'), t: t, x: x }; });
+    frame('Terms & warranty', head('Customer service', 'Terms &amp; warranty', '') +
+      '<div class="tms"><nav class="tms-n" aria-label="On this page"><p class="pg-ey">On this page</p><ol>' + sec.map(function (x) { return '<li><a href="#' + x.id + '">' + esc(x.t) + '</a></li>'; }).join('') + '<li><a href="#t-credits">Photo credits</a></li></ol></nav>' +
+      '<div class="tms-b">' + sec.map(function (x) { return '<section class="tms-s" id="' + x.id + '"><h2>' + esc(x.t) + '</h2><p>' + esc(x.x).replace(/\n/g, '<br>') + '</p></section>'; }).join('') +
+      '<section class="tms-s" id="t-credits"><h2>Photo credits</h2>' + CREDITS + '</section><p class="pills">' + link('/delivery/', 'Delivery and lead times') + '</p></div>' + reach() + '</div>', [['Terms & warranty']], null, false);
+  };
+  // Delivery: the three things that happen after you order, on one line, then the warehouse. Only what the settings say.
+  P.delivery = function () {
+    var s = S(), ps = plist(s.delivery), lt = s.lead_time;
+    var st = [['You order', 'Send your list and we reply with prices. Your purchase order starts the job.'],
+      ['Made for your job', 'Every door is made to order' + (lt ? '. ' + lt + ' from your purchase order.' : '.')],
+      ['Pick up or delivery', 'Collect from our Girraween warehouse, or talk to us about delivery.']];
+    frame('Delivery', head('Customer service', 'Delivery. <span>' + (lt ? esc(lt) + ' from order to door.' : 'Made to order.') + '</span>', esc(ps[0] || '')) +
+      '<ol class="dtl" data-rv>' + st.map(function (x, i) { return '<li><i>' + (i + 1) + '</i><b>' + esc(x[0]) + '</b><span>' + esc(x[1]) + '</span></li>'; }).join('') + '</ol>' +
+      '<div class="doc"><div class="prose" data-rv>' + (ps.length > 1 ? '<ul class="pts pts-l">' + ps.slice(1).map(function (x) { return '<li>' + esc(x).replace(/\n/g, '<br>') + '</li>'; }).join('') + '</ul>' : '') +
+      '<p class="pills">' + link('/terms/', 'Terms and warranty') + link('/quote/', 'Your quote list') + '</p></div>' + reach() + '</div>' + visit(s, 'The warehouse'), [['Delivery']], null, false);
+  };
   // Who made the mood photos and footage: stock, not RDA's work. Shown on About and on Terms.
   var CREDITS = '<p class="credits">Photos and footage tagged “Mood photo” or “Mood footage” are free stock, used to set the scene: they show other people’s homes and workshops, not Royal Doors Australia’s work. ' +
     'Footage from Pexels: <a href="https://www.pexels.com/video/a-person-using-a-grinding-machine-to-smoothen-the-wooden-surface-4957770/" rel="noopener" target="_blank">sanding an edge</a>, ' +
@@ -985,56 +1017,151 @@ frame('Contact us', head('Contact us', 'Come and see the doors.', 'Visit the war
     if (ab && ta && !ta.value) ta.value = 'About ' + ab.slice(0, 120) + ': ';
   };
   P.trade = function () {
-    var s = S(), ps = plist(s.trade);
+    var s = S(), ps = plist(s.trade), first = ps[0] || '';
+    // Who it is for, in the trade text's own words (the part before the colon), and what to send.
+    var who = (first.match(/^([^:]+):/) || [])[1] || '';
+    var whoL = who ? who.split(/,\s*|\s+and\s+/).map(function (x) { return x.trim(); }).filter(Boolean) : [];
+    var send = [['Your business', 'Business name and ABN.'], ['How to reach you', 'A phone number, and an email if you prefer.'], ['The job', 'The doors, sizes and quantities you need, or a list from the catalogue.']];
     var pts = [['Made to order', 'Every door is made for your job' + (s.lead_time ? ', ' + s.lead_time + ' from your purchase order.' : '.')], ['One list, one quote', 'Add doors and hardware as you browse, then send us the list.'],
       ['Pick up in Girraween', 'Collect from the warehouse, or talk to us about delivery.'], s.warranty_years ? [s.warranty_years + '-year warranty', 'Against manufacturing defects.'] : null].filter(Boolean);
-    frame('Trade enquiries', head('For the trade', 'Trade enquiries', esc(ps[0] || '')) +
-      '<div class="two-col tr"><div data-rv>' + paras(ps.slice(1).join('\n\n')) + '<ul class="pts">' + pts.map(function (x) { return '<li><b>' + esc(x[0]) + '</b><span>' + esc(x[1]) + '</span></li>'; }).join('') + '</ul>' + reach('Rather talk?') + '</div>' +
-      '<div class="fcard" data-rv><h2>Your details</h2>' + form('Trade enquiry', '<div class="two"><label>Business name<input name="business" autocomplete="organization" maxlength="200"></label><label>ABN<input name="abn" maxlength="40" inputmode="numeric"></label></div>', 'Send enquiry') + '</div></div>', [['Trade enquiries']], null, false);
+    frame('Trade enquiries', head('For the trade', 'Trade enquiries', esc(first.replace(/^[^:]+:\s*/, '').replace(/^./, function (c) { return c.toUpperCase(); }))) +
+      '<div class="two-col tr"><div data-rv>' +
+      (whoL.length ? '<section class="tr-w"><p class="pg-ey">Who it is for</p><ul class="tr-who">' + whoL.map(function (x) { return '<li>' + esc(x.replace(/^./, function (c) { return c.toUpperCase(); })) + '</li>'; }).join('') + '</ul></section>' : '') +
+      paras(ps.slice(1).join('\n\n')) +
+      '<section class="tr-s"><p class="pg-ey">What to send</p><ol class="tr-sl">' + send.map(function (x, i) { return '<li><i>' + (i + 1) + '</i><b>' + esc(x[0]) + '</b><span>' + esc(x[1]) + '</span></li>'; }).join('') + '</ol></section>' +
+      '<ul class="pts">' + pts.map(function (x) { return '<li><b>' + esc(x[0]) + '</b><span>' + esc(x[1]) + '</span></li>'; }).join('') + '</ul></div>' +
+      '<div class="fcard" data-rv><h2>Your details</h2>' + form('Trade enquiry', '<div class="two"><label>Business name<input name="business" autocomplete="organization" maxlength="200"></label><label>ABN<input name="abn" maxlength="40" inputmode="numeric"></label></div>', 'Send enquiry') + '</div></div>' +
+      '<section class="trb" data-rv>' + BADGE + '<div class="trb-t"><p class="pg-ey">Rather talk?</p><h2>Ask for ' + esc(s.contact_name || 'us') + '.</h2><p><a href="tel:' + esc(tel(s.phone)) + '">' + esc(s.phone) + '</a><span>' + esc(s.address || '') + '</span></p></div></section>', [['Trade enquiries']], null, false);
     wireForm();
   };
   P.where = function () {
-    var s = S(), rs = s.resellers || [];
-    frame('Where to buy', head('Where to buy', 'Where to buy', 'Buy direct from our Girraween warehouse, or from these resellers.') + '<div class="ress">' +
-      '<div class="res res-d" data-rv="c"><p class="pg-ey">Direct</p><h3>' + esc(s.short || s.company) + '</h3><p>' + esc(s.address) + '</p><p><a href="tel:' + esc(tel(s.phone)) + '">' + esc(s.phone) + '</a></p><a class="tl" href="' + esc(directions(s.company || '', s.address || '')) + '" target="_blank" rel="noopener">Get directions <i>' + ARR + '</i></a></div>' +
-      rs.map(function (r) { return '<div class="res" data-rv="c"><p class="pg-ey">Reseller</p><h3>' + esc(r.name) + '</h3><p>' + esc(r.address) + '</p>' + (r.phone ? '<p><a href="tel:' + esc(tel(r.phone)) + '">' + esc(r.phone) + '</a></p>' : '') + '<a class="tl" href="' + esc(directions(r.name, r.address)) + '" target="_blank" rel="noopener">Get directions <i>' + ARR + '</i></a></div>'; }).join('') + '</div>', [['Where to buy']], null, false);
+    var s = S(), rs = (Array.isArray(s.resellers) ? s.resellers : []).filter(function (r) { return r && r.name; });
+    var sub = function (a) { var m = String(a || '').match(/([A-Za-z' ]+)\s+NSW/); return m ? m[1].trim().split(/\s+/).slice(-2).join(' ') : ''; };
+    var PIN = '<svg viewBox="0 0 24 32" width="16" height="21" aria-hidden="true"><path d="M12 1C6 1 1.5 5.4 1.5 11.2 1.5 19 12 31 12 31s10.5-12 10.5-19.8C22.5 5.4 18 1 12 1z" fill="currentColor"/><circle cx="12" cy="11.5" r="4" fill="#fff"/></svg>';
+    frame('Where to buy', head('Where to buy', 'Where to buy', rs.length ? 'Buy direct from our Girraween warehouse, or from these resellers.' : 'Buy direct from our Girraween warehouse.') +
+      '<div class="wb">' + visit(s, 'Buy direct') +
+      '<section class="wb-r"><h2 class="pg-h2">Resellers. <span>' + (rs.length ? rs.length + ' in Sydney.' : 'Ask us.') + '</span></h2>' +
+      (rs.length ? '<div class="ress">' + rs.map(function (r) {
+        return '<div class="res" data-rv="c"><p class="res-s">' + PIN + esc(sub(r.address) || 'Reseller') + '</p><h3>' + esc(r.name) + '</h3><p>' + esc(r.address || '') + '</p>' + (r.phone ? '<p><a href="tel:' + esc(tel(r.phone)) + '">' + esc(r.phone) + '</a></p>' : '') + '<a class="tl" href="' + esc(directions(r.name, r.address || '')) + '" target="_blank" rel="noopener">Get directions <i>' + ARR + '</i></a></div>';
+      }).join('') + '</div>' : '<div class="res res-a"><h3>Resellers: ask us.</h3><p>Call ' + esc(s.contact_name || 'us') + ' on <a href="tel:' + esc(tel(s.phone)) + '">' + esc(s.phone) + '</a> to find a reseller near your job.</p></div>') +
+      '</section></div>', [['Where to buy']], null, false);
   };
+  // The quote list: each line on a small stage in its range's tone, its finish, size and quantity as chips you can
+  // change, a running count by kind, and the form beside it. Empty, it offers the rooms to start from.
+  function byCode(x) { return (C.doors || []).filter(function (d) { return d.code === x.code && d.name === x.name; })[0] || (C.doors || []).filter(function (d) { return d.code === x.code; })[0]; }
   P.quote = function () {
-    frame('Quote list', head('Quote list', 'Your quote list', 'Add doors from the catalogue, then send us the list. We will reply with prices and a delivery date.', '<p class="pg-n" id="qn"></p>') +
-      steps(1) + '<div class="qt"><div id="qlist"></div><div class="fcard qt-f" data-rv><h2>Send the list</h2>' + form('Quote request', '', 'Send quote request') + '</div></div>', [['Quote list']], null, false);
-    var box = document.getElementById('qlist');
-    function draw() {
-      var l = qget(), n = l.reduce(function (a, x) { return a + (parseInt(x.qty, 10) || 1); }, 0);
-      document.getElementById('qn').textContent = n ? n + ' item' + (n === 1 ? '' : 's') + ' on your list' : '';
-      box.innerHTML = !l.length ? '<div class="qempty"><p class="qempty-t">Your list is empty.</p><p>Open any door and choose “Add to quote list”. It stays here while you browse.</p><p class="pills"><a class="pill pk" href="' + u('/doors/') + '">Browse the doors <i>' + ARR + '</i></a></p></div>' : '<ul class="ql">' + l.map(function (x, i) {
-        var c = codeTag(x);
-        return '<li class="qrow">' + pic(x.photo, '', 'pf-s') + '<div class="qrow-t"><b>' + esc(x.name) + '</b>' + (c ? '<small>' + esc(x.code) + '</small>' : '') + '<span>' + [x.option, x.timber, x.size].filter(Boolean).map(esc).join('<br>') + '</span></div><span class="qrow-q">× ' + esc(x.qty) + '</span><button type="button" class="qrow-x" data-i="' + i + '" aria-label="Remove ' + esc(x.name) + '">' + XI + '</button></li>';
-      }).join('') + '</ul>';
-      var ims = box.querySelectorAll('img.pi'); for (var j = 0; j < ims.length; j++) if (ims[j].complete) tone(ims[j]);
+    var s = S();
+    frame('Quote list', '<div class="qh" id="qh">' + head('Quote list', 'Your quote list', 'Add doors from the catalogue, then send us the list. We will reply with prices and a delivery date.', '<p class="pg-n" id="qn"></p>') +
+      steps(1).replace('class="steps"', 'class="steps steps-l"') + '</div><div class="qt" id="qt"><div id="qlist"></div><div class="qt-f"><div class="qsum" id="qsum" aria-live="polite"></div><div class="fcard" data-rv><h2>Send the list</h2>' + form('Quote request', '', 'Send quote request') + '</div></div></div>', [['Quote list']], null, false);
+    var box = document.getElementById('qlist'), qt = document.getElementById('qt'), qh = document.getElementById('qh');
+    var chip = function (f, i, label, val, opts) {
+      if (opts.length > 1) return '<label class="qc"><span>' + label + '</span><select data-f="' + f + '" data-i="' + i + '">' + (opts.indexOf(val) < 0 && val ? '<option selected>' + esc(val) + '</option>' : '') + opts.map(function (o) { return '<option' + (o === val ? ' selected' : '') + '>' + esc(o) + '</option>'; }).join('') + '</select></label>';
+      if (f === 'size') return '<label class="qc"><span>' + label + '</span><input data-f="size" data-i="' + i + '" value="' + esc(val || '') + '" placeholder="Height × width, mm" maxlength="120"></label>';
+      return val ? '<span class="qc qc-s"><span>' + label + '</span><b>' + esc(val) + '</b></span>' : '';
+    };
+    function summary(l) {
+      var n = { doors: 0, hardware: 0, timber: 0 };
+      l.forEach(function (x) { var d = byCode(x), k = d && findCat(d.category); n[k ? grp(k) : 'doors'] += parseInt(x.qty, 10) || 1; });
+      var all = n.doors + n.hardware + n.timber;
+      document.getElementById('qn').textContent = all ? all + ' item' + (all === 1 ? '' : 's') + ' on your list' : '';
+      document.getElementById('qsum').innerHTML = !all ? '' : '<p class="pg-ey">On your list</p><p class="qsum-n">' + [[n.doors, 'door', 'doors'], [n.hardware, 'hardware', 'hardware'], [n.timber, 'moulding', 'mouldings']].map(function (x) { return '<span' + (x[0] ? '' : ' class="z"') + '><b>' + x[0] + '</b> ' + (x[0] === 1 ? x[1] : x[2]) + '</span>'; }).join('<i></i>') + '</p>' +
+        '<p class="qsum-f">' + esc(s.prices_note || 'Prices on request.') + '</p>';
+      count();
     }
-    box.addEventListener('click', function (e) { var b = e.target.closest('[data-i]'); if (!b) return; var l = qget(); l.splice(+b.getAttribute('data-i'), 1); qset(l); draw(); });
+    function draw() {
+      var l = qget(), last = l.length && byCode(l[l.length - 1]), lk = last && findCat(last.category);
+      qh.className = 'qh' + (lk ? ' ' + toneOf(lk) : '');
+      qt.classList.toggle('q0', !l.length);
+      box.innerHTML = !l.length ? '<div class="qempty"><p class="qempty-t">Your list is empty.</p><p>Open any door and choose “Add to quote list”. It stays here while you browse. Start with a room:</p></div><div class="jbs-g">' + jobBlocks(4).join('') + '</div>'
+        : '<ul class="ql">' + l.map(function (x, i) {
+          var d = byCode(x), k = d && findCat(d.category), g = k ? grp(k) : 'doors', c = codeTag(x);
+          var fins = d ? (Array.isArray(d.finishes) ? d.finishes : []).filter(Boolean) : [];
+          var fopts = fins.length ? fins : d && g === 'doors' ? (C.timbers || []).filter(function (t) { return !(d.timbers || []).length || d.timbers.indexOf(t.id) > -1; }).map(function (t) { return t.name; }).concat(['Not sure yet']) : [];
+          var sz = d ? (d.sizes || []).filter(Boolean) : [], sopts = sz.length ? sz.concat([g === 'doors' ? 'Custom size: tell us in the quote' : 'Other: tell us in the quote']) : [];
+          var opts = d ? (Array.isArray(d.options) ? d.options : []).filter(Boolean) : [], lkc = d ? lookOf(d, x.timber, x.option) : '';
+          return '<li class="qrow">' + (d ? '<a class="qst ' + toneOf(k) + (lkc ? ' ' + lkc : '') + '" href="' + u('/door/' + esc(d.id) + '/') + '" aria-label="' + esc(x.name) + '">' : '<span class="qst">') + pic(x.photo, '', g === 'doors' ? 'pf-door' : '') + (d ? '</a>' : '</span>') +
+            '<div class="qrow-t"><b>' + esc(x.name) + '</b>' + (c ? '<small>' + esc(x.code) + '</small>' : '') + (lkc ? '<em>Colour shown as a guide</em>' : '') +
+            '<div class="qcs">' + chip('option', i, d && d.options_label || 'Option', x.option, opts) + chip('timber', i, fins.length ? 'Finish' : 'Timber', x.timber, fopts) + (g === 'doors' || sopts.length ? chip('size', i, 'Size', x.size, sopts) : '') + '</div></div>' +
+            '<div class="qq"><button type="button" data-q="-1" data-i="' + i + '" aria-label="One fewer ' + esc(x.name) + '">' + MINUS + '</button><input data-f="qty" data-i="' + i + '" type="number" min="1" max="999" inputmode="numeric" value="' + esc(x.qty) + '" aria-label="Quantity of ' + esc(x.name) + '"><button type="button" data-q="1" data-i="' + i + '" aria-label="One more ' + esc(x.name) + '">' + PLUS + '</button></div>' +
+            '<button type="button" class="qrow-x" data-x="' + i + '" aria-label="Remove ' + esc(x.name) + '">' + XI + '</button></li>';
+        }).join('') + '</ul>';
+      var ims = box.querySelectorAll('img.pi'); for (var j = 0; j < ims.length; j++) if (ims[j].complete) tone(ims[j]);
+      summary(l);
+    }
+    function set(i, f, v, redraw) {
+      var l = qget(), x = l[i]; if (!x) return;
+      if (f === 'qty') v = Math.min(999, Math.max(1, parseInt(v, 10) || 1));
+      x[f] = v;
+      if (f === 'timber' || f === 'option') { var d = byCode(x); if (d) x.photo = vphoto(d, x.timber, x.option) || d.photo; }
+      qset(l); if (redraw) draw(); else summary(l);
+    }
+    box.addEventListener('click', function (e) {
+      var r = e.target.closest('[data-x]'); if (r) { var l = qget(); l.splice(+r.getAttribute('data-x'), 1); qset(l); draw(); return; }
+      var q = e.target.closest('[data-q]'); if (!q) return;
+      var i = +q.getAttribute('data-i'), inp = box.querySelector('input[data-f="qty"][data-i="' + i + '"]'), v = Math.min(999, Math.max(1, (parseInt(inp.value, 10) || 1) + +q.getAttribute('data-q')));
+      inp.value = v; set(i, 'qty', v);
+    });
+    box.addEventListener('change', function (e) { var t = e.target, f = t.getAttribute('data-f'); if (!f) return; set(+t.getAttribute('data-i'), f, t.value, f === 'timber' || f === 'option'); });
     draw(); wireForm();
   };
+  // Search: results as you type, grouped into doors, hardware and mouldings, the matched words underlined.
+  // The last five searches are kept on this device, and can be cleared.
   P.search = function () {
-    var q = (new URLSearchParams(location.search).get('q') || '').trim(), words = q.toLowerCase().split(/\s+/).filter(Boolean);
+    var q0 = (new URLSearchParams(location.search).get('q') || '').trim(), RK = 'rda-recent', s = S();
     var tn = {}; (C.timbers || []).forEach(function (t) { tn[t.id] = t.name; });
-    // Only what is written about each door: a door with no timbers listed does not match every timber name.
-    var res = !words.length ? [] : doors().map(function (d) {
-      var k = findCat(d.category) || {}, name = (d.name + ' ' + d.code + ' ' + String(d.code).replace(/^RDA /, '')).toLowerCase();
-      var hay = [name, d.description, d.category, k.name, d.type, d.glass, (d.sizes || []).join(' '), (d.finishes || []).join(' '), (d.options || []).join(' '),
-        (d.timbers || []).map(function (x) { return tn[x] || ''; }).join(' '), (Array.isArray(d.details) ? d.details : []).map(function (x) { return Array.isArray(x) ? x.join(' ') : ''; }).join(' ')].join(' ').toLowerCase();
-      if (!words.every(function (w) { return hay.indexOf(w) > -1; })) return null;
-      var sc = 0; words.forEach(function (w) { if (name.indexOf(w) > -1) sc += 3; if (String(k.name || '').toLowerCase().indexOf(w) > -1) sc += 2; });
-      return [sc, d];
-    }).filter(Boolean).sort(function (a, b) { return b[0] - a[0]; }).map(function (x) { return x[1]; });
-    // A timber name that no door lists: point to the timbers rather than a bare "no results".
-    var tim = !res.length && (C.timbers || []).filter(function (t) { return words.some(function (w) { return w.length > 2 && t.name.toLowerCase().indexOf(w) > -1; }); })[0];
-    var empty = tim ? esc(tim.name) + ' is one of the timbers we work with. No design is listed under it by name, so ask us which doors suit it. ' + link('/timbers/', 'See the timbers')
-      : 'Nothing matches “' + esc(q) + '”. Try fewer words, or a door code such as 1L.';
+    var G = [['doors', 'Doors'], ['hardware', 'Hardware'], ['timber', 'Mouldings']];
+    frame('Search', head('Search', 'Search the range', '', '<p class="pg-n" id="sn"></p>') +
+      '<form class="search big" id="sq" action="' + u('/search/') + '" role="search"><input name="q" value="' + esc(q0) + '" type="search" aria-label="Search doors, codes, timbers" placeholder="Try a code, a range or a finish" autocomplete="off"><button aria-label="Search">' + LENS + '</button></form>' +
+      '<div class="srec" id="srec"></div><div id="sres" aria-live="polite"></div>', [['Search']], null, false);
+    var inp = app.querySelector('#sq input'), box = document.getElementById('sres'), rec = document.getElementById('srec'), sn = document.getElementById('sn');
+    function find(words) {
+      // Only what is written about each item: a door with no timbers listed does not match every timber name.
+      return doors().map(function (d) {
+        var k = findCat(d.category) || {}, name = (d.name + ' ' + d.code + ' ' + String(d.code).replace(/^RDA /, '')).toLowerCase();
+        var hay = [name, d.description, d.category, k.name, d.type, d.glass, (d.sizes || []).join(' '), (d.finishes || []).join(' '), (d.options || []).join(' '),
+          (d.timbers || []).map(function (x) { return tn[x] || ''; }).join(' '), (Array.isArray(d.details) ? d.details : []).map(function (x) { return Array.isArray(x) ? x.join(' ') : ''; }).join(' ')].join(' ').toLowerCase();
+        if (!words.every(function (w) { return hay.indexOf(w) > -1; })) return null;
+        var sc = 0; words.forEach(function (w) { if (name.indexOf(w) > -1) sc += 3; if (String(k.name || '').toLowerCase().indexOf(w) > -1) sc += 2; });
+        return [sc, d];
+      }).filter(Boolean).sort(function (a, b) { return b[0] - a[0]; }).map(function (x) { return x[1]; });
+    }
+    var reEsc = function (w) { return w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); };
+    function hl(html, words) { // underline the matched words in the card's name (text only, never inside markup)
+      var re = new RegExp('(' + words.map(function (w) { return reEsc(esc(w)); }).join('|') + ')', 'gi');
+      return html.replace(/(<span class="cd-t"><b>)([^<]*)(<\/b>)/, function (m, a, b, c) { return a + b.replace(re, '<mark class="hl">$1</mark>') + c; });
+    }
+    function recent() { try { return JSON.parse(localStorage.getItem(RK)) || []; } catch (e) { return []; } }
+    function remember(q) { if (!q) return; var l = recent().filter(function (x) { return x.toLowerCase() !== q.toLowerCase(); }); l.unshift(q); try { localStorage.setItem(RK, JSON.stringify(l.slice(0, 5))); } catch (e) {} }
+    function drawRecent() {
+      var l = recent();
+      rec.innerHTML = l.length ? '<span class="srec-l">Recent</span>' + l.map(function (x) { return '<a class="chip" href="' + u('/search/?q=' + encodeURIComponent(x)) + '">' + esc(x) + '</a>'; }).join('') + '<button type="button" class="srec-x" data-clear>Clear</button>' : '';
+    }
     var browse = '<div class="pg-sec"><h2 class="pg-h2">Or browse a range.</h2><div class="chipset">' + cats('doors').concat(cats('hardware'), cats('timber')).map(function (k) { return '<a class="chip" href="' + u('/doors/' + esc(k.id) + '/') + '">' + esc(k.name) + '</a>'; }).join('') + '</div></div>';
-    frame('Search', head('Search', q ? 'Results for “' + esc(q) + '”' : 'Search the range', '', q ? '<p class="pg-n">' + res.length + ' result' + (res.length === 1 ? '' : 's') + '</p>' : '') +
-      '<form class="search big" action="' + u('/search/') + '" role="search"><input name="q" value="' + esc(q) + '" type="search" aria-label="Search doors, codes, timbers" placeholder="Try a code, a range or a finish"><button aria-label="Search"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></form>' +
-      (q ? grid(res, empty) + (res.length ? '' : browse) : browse), [['Search']], null, false);
+    function run(q) {
+      var words = q.toLowerCase().split(/\s+/).filter(Boolean);
+      if (!words.length) { sn.textContent = ''; box.innerHTML = browse; return; }
+      var res = find(words), by = {};
+      res.forEach(function (d) { var g = grp(findCat(d.category)); (by[g] = by[g] || []).push(d); });
+      sn.textContent = res.length + ' result' + (res.length === 1 ? '' : 's') + ' for “' + q + '”';
+      if (!res.length) {
+        // A timber name that no door lists: point to the timbers rather than a bare "no results".
+        var tim = (C.timbers || []).filter(function (t) { return words.some(function (w) { return w.length > 2 && t.name.toLowerCase().indexOf(w) > -1; }); })[0];
+        box.innerHTML = '<div class="s0"><p class="s0-t">' + (tim ? esc(tim.name) + ' is one of the timbers we work with.' : 'Nothing matches “' + esc(q) + '”.') + '</p><p>' + (tim ? 'No design is listed under it by name, so ask us which doors suit it. ' + link('/timbers/', 'See the timbers') : 'Try fewer words, or a door code such as 1L. Or start from a room, or ask ' + esc(s.contact_name || 'us') + '.') + '</p>' +
+          '<p class="pills"><a class="pill pk" href="tel:' + esc(tel(s.phone)) + '">' + PHONE + 'Call ' + esc(s.contact_name || 'us') + '</a></p></div><div class="jbs-g">' + jobBlocks(4).join('') + '</div>';
+        return;
+      }
+      box.innerHTML = '<nav class="sg-j" aria-label="Result groups">' + G.map(function (g) { var n = (by[g[0]] || []).length; return n ? '<a class="chip" href="#sg-' + g[0] + '">' + g[1] + ' <small>' + n + '</small></a>' : '<span class="chip chip-0">' + g[1] + ' <small>0</small></span>'; }).join('') + '</nav>' +
+        G.map(function (g) { var l = by[g[0]] || []; return l.length ? '<section class="sg" id="sg-' + g[0] + '"><h2 class="sg-h">' + g[1] + ' <span>' + l.length + '</span></h2><div class="grid">' + l.map(function (d) { return hl(card(d).replace(' data-rv="c"', ''), words); }).join('') + '</div></section>' : ''; }).join('');
+    }
+    var t1, t2;
+    inp.addEventListener('input', function () {
+      clearTimeout(t1); clearTimeout(t2); var q = inp.value.trim();
+      t1 = setTimeout(function () { run(q); history.replaceState(null, '', u('/search/' + (q ? '?q=' + encodeURIComponent(q) : ''))); }, 160);
+      t2 = setTimeout(function () { remember(q); drawRecent(); }, 1500);
+    });
+    rec.addEventListener('click', function (e) { if (!e.target.closest('[data-clear]')) return; try { localStorage.removeItem(RK); } catch (x) {} drawRecent(); });
+    if (q0) remember(q0);
+    drawRecent(); run(q0);
   };
   // A person 1.7 m tall, drawn at the same scale as the door beside it (viewBox height 200 = 1.7 m). Soft, not a pictogram.
   var FIG = '<svg viewBox="0 0 60 200" aria-hidden="true"><g class="fg"><ellipse cx="30.4" cy="11.6" rx="8.2" ry="10.4"/>' +
