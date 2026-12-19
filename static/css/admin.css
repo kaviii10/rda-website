@@ -58,3 +58,8 @@ code{background:#eee;padding:1px 5px;border-radius:3px}
  .list th:nth-child(3),.list td:nth-child(3),.list th:nth-child(4),.list td:nth-child(4){display:none}
  .aform{padding:14px}
 }
+.enq.done{opacity:.6}
+.enq .actions{margin-top:8px;gap:8px}
+.enq ul{margin:8px 0}
+.loading{padding:60px 0;text-align:center;color:#888}
+button.btnl{background:#fff;font:inherit;font-size:14px;cursor:pointer}

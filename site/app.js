@@ -1,0 +1,250 @@
+/* Royal Doors Australia: public website. Reads the catalogue from Supabase (falls back to the bundled copy)
+   and draws every page in the browser. No animations. */
+(function () {
+  'use strict';
+  var CFG = window.RDA_CONFIG || {};
+  var BASE = (CFG.base || '').replace(/\/$/, '');
+  var SB = CFG.supabaseUrl && CFG.supabaseKey;
+  var CACHE = 'rda-cat-v1', QKEY = 'rda-quote';
+  var app = document.getElementById('app');
+  var C = null; // the catalogue
+
+  // ── helpers ──────────────────────────────────────────────────────────────────
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function u(p) { return BASE + p; } // site link
+  function img(p) { return !p ? u('/static/img/no-photo.svg') : /^https?:/.test(p) ? p : u(p); }
+  function tel(s) { return String(s || '').replace(/[^0-9+]/g, ''); }
+  function paras(t) { return String(t || '').split(/\n\s*\n/).filter(function (p) { return p.trim(); }).map(function (p) { return '<p>' + esc(p).replace(/\n/g, '<br>') + '</p>'; }).join(''); }
+  function S() { return C.settings || {}; }
+  function doors(cat) {
+    return (C.doors || []).filter(function (d) { return !d.hidden && (cat == null || d.category === cat); })
+      .sort(function (a, b) { return (a.order || 0) - (b.order || 0) || String(a.code).localeCompare(b.code); });
+  }
+  function findCat(id) { return (C.categories || []).filter(function (k) { return k.id === id; })[0]; }
+  function findDoor(id) { return (C.doors || []).filter(function (d) { return d.id === id && !d.hidden; })[0]; }
+
+  // ── data ─────────────────────────────────────────────────────────────────────
+  function fromCache() { try { var c = JSON.parse(localStorage.getItem(CACHE)); return c && c.data ? c : null; } catch (e) { return null; } }
+  function fetchLive() {
+    if (!SB) return Promise.reject(new Error('no supabase'));
+    return fetch(CFG.supabaseUrl + '/rest/v1/site?id=eq.1&select=data,updated_at', { headers: { apikey: CFG.supabaseKey, Authorization: 'Bearer ' + CFG.supabaseKey } })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (rows) { if (!rows.length) throw new Error('empty'); return rows[0]; });
+  }
+  function fetchBundled() { return fetch(u('/data/catalogue.json')).then(function (r) { return r.json(); }).then(function (d) { return { data: d, updated_at: '' }; }); }
+
+  // ── page frame ───────────────────────────────────────────────────────────────
+  function sidebar(active) {
+    var h = '<aside class="range"><h2 class="range-h">Product range</h2><nav>';
+    (C.categories || []).forEach(function (k) {
+      h += '<a' + (active === k.id ? ' class="on"' : '') + ' href="' + u('/doors/' + esc(k.id) + '/') + '"><b>' + esc(k.name) + '</b></a><ul>';
+      doors(k.id).forEach(function (d) { h += '<li><a' + (active === d.id ? ' class="on"' : '') + ' href="' + u('/door/' + esc(d.id) + '/') + '">' + esc(d.code) + ' <span>' + esc(d.name) + '</span></a></li>'; });
+      h += '</ul>';
+    });
+    return h + '<a href="' + u('/timbers/') + '"' + (active === 'timbers' ? ' class="on"' : '') + '><b>Timbers</b></a></nav></aside>';
+  }
+  function crumbs(items) {
+    if (!items) return '';
+    return '<nav class="crumbs" aria-label="Breadcrumb">' + ['<a href="' + u('/') + '">Home</a>'].concat(items.map(function (x) { return x[1] ? '<a href="' + u(x[1]) + '">' + esc(x[0]) + '</a>' : '<span>' + esc(x[0]) + '</span>'; })).join(' <i>›</i> ') + '</nav>';
+  }
+  function frame(title, body, crumb, active, side) {
+    var s = S();
+    document.title = title ? title + ' | ' + (s.short || 'Royal Doors Australia') : (s.short || 'Royal Doors Australia') + ' | ' + (s.tagline || '');
+    var nav = [['/', 'Home'], ['/doors/', 'Doors'], ['/timbers/', 'Timbers'], ['/gallery/', 'Our work'], ['/where-to-buy/', 'Where to buy'], ['/contact/', 'Contact us'], ['/about/', 'About us']];
+    var main = side === false ? '<div class="wrap"><main id="main">' + crumbs(crumb) + body + '</main></div>'
+      : '<div class="wrap cols">' + sidebar(active) + '<main id="main">' + crumbs(crumb) + body + '</main></div>';
+    var addr = esc(s.address || '').replace(', ', '<br>');
+    app.innerHTML = '<a class="skip" href="#main">Skip to content</a>' +
+      '<header class="top"><div class="wrap top-in"><a class="logo" href="' + u('/') + '" aria-label="Royal Doors Australia, home"><span class="logo-mark">rda</span><span class="logo-text">ROYAL DOORS<small>AUSTRALIA</small></span></a>' +
+      '<form class="search" action="' + u('/search/') + '" method="get" role="search"><input name="q" type="search" placeholder="Search doors, codes, timbers" aria-label="Search"><button aria-label="Search"><svg viewBox="0 0 24 24" width="18" height="18"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></form>' +
+      '<a class="qbtn" href="' + u('/quote/') + '"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M5 3h10l4 4v14H5z M15 3v4h4 M8 12h8 M8 16h8" fill="none" stroke="currentColor" stroke-width="2"/></svg> Quote list (<span id="qcount">0</span>)</a>' +
+      '<a class="phone" href="tel:' + esc(tel(s.phone)) + '">' + esc(s.phone) + '</a></div>' +
+      '<nav class="wrap mainnav" aria-label="Main">' + nav.map(function (n) { return '<a href="' + u(n[0]) + '">' + n[1] + '</a>'; }).join('') + '</nav></header>' + main +
+      '<footer class="foot"><div class="wrap foot-in">' +
+      '<div><h3>Contact</h3><p>Warehouse:<br>' + addr + '</p><p>Phone <a href="tel:' + esc(tel(s.phone)) + '">' + esc(s.phone) + '</a><br>Email <a href="mailto:' + esc(s.email) + '">' + esc(s.email) + '</a></p></div>' +
+      '<div><h3>Our doors</h3><p>' + (C.categories || []).map(function (k) { return '<a href="' + u('/doors/' + esc(k.id) + '/') + '">' + esc(k.name) + '</a>'; }).join('<br>') + '<br><a href="' + u('/timbers/') + '">Timbers</a><br><a href="' + u('/gallery/') + '">Our work</a></p></div>' +
+      '<div><h3>Customer service</h3><p><a href="' + u('/about/') + '">About us</a><br><a href="' + u('/delivery/') + '">Delivery</a><br><a href="' + u('/trade-account/') + '">Trade enquiries</a><br><a href="' + u('/where-to-buy/') + '">Where to buy</a><br><a href="' + u('/terms/') + '">Terms &amp; warranty</a></p></div>' +
+      '</div><div class="wrap foot-b"><span>© ' + esc(s.company) + ' ' + new Date().getFullYear() + '. All rights reserved.</span><span>' + esc(s.prices_note) + '</span></div></footer>';
+    count();
+  }
+
+  function card(d) {
+    return '<a class="card" href="' + u('/door/' + esc(d.id) + '/') + '">' + (d.new ? '<span class="tag">New</span>' : '') +
+      '<span class="ph"><img src="' + esc(img(d.photo)) + '" alt="' + esc(d.code + ' ' + d.name) + '" loading="lazy" width="250" height="325"></span><span class="nm"><b>' + esc(d.code) + '</b> ' + esc(d.name) + '</span></a>';
+  }
+  function grid(ds) { return ds.length ? '<div class="grid">' + ds.map(card).join('') + '</div>' : '<p class="muted">No doors here yet.</p>'; }
+  function fig(g) {
+    var d = findDoor(g.door);
+    return '<figure>' + (g.render ? '<span class="rtag">Render</span>' : '') + '<a href="' + esc(img(g.photo)) + '"><img src="' + esc(img(g.photo)) + '" alt="' + esc(g.caption) + '" loading="lazy" width="600" height="450"></a><figcaption>' +
+      esc(g.caption) + (d ? ' · <a href="' + u('/door/' + esc(d.id) + '/') + '">' + esc(d.code) + '</a>' : '') + (g.date ? ' <time>' + esc(g.date) + '</time>' : '') + '</figcaption></figure>';
+  }
+  function form(kind, extra, button) {
+    return '<form class="form" data-kind="' + esc(kind) + '"><div class="two"><label>Your name<input name="name" required autocomplete="name" maxlength="200"></label><label>Phone<input name="phone" required autocomplete="tel" maxlength="60"></label></div>' +
+      '<div class="two"><label>Email<input name="email" type="email" autocomplete="email" maxlength="200"></label><label>Suburb<input name="suburb" maxlength="200"></label></div>' + (extra || '') +
+      '<label>Message<textarea name="message" rows="5" maxlength="4000"></textarea></label><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">' +
+      '<p class="err" role="alert" hidden></p><button class="btn">' + esc(button || 'Send') + '</button></form>';
+  }
+
+  // ── pages ────────────────────────────────────────────────────────────────────
+  var P = {};
+  P.home = function () {
+    var s = S(), ds = doors();
+    var pop = ds.filter(function (d) { return d.popular; }).slice(0, 6), nw = ds.filter(function (d) { return d.new; }).slice(0, 6);
+    frame('', '<h1 class="sr">' + esc(s.short) + '</h1><section class="hero"><div class="hero-txt"><h2>' + esc(s.hero_title) + '</h2><p>' + esc(s.hero_text) + '</p><a class="btn" href="' + u('/doors/') + '">View our doors</a></div><img src="' + esc(img(s.hero_photo || '/static/img/hero-entry.jpg')) + '" alt="" width="1200" height="675"></section>' +
+      '<section class="panel"><h2>Most popular doors</h2>' + grid(pop) + '</section>' + (nw.length ? '<section class="panel"><h2>New in the range</h2>' + grid(nw) + '</section>' : '') +
+      '<section class="duo"><div class="duo-a"><h2>Trade enquiries</h2><p>Builders, resellers and joiners: ask about trade pricing and ordering.</p><a class="btn" href="' + u('/trade-account/') + '">Find out more</a></div>' +
+      '<div class="duo-b"><h2>About us</h2>' + paras(String(s.about || '').split(/\n\s*\n/)[0]) + '<p><a href="' + u('/about/') + '">More about Royal Doors Australia ›</a></p></div></section>');
+  };
+  P.doors = function () {
+    frame('Doors', '<h1>Doors</h1><p class="lead">Every door is made to order in your choice of timber and size. Choose a range to see the designs.</p><div class="grid cats">' +
+      (C.categories || []).map(function (k) { var ds = doors(k.id); return '<a class="cat" href="' + u('/doors/' + esc(k.id) + '/') + '"><span class="ph"><img src="' + esc(img(ds[0] && ds[0].photo)) + '" alt="" loading="lazy" width="250" height="325"></span><span class="cat-n">' + esc(k.name) + ' <small>' + ds.length + ' designs</small></span></a>'; }).join('') + '</div>', [['Doors']]);
+  };
+  P.category = function (id) {
+    var k = findCat(id); if (!k) return P.notfound();
+    frame(k.name, '<h1>' + esc(k.name) + '</h1><p class="lead">' + esc(k.intro) + '</p>' + grid(doors(id)), [['Doors', '/doors/'], [k.name]], id);
+  };
+  P.door = function (id) {
+    var d = findDoor(id); if (!d) return P.notfound();
+    var s = S(), k = findCat(d.category) || { id: '', name: '' };
+    var tims = (C.timbers || []).filter(function (t) { return !(d.timbers || []).length || d.timbers.indexOf(t.id) > -1; });
+    var sizes = d.sizes || [];
+    var sizeSel = sizes.length ? '<label>Size (height × width × thickness)<select name="size">' + sizes.map(function (x) { return '<option>' + esc(x) + '</option>'; }).join('') + '<option>Custom size: tell us in the quote</option></select></label>' : '<label>Size<input name="size" placeholder="e.g. 2040 × 820 × 40 mm"></label>';
+    var timSel = '<label>Timber<select name="timber">' + tims.map(function (t) { return '<option>' + esc(t.name) + '</option>'; }).join('') + '<option>Not sure yet</option></select></label>';
+    var rows = [['Code', esc(d.code)], ['Range', esc(k.name)], ['Glass', esc(d.glass || '—')], ['Timbers', esc(tims.map(function (t) { return t.name; }).join(', '))],
+      ['Sizes', sizes.map(esc).join('<br>') || 'Made to your size: ask us'], ['Lead time', esc(s.lead_time)], ['Warranty', esc((s.warranty_years || '1') + ' year')]];
+    var work = (C.gallery || []).filter(function (g) { return g.door === d.id; });
+    var rel = doors(d.category).filter(function (x) { return x.id !== d.id; }).slice(0, 3);
+    frame(d.code + ' ' + d.name, '<div class="prod"><div class="prod-img"><img src="' + esc(img(d.photo)) + '" alt="' + esc(d.code + ' ' + d.name) + '" width="500" height="650">' + (d.photo_note ? '<p class="ph-note">' + esc(d.photo_note) + ': actual door may differ</p>' : '') + '</div>' +
+      '<div class="prod-info"><p class="code">' + esc(d.code) + '</p><h1>' + esc(d.name) + '</h1><p class="price">' + esc(d.price || 'Price on request') + '</p>' + paras(d.description) +
+      '<form class="addq">' + sizeSel + timSel + '<label>Quantity<input name="qty" type="number" min="1" value="1"></label><button class="btn" type="submit">Add to quote list</button><p class="added" role="status" hidden>Added. <a href="' + u('/quote/') + '">View quote list ›</a></p></form>' +
+      '<p class="small">Questions? Call <a href="tel:' + esc(tel(s.phone)) + '">' + esc(s.phone) + '</a> or <a href="' + u('/contact/') + '">send us a message</a>.</p></div></div>' +
+      '<h2>Specifications</h2><table class="spec">' + rows.map(function (r) { return '<tr><th>' + r[0] + '</th><td>' + r[1] + '</td></tr>'; }).join('') + '</table>' +
+      (work.length ? '<section class="panel"><h2>Our work: ' + esc(d.code) + '</h2><div class="gal">' + work.map(fig).join('') + '</div></section>' : '') +
+      (rel.length ? '<section class="panel"><h2>More ' + esc(k.name.toLowerCase()) + '</h2>' + grid(rel) + '</section>' : ''),
+      [['Doors', '/doors/'], [k.name, '/doors/' + k.id + '/'], [d.code]], d.id);
+    var f = app.querySelector('form.addq');
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var l = qget(); l.push({ code: d.code, name: d.name, photo: d.photo, size: f.size.value, timber: f.timber.value, qty: Math.max(1, parseInt(f.qty.value, 10) || 1) });
+      qset(l); f.querySelector('.added').hidden = false;
+    });
+  };
+  P.timbers = function () {
+    frame('Timbers', '<h1>Timbers</h1><p class="lead">Our doors are made in these timbers. Colours vary from board to board and with the finish you choose, so ask to see a sample.</p><div class="tims">' +
+      (C.timbers || []).map(function (t) { return '<div class="tim"><img src="' + esc(img(t.photo)) + '" alt="" width="165" height="161" loading="lazy"><h3>' + esc(t.name) + '</h3><p>' + esc(t.note) + '</p></div>'; }).join('') + '</div>', [['Timbers']], 'timbers');
+  };
+  P.gallery = function () {
+    var gs = C.gallery || [];
+    frame('Our work', '<h1>Our work</h1><p class="lead">' + esc(S().gallery_intro) + '</p><div class="gal">' + gs.map(fig).join('') + '</div>' +
+      (gs.some(function (g) { return g.render; }) ? '<p class="small muted">Pictures marked “Render” are computer illustrations. They are replaced with photos of real orders as they go out.</p>' : ''), [['Our work']]);
+  };
+  function textPage(key, title) { return function () { frame(title, '<h1>' + esc(title) + '</h1>' + paras(S()[key]), [[title]]); }; }
+  P.about = textPage('about', 'About us'); P.delivery = textPage('delivery', 'Delivery'); P.terms = textPage('terms', 'Terms & warranty');
+  P.contact = function () {
+    var s = S();
+    frame('Contact us', '<h1>Contact us</h1><div class="contact"><p><b>' + esc(s.company) + '</b><br>' + esc(s.address) + '</p><p>Phone <a href="tel:' + esc(tel(s.phone)) + '">' + esc(s.phone) + '</a><br>Email <a href="mailto:' + esc(s.email) + '">' + esc(s.email) + '</a></p>' + (s.hours ? '<p>' + esc(s.hours) + '</p>' : '') + '</div><h2>Send us a message</h2>' + form('Contact'), [['Contact us']]);
+    wireForm();
+  };
+  P.trade = function () {
+    frame('Trade enquiries', '<h1>Trade enquiries</h1>' + paras(S().trade) + form('Trade enquiry', '<div class="two"><label>Business name<input name="business" maxlength="200"></label><label>ABN<input name="abn" maxlength="40"></label></div>'), [['Trade enquiries']]);
+    wireForm();
+  };
+  P.where = function () {
+    frame('Where to buy', '<h1>Where to buy</h1><p class="lead">Buy direct from our Girraween warehouse, or from these resellers.</p><div class="ress">' +
+      (S().resellers || []).map(function (r) { return '<div class="res"><h3>' + esc(r.name) + '</h3><p>' + esc(r.address) + '<br>' + esc(r.phone) + '</p></div>'; }).join('') + '</div>', [['Where to buy']]);
+  };
+  P.quote = function () {
+    frame('Quote list', '<h1>Quote list</h1><p class="lead">Add doors from the catalogue, then send us the list. We will reply with prices and a delivery date.</p><div id="qlist"></div>' + form('Quote request', '', 'Send quote request'), [['Quote list']]);
+    var box = document.getElementById('qlist');
+    function draw() {
+      var l = qget();
+      box.innerHTML = !l.length ? '<p class="muted">Your quote list is empty. <a href="' + u('/doors/') + '">Browse the doors ›</a></p>' : l.map(function (x, i) {
+        return '<div class="qrow"><img src="' + esc(img(x.photo)) + '" alt=""><p><b>' + esc(x.qty) + ' × ' + esc(x.code) + '</b> ' + esc(x.name) + '<br>' + esc(x.size) + '<br>' + esc(x.timber) + '</p><button type="button" data-i="' + i + '">Remove</button></div>';
+      }).join('');
+    }
+    box.addEventListener('click', function (e) { var i = e.target.getAttribute('data-i'); if (i === null) return; var l = qget(); l.splice(+i, 1); qset(l); draw(); });
+    draw(); wireForm();
+  };
+  P.search = function () {
+    var q = (new URLSearchParams(location.search).get('q') || '').trim(), words = q.toLowerCase().split(/\s+/).filter(Boolean);
+    var tn = {}; (C.timbers || []).forEach(function (t) { tn[t.id] = t.name; });
+    var res = !words.length ? [] : doors().filter(function (d) {
+      var hay = [d.code, String(d.code).replace('RDA ', ''), d.name, d.description, d.category, d.glass, (d.sizes || []).join(' '), ((d.timbers || []).length ? d.timbers.map(function (x) { return tn[x] || ''; }) : Object.keys(tn).map(function (k) { return tn[k]; })).join(' ')].join(' ').toLowerCase();
+      return words.every(function (w) { return hay.indexOf(w) > -1; });
+    });
+    frame('Search', '<h1>Search</h1><form class="search big" action="' + u('/search/') + '"><input name="q" value="' + esc(q) + '" type="search" aria-label="Search"><button class="btn">Search</button></form>' +
+      (q ? '<p>' + res.length + ' result' + (res.length === 1 ? '' : 's') + ' for “' + esc(q) + '”.</p>' + grid(res) : ''), [['Search']]);
+  };
+  P.thanks = function () {
+    var k = new URLSearchParams(location.search).get('k') || 'enquiry';
+    frame('Thank you', '<h1>Thank you</h1><p>We have your ' + esc(k.toLowerCase()) + ' and will be in touch soon.</p><p><a class="btn" href="' + u('/doors/') + '">Back to the doors</a></p>', [['Thank you']]);
+  };
+  P.notfound = function () { frame('Page not found', '<h1>Page not found</h1><p>That page has moved or does not exist. <a href="' + u('/doors/') + '">See all doors ›</a></p>'); };
+
+  // ── quote list and forms ─────────────────────────────────────────────────────
+  function qget() { try { return JSON.parse(localStorage.getItem(QKEY)) || []; } catch (e) { return []; } }
+  function qset(l) { try { localStorage.setItem(QKEY, JSON.stringify(l)); } catch (e) {} count(); }
+  function count() { var el = document.getElementById('qcount'); if (el) el.textContent = qget().reduce(function (a, x) { return a + (parseInt(x.qty, 10) || 1); }, 0); }
+  function wireForm() {
+    var f = app.querySelector('form.form'); if (!f) return;
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (f.website.value) return;
+      var kind = f.getAttribute('data-kind'), isQuote = kind === 'Quote request';
+      var v = function (n) { return f[n] ? f[n].value.trim() : ''; };
+      var row = { kind: kind, name: v('name'), phone: v('phone'), email: v('email') || null, suburb: v('suburb') || null, business: v('business') || null, abn: v('abn') || null, message: v('message') || null,
+        items: isQuote ? qget().map(function (x) { return { code: x.code, name: x.name, size: x.size, timber: x.timber, qty: x.qty }; }) : [] };
+      var btn = f.querySelector('button'), err = f.querySelector('.err'); btn.disabled = true; err.hidden = true;
+      var done = function () { if (isQuote) qset([]); go('/thanks/?k=' + encodeURIComponent(kind)); };
+      var byEmail = function () {
+        var lines = ['Name: ' + row.name, 'Phone: ' + row.phone, 'Email: ' + (row.email || ''), 'Suburb: ' + (row.suburb || '')];
+        if (row.business) lines.push('Business: ' + row.business, 'ABN: ' + (row.abn || ''));
+        if (row.items.length) { lines.push('', 'Doors:'); row.items.forEach(function (x) { lines.push('  ' + x.qty + ' x ' + x.code + ' ' + x.name + ': ' + x.size + ', ' + x.timber); }); }
+        lines.push('', row.message || '');
+        location.href = 'mailto:' + S().email + '?subject=' + encodeURIComponent('Website: ' + kind + ' from ' + row.name) + '&body=' + encodeURIComponent(lines.join('\n'));
+        btn.disabled = false;
+      };
+      if (!SB) return byEmail();
+      fetch(CFG.supabaseUrl + '/rest/v1/enquiries', { method: 'POST', headers: { apikey: CFG.supabaseKey, Authorization: 'Bearer ' + CFG.supabaseKey, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify(row) })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); done(); })
+        .catch(function () { err.textContent = 'Sorry, that did not send. Your email app will open with the details instead.'; err.hidden = false; byEmail(); });
+    });
+  }
+
+  // ── router ───────────────────────────────────────────────────────────────────
+  function route() {
+    var p = location.pathname;
+    if (BASE && p.indexOf(BASE) === 0) p = p.slice(BASE.length);
+    p = p.replace(/index\.html$/, '').replace(/\/+$/, '') + '/';
+    var m;
+    if (p === '/') return P.home();
+    if (p === '/doors/') return P.doors();
+    if ((m = p.match(/^\/doors\/([a-z0-9-]+)\/$/))) return P.category(m[1]);
+    if ((m = p.match(/^\/door\/([a-z0-9-]+)\/$/))) return P.door(m[1]);
+    var simple = { '/timbers/': 'timbers', '/gallery/': 'gallery', '/about/': 'about', '/delivery/': 'delivery', '/terms/': 'terms', '/contact/': 'contact', '/trade-account/': 'trade', '/where-to-buy/': 'where', '/quote/': 'quote', '/search/': 'search', '/thanks/': 'thanks' };
+    return simple[p] ? P[simple[p]]() : P.notfound();
+  }
+  function go(path) { history.pushState(null, '', u(path)); render(); window.scrollTo(0, 0); }
+  function render() { if (C) { route(); var a = location.hash && document.getElementById(location.hash.slice(1)); if (a) a.scrollIntoView(); } }
+  // Links inside the site change the page without a reload, so pages added later (new doors) work on any host.
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a'); if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || a.target) return;
+    var href = a.getAttribute('href') || '';
+    if (href.indexOf(BASE + '/') !== 0 || /\.(jpg|jpeg|png|webp|svg|pdf)$/i.test(href) || href.indexOf('/admin') === BASE.length) return;
+    e.preventDefault(); go(href.slice(BASE.length));
+  });
+  document.addEventListener('submit', function (e) {
+    var f = e.target; if (!f.classList.contains('search')) return;
+    e.preventDefault(); go('/search/?q=' + encodeURIComponent(f.q.value));
+  });
+  window.addEventListener('popstate', render);
+
+  // Draw at once from the last copy this browser saw, then check Supabase for anything newer.
+  var cached = fromCache();
+  if (cached) { C = cached.data; render(); }
+  fetchLive().catch(function () { return fetchBundled(); }).then(function (r) {
+    if (cached && JSON.stringify(cached.data) === JSON.stringify(r.data)) return;
+    C = r.data; try { localStorage.setItem(CACHE, JSON.stringify(r)); } catch (e) {}
+    var y = window.scrollY; render(); window.scrollTo(0, y);
+  }).catch(function () { if (!C) app.innerHTML = '<div class="wrap"><main id="main"><h1>Sorry</h1><p>The website could not load. Please refresh, or call us.</p></main></div>'; });
+})();

@@ -1,0 +1,64 @@
+#!/usr/bin/env python3
+"""Build the Supabase version of the website into a folder of plain files (for GitHub Pages or any static host).
+
+  python3 build_site.py out/ --base /rda-website [--noindex]
+
+The pages read the doors from Supabase (supabase/config.json). Without it they use data/catalogue.json.
+"""
+import html, json, os, shutil, sys
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+E = lambda s: html.escape(str(s or ''), quote=True)
+
+
+def shell(base, s, noindex, title, admin=False):
+    robots = '<meta name="robots" content="noindex">' if noindex or admin else ''
+    css = 'admin.css' if admin else 'site.css'
+    body = ('<div id="admin"><main class="am"><p class="loading">Loading…</p></main></div>' if admin else
+            f'''<div id="app"><p class="loading">Loading…</p></div>
+<noscript><div class="wrap"><h1>{E(s.get("company"))}</h1><p>Please turn on JavaScript to see our doors, or call <a href="tel:{E(s.get("phone", "").replace(" ", ""))}">{E(s.get("phone"))}</a>
+or email <a href="mailto:{E(s.get("email"))}">{E(s.get("email"))}</a>.</p></div></noscript>''')
+    scripts = (f'<script src="{base}/static/js/config.js"></script>' +
+               (f'<script src="{base}/static/js/vendor/supabase.js"></script><script src="{base}/static/js/admin.js"></script>' if admin else f'<script src="{base}/static/js/app.js"></script>'))
+    return f'''<!DOCTYPE html><html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">{robots}
+<title>{E(title)}</title><meta name="description" content="{E(s.get("hero_text"))}">
+<link rel="stylesheet" href="{base}/static/css/{css}"><link rel="icon" href="{base}/static/img/favicon.svg" type="image/svg+xml"></head><body>
+{body}
+{scripts}</body></html>'''
+
+
+def build(out, base='', noindex=False):
+    base = '/' + base.strip('/') if base.strip('/') else ''
+    cat = json.load(open(os.path.join(ROOT, 'data', 'catalogue.json'), encoding='utf-8'))
+    s = cat['settings']
+    cfg_file = os.path.join(ROOT, 'supabase', 'config.json')
+    cfg = json.load(open(cfg_file)) if os.path.exists(cfg_file) else {}
+    if os.path.exists(out): shutil.rmtree(out)
+    shutil.copytree(os.path.join(ROOT, 'static'), os.path.join(out, 'static'))
+    js = os.path.join(out, 'static', 'js')
+    for f in ('app.js', 'admin.js'): shutil.copy(os.path.join(ROOT, 'site', f), os.path.join(js, f))
+    shutil.copytree(os.path.join(ROOT, 'site', 'vendor'), os.path.join(js, 'vendor'))
+    for f in ('quote.js',):  # used only by the Python server version
+        if os.path.exists(os.path.join(js, f)): os.remove(os.path.join(js, f))
+    os.makedirs(os.path.join(out, 'data'))
+    shutil.copy(os.path.join(ROOT, 'data', 'catalogue.json'), os.path.join(out, 'data', 'catalogue.json'))
+    with open(os.path.join(js, 'config.js'), 'w') as f:
+        f.write('window.RDA_CONFIG=' + json.dumps({'base': base, 'supabaseUrl': cfg.get('url', ''), 'supabaseKey': cfg.get('anon_key', '')}) + ';\n')
+    page = shell(base, s, noindex, f'{s.get("short", "Royal Doors Australia")} | {s.get("tagline", "")}')
+    # Every page is the same small file; the script draws the right page for the address.
+    routes = ['', 'doors', 'timbers', 'gallery', 'about', 'delivery', 'terms', 'contact', 'trade-account', 'where-to-buy', 'quote', 'search', 'thanks']
+    routes += ['doors/' + k['id'] for k in cat['categories']] + ['door/' + d['id'] for d in cat['doors']]
+    for r in routes:
+        d = os.path.join(out, r); os.makedirs(d, exist_ok=True)
+        open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(page)
+    open(os.path.join(out, '404.html'), 'w', encoding='utf-8').write(page)  # doors added later still open
+    os.makedirs(os.path.join(out, 'admin'))
+    open(os.path.join(out, 'admin', 'index.html'), 'w', encoding='utf-8').write(shell(base, s, True, 'Website admin | Royal Doors Australia', admin=True))
+    open(os.path.join(out, '.nojekyll'), 'w').close()
+    print(f'Built {len(routes)} pages into {out} (Supabase: {"on" if cfg.get("url") else "off, using data/catalogue.json"})')
+
+
+if __name__ == '__main__':
+    a = sys.argv[1:]
+    out = a[0] if a and not a[0].startswith('--') else 'site-build'
+    build(out, a[a.index('--base') + 1] if '--base' in a else '', '--noindex' in a)

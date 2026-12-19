@@ -159,3 +159,5 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--cu);outline-offs
  .spec th{width:110px}
 }
 @media print{.top,.foot,.range,.addq{display:none}.cols{display:block}}
+.form .err{margin:0;color:#a40000;font-weight:600}
+.loading{padding:80px 16px;text-align:center;color:#888}
