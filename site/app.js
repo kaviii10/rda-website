@@ -20,7 +20,7 @@
     return (C.doors || []).filter(function (d) { return !d.hidden && (cat == null || d.category === cat); })
       .sort(function (a, b) { return (a.order || 0) - (b.order || 0) || String(a.code).localeCompare(b.code); });
   }
-  var GROUPS = [['doors', 'Doors', '/doors/'], ['hardware', 'Hardware', '/hardware/'], ['timber', 'Mouldings', '/mouldings/']];
+  var GROUPS = [['doors', 'Doors', '/doors/'], ['hardware', 'Hardware', '/hardware/'], ['timber', 'Timber', '/mouldings/']];
   function grp(k) { return k && (k.group === 'hardware' || k.group === 'timber') ? k.group : 'doors'; }
   function gtop(g) { return GROUPS.filter(function (x) { return x[0] === g; })[0]; }
   function cats(g) { return (C.categories || []).filter(function (k) { return grp(k) === g; }); }
@@ -50,7 +50,7 @@
         if (open === k.id) h += '<ul>' + ds.map(function (d) { return '<li><a' + (active === d.id ? ' class="on"' : '') + ' href="' + u('/door/' + esc(d.id) + '/') + '">' + esc(d.code) + ' <span>' + esc(d.name) + '</span></a></li>'; }).join('') + '</ul>';
       });
     });
-    return h + '<a href="' + u('/timbers/') + '"' + (active === 'timbers' ? ' class="on"' : '') + '><b>Timbers</b></a></nav></aside>';
+    return h + '<a href="' + u('/timbers/') + '"' + (active === 'timbers' ? ' class="on"' : '') + '><b>Timber species</b></a></nav></aside>';
   }
   function crumbs(items) {
     if (!items) return '';
@@ -59,7 +59,7 @@
   function frame(title, body, crumb, active, side) {
     var s = S();
     document.title = title ? title + ' | ' + (s.short || 'Royal Doors Australia') : (s.short || 'Royal Doors Australia') + ' | ' + (s.tagline || '');
-    var nav = [['/', 'Home'], ['/doors/', 'Doors'], ['/hardware/', 'Hardware'], ['/mouldings/', 'Mouldings'], ['/timbers/', 'Timbers'], ['/gallery/', 'Our work'], ['/where-to-buy/', 'Where to buy'], ['/contact/', 'Contact us'], ['/about/', 'About us']];
+    var nav = [['/', 'Home'], ['/doors/', 'Doors'], ['/hardware/', 'Hardware'], ['/mouldings/', 'Timber'], ['/gallery/', 'Our work'], ['/where-to-buy/', 'Where to buy'], ['/contact/', 'Contact us'], ['/about/', 'About us']];
     var main = side === false ? '<div class="wrap"><main id="main">' + crumbs(crumb) + body + '</main></div>'
       : '<div class="wrap cols"><div class="side">' + sidebar(active) + (festive(s) && window.RDA_XMAS ? window.RDA_XMAS('side', played()) : '') + '</div><main id="main">' + crumbs(crumb) + body + '</main></div>';
     var addr = esc(s.address || '').replace(', ', '<br>');
@@ -75,7 +75,7 @@
       '<nav class="wrap mainnav" aria-label="Main">' + nav.map(function (n) { return '<a href="' + u(n[0]) + '">' + n[1] + '</a>'; }).join('') + '</nav></header>' + main +
       '<footer class="foot"><div class="wrap foot-in">' +
       '<div><h3>Contact</h3><p>Warehouse:<br>' + addr + '</p><p>Phone <a href="tel:' + esc(tel(s.phone)) + '">' + esc(s.phone) + '</a><br>Email <a href="mailto:' + esc(s.email) + '">' + esc(s.email) + '</a></p></div>' +
-      '<div><h3>Our doors</h3><p>' + cats('doors').map(function (k) { return '<a href="' + u('/doors/' + esc(k.id) + '/') + '">' + esc(k.name) + '</a>'; }).join('<br>') + '<br><a href="' + u('/hardware/') + '">Hardware</a><br><a href="' + u('/mouldings/') + '">Mouldings</a><br><a href="' + u('/timbers/') + '">Timbers</a><br><a href="' + u('/gallery/') + '">Our work</a></p></div>' +
+      '<div><h3>Our doors</h3><p>' + cats('doors').map(function (k) { return '<a href="' + u('/doors/' + esc(k.id) + '/') + '">' + esc(k.name) + '</a>'; }).join('<br>') + '<br><a href="' + u('/hardware/') + '">Hardware</a><br><a href="' + u('/mouldings/') + '">Timber: architraves &amp; skirting</a><br><a href="' + u('/timbers/') + '">Timber species</a><br><a href="' + u('/gallery/') + '">Our work</a></p></div>' +
       '<div><h3>Customer service</h3><p><a href="' + u('/about/') + '">About us</a><br><a href="' + u('/delivery/') + '">Delivery</a><br><a href="' + u('/trade-account/') + '">Trade enquiries</a><br><a href="' + u('/where-to-buy/') + '">Where to buy</a><br><a href="' + u('/terms/') + '">Terms &amp; warranty</a></p></div>' +
       '</div><div class="wrap foot-b"><span>© ' + esc(s.company) + ' ' + new Date().getFullYear() + '. All rights reserved.</span><span>' + esc(s.prices_note) + '</span></div></footer>';
     count();
@@ -159,7 +159,7 @@
       (cats('hardware').length ? '<p class="more-l"><a href="' + u('/hardware/') + '">Handles, locks and hardware to match ›</a></p>' : ''), [['Doors']]);
   };
   P.mouldings = function () {
-    frame('Mouldings', '<h1>Architraves, skirting & mouldings</h1><p class="lead">Standard architraves and skirting, and profiles made to order to match period and modern homes. Pick a style to see the profiles.</p>' + rangeGrid('timber'), [['Mouldings']]);
+    frame('Timber', '<h1>Timber: architraves, skirting & mouldings</h1><p class="lead">Standard architraves and skirting, and profiles made to order to match period and modern homes. Pick a style to see the profiles.</p>' + rangeGrid('timber'), [['Timber']]);
   };
   P.hardware = function () {
     frame('Hardware', '<h1>Hardware</h1><p class="lead">Pull handles, lever sets, hinges and cavity slider kits to finish your doors. Ask us to fit them when you order.</p>' + rangeGrid('hardware'), [['Hardware']]);
@@ -203,16 +203,28 @@
     Array.prototype.forEach.call(app.querySelectorAll('[data-pic]'), function (bt) {
       bt.addEventListener('click', function () { app.querySelector('#mainpic').src = bt.getAttribute('data-pic'); Array.prototype.forEach.call(app.querySelectorAll('[data-pic]'), function (x) { x.classList.toggle('on', x === bt); }); });
     });
-    var f = app.querySelector('form.addq');
+    var f = app.querySelector('form.addq'), vp = d.variant_photos && typeof d.variant_photos === 'object' ? d.variant_photos : {}, cur = d.photo;
+    function vpic() { // the picture for the chosen finish and option, if there is one
+      var fn = f.timber ? f.timber.value : '', on = f.option ? f.option.value : '';
+      return [fn + ' | ' + on, fn, on].map(function (key) { return typeof vp[key] === 'string' ? vp[key] : ''; }).filter(Boolean)[0] || (Object.keys(vp).length ? d.photo : '');
+    }
+    function swap() {
+      var p2 = vpic(); if (!p2) return;
+      cur = p2; app.querySelector('#mainpic').src = img(p2);
+      Array.prototype.forEach.call(app.querySelectorAll('[data-pic]'), function (x) { x.classList.toggle('on', x.getAttribute('data-pic') === img(p2)); });
+    }
+    if (f.timber) f.timber.addEventListener('change', swap);
+    if (f.option) f.option.addEventListener('change', swap);
+    swap();
     f.addEventListener('submit', function (e) {
       e.preventDefault();
-      var l = qget(); l.push({ code: d.code, name: d.name, photo: d.photo, size: f.size ? f.size.value : '', timber: f.timber ? f.timber.value : '', option: f.option ? f.option.value : '', qty: Math.max(1, parseInt(f.qty.value, 10) || 1) });
+      var l = qget(); l.push({ code: d.code, name: d.name, photo: cur, size: f.size ? f.size.value : '', timber: f.timber ? f.timber.value : '', option: f.option ? f.option.value : '', qty: Math.max(1, parseInt(f.qty.value, 10) || 1) });
       qset(l); f.querySelector('.added').hidden = false;
     });
   };
   P.timbers = function () {
-    frame('Timbers', '<h1>Timbers</h1><p class="lead">Our doors are made in these timbers. Colours vary from board to board and with the finish you choose, so ask to see a sample.</p><div class="tims">' +
-      (C.timbers || []).map(function (t) { return '<div class="tim"><img src="' + esc(img(t.photo)) + '" alt="" width="165" height="161" loading="lazy"><h3>' + esc(t.name) + '</h3><p>' + esc(t.note) + '</p></div>'; }).join('') + '</div>', [['Timbers']], 'timbers');
+    frame('Timber species', '<h1>Timber species</h1><p class="lead">Our doors are made in these timbers. Colours vary from board to board and with the finish you choose, so ask to see a sample.</p><div class="tims">' +
+      (C.timbers || []).map(function (t) { return '<div class="tim"><img src="' + esc(img(t.photo)) + '" alt="" width="165" height="161" loading="lazy"><h3>' + esc(t.name) + '</h3><p>' + esc(t.note) + '</p></div>'; }).join('') + '</div>', [['Timber species']], 'timbers');
   };
   P.gallery = function () {
     var gs = C.gallery || [];

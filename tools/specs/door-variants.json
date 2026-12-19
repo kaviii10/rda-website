@@ -1,0 +1,7258 @@
+[
+{
+"id": "rda-int-minto-timber",
+"name": "Minto",
+"range": "Internal designs",
+"desc": "Flush door with four closely spaced vertical grooves running full height on the lock side.",
+"glass": "",
+"finish": "timber",
+"color": "#f3f2ee",
+"parts": [
+{
+"t": "groove",
+"x1": 0.636,
+"y1": 0,
+"x2": 0.636,
+"y2": 1
+},
+{
+"t": "groove",
+"x1": 0.697,
+"y1": 0,
+"x2": 0.697,
+"y2": 1
+},
+{
+"t": "groove",
+"x1": 0.758,
+"y1": 0,
+"x2": 0.758,
+"y2": 1
+},
+{
+"t": "groove",
+"x1": 0.818,
+"y1": 0,
+"x2": 0.818,
+"y2": 1
+}
+],
+"handle": {
+"type": "none"
+},
+"wood": "walnut"
+},
+{
+"id": "rda-int-belrose-timber",
+"name": "Belrose",
+"range": "Internal designs",
+"desc": "Flush door with four evenly spaced horizontal grooves running full width.",
+"glass": "",
+"finish": "timber",
+"color": "#f3f2ee",
+"parts": [
+{
+"t": "groove",
+"x1": 0,
+"y1": 0.175,
+"x2": 1,
+"y2": 0.175
+},
+{
+"t": "groove",
+"x1": 0,
+"y1": 0.39,
+"x2": 1,
+"y2": 0.39
+},
+{
+"t": "groove",
+"x1": 0,
+"y1": 0.605,
+"x2": 1,
+"y2": 0.605
+},
+{
+"t": "groove",
+"x1": 0,
+"y1": 0.815,
+"x2": 1,
+"y2": 0.815
+}
+],
+"handle": {
+"type": "none"
+},
+"wood": "walnut"
+},
+{
+"id": "rda-int-pymble-timber",
+"name": "Pymble",
+"range": "Internal designs",
+"desc": "Flush door with a single full-height vertical groove set in from each edge.",
+"glass": "",
+"finish": "timber",
+"color": "#f3f2ee",
+"parts": [
+{
+"t": "groove",
+"x1": 0.133,
+"y1": 0,
+"x2": 0.133,
+"y2": 1
+},
+{
+"t": "groove",
+"x1": 0.867,
+"y1": 0,
+"x2": 0.867,
+"y2": 1
+}
+],
+"handle": {
+"type": "none"
+},
+"wood": "walnut"
+},
+{
+"id": "rda-int-bexley-timber",
+"name": "Bexley",
+"range": "Internal designs",
+"desc": "Flush door with four full-width horizontal grooves crossed by one vertical groove on the lock side.",
+"glass": "",
+"finish": "timber",
+"color": "#f3f2ee",
+"parts": [
+{
+"t": "groove",
+"x1": 0.788,
+"y1": 0,
+"x2": 0.788,
+"y2": 1
+},
+{
+"t": "groove",
+"x1": 0,
+"y1": 0.18,
+"x2": 1,
+"y2": 0.18
+},
+{
+"t": "groove",
+"x1": 0,
+"y1": 0.395,
+"x2": 1,
+"y2": 0.395
+},
+{
+"t": "groove",
+"x1": 0,
+"y1": 0.61,
+"x2": 1,
+"y2": 0.61
+},
+{
+"t": "groove",
+"x1": 0,
+"y1": 0.82,
+"x2": 1,
+"y2": 0.82
+}
+],
+"handle": {
+"type": "none"
+},
+"wood": "walnut"
+},
+{
+"id": "rda-int-coogee-timber",
+"name": "Coogee",
+"range": "Internal designs",
+"desc": "Flush door with four horizontal grooves crossed by a band of four vertical grooves on the lock side.",
+"glass": "",
+"finish": "timber",
+"color": "#f3f2ee",
+"parts": [
+{
+"t": "groove",
+"x1": 0.687,
+"y1": 0,
+"x2": 0.687,
+"y2": 1
+},
+{
+"t": "groove",
+"x1": 0.758,
+"y1": 0,
+"x2": 0.758,
+"y2": 1
+},
+{
+"t": "groove",
+"x1": 0.818,
+"y1": 0,
+"x2": 0.818,
+"y2": 1
+},
+{
+"t": "groove",
+"x1": 0.869,
+"y1": 0,
+"x2": 0.869,
+"y2": 1
+},
+{
+"t": "groove",
+"x1": 0,
+"y1": 0.175,
+"x2": 1,
+"y2": 0.175
+},
+{
+"t": "groove",
+"x1": 0,
+"y1": 0.39,
+"x2": 1,
+"y2": 0.39
+},
+{
+"t": "groove",
+"x1": 0,
+"y1": 0.605,
+"x2": 1,
+"y2": 0.605
+},
+{
+"t": "groove",
+"x1": 0,
+"y1": 0.815,
+"x2": 1,
+"y2": 0.815
+}
+],
+"handle": {
+"type": "none"
+},
+"wood": "walnut"
+},
+{
+"id": "rda-int-chatswood-timber",
+"name": "Chatswood",
+"range": "Internal designs",
+"desc": "Flush door with a pair of full-height vertical grooves near each edge.",
+"glass": "",
+"finish": "timber",
+"color": "#f3f2ee",
+"parts": [
+{
+"t": "groove",
+"x1": 0.172,
+"y1": 0,
+"x2": 0.172,
+"y2": 1
+},
+{
+"t": "groove",
+"x1": 0.232,
+"y1": 0,
+"x2": 0.232,
+"y2": 1
+},
+{
+"t": "groove",
+"x1": 0.747,
+"y1": 0,
+"x2": 0.747,
+"y2": 1
+},
+{
+"t": "groove",
+"x1": 0.808,
+"y1": 0,
+"x2": 0.808,
+"y2": 1
+}
+],
+"handle": {
+"type": "none"
+},
+"wood": "walnut"
+},
+{
+"id": "rda-int-rhodes-timber",
+"name": "Rhodes",
+"range": "Internal designs",
+"desc": "Flush door with paired horizontal grooves at top and bottom and two single grooves across the middle.",
+"glass": "",
+"finish": "timber",
+"color": "#f3f2ee",
+"parts": [
+{
+"t": "groove",
+"x1": 0,
+"y1": 0.05,
+"x2": 1,
+"y2": 0.05
+},
+{
+"t": "groove",
+"x1": 0,
+"y1": 0.09,
+"x2": 1,
+"y2": 0.09
+},
+{
+"t": "groove",
+"x1": 0,
+"y1": 0.395,
+"x2": 1,
+"y2": 0.395
+},
+{
+"t": "groove",
+"x1": 0,
+"y1": 0.605,
+"x2": 1,
+"y2": 0.605
+},
+{
+"t": "groove",
+"x1": 0,
+"y1": 0.91,
+"x2": 1,
+"y2": 0.91
+},
+{
+"t": "groove",
+"x1": 0,
+"y1": 0.955,
+"x2": 1,
+"y2": 0.955
+}
+],
+"handle": {
+"type": "none"
+},
+"wood": "walnut"
+},
+{
+"id": "rda-int-stanmore-timber",
+"name": "Stanmore",
+"range": "Internal designs",
+"desc": "Flush door with three closely spaced vertical grooves down the centre.",
+"glass": "",
+"finish": "timber",
+"color": "#f3f2ee",
+"parts": [
+{
+"t": "groove",
+"x1": 0.455,
+"y1": 0,
+"x2": 0.455,
+"y2": 1
+},
+{
+"t": "groove",
+"x1": 0.515,
+"y1": 0,
+"x2": 0.515,
+"y2": 1
+},
+{
+"t": "groove",
+"x1": 0.576,
+"y1": 0,
+"x2": 0.576,
+"y2": 1
+}
+],
+"handle": {
+"type": "none"
+},
+"wood": "walnut"
+},
+{
+"id": "rda-int-ashcroft-timber",
+"name": "Ashcroft",
+"range": "Internal designs",
+"desc": "Flush door with a groove set in from all four edges, forming a border frame.",
+"glass": "",
+"finish": "timber",
+"color": "#f3f2ee",
+"parts": [
+{
+"t": "groove",
+"x1": 0.122,
+"y1": 0,
+"x2": 0.122,
+"y2": 1
+},
+{
+"t": "groove",
+"x1": 0.878,
+"y1": 0,
+"x2": 0.878,
+"y2": 1
+},
+{
+"t": "groove",
+"x1": 0,
+"y1": 0.05,
+"x2": 1,
+"y2": 0.05
+},
+{
+"t": "groove",
+"x1": 0,
+"y1": 0.95,
+"x2": 1,
+"y2": 0.95
+}
+],
+"handle": {
+"type": "none"
+},
+"wood": "walnut"
+},
+{
+"id": "rda-int-auckland-timber",
+"name": "Auckland",
+"range": "Internal designs",
+"desc": "Flush door with one vertical groove on the hinge side and a horizontal groove near the top and bottom.",
+"glass": "",
+"finish": "timber",
+"color": "#f3f2ee",
+"parts": [
+{
+"t": "groove",
+"x1": 0.15,
+"y1": 0,
+"x2": 0.15,
+"y2": 1
+},
+{
+"t": "groove",
+"x1": 0,
+"y1": 0.075,
+"x2": 1,
+"y2": 0.075
+},
+{
+"t": "groove",
+"x1": 0,
+"y1": 0.915,
+"x2": 1,
+"y2": 0.915
+}
+],
+"handle": {
+"type": "none"
+},
+"wood": "walnut"
+},
+{
+"id": "rda-int-boston-timber",
+"name": "Boston",
+"range": "Internal designs",
+"desc": "Flush door with two full-height vertical grooves on the hinge side.",
+"glass": "",
+"finish": "timber",
+"color": "#f3f2ee",
+"parts": [
+{
+"t": "groove",
+"x1": 0.152,
+"y1": 0,
+"x2": 0.152,
+"y2": 1
+},
+{
+"t": "groove",
+"x1": 0.273,
+"y1": 0,
+"x2": 0.273,
+"y2": 1
+}
+],
+"handle": {
+"type": "none"
+},
+"wood": "walnut"
+},
+{
+"id": "rda-int-rockdale-timber",
+"name": "Rockdale",
+"range": "Internal designs",
+"desc": "Flush door with one vertical groove on the hinge side and one horizontal groove near the top.",
+"glass": "",
+"finish": "timber",
+"color": "#f3f2ee",
+"parts": [
+{
+"t": "groove",
+"x1": 0.15,
+"y1": 0,
+"x2": 0.15,
+"y2": 1
+},
+{
+"t": "groove",
+"x1": 0,
+"y1": 0.075,
+"x2": 1,
+"y2": 0.075
+}
+],
+"handle": {
+"type": "none"
+},
+"wood": "walnut"
+},
+{
+"id": "rda-int-dural-timber",
+"name": "Dural",
+"range": "Internal designs",
+"desc": "Flush door with one hinge-side vertical groove and two horizontal grooves at upper and lower thirds.",
+"glass": "",
+"finish": "timber",
+"color": "#f3f2ee",
+"parts": [
+{
+"t": "groove",
+"x1": 0.15,
+"y1": 0,
+"x2": 0.15,
+"y2": 1
+},
+{
+"t": "groove",
+"x1": 0,
+"y1": 0.19,
+"x2": 1,
+"y2": 0.19
+},
+{
+"t": "groove",
+"x1": 0,
+"y1": 0.805,
+"x2": 1,
+"y2": 0.805
+}
+],
+"handle": {
+"type": "none"
+},
+"wood": "walnut"
+},
+{
+"id": "rda-int-gosford-timber",
+"name": "Gosford",
+"range": "Internal designs",
+"desc": "Flush door with two vertical grooves and four horizontal grooves forming a grid.",
+"glass": "",
+"finish": "timber",
+"color": "#f3f2ee",
+"parts": [
+{
+"t": "groove",
+"x1": 0.15,
+"y1": 0,
+"x2": 0.15,
+"y2": 1
+},
+{
+"t": "groove",
+"x1": 0.82,
+"y1": 0,
+"x2": 0.82,
+"y2": 1
+},
+{
+"t": "groove",
+"x1": 0,
+"y1": 0.19,
+"x2": 1,
+"y2": 0.19
+},
+{
+"t": "groove",
+"x1": 0,
+"y1": 0.4,
+"x2": 1,
+"y2": 0.4
+},
+{
+"t": "groove",
+"x1": 0,
+"y1": 0.605,
+"x2": 1,
+"y2": 0.605
+},
+{
+"t": "groove",
+"x1": 0,
+"y1": 0.805,
+"x2": 1,
+"y2": 0.805
+}
+],
+"handle": {
+"type": "none"
+},
+"wood": "walnut"
+},
+{
+"id": "rda-int-hillston-timber",
+"name": "Hillston",
+"range": "Internal designs",
+"desc": "Flush door with a hinge-side vertical groove and two horizontal grooves running from it to the lock edge.",
+"glass": "",
+"finish": "timber",
+"color": "#f3f2ee",
+"parts": [
+{
+"t": "groove",
+"x1": 0.152,
+"y1": 0,
+"x2": 0.152,
+"y2": 1
+},
+{
+"t": "groove",
+"x1": 0.152,
+"y1": 0.195,
+"x2": 1,
+"y2": 0.195
+},
+{
+"t": "groove",
+"x1": 0.152,
+"y1": 0.805,
+"x2": 1,
+"y2": 0.805
+}
+],
+"handle": {
+"type": "none"
+},
+"wood": "walnut"
+},
+{
+"id": "rda-int-austral-timber",
+"name": "Austral",
+"range": "Internal designs",
+"desc": "Flush door with two full-width horizontal grooves near the top and bottom.",
+"glass": "",
+"finish": "timber",
+"color": "#f3f2ee",
+"parts": [
+{
+"t": "groove",
+"x1": 0,
+"y1": 0.19,
+"x2": 1,
+"y2": 0.19
+},
+{
+"t": "groove",
+"x1": 0,
+"y1": 0.805,
+"x2": 1,
+"y2": 0.805
+}
+],
+"handle": {
+"type": "none"
+},
+"wood": "walnut"
+},
+{
+"id": "rda-int-grafton-timber",
+"name": "Grafton",
+"range": "Internal designs",
+"desc": "Flush door with a hinge-side vertical groove and four horizontal grooves running from it to the lock edge.",
+"glass": "",
+"finish": "timber",
+"color": "#f3f2ee",
+"parts": [
+{
+"t": "groove",
+"x1": 0.16,
+"y1": 0,
+"x2": 0.16,
+"y2": 1
+},
+{
+"t": "groove",
+"x1": 0.16,
+"y1": 0.19,
+"x2": 1,
+"y2": 0.19
+},
+{
+"t": "groove",
+"x1": 0.16,
+"y1": 0.395,
+"x2": 1,
+"y2": 0.395
+},
+{
+"t": "groove",
+"x1": 0.16,
+"y1": 0.6,
+"x2": 1,
+"y2": 0.6
+},
+{
+"t": "groove",
+"x1": 0.16,
+"y1": 0.805,
+"x2": 1,
+"y2": 0.805
+}
+],
+"handle": {
+"type": "none"
+},
+"wood": "walnut"
+},
+{
+"id": "rda-int-georgia-timber",
+"name": "Georgia",
+"range": "Internal designs",
+"desc": "Flush door with two pairs of horizontal grooves across the lower half.",
+"glass": "",
+"finish": "timber",
+"color": "#f3f2ee",
+"parts": [
+{
+"t": "groove",
+"x1": 0,
+"y1": 0.595,
+"x2": 1,
+"y2": 0.595
+},
+{
+"t": "groove",
+"x1": 0,
+"y1": 0.615,
+"x2": 1,
+"y2": 0.615
+},
+{
+"t": "groove",
+"x1": 0,
+"y1": 0.8,
+"x2": 1,
+"y2": 0.8
+},
+{
+"t": "groove",
+"x1": 0,
+"y1": 0.82,
+"x2": 1,
+"y2": 0.82
+}
+],
+"handle": {
+"type": "none"
+},
+"wood": "walnut"
+},
+{
+"id": "rda-int-leppington-timber",
+"name": "Leppington",
+"range": "Internal designs",
+"desc": "Flush door with a pair of vertical grooves on the hinge side crossed by a pair of horizontal grooves near the top.",
+"glass": "",
+"finish": "timber",
+"color": "#f3f2ee",
+"parts": [
+{
+"t": "groove",
+"x1": 0.152,
+"y1": 0,
+"x2": 0.152,
+"y2": 1
+},
+{
+"t": "groove",
+"x1": 0.192,
+"y1": 0,
+"x2": 0.192,
+"y2": 1
+},
+{
+"t": "groove",
+"x1": 0,
+"y1": 0.08,
+"x2": 1,
+"y2": 0.08
+},
+{
+"t": "groove",
+"x1": 0,
+"y1": 0.1,
+"x2": 1,
+"y2": 0.1
+}
+],
+"handle": {
+"type": "none"
+},
+"wood": "walnut"
+},
+{
+"id": "rda-int-hamilton-timber",
+"name": "Hamilton",
+"range": "Internal designs",
+"desc": "Flush door with two hinge-side vertical grooves crossed by two horizontal grooves near the top.",
+"glass": "",
+"finish": "timber",
+"color": "#f3f2ee",
+"parts": [
+{
+"t": "groove",
+"x1": 0.152,
+"y1": 0,
+"x2": 0.152,
+"y2": 1
+},
+{
+"t": "groove",
+"x1": 0.273,
+"y1": 0,
+"x2": 0.273,
+"y2": 1
+},
+{
+"t": "groove",
+"x1": 0,
+"y1": 0.08,
+"x2": 1,
+"y2": 0.08
+},
+{
+"t": "groove",
+"x1": 0,
+"y1": 0.14,
+"x2": 1,
+"y2": 0.14
+}
+],
+"handle": {
+"type": "none"
+},
+"wood": "walnut"
+},
+{
+"id": "rda-int-kogarah-timber",
+"name": "Kogarah",
+"range": "Internal designs",
+"desc": "Flush door with a band of four vertical grooves on the hinge side crossed by four horizontal grooves near the top.",
+"glass": "",
+"finish": "timber",
+"color": "#f3f2ee",
+"parts": [
+{
+"t": "groove",
+"x1": 0.152,
+"y1": 0,
+"x2": 0.152,
+"y2": 1
+},
+{
+"t": "groove",
+"x1": 0.192,
+"y1": 0,
+"x2": 0.192,
+"y2": 1
+},
+{
+"t": "groove",
+"x1": 0.232,
+"y1": 0,
+"x2": 0.232,
+"y2": 1
+},
+{
+"t": "groove",
+"x1": 0.273,
+"y1": 0,
+"x2": 0.273,
+"y2": 1
+},
+{
+"t": "groove",
+"x1": 0,
+"y1": 0.08,
+"x2": 1,
+"y2": 0.08
+},
+{
+"t": "groove",
+"x1": 0,
+"y1": 0.1,
+"x2": 1,
+"y2": 0.1
+},
+{
+"t": "groove",
+"x1": 0,
+"y1": 0.12,
+"x2": 1,
+"y2": 0.12
+},
+{
+"t": "groove",
+"x1": 0,
+"y1": 0.14,
+"x2": 1,
+"y2": 0.14
+}
+],
+"handle": {
+"type": "none"
+},
+"wood": "walnut"
+},
+{
+"id": "rda-int-milan-timber",
+"name": "Milan",
+"range": "Internal designs",
+"desc": "Flush door with horizontal grooves near top and bottom and a pair of vertical grooves near each edge between them.",
+"glass": "",
+"finish": "timber",
+"color": "#f3f2ee",
+"parts": [
+{
+"t": "groove",
+"x1": 0,
+"y1": 0.08,
+"x2": 1,
+"y2": 0.08
+},
+{
+"t": "groove",
+"x1": 0,
+"y1": 0.92,
+"x2": 1,
+"y2": 0.92
+},
+{
+"t": "groove",
+"x1": 0.152,
+"y1": 0.08,
+"x2": 0.152,
+"y2": 0.92
+},
+{
+"t": "groove",
+"x1": 0.192,
+"y1": 0.08,
+"x2": 0.192,
+"y2": 0.92
+},
+{
+"t": "groove",
+"x1": 0.788,
+"y1": 0.08,
+"x2": 0.788,
+"y2": 0.92
+},
+{
+"t": "groove",
+"x1": 0.818,
+"y1": 0.08,
+"x2": 0.818,
+"y2": 0.92
+}
+],
+"handle": {
+"type": "none"
+},
+"wood": "walnut"
+},
+{
+"id": "rda-int-marsden-timber",
+"name": "Marsden",
+"range": "Internal designs",
+"desc": "Flush door with horizontal grooves near top and bottom joined by a pair of vertical grooves on the hinge side.",
+"glass": "",
+"finish": "timber",
+"color": "#f3f2ee",
+"parts": [
+{
+"t": "groove",
+"x1": 0,
+"y1": 0.08,
+"x2": 1,
+"y2": 0.08
+},
+{
+"t": "groove",
+"x1": 0,
+"y1": 0.92,
+"x2": 1,
+"y2": 0.92
+},
+{
+"t": "groove",
+"x1": 0.152,
+"y1": 0.08,
+"x2": 0.152,
+"y2": 0.92
+},
+{
+"t": "groove",
+"x1": 0.192,
+"y1": 0.08,
+"x2": 0.192,
+"y2": 0.92
+}
+],
+"handle": {
+"type": "none"
+},
+"wood": "walnut"
+},
+{
+"id": "rda-int-soho-timber",
+"name": "Soho",
+"range": "Internal designs",
+"desc": "Flush door with horizontal grooves near top and bottom joined by two spaced vertical grooves on the hinge side.",
+"glass": "",
+"finish": "timber",
+"color": "#f3f2ee",
+"parts": [
+{
+"t": "groove",
+"x1": 0,
+"y1": 0.08,
+"x2": 1,
+"y2": 0.08
+},
+{
+"t": "groove",
+"x1": 0,
+"y1": 0.92,
+"x2": 1,
+"y2": 0.92
+},
+{
+"t": "groove",
+"x1": 0.152,
+"y1": 0.08,
+"x2": 0.152,
+"y2": 0.92
+},
+{
+"t": "groove",
+"x1": 0.273,
+"y1": 0.08,
+"x2": 0.273,
+"y2": 0.92
+}
+],
+"handle": {
+"type": "none"
+},
+"wood": "walnut"
+},
+{
+"id": "rda-int-metro-timber",
+"name": "Metro",
+"range": "Internal designs",
+"desc": "Flush door with horizontal grooves near top and bottom joined by four vertical grooves on the hinge side.",
+"glass": "",
+"finish": "timber",
+"color": "#f3f2ee",
+"parts": [
+{
+"t": "groove",
+"x1": 0,
+"y1": 0.08,
+"x2": 1,
+"y2": 0.08
+},
+{
+"t": "groove",
+"x1": 0,
+"y1": 0.92,
+"x2": 1,
+"y2": 0.92
+},
+{
+"t": "groove",
+"x1": 0.152,
+"y1": 0.08,
+"x2": 0.152,
+"y2": 0.92
+},
+{
+"t": "groove",
+"x1": 0.192,
+"y1": 0.08,
+"x2": 0.192,
+"y2": 0.92
+},
+{
+"t": "groove",
+"x1": 0.232,
+"y1": 0.08,
+"x2": 0.232,
+"y2": 0.92
+},
+{
+"t": "groove",
+"x1": 0.273,
+"y1": 0.08,
+"x2": 0.273,
+"y2": 0.92
+}
+],
+"handle": {
+"type": "none"
+},
+"wood": "walnut"
+},
+{
+"id": "rda-int-deco-10s-timber",
+"name": "DECO 10s",
+"range": "Internal designs",
+"desc": "Flush door with grooves outlining stiles and rails around one tall central field.",
+"glass": "",
+"finish": "timber",
+"color": "#f3f2ee",
+"parts": [
+{
+"t": "groove",
+"x1": 0.18,
+"y1": 0,
+"x2": 0.18,
+"y2": 1
+},
+{
+"t": "groove",
+"x1": 0.816,
+"y1": 0,
+"x2": 0.816,
+"y2": 1
+},
+{
+"t": "groove",
+"x1": 0.18,
+"y1": 0.075,
+"x2": 0.816,
+"y2": 0.075
+},
+{
+"t": "groove",
+"x1": 0.18,
+"y1": 0.915,
+"x2": 0.816,
+"y2": 0.915
+}
+],
+"handle": {
+"type": "none"
+},
+"wood": "walnut"
+},
+{
+"id": "rda-int-deco-13s-timber",
+"name": "DECO 13s",
+"range": "Internal designs",
+"desc": "Flush door with full-height stile grooves and four rail grooves dividing the centre into five fields.",
+"glass": "",
+"finish": "timber",
+"color": "#f3f2ee",
+"parts": [
+{
+"t": "groove",
+"x1": 0.184,
+"y1": 0,
+"x2": 0.184,
+"y2": 1
+},
+{
+"t": "groove",
+"x1": 0.796,
+"y1": 0,
+"x2": 0.796,
+"y2": 1
+},
+{
+"t": "groove",
+"x1": 0.184,
+"y1": 0.145,
+"x2": 0.796,
+"y2": 0.145
+},
+{
+"t": "groove",
+"x1": 0.184,
+"y1": 0.385,
+"x2": 0.796,
+"y2": 0.385
+},
+{
+"t": "groove",
+"x1": 0.184,
+"y1": 0.63,
+"x2": 0.796,
+"y2": 0.63
+},
+{
+"t": "groove",
+"x1": 0.184,
+"y1": 0.87,
+"x2": 0.796,
+"y2": 0.87
+}
+],
+"handle": {
+"type": "none"
+},
+"wood": "walnut"
+},
+{
+"id": "rda-moda-1-oak-translucent",
+"name": "Moda 1",
+"range": "Corinthian Moda",
+"design": 1,
+"glass_available": true,
+"codes": [
+"AMOD1",
+"AMOD1GC",
+"AMOD1GT",
+"PMOD1",
+"PMOD1GC"
+],
+"finish": "timber",
+"wood": "maple",
+"size": "single",
+"frame": {
+"stile": 0.137,
+"top": 0.057,
+"bottom": 0.071
+},
+"variant": "glass",
+"desc": "Oak frame with one full-height clear glass lite.",
+"glass": "clear",
+"parts": [
+{
+"t": "glass",
+"x": 0.137,
+"y": 0.057,
+"w": 0.731,
+"h": 0.872,
+"style": "frosted"
+}
+],
+"handle": {
+"type": "none"
+}
+},
+{
+"id": "rda-moda-1-primed",
+"name": "Moda 1",
+"range": "Corinthian Moda",
+"design": 1,
+"glass_available": true,
+"codes": [
+"AMOD1",
+"AMOD1GC",
+"AMOD1GT",
+"PMOD1",
+"PMOD1GC"
+],
+"finish": "paint",
+"wood": "maple",
+"size": "single",
+"frame": {
+"stile": 0.137,
+"top": 0.057,
+"bottom": 0.071
+},
+"variant": "solid",
+"desc": "Shaker-style frame with one full-height recessed panel.",
+"glass": "",
+"parts": [
+{
+"t": "panel",
+"x": 0.137,
+"y": 0.057,
+"w": 0.731,
+"h": 0.872,
+"style": "shaker"
+}
+],
+"handle": {
+"type": "none"
+},
+"color": "#f3f2ee"
+},
+{
+"id": "rda-moda-1-glass-primed",
+"name": "Moda 1",
+"range": "Corinthian Moda",
+"design": 1,
+"glass_available": true,
+"codes": [
+"AMOD1",
+"AMOD1GC",
+"AMOD1GT",
+"PMOD1",
+"PMOD1GC"
+],
+"finish": "paint",
+"wood": "maple",
+"size": "single",
+"frame": {
+"stile": 0.137,
+"top": 0.057,
+"bottom": 0.071
+},
+"variant": "glass",
+"desc": "Oak frame with one full-height clear glass lite.",
+"glass": "clear",
+"parts": [
+{
+"t": "glass",
+"x": 0.137,
+"y": 0.057,
+"w": 0.731,
+"h": 0.872,
+"style": "clear"
+}
+],
+"handle": {
+"type": "none"
+},
+"color": "#f3f2ee"
+},
+{
+"id": "rda-moda-1-primed-translucent",
+"name": "Moda 1",
+"range": "Corinthian Moda",
+"design": 1,
+"glass_available": true,
+"codes": [
+"AMOD1",
+"AMOD1GC",
+"AMOD1GT",
+"PMOD1",
+"PMOD1GC"
+],
+"finish": "paint",
+"wood": "maple",
+"size": "single",
+"frame": {
+"stile": 0.137,
+"top": 0.057,
+"bottom": 0.071
+},
+"variant": "glass",
+"desc": "Oak frame with one full-height clear glass lite.",
+"glass": "clear",
+"parts": [
+{
+"t": "glass",
+"x": 0.137,
+"y": 0.057,
+"w": 0.731,
+"h": 0.872,
+"style": "frosted"
+}
+],
+"handle": {
+"type": "none"
+},
+"color": "#f3f2ee"
+},
+{
+"id": "rda-moda-2-oak-translucent",
+"name": "Moda 2",
+"range": "Corinthian Moda",
+"design": 2,
+"glass_available": true,
+"codes": [
+"AMOD2",
+"AMOD2GC",
+"AMOD2GT",
+"PMOD2",
+"PMOD2GC"
+],
+"finish": "timber",
+"wood": "maple",
+"size": "single",
+"frame": {
+"stile": 0.12,
+"top": 0.049,
+"bottom": 0.067
+},
+"variant": "glass",
+"desc": "Three stacked clear glass lites: short at the top and bottom, tall in the centre.",
+"glass": "clear",
+"parts": [
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.049,
+"w": 0.755,
+"h": 0.196,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.271,
+"w": 0.755,
+"h": 0.433,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.728,
+"w": 0.755,
+"h": 0.205,
+"style": "frosted"
+}
+],
+"handle": {
+"type": "none"
+}
+},
+{
+"id": "rda-moda-2-primed",
+"name": "Moda 2",
+"range": "Corinthian Moda",
+"design": 2,
+"glass_available": true,
+"codes": [
+"AMOD2",
+"AMOD2GC",
+"AMOD2GT",
+"PMOD2",
+"PMOD2GC"
+],
+"finish": "paint",
+"wood": "maple",
+"size": "single",
+"frame": {
+"stile": 0.12,
+"top": 0.049,
+"bottom": 0.067
+},
+"variant": "solid",
+"desc": "Three stacked panels: a short top panel, a tall centre panel and a short bottom panel.",
+"glass": "",
+"parts": [
+{
+"t": "panel",
+"x": 0.12,
+"y": 0.049,
+"w": 0.755,
+"h": 0.196,
+"style": "shaker"
+},
+{
+"t": "panel",
+"x": 0.12,
+"y": 0.271,
+"w": 0.755,
+"h": 0.433,
+"style": "shaker"
+},
+{
+"t": "panel",
+"x": 0.12,
+"y": 0.728,
+"w": 0.755,
+"h": 0.205,
+"style": "shaker"
+}
+],
+"handle": {
+"type": "none"
+},
+"color": "#f3f2ee"
+},
+{
+"id": "rda-moda-2-glass-primed",
+"name": "Moda 2",
+"range": "Corinthian Moda",
+"design": 2,
+"glass_available": true,
+"codes": [
+"AMOD2",
+"AMOD2GC",
+"AMOD2GT",
+"PMOD2",
+"PMOD2GC"
+],
+"finish": "paint",
+"wood": "maple",
+"size": "single",
+"frame": {
+"stile": 0.12,
+"top": 0.049,
+"bottom": 0.067
+},
+"variant": "glass",
+"desc": "Three stacked clear glass lites: short at the top and bottom, tall in the centre.",
+"glass": "clear",
+"parts": [
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.049,
+"w": 0.755,
+"h": 0.196,
+"style": "clear"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.271,
+"w": 0.755,
+"h": 0.433,
+"style": "clear"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.728,
+"w": 0.755,
+"h": 0.205,
+"style": "clear"
+}
+],
+"handle": {
+"type": "none"
+},
+"color": "#f3f2ee"
+},
+{
+"id": "rda-moda-2-primed-translucent",
+"name": "Moda 2",
+"range": "Corinthian Moda",
+"design": 2,
+"glass_available": true,
+"codes": [
+"AMOD2",
+"AMOD2GC",
+"AMOD2GT",
+"PMOD2",
+"PMOD2GC"
+],
+"finish": "paint",
+"wood": "maple",
+"size": "single",
+"frame": {
+"stile": 0.12,
+"top": 0.049,
+"bottom": 0.067
+},
+"variant": "glass",
+"desc": "Three stacked clear glass lites: short at the top and bottom, tall in the centre.",
+"glass": "clear",
+"parts": [
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.049,
+"w": 0.755,
+"h": 0.196,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.271,
+"w": 0.755,
+"h": 0.433,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.728,
+"w": 0.755,
+"h": 0.205,
+"style": "frosted"
+}
+],
+"handle": {
+"type": "none"
+},
+"color": "#f3f2ee"
+},
+{
+"id": "rda-moda-3-oak-translucent",
+"name": "Moda 3",
+"range": "Corinthian Moda",
+"design": 3,
+"glass_available": true,
+"codes": [
+"AMOD3",
+"AMOD3GC",
+"AMOD3GT",
+"PMOD3",
+"PMOD3GC"
+],
+"finish": "timber",
+"wood": "maple",
+"size": "single",
+"frame": {
+"stile": 0.12,
+"top": 0.049,
+"bottom": 0.067
+},
+"variant": "glass",
+"desc": "Two tall clear glass lites side by side over one full-width bottom lite.",
+"glass": "clear",
+"parts": [
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.049,
+"w": 0.323,
+"h": 0.638,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.557,
+"y": 0.049,
+"w": 0.318,
+"h": 0.638,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.731,
+"w": 0.755,
+"h": 0.202,
+"style": "frosted"
+}
+],
+"handle": {
+"type": "none"
+}
+},
+{
+"id": "rda-moda-3-primed",
+"name": "Moda 3",
+"range": "Corinthian Moda",
+"design": 3,
+"glass_available": true,
+"codes": [
+"AMOD3",
+"AMOD3GC",
+"AMOD3GT",
+"PMOD3",
+"PMOD3GC"
+],
+"finish": "paint",
+"wood": "maple",
+"size": "single",
+"frame": {
+"stile": 0.12,
+"top": 0.049,
+"bottom": 0.067
+},
+"variant": "solid",
+"desc": "Two tall side-by-side panels over one full-width bottom panel.",
+"glass": "",
+"parts": [
+{
+"t": "panel",
+"x": 0.12,
+"y": 0.049,
+"w": 0.323,
+"h": 0.638,
+"style": "shaker"
+},
+{
+"t": "panel",
+"x": 0.557,
+"y": 0.049,
+"w": 0.318,
+"h": 0.638,
+"style": "shaker"
+},
+{
+"t": "panel",
+"x": 0.12,
+"y": 0.731,
+"w": 0.755,
+"h": 0.202,
+"style": "shaker"
+}
+],
+"handle": {
+"type": "none"
+},
+"color": "#f3f2ee"
+},
+{
+"id": "rda-moda-3-glass-primed",
+"name": "Moda 3",
+"range": "Corinthian Moda",
+"design": 3,
+"glass_available": true,
+"codes": [
+"AMOD3",
+"AMOD3GC",
+"AMOD3GT",
+"PMOD3",
+"PMOD3GC"
+],
+"finish": "paint",
+"wood": "maple",
+"size": "single",
+"frame": {
+"stile": 0.12,
+"top": 0.049,
+"bottom": 0.067
+},
+"variant": "glass",
+"desc": "Two tall clear glass lites side by side over one full-width bottom lite.",
+"glass": "clear",
+"parts": [
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.049,
+"w": 0.323,
+"h": 0.638,
+"style": "clear"
+},
+{
+"t": "glass",
+"x": 0.557,
+"y": 0.049,
+"w": 0.318,
+"h": 0.638,
+"style": "clear"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.731,
+"w": 0.755,
+"h": 0.202,
+"style": "clear"
+}
+],
+"handle": {
+"type": "none"
+},
+"color": "#f3f2ee"
+},
+{
+"id": "rda-moda-3-primed-translucent",
+"name": "Moda 3",
+"range": "Corinthian Moda",
+"design": 3,
+"glass_available": true,
+"codes": [
+"AMOD3",
+"AMOD3GC",
+"AMOD3GT",
+"PMOD3",
+"PMOD3GC"
+],
+"finish": "paint",
+"wood": "maple",
+"size": "single",
+"frame": {
+"stile": 0.12,
+"top": 0.049,
+"bottom": 0.067
+},
+"variant": "glass",
+"desc": "Two tall clear glass lites side by side over one full-width bottom lite.",
+"glass": "clear",
+"parts": [
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.049,
+"w": 0.323,
+"h": 0.638,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.557,
+"y": 0.049,
+"w": 0.318,
+"h": 0.638,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.731,
+"w": 0.755,
+"h": 0.202,
+"style": "frosted"
+}
+],
+"handle": {
+"type": "none"
+},
+"color": "#f3f2ee"
+},
+{
+"id": "rda-moda-4-oak-translucent",
+"name": "Moda 4",
+"range": "Corinthian Moda",
+"design": 4,
+"glass_available": true,
+"codes": [
+"AMOD4",
+"AMOD4GC",
+"AMOD4GT",
+"PMOD4",
+"PMOD4GC"
+],
+"finish": "timber",
+"wood": "maple",
+"size": "single",
+"frame": {
+"stile": 0.12,
+"top": 0.049,
+"bottom": 0.067
+},
+"variant": "glass",
+"desc": "Four equal full-width clear glass lites stacked one above the other.",
+"glass": "clear",
+"parts": [
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.049,
+"w": 0.755,
+"h": 0.204,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.279,
+"w": 0.755,
+"h": 0.201,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.504,
+"w": 0.755,
+"h": 0.203,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.731,
+"w": 0.755,
+"h": 0.202,
+"style": "frosted"
+}
+],
+"handle": {
+"type": "none"
+}
+},
+{
+"id": "rda-moda-4-primed",
+"name": "Moda 4",
+"range": "Corinthian Moda",
+"design": 4,
+"glass_available": true,
+"codes": [
+"AMOD4",
+"AMOD4GC",
+"AMOD4GT",
+"PMOD4",
+"PMOD4GC"
+],
+"finish": "paint",
+"wood": "maple",
+"size": "single",
+"frame": {
+"stile": 0.12,
+"top": 0.049,
+"bottom": 0.067
+},
+"variant": "solid",
+"desc": "Four equal full-width panels stacked one above the other.",
+"glass": "",
+"parts": [
+{
+"t": "panel",
+"x": 0.12,
+"y": 0.049,
+"w": 0.755,
+"h": 0.204,
+"style": "shaker"
+},
+{
+"t": "panel",
+"x": 0.12,
+"y": 0.279,
+"w": 0.755,
+"h": 0.201,
+"style": "shaker"
+},
+{
+"t": "panel",
+"x": 0.12,
+"y": 0.504,
+"w": 0.755,
+"h": 0.203,
+"style": "shaker"
+},
+{
+"t": "panel",
+"x": 0.12,
+"y": 0.731,
+"w": 0.755,
+"h": 0.202,
+"style": "shaker"
+}
+],
+"handle": {
+"type": "none"
+},
+"color": "#f3f2ee"
+},
+{
+"id": "rda-moda-4-glass-primed",
+"name": "Moda 4",
+"range": "Corinthian Moda",
+"design": 4,
+"glass_available": true,
+"codes": [
+"AMOD4",
+"AMOD4GC",
+"AMOD4GT",
+"PMOD4",
+"PMOD4GC"
+],
+"finish": "paint",
+"wood": "maple",
+"size": "single",
+"frame": {
+"stile": 0.12,
+"top": 0.049,
+"bottom": 0.067
+},
+"variant": "glass",
+"desc": "Four equal full-width clear glass lites stacked one above the other.",
+"glass": "clear",
+"parts": [
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.049,
+"w": 0.755,
+"h": 0.204,
+"style": "clear"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.279,
+"w": 0.755,
+"h": 0.201,
+"style": "clear"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.504,
+"w": 0.755,
+"h": 0.203,
+"style": "clear"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.731,
+"w": 0.755,
+"h": 0.202,
+"style": "clear"
+}
+],
+"handle": {
+"type": "none"
+},
+"color": "#f3f2ee"
+},
+{
+"id": "rda-moda-4-primed-translucent",
+"name": "Moda 4",
+"range": "Corinthian Moda",
+"design": 4,
+"glass_available": true,
+"codes": [
+"AMOD4",
+"AMOD4GC",
+"AMOD4GT",
+"PMOD4",
+"PMOD4GC"
+],
+"finish": "paint",
+"wood": "maple",
+"size": "single",
+"frame": {
+"stile": 0.12,
+"top": 0.049,
+"bottom": 0.067
+},
+"variant": "glass",
+"desc": "Four equal full-width clear glass lites stacked one above the other.",
+"glass": "clear",
+"parts": [
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.049,
+"w": 0.755,
+"h": 0.204,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.279,
+"w": 0.755,
+"h": 0.201,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.504,
+"w": 0.755,
+"h": 0.203,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.731,
+"w": 0.755,
+"h": 0.202,
+"style": "frosted"
+}
+],
+"handle": {
+"type": "none"
+},
+"color": "#f3f2ee"
+},
+{
+"id": "rda-moda-5-oak-translucent",
+"name": "Moda 5",
+"range": "Corinthian Moda",
+"design": 5,
+"glass_available": true,
+"codes": [
+"AMOD5",
+"AMOD5GC",
+"AMOD5GT",
+"PMOD5",
+"PMOD5GC"
+],
+"finish": "timber",
+"wood": "maple",
+"size": "single",
+"frame": {
+"stile": 0.12,
+"top": 0.049,
+"bottom": 0.067
+},
+"variant": "glass",
+"desc": "Five equal full-width clear glass lites stacked one above the other.",
+"glass": "clear",
+"parts": [
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.049,
+"w": 0.755,
+"h": 0.155,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.23,
+"w": 0.755,
+"h": 0.156,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.41,
+"w": 0.755,
+"h": 0.158,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.592,
+"w": 0.755,
+"h": 0.158,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.774,
+"w": 0.755,
+"h": 0.159,
+"style": "frosted"
+}
+],
+"handle": {
+"type": "none"
+}
+},
+{
+"id": "rda-moda-5-primed",
+"name": "Moda 5",
+"range": "Corinthian Moda",
+"design": 5,
+"glass_available": true,
+"codes": [
+"AMOD5",
+"AMOD5GC",
+"AMOD5GT",
+"PMOD5",
+"PMOD5GC"
+],
+"finish": "paint",
+"wood": "maple",
+"size": "single",
+"frame": {
+"stile": 0.12,
+"top": 0.049,
+"bottom": 0.067
+},
+"variant": "solid",
+"desc": "Five equal full-width panels stacked one above the other.",
+"glass": "",
+"parts": [
+{
+"t": "panel",
+"x": 0.12,
+"y": 0.049,
+"w": 0.755,
+"h": 0.155,
+"style": "shaker"
+},
+{
+"t": "panel",
+"x": 0.12,
+"y": 0.23,
+"w": 0.755,
+"h": 0.156,
+"style": "shaker"
+},
+{
+"t": "panel",
+"x": 0.12,
+"y": 0.41,
+"w": 0.755,
+"h": 0.158,
+"style": "shaker"
+},
+{
+"t": "panel",
+"x": 0.12,
+"y": 0.592,
+"w": 0.755,
+"h": 0.158,
+"style": "shaker"
+},
+{
+"t": "panel",
+"x": 0.12,
+"y": 0.774,
+"w": 0.755,
+"h": 0.159,
+"style": "shaker"
+}
+],
+"handle": {
+"type": "none"
+},
+"color": "#f3f2ee"
+},
+{
+"id": "rda-moda-5-glass-primed",
+"name": "Moda 5",
+"range": "Corinthian Moda",
+"design": 5,
+"glass_available": true,
+"codes": [
+"AMOD5",
+"AMOD5GC",
+"AMOD5GT",
+"PMOD5",
+"PMOD5GC"
+],
+"finish": "paint",
+"wood": "maple",
+"size": "single",
+"frame": {
+"stile": 0.12,
+"top": 0.049,
+"bottom": 0.067
+},
+"variant": "glass",
+"desc": "Five equal full-width clear glass lites stacked one above the other.",
+"glass": "clear",
+"parts": [
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.049,
+"w": 0.755,
+"h": 0.155,
+"style": "clear"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.23,
+"w": 0.755,
+"h": 0.156,
+"style": "clear"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.41,
+"w": 0.755,
+"h": 0.158,
+"style": "clear"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.592,
+"w": 0.755,
+"h": 0.158,
+"style": "clear"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.774,
+"w": 0.755,
+"h": 0.159,
+"style": "clear"
+}
+],
+"handle": {
+"type": "none"
+},
+"color": "#f3f2ee"
+},
+{
+"id": "rda-moda-5-primed-translucent",
+"name": "Moda 5",
+"range": "Corinthian Moda",
+"design": 5,
+"glass_available": true,
+"codes": [
+"AMOD5",
+"AMOD5GC",
+"AMOD5GT",
+"PMOD5",
+"PMOD5GC"
+],
+"finish": "paint",
+"wood": "maple",
+"size": "single",
+"frame": {
+"stile": 0.12,
+"top": 0.049,
+"bottom": 0.067
+},
+"variant": "glass",
+"desc": "Five equal full-width clear glass lites stacked one above the other.",
+"glass": "clear",
+"parts": [
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.049,
+"w": 0.755,
+"h": 0.155,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.23,
+"w": 0.755,
+"h": 0.156,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.41,
+"w": 0.755,
+"h": 0.158,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.592,
+"w": 0.755,
+"h": 0.158,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.774,
+"w": 0.755,
+"h": 0.159,
+"style": "frosted"
+}
+],
+"handle": {
+"type": "none"
+},
+"color": "#f3f2ee"
+},
+{
+"id": "rda-moda-6-oak-translucent",
+"name": "Moda 6",
+"range": "Corinthian Moda",
+"design": 6,
+"glass_available": true,
+"codes": [
+"AMOD6",
+"AMOD6GC",
+"AMOD6GT",
+"PMOD6",
+"PMOD6GC"
+],
+"finish": "timber",
+"wood": "maple",
+"size": "single",
+"frame": {
+"stile": 0.12,
+"top": 0.049,
+"bottom": 0.067
+},
+"variant": "glass",
+"desc": "A full-width clear glass top lite over two tall lites side by side.",
+"glass": "clear",
+"parts": [
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.049,
+"w": 0.755,
+"h": 0.201,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.298,
+"w": 0.318,
+"h": 0.635,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.553,
+"y": 0.298,
+"w": 0.322,
+"h": 0.635,
+"style": "frosted"
+}
+],
+"handle": {
+"type": "none"
+}
+},
+{
+"id": "rda-moda-6-primed",
+"name": "Moda 6",
+"range": "Corinthian Moda",
+"design": 6,
+"glass_available": true,
+"codes": [
+"AMOD6",
+"AMOD6GC",
+"AMOD6GT",
+"PMOD6",
+"PMOD6GC"
+],
+"finish": "paint",
+"wood": "maple",
+"size": "single",
+"frame": {
+"stile": 0.12,
+"top": 0.049,
+"bottom": 0.067
+},
+"variant": "solid",
+"desc": "A full-width top panel over two tall side-by-side panels.",
+"glass": "",
+"parts": [
+{
+"t": "panel",
+"x": 0.12,
+"y": 0.049,
+"w": 0.755,
+"h": 0.201,
+"style": "shaker"
+},
+{
+"t": "panel",
+"x": 0.12,
+"y": 0.298,
+"w": 0.318,
+"h": 0.635,
+"style": "shaker"
+},
+{
+"t": "panel",
+"x": 0.553,
+"y": 0.298,
+"w": 0.322,
+"h": 0.635,
+"style": "shaker"
+}
+],
+"handle": {
+"type": "none"
+},
+"color": "#f3f2ee"
+},
+{
+"id": "rda-moda-6-glass-primed",
+"name": "Moda 6",
+"range": "Corinthian Moda",
+"design": 6,
+"glass_available": true,
+"codes": [
+"AMOD6",
+"AMOD6GC",
+"AMOD6GT",
+"PMOD6",
+"PMOD6GC"
+],
+"finish": "paint",
+"wood": "maple",
+"size": "single",
+"frame": {
+"stile": 0.12,
+"top": 0.049,
+"bottom": 0.067
+},
+"variant": "glass",
+"desc": "A full-width clear glass top lite over two tall lites side by side.",
+"glass": "clear",
+"parts": [
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.049,
+"w": 0.755,
+"h": 0.201,
+"style": "clear"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.298,
+"w": 0.318,
+"h": 0.635,
+"style": "clear"
+},
+{
+"t": "glass",
+"x": 0.553,
+"y": 0.298,
+"w": 0.322,
+"h": 0.635,
+"style": "clear"
+}
+],
+"handle": {
+"type": "none"
+},
+"color": "#f3f2ee"
+},
+{
+"id": "rda-moda-6-primed-translucent",
+"name": "Moda 6",
+"range": "Corinthian Moda",
+"design": 6,
+"glass_available": true,
+"codes": [
+"AMOD6",
+"AMOD6GC",
+"AMOD6GT",
+"PMOD6",
+"PMOD6GC"
+],
+"finish": "paint",
+"wood": "maple",
+"size": "single",
+"frame": {
+"stile": 0.12,
+"top": 0.049,
+"bottom": 0.067
+},
+"variant": "glass",
+"desc": "A full-width clear glass top lite over two tall lites side by side.",
+"glass": "clear",
+"parts": [
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.049,
+"w": 0.755,
+"h": 0.201,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.298,
+"w": 0.318,
+"h": 0.635,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.553,
+"y": 0.298,
+"w": 0.322,
+"h": 0.635,
+"style": "frosted"
+}
+],
+"handle": {
+"type": "none"
+},
+"color": "#f3f2ee"
+},
+{
+"id": "rda-moda-8-oak-translucent",
+"name": "Moda 8",
+"range": "Corinthian Moda",
+"design": 8,
+"glass_available": true,
+"codes": [
+"AMOD8",
+"AMOD8GC",
+"AMOD8GT",
+"PMOD8",
+"PMOD8GC"
+],
+"finish": "timber",
+"wood": "maple",
+"size": "single",
+"frame": {
+"stile": 0.12,
+"top": 0.049,
+"bottom": 0.067
+},
+"variant": "glass",
+"desc": "Two stacked clear glass lites, the upper slightly taller than the lower.",
+"glass": "clear",
+"parts": [
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.049,
+"w": 0.755,
+"h": 0.51,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.605,
+"w": 0.755,
+"h": 0.328,
+"style": "frosted"
+}
+],
+"handle": {
+"type": "none"
+}
+},
+{
+"id": "rda-moda-8-primed",
+"name": "Moda 8",
+"range": "Corinthian Moda",
+"design": 8,
+"glass_available": true,
+"codes": [
+"AMOD8",
+"AMOD8GC",
+"AMOD8GT",
+"PMOD8",
+"PMOD8GC"
+],
+"finish": "paint",
+"wood": "maple",
+"size": "single",
+"frame": {
+"stile": 0.12,
+"top": 0.049,
+"bottom": 0.067
+},
+"variant": "solid",
+"desc": "Two stacked panels, the upper slightly taller than the lower.",
+"glass": "",
+"parts": [
+{
+"t": "panel",
+"x": 0.12,
+"y": 0.049,
+"w": 0.755,
+"h": 0.51,
+"style": "shaker"
+},
+{
+"t": "panel",
+"x": 0.12,
+"y": 0.605,
+"w": 0.755,
+"h": 0.328,
+"style": "shaker"
+}
+],
+"handle": {
+"type": "none"
+},
+"color": "#f3f2ee"
+},
+{
+"id": "rda-moda-8-glass-primed",
+"name": "Moda 8",
+"range": "Corinthian Moda",
+"design": 8,
+"glass_available": true,
+"codes": [
+"AMOD8",
+"AMOD8GC",
+"AMOD8GT",
+"PMOD8",
+"PMOD8GC"
+],
+"finish": "paint",
+"wood": "maple",
+"size": "single",
+"frame": {
+"stile": 0.12,
+"top": 0.049,
+"bottom": 0.067
+},
+"variant": "glass",
+"desc": "Two stacked clear glass lites, the upper slightly taller than the lower.",
+"glass": "clear",
+"parts": [
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.049,
+"w": 0.755,
+"h": 0.51,
+"style": "clear"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.605,
+"w": 0.755,
+"h": 0.328,
+"style": "clear"
+}
+],
+"handle": {
+"type": "none"
+},
+"color": "#f3f2ee"
+},
+{
+"id": "rda-moda-8-primed-translucent",
+"name": "Moda 8",
+"range": "Corinthian Moda",
+"design": 8,
+"glass_available": true,
+"codes": [
+"AMOD8",
+"AMOD8GC",
+"AMOD8GT",
+"PMOD8",
+"PMOD8GC"
+],
+"finish": "paint",
+"wood": "maple",
+"size": "single",
+"frame": {
+"stile": 0.12,
+"top": 0.049,
+"bottom": 0.067
+},
+"variant": "glass",
+"desc": "Two stacked clear glass lites, the upper slightly taller than the lower.",
+"glass": "clear",
+"parts": [
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.049,
+"w": 0.755,
+"h": 0.51,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.605,
+"w": 0.755,
+"h": 0.328,
+"style": "frosted"
+}
+],
+"handle": {
+"type": "none"
+},
+"color": "#f3f2ee"
+},
+{
+"id": "rda-moda-9-oak-translucent",
+"name": "Moda 9",
+"range": "Corinthian Moda",
+"design": 9,
+"glass_available": true,
+"codes": [
+"AMOD9",
+"AMOD9GC",
+"AMOD9GT",
+"PMOD9",
+"PMOD9GC"
+],
+"finish": "timber",
+"wood": "maple",
+"size": "single",
+"frame": {
+"stile": 0.12,
+"top": 0.049,
+"bottom": 0.067
+},
+"variant": "glass",
+"desc": "A tall upper and a lower clear glass lite separated by a narrow glass slot just below mid-height.",
+"glass": "clear",
+"parts": [
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.049,
+"w": 0.755,
+"h": 0.45,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.543,
+"w": 0.755,
+"h": 0.018,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.607,
+"w": 0.755,
+"h": 0.326,
+"style": "frosted"
+}
+],
+"handle": {
+"type": "none"
+}
+},
+{
+"id": "rda-moda-9-primed",
+"name": "Moda 9",
+"range": "Corinthian Moda",
+"design": 9,
+"glass_available": true,
+"codes": [
+"AMOD9",
+"AMOD9GC",
+"AMOD9GT",
+"PMOD9",
+"PMOD9GC"
+],
+"finish": "paint",
+"wood": "maple",
+"size": "single",
+"frame": {
+"stile": 0.12,
+"top": 0.049,
+"bottom": 0.067
+},
+"variant": "solid",
+"desc": "A tall top panel and a lower panel separated by a narrow slot panel just below mid-height.",
+"glass": "",
+"parts": [
+{
+"t": "panel",
+"x": 0.12,
+"y": 0.049,
+"w": 0.755,
+"h": 0.45,
+"style": "shaker"
+},
+{
+"t": "panel",
+"x": 0.12,
+"y": 0.543,
+"w": 0.755,
+"h": 0.018,
+"style": "shaker"
+},
+{
+"t": "panel",
+"x": 0.12,
+"y": 0.607,
+"w": 0.755,
+"h": 0.326,
+"style": "shaker"
+}
+],
+"handle": {
+"type": "none"
+},
+"color": "#f3f2ee"
+},
+{
+"id": "rda-moda-9-glass-primed",
+"name": "Moda 9",
+"range": "Corinthian Moda",
+"design": 9,
+"glass_available": true,
+"codes": [
+"AMOD9",
+"AMOD9GC",
+"AMOD9GT",
+"PMOD9",
+"PMOD9GC"
+],
+"finish": "paint",
+"wood": "maple",
+"size": "single",
+"frame": {
+"stile": 0.12,
+"top": 0.049,
+"bottom": 0.067
+},
+"variant": "glass",
+"desc": "A tall upper and a lower clear glass lite separated by a narrow glass slot just below mid-height.",
+"glass": "clear",
+"parts": [
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.049,
+"w": 0.755,
+"h": 0.45,
+"style": "clear"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.543,
+"w": 0.755,
+"h": 0.018,
+"style": "clear"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.607,
+"w": 0.755,
+"h": 0.326,
+"style": "clear"
+}
+],
+"handle": {
+"type": "none"
+},
+"color": "#f3f2ee"
+},
+{
+"id": "rda-moda-9-primed-translucent",
+"name": "Moda 9",
+"range": "Corinthian Moda",
+"design": 9,
+"glass_available": true,
+"codes": [
+"AMOD9",
+"AMOD9GC",
+"AMOD9GT",
+"PMOD9",
+"PMOD9GC"
+],
+"finish": "paint",
+"wood": "maple",
+"size": "single",
+"frame": {
+"stile": 0.12,
+"top": 0.049,
+"bottom": 0.067
+},
+"variant": "glass",
+"desc": "A tall upper and a lower clear glass lite separated by a narrow glass slot just below mid-height.",
+"glass": "clear",
+"parts": [
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.049,
+"w": 0.755,
+"h": 0.45,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.543,
+"w": 0.755,
+"h": 0.018,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.607,
+"w": 0.755,
+"h": 0.326,
+"style": "frosted"
+}
+],
+"handle": {
+"type": "none"
+},
+"color": "#f3f2ee"
+},
+{
+"id": "rda-moda-10-oak-translucent",
+"name": "Moda 10",
+"range": "Corinthian Moda",
+"design": 10,
+"glass_available": true,
+"codes": [
+"AMOD10",
+"AMOD10GC",
+"AMOD10GT",
+"PMOD10",
+"PMOD10GC"
+],
+"finish": "timber",
+"wood": "maple",
+"size": "single",
+"frame": {
+"stile": 0.12,
+"top": 0.049,
+"bottom": 0.067
+},
+"variant": "glass",
+"desc": "Three equal full-width clear glass lites stacked one above the other.",
+"glass": "clear",
+"parts": [
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.049,
+"w": 0.755,
+"h": 0.264,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.36,
+"w": 0.755,
+"h": 0.263,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.669,
+"w": 0.755,
+"h": 0.264,
+"style": "frosted"
+}
+],
+"handle": {
+"type": "none"
+}
+},
+{
+"id": "rda-moda-10-primed",
+"name": "Moda 10",
+"range": "Corinthian Moda",
+"design": 10,
+"glass_available": true,
+"codes": [
+"AMOD10",
+"AMOD10GC",
+"AMOD10GT",
+"PMOD10",
+"PMOD10GC"
+],
+"finish": "paint",
+"wood": "maple",
+"size": "single",
+"frame": {
+"stile": 0.12,
+"top": 0.049,
+"bottom": 0.067
+},
+"variant": "solid",
+"desc": "Three equal full-width panels stacked one above the other.",
+"glass": "",
+"parts": [
+{
+"t": "panel",
+"x": 0.12,
+"y": 0.049,
+"w": 0.755,
+"h": 0.264,
+"style": "shaker"
+},
+{
+"t": "panel",
+"x": 0.12,
+"y": 0.36,
+"w": 0.755,
+"h": 0.263,
+"style": "shaker"
+},
+{
+"t": "panel",
+"x": 0.12,
+"y": 0.669,
+"w": 0.755,
+"h": 0.264,
+"style": "shaker"
+}
+],
+"handle": {
+"type": "none"
+},
+"color": "#f3f2ee"
+},
+{
+"id": "rda-moda-10-glass-primed",
+"name": "Moda 10",
+"range": "Corinthian Moda",
+"design": 10,
+"glass_available": true,
+"codes": [
+"AMOD10",
+"AMOD10GC",
+"AMOD10GT",
+"PMOD10",
+"PMOD10GC"
+],
+"finish": "paint",
+"wood": "maple",
+"size": "single",
+"frame": {
+"stile": 0.12,
+"top": 0.049,
+"bottom": 0.067
+},
+"variant": "glass",
+"desc": "Three equal full-width clear glass lites stacked one above the other.",
+"glass": "clear",
+"parts": [
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.049,
+"w": 0.755,
+"h": 0.264,
+"style": "clear"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.36,
+"w": 0.755,
+"h": 0.263,
+"style": "clear"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.669,
+"w": 0.755,
+"h": 0.264,
+"style": "clear"
+}
+],
+"handle": {
+"type": "none"
+},
+"color": "#f3f2ee"
+},
+{
+"id": "rda-moda-10-primed-translucent",
+"name": "Moda 10",
+"range": "Corinthian Moda",
+"design": 10,
+"glass_available": true,
+"codes": [
+"AMOD10",
+"AMOD10GC",
+"AMOD10GT",
+"PMOD10",
+"PMOD10GC"
+],
+"finish": "paint",
+"wood": "maple",
+"size": "single",
+"frame": {
+"stile": 0.12,
+"top": 0.049,
+"bottom": 0.067
+},
+"variant": "glass",
+"desc": "Three equal full-width clear glass lites stacked one above the other.",
+"glass": "clear",
+"parts": [
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.049,
+"w": 0.755,
+"h": 0.264,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.36,
+"w": 0.755,
+"h": 0.263,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.669,
+"w": 0.755,
+"h": 0.264,
+"style": "frosted"
+}
+],
+"handle": {
+"type": "none"
+},
+"color": "#f3f2ee"
+},
+{
+"id": "rda-moda-11-oak-translucent",
+"name": "Moda 11",
+"range": "Corinthian Moda",
+"design": 11,
+"glass_available": true,
+"codes": [
+"AMOD11",
+"AMOD11GC",
+"AMOD11GT",
+"PMOD11",
+"PMOD11GC"
+],
+"finish": "timber",
+"wood": "maple",
+"size": "single",
+"frame": {
+"stile": 0.12,
+"top": 0.049,
+"bottom": 0.067
+},
+"variant": "glass",
+"desc": "Seven equal narrow clear glass lites stacked evenly from top to bottom.",
+"glass": "clear",
+"parts": [
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.049,
+"w": 0.755,
+"h": 0.095,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.192,
+"w": 0.755,
+"h": 0.095,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.313,
+"w": 0.755,
+"h": 0.097,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.455,
+"w": 0.755,
+"h": 0.095,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.578,
+"w": 0.755,
+"h": 0.097,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.718,
+"w": 0.755,
+"h": 0.099,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.841,
+"w": 0.755,
+"h": 0.092,
+"style": "frosted"
+}
+],
+"handle": {
+"type": "none"
+}
+},
+{
+"id": "rda-moda-11-primed",
+"name": "Moda 11",
+"range": "Corinthian Moda",
+"design": 11,
+"glass_available": true,
+"codes": [
+"AMOD11",
+"AMOD11GC",
+"AMOD11GT",
+"PMOD11",
+"PMOD11GC"
+],
+"finish": "paint",
+"wood": "maple",
+"size": "single",
+"frame": {
+"stile": 0.12,
+"top": 0.049,
+"bottom": 0.067
+},
+"variant": "solid",
+"desc": "Seven equal narrow full-width panels stacked evenly from top to bottom.",
+"glass": "",
+"parts": [
+{
+"t": "panel",
+"x": 0.12,
+"y": 0.049,
+"w": 0.755,
+"h": 0.095,
+"style": "shaker"
+},
+{
+"t": "panel",
+"x": 0.12,
+"y": 0.192,
+"w": 0.755,
+"h": 0.095,
+"style": "shaker"
+},
+{
+"t": "panel",
+"x": 0.12,
+"y": 0.313,
+"w": 0.755,
+"h": 0.097,
+"style": "shaker"
+},
+{
+"t": "panel",
+"x": 0.12,
+"y": 0.455,
+"w": 0.755,
+"h": 0.095,
+"style": "shaker"
+},
+{
+"t": "panel",
+"x": 0.12,
+"y": 0.578,
+"w": 0.755,
+"h": 0.097,
+"style": "shaker"
+},
+{
+"t": "panel",
+"x": 0.12,
+"y": 0.718,
+"w": 0.755,
+"h": 0.099,
+"style": "shaker"
+},
+{
+"t": "panel",
+"x": 0.12,
+"y": 0.841,
+"w": 0.755,
+"h": 0.092,
+"style": "shaker"
+}
+],
+"handle": {
+"type": "none"
+},
+"color": "#f3f2ee"
+},
+{
+"id": "rda-moda-11-glass-primed",
+"name": "Moda 11",
+"range": "Corinthian Moda",
+"design": 11,
+"glass_available": true,
+"codes": [
+"AMOD11",
+"AMOD11GC",
+"AMOD11GT",
+"PMOD11",
+"PMOD11GC"
+],
+"finish": "paint",
+"wood": "maple",
+"size": "single",
+"frame": {
+"stile": 0.12,
+"top": 0.049,
+"bottom": 0.067
+},
+"variant": "glass",
+"desc": "Seven equal narrow clear glass lites stacked evenly from top to bottom.",
+"glass": "clear",
+"parts": [
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.049,
+"w": 0.755,
+"h": 0.095,
+"style": "clear"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.192,
+"w": 0.755,
+"h": 0.095,
+"style": "clear"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.313,
+"w": 0.755,
+"h": 0.097,
+"style": "clear"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.455,
+"w": 0.755,
+"h": 0.095,
+"style": "clear"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.578,
+"w": 0.755,
+"h": 0.097,
+"style": "clear"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.718,
+"w": 0.755,
+"h": 0.099,
+"style": "clear"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.841,
+"w": 0.755,
+"h": 0.092,
+"style": "clear"
+}
+],
+"handle": {
+"type": "none"
+},
+"color": "#f3f2ee"
+},
+{
+"id": "rda-moda-11-primed-translucent",
+"name": "Moda 11",
+"range": "Corinthian Moda",
+"design": 11,
+"glass_available": true,
+"codes": [
+"AMOD11",
+"AMOD11GC",
+"AMOD11GT",
+"PMOD11",
+"PMOD11GC"
+],
+"finish": "paint",
+"wood": "maple",
+"size": "single",
+"frame": {
+"stile": 0.12,
+"top": 0.049,
+"bottom": 0.067
+},
+"variant": "glass",
+"desc": "Seven equal narrow clear glass lites stacked evenly from top to bottom.",
+"glass": "clear",
+"parts": [
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.049,
+"w": 0.755,
+"h": 0.095,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.192,
+"w": 0.755,
+"h": 0.095,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.313,
+"w": 0.755,
+"h": 0.097,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.455,
+"w": 0.755,
+"h": 0.095,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.578,
+"w": 0.755,
+"h": 0.097,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.718,
+"w": 0.755,
+"h": 0.099,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.841,
+"w": 0.755,
+"h": 0.092,
+"style": "frosted"
+}
+],
+"handle": {
+"type": "none"
+},
+"color": "#f3f2ee"
+},
+{
+"id": "rda-moda-12-oak-translucent",
+"name": "Moda 12",
+"range": "Corinthian Moda",
+"design": 12,
+"glass_available": true,
+"codes": [
+"AMOD12",
+"AMOD12GC",
+"AMOD12GT",
+"PMOD12",
+"PMOD12GC"
+],
+"finish": "timber",
+"wood": "maple",
+"size": "single",
+"frame": {
+"stile": 0.12,
+"top": 0.049,
+"bottom": 0.067
+},
+"variant": "glass",
+"desc": "A large central clear glass lite with a narrow glass slot and a short lite above and below it.",
+"glass": "clear",
+"parts": [
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.049,
+"w": 0.755,
+"h": 0.084,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.179,
+"w": 0.755,
+"h": 0.015,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.241,
+"w": 0.755,
+"h": 0.499,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.786,
+"w": 0.755,
+"h": 0.017,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.848,
+"w": 0.755,
+"h": 0.085,
+"style": "frosted"
+}
+],
+"handle": {
+"type": "none"
+}
+},
+{
+"id": "rda-moda-12-primed",
+"name": "Moda 12",
+"range": "Corinthian Moda",
+"design": 12,
+"glass_available": true,
+"codes": [
+"AMOD12",
+"AMOD12GC",
+"AMOD12GT",
+"PMOD12",
+"PMOD12GC"
+],
+"finish": "paint",
+"wood": "maple",
+"size": "single",
+"frame": {
+"stile": 0.12,
+"top": 0.049,
+"bottom": 0.067
+},
+"variant": "solid",
+"desc": "A large central panel with a short panel and a narrow slot above it, and a narrow slot and a short panel below it.",
+"glass": "",
+"parts": [
+{
+"t": "panel",
+"x": 0.12,
+"y": 0.049,
+"w": 0.755,
+"h": 0.084,
+"style": "shaker"
+},
+{
+"t": "panel",
+"x": 0.12,
+"y": 0.179,
+"w": 0.755,
+"h": 0.015,
+"style": "shaker"
+},
+{
+"t": "panel",
+"x": 0.12,
+"y": 0.241,
+"w": 0.755,
+"h": 0.499,
+"style": "shaker"
+},
+{
+"t": "panel",
+"x": 0.12,
+"y": 0.786,
+"w": 0.755,
+"h": 0.017,
+"style": "shaker"
+},
+{
+"t": "panel",
+"x": 0.12,
+"y": 0.848,
+"w": 0.755,
+"h": 0.085,
+"style": "shaker"
+}
+],
+"handle": {
+"type": "none"
+},
+"color": "#f3f2ee"
+},
+{
+"id": "rda-moda-12-glass-primed",
+"name": "Moda 12",
+"range": "Corinthian Moda",
+"design": 12,
+"glass_available": true,
+"codes": [
+"AMOD12",
+"AMOD12GC",
+"AMOD12GT",
+"PMOD12",
+"PMOD12GC"
+],
+"finish": "paint",
+"wood": "maple",
+"size": "single",
+"frame": {
+"stile": 0.12,
+"top": 0.049,
+"bottom": 0.067
+},
+"variant": "glass",
+"desc": "A large central clear glass lite with a narrow glass slot and a short lite above and below it.",
+"glass": "clear",
+"parts": [
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.049,
+"w": 0.755,
+"h": 0.084,
+"style": "clear"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.179,
+"w": 0.755,
+"h": 0.015,
+"style": "clear"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.241,
+"w": 0.755,
+"h": 0.499,
+"style": "clear"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.786,
+"w": 0.755,
+"h": 0.017,
+"style": "clear"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.848,
+"w": 0.755,
+"h": 0.085,
+"style": "clear"
+}
+],
+"handle": {
+"type": "none"
+},
+"color": "#f3f2ee"
+},
+{
+"id": "rda-moda-12-primed-translucent",
+"name": "Moda 12",
+"range": "Corinthian Moda",
+"design": 12,
+"glass_available": true,
+"codes": [
+"AMOD12",
+"AMOD12GC",
+"AMOD12GT",
+"PMOD12",
+"PMOD12GC"
+],
+"finish": "paint",
+"wood": "maple",
+"size": "single",
+"frame": {
+"stile": 0.12,
+"top": 0.049,
+"bottom": 0.067
+},
+"variant": "glass",
+"desc": "A large central clear glass lite with a narrow glass slot and a short lite above and below it.",
+"glass": "clear",
+"parts": [
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.049,
+"w": 0.755,
+"h": 0.084,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.179,
+"w": 0.755,
+"h": 0.015,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.241,
+"w": 0.755,
+"h": 0.499,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.786,
+"w": 0.755,
+"h": 0.017,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.848,
+"w": 0.755,
+"h": 0.085,
+"style": "frosted"
+}
+],
+"handle": {
+"type": "none"
+},
+"color": "#f3f2ee"
+},
+{
+"id": "rda-moda-13-oak-translucent",
+"name": "Moda 13",
+"range": "Corinthian Moda",
+"design": 13,
+"glass_available": true,
+"codes": [
+"AMOD13",
+"AMOD13GC",
+"AMOD13GT",
+"PMOD13",
+"PMOD13GC"
+],
+"finish": "timber",
+"wood": "maple",
+"size": "single",
+"frame": {
+"stile": 0.12,
+"top": 0.049,
+"bottom": 0.067
+},
+"variant": "glass",
+"desc": "Four clear glass lites separated by wide rails: short at the top and bottom, two medium lites between.",
+"glass": "clear",
+"parts": [
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.049,
+"w": 0.755,
+"h": 0.081,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.226,
+"w": 0.755,
+"h": 0.223,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.537,
+"w": 0.755,
+"h": 0.22,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.848,
+"w": 0.755,
+"h": 0.085,
+"style": "frosted"
+}
+],
+"handle": {
+"type": "none"
+}
+},
+{
+"id": "rda-moda-13-primed",
+"name": "Moda 13",
+"range": "Corinthian Moda",
+"design": 13,
+"glass_available": true,
+"codes": [
+"AMOD13",
+"AMOD13GC",
+"AMOD13GT",
+"PMOD13",
+"PMOD13GC"
+],
+"finish": "paint",
+"wood": "maple",
+"size": "single",
+"frame": {
+"stile": 0.12,
+"top": 0.049,
+"bottom": 0.067
+},
+"variant": "solid",
+"desc": "Four stacked panels separated by wide rails: a short top panel, two medium panels and a short bottom panel.",
+"glass": "",
+"parts": [
+{
+"t": "panel",
+"x": 0.12,
+"y": 0.049,
+"w": 0.755,
+"h": 0.081,
+"style": "shaker"
+},
+{
+"t": "panel",
+"x": 0.12,
+"y": 0.226,
+"w": 0.755,
+"h": 0.223,
+"style": "shaker"
+},
+{
+"t": "panel",
+"x": 0.12,
+"y": 0.537,
+"w": 0.755,
+"h": 0.22,
+"style": "shaker"
+},
+{
+"t": "panel",
+"x": 0.12,
+"y": 0.848,
+"w": 0.755,
+"h": 0.085,
+"style": "shaker"
+}
+],
+"handle": {
+"type": "none"
+},
+"color": "#f3f2ee"
+},
+{
+"id": "rda-moda-13-glass-primed",
+"name": "Moda 13",
+"range": "Corinthian Moda",
+"design": 13,
+"glass_available": true,
+"codes": [
+"AMOD13",
+"AMOD13GC",
+"AMOD13GT",
+"PMOD13",
+"PMOD13GC"
+],
+"finish": "paint",
+"wood": "maple",
+"size": "single",
+"frame": {
+"stile": 0.12,
+"top": 0.049,
+"bottom": 0.067
+},
+"variant": "glass",
+"desc": "Four clear glass lites separated by wide rails: short at the top and bottom, two medium lites between.",
+"glass": "clear",
+"parts": [
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.049,
+"w": 0.755,
+"h": 0.081,
+"style": "clear"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.226,
+"w": 0.755,
+"h": 0.223,
+"style": "clear"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.537,
+"w": 0.755,
+"h": 0.22,
+"style": "clear"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.848,
+"w": 0.755,
+"h": 0.085,
+"style": "clear"
+}
+],
+"handle": {
+"type": "none"
+},
+"color": "#f3f2ee"
+},
+{
+"id": "rda-moda-13-primed-translucent",
+"name": "Moda 13",
+"range": "Corinthian Moda",
+"design": 13,
+"glass_available": true,
+"codes": [
+"AMOD13",
+"AMOD13GC",
+"AMOD13GT",
+"PMOD13",
+"PMOD13GC"
+],
+"finish": "paint",
+"wood": "maple",
+"size": "single",
+"frame": {
+"stile": 0.12,
+"top": 0.049,
+"bottom": 0.067
+},
+"variant": "glass",
+"desc": "Four clear glass lites separated by wide rails: short at the top and bottom, two medium lites between.",
+"glass": "clear",
+"parts": [
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.049,
+"w": 0.755,
+"h": 0.081,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.226,
+"w": 0.755,
+"h": 0.223,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.537,
+"w": 0.755,
+"h": 0.22,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.848,
+"w": 0.755,
+"h": 0.085,
+"style": "frosted"
+}
+],
+"handle": {
+"type": "none"
+},
+"color": "#f3f2ee"
+},
+{
+"id": "rda-moda-14-oak-translucent",
+"name": "Moda 14",
+"range": "Corinthian Moda",
+"design": 14,
+"glass_available": true,
+"codes": [
+"AMOD14",
+"AMOD14GC",
+"AMOD14GT",
+"PMOD14",
+"PMOD14GC"
+],
+"finish": "timber",
+"wood": "maple",
+"size": "single",
+"frame": {
+"stile": 0.12,
+"top": 0.049,
+"bottom": 0.067
+},
+"variant": "glass",
+"desc": "Six equal full-width clear glass lites stacked evenly from top to bottom.",
+"glass": "clear",
+"parts": [
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.049,
+"w": 0.755,
+"h": 0.108,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.205,
+"w": 0.755,
+"h": 0.109,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.36,
+"w": 0.755,
+"h": 0.11,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.516,
+"w": 0.755,
+"h": 0.107,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.671,
+"w": 0.755,
+"h": 0.108,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.824,
+"w": 0.755,
+"h": 0.109,
+"style": "frosted"
+}
+],
+"handle": {
+"type": "none"
+}
+},
+{
+"id": "rda-moda-14-primed",
+"name": "Moda 14",
+"range": "Corinthian Moda",
+"design": 14,
+"glass_available": true,
+"codes": [
+"AMOD14",
+"AMOD14GC",
+"AMOD14GT",
+"PMOD14",
+"PMOD14GC"
+],
+"finish": "paint",
+"wood": "maple",
+"size": "single",
+"frame": {
+"stile": 0.12,
+"top": 0.049,
+"bottom": 0.067
+},
+"variant": "solid",
+"desc": "Six equal full-width panels stacked evenly from top to bottom.",
+"glass": "",
+"parts": [
+{
+"t": "panel",
+"x": 0.12,
+"y": 0.049,
+"w": 0.755,
+"h": 0.108,
+"style": "shaker"
+},
+{
+"t": "panel",
+"x": 0.12,
+"y": 0.205,
+"w": 0.755,
+"h": 0.109,
+"style": "shaker"
+},
+{
+"t": "panel",
+"x": 0.12,
+"y": 0.36,
+"w": 0.755,
+"h": 0.11,
+"style": "shaker"
+},
+{
+"t": "panel",
+"x": 0.12,
+"y": 0.516,
+"w": 0.755,
+"h": 0.107,
+"style": "shaker"
+},
+{
+"t": "panel",
+"x": 0.12,
+"y": 0.671,
+"w": 0.755,
+"h": 0.108,
+"style": "shaker"
+},
+{
+"t": "panel",
+"x": 0.12,
+"y": 0.824,
+"w": 0.755,
+"h": 0.109,
+"style": "shaker"
+}
+],
+"handle": {
+"type": "none"
+},
+"color": "#f3f2ee"
+},
+{
+"id": "rda-moda-14-glass-primed",
+"name": "Moda 14",
+"range": "Corinthian Moda",
+"design": 14,
+"glass_available": true,
+"codes": [
+"AMOD14",
+"AMOD14GC",
+"AMOD14GT",
+"PMOD14",
+"PMOD14GC"
+],
+"finish": "paint",
+"wood": "maple",
+"size": "single",
+"frame": {
+"stile": 0.12,
+"top": 0.049,
+"bottom": 0.067
+},
+"variant": "glass",
+"desc": "Six equal full-width clear glass lites stacked evenly from top to bottom.",
+"glass": "clear",
+"parts": [
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.049,
+"w": 0.755,
+"h": 0.108,
+"style": "clear"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.205,
+"w": 0.755,
+"h": 0.109,
+"style": "clear"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.36,
+"w": 0.755,
+"h": 0.11,
+"style": "clear"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.516,
+"w": 0.755,
+"h": 0.107,
+"style": "clear"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.671,
+"w": 0.755,
+"h": 0.108,
+"style": "clear"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.824,
+"w": 0.755,
+"h": 0.109,
+"style": "clear"
+}
+],
+"handle": {
+"type": "none"
+},
+"color": "#f3f2ee"
+},
+{
+"id": "rda-moda-14-primed-translucent",
+"name": "Moda 14",
+"range": "Corinthian Moda",
+"design": 14,
+"glass_available": true,
+"codes": [
+"AMOD14",
+"AMOD14GC",
+"AMOD14GT",
+"PMOD14",
+"PMOD14GC"
+],
+"finish": "paint",
+"wood": "maple",
+"size": "single",
+"frame": {
+"stile": 0.12,
+"top": 0.049,
+"bottom": 0.067
+},
+"variant": "glass",
+"desc": "Six equal full-width clear glass lites stacked evenly from top to bottom.",
+"glass": "clear",
+"parts": [
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.049,
+"w": 0.755,
+"h": 0.108,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.205,
+"w": 0.755,
+"h": 0.109,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.36,
+"w": 0.755,
+"h": 0.11,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.516,
+"w": 0.755,
+"h": 0.107,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.671,
+"w": 0.755,
+"h": 0.108,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.824,
+"w": 0.755,
+"h": 0.109,
+"style": "frosted"
+}
+],
+"handle": {
+"type": "none"
+},
+"color": "#f3f2ee"
+},
+{
+"id": "rda-moda-15-oak-translucent",
+"name": "Moda 15",
+"range": "Corinthian Moda",
+"design": 15,
+"glass_available": true,
+"codes": [
+"AMOD15",
+"AMOD15GC",
+"AMOD15GT",
+"PMOD15",
+"PMOD15GC"
+],
+"finish": "timber",
+"wood": "maple",
+"size": "single",
+"frame": {
+"stile": 0.12,
+"top": 0.049,
+"bottom": 0.067
+},
+"variant": "glass",
+"desc": "Seven equal full-width clear glass lites stacked evenly with slim rails between them.",
+"glass": "clear",
+"parts": [
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.049,
+"w": 0.755,
+"h": 0.086,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.181,
+"w": 0.755,
+"h": 0.088,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.314,
+"w": 0.755,
+"h": 0.086,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.448,
+"w": 0.755,
+"h": 0.086,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.58,
+"w": 0.755,
+"h": 0.087,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.713,
+"w": 0.755,
+"h": 0.088,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.846,
+"w": 0.755,
+"h": 0.087,
+"style": "frosted"
+}
+],
+"handle": {
+"type": "none"
+}
+},
+{
+"id": "rda-moda-15-primed",
+"name": "Moda 15",
+"range": "Corinthian Moda",
+"design": 15,
+"glass_available": true,
+"codes": [
+"AMOD15",
+"AMOD15GC",
+"AMOD15GT",
+"PMOD15",
+"PMOD15GC"
+],
+"finish": "paint",
+"wood": "maple",
+"size": "single",
+"frame": {
+"stile": 0.12,
+"top": 0.049,
+"bottom": 0.067
+},
+"variant": "solid",
+"desc": "Seven equal full-width panels stacked evenly with slim rails between them.",
+"glass": "",
+"parts": [
+{
+"t": "panel",
+"x": 0.12,
+"y": 0.049,
+"w": 0.755,
+"h": 0.086,
+"style": "shaker"
+},
+{
+"t": "panel",
+"x": 0.12,
+"y": 0.181,
+"w": 0.755,
+"h": 0.088,
+"style": "shaker"
+},
+{
+"t": "panel",
+"x": 0.12,
+"y": 0.314,
+"w": 0.755,
+"h": 0.086,
+"style": "shaker"
+},
+{
+"t": "panel",
+"x": 0.12,
+"y": 0.448,
+"w": 0.755,
+"h": 0.086,
+"style": "shaker"
+},
+{
+"t": "panel",
+"x": 0.12,
+"y": 0.58,
+"w": 0.755,
+"h": 0.087,
+"style": "shaker"
+},
+{
+"t": "panel",
+"x": 0.12,
+"y": 0.713,
+"w": 0.755,
+"h": 0.088,
+"style": "shaker"
+},
+{
+"t": "panel",
+"x": 0.12,
+"y": 0.846,
+"w": 0.755,
+"h": 0.087,
+"style": "shaker"
+}
+],
+"handle": {
+"type": "none"
+},
+"color": "#f3f2ee"
+},
+{
+"id": "rda-moda-15-glass-primed",
+"name": "Moda 15",
+"range": "Corinthian Moda",
+"design": 15,
+"glass_available": true,
+"codes": [
+"AMOD15",
+"AMOD15GC",
+"AMOD15GT",
+"PMOD15",
+"PMOD15GC"
+],
+"finish": "paint",
+"wood": "maple",
+"size": "single",
+"frame": {
+"stile": 0.12,
+"top": 0.049,
+"bottom": 0.067
+},
+"variant": "glass",
+"desc": "Seven equal full-width clear glass lites stacked evenly with slim rails between them.",
+"glass": "clear",
+"parts": [
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.049,
+"w": 0.755,
+"h": 0.086,
+"style": "clear"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.181,
+"w": 0.755,
+"h": 0.088,
+"style": "clear"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.314,
+"w": 0.755,
+"h": 0.086,
+"style": "clear"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.448,
+"w": 0.755,
+"h": 0.086,
+"style": "clear"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.58,
+"w": 0.755,
+"h": 0.087,
+"style": "clear"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.713,
+"w": 0.755,
+"h": 0.088,
+"style": "clear"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.846,
+"w": 0.755,
+"h": 0.087,
+"style": "clear"
+}
+],
+"handle": {
+"type": "none"
+},
+"color": "#f3f2ee"
+},
+{
+"id": "rda-moda-15-primed-translucent",
+"name": "Moda 15",
+"range": "Corinthian Moda",
+"design": 15,
+"glass_available": true,
+"codes": [
+"AMOD15",
+"AMOD15GC",
+"AMOD15GT",
+"PMOD15",
+"PMOD15GC"
+],
+"finish": "paint",
+"wood": "maple",
+"size": "single",
+"frame": {
+"stile": 0.12,
+"top": 0.049,
+"bottom": 0.067
+},
+"variant": "glass",
+"desc": "Seven equal full-width clear glass lites stacked evenly with slim rails between them.",
+"glass": "clear",
+"parts": [
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.049,
+"w": 0.755,
+"h": 0.086,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.181,
+"w": 0.755,
+"h": 0.088,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.314,
+"w": 0.755,
+"h": 0.086,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.448,
+"w": 0.755,
+"h": 0.086,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.58,
+"w": 0.755,
+"h": 0.087,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.713,
+"w": 0.755,
+"h": 0.088,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.846,
+"w": 0.755,
+"h": 0.087,
+"style": "frosted"
+}
+],
+"handle": {
+"type": "none"
+},
+"color": "#f3f2ee"
+},
+{
+"id": "rda-moda-16-oak-translucent",
+"name": "Moda 16",
+"range": "Corinthian Moda",
+"design": 16,
+"glass_available": true,
+"codes": [
+"AMOD16",
+"AMOD16GC",
+"AMOD16GT",
+"PMOD16",
+"PMOD16GC"
+],
+"finish": "timber",
+"wood": "maple",
+"size": "single",
+"frame": {
+"stile": 0.12,
+"top": 0.049,
+"bottom": 0.067
+},
+"variant": "glass",
+"desc": "Two tall full-height clear glass lites side by side, split by a centre stile.",
+"glass": "clear",
+"parts": [
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.049,
+"w": 0.318,
+"h": 0.884,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.553,
+"y": 0.049,
+"w": 0.322,
+"h": 0.884,
+"style": "frosted"
+}
+],
+"handle": {
+"type": "none"
+}
+},
+{
+"id": "rda-moda-16-primed",
+"name": "Moda 16",
+"range": "Corinthian Moda",
+"design": 16,
+"glass_available": true,
+"codes": [
+"AMOD16",
+"AMOD16GC",
+"AMOD16GT",
+"PMOD16",
+"PMOD16GC"
+],
+"finish": "paint",
+"wood": "maple",
+"size": "single",
+"frame": {
+"stile": 0.12,
+"top": 0.049,
+"bottom": 0.067
+},
+"variant": "solid",
+"desc": "Two tall full-height panels side by side, split by a centre stile.",
+"glass": "",
+"parts": [
+{
+"t": "panel",
+"x": 0.12,
+"y": 0.049,
+"w": 0.318,
+"h": 0.884,
+"style": "shaker"
+},
+{
+"t": "panel",
+"x": 0.553,
+"y": 0.049,
+"w": 0.322,
+"h": 0.884,
+"style": "shaker"
+}
+],
+"handle": {
+"type": "none"
+},
+"color": "#f3f2ee"
+},
+{
+"id": "rda-moda-16-glass-primed",
+"name": "Moda 16",
+"range": "Corinthian Moda",
+"design": 16,
+"glass_available": true,
+"codes": [
+"AMOD16",
+"AMOD16GC",
+"AMOD16GT",
+"PMOD16",
+"PMOD16GC"
+],
+"finish": "paint",
+"wood": "maple",
+"size": "single",
+"frame": {
+"stile": 0.12,
+"top": 0.049,
+"bottom": 0.067
+},
+"variant": "glass",
+"desc": "Two tall full-height clear glass lites side by side, split by a centre stile.",
+"glass": "clear",
+"parts": [
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.049,
+"w": 0.318,
+"h": 0.884,
+"style": "clear"
+},
+{
+"t": "glass",
+"x": 0.553,
+"y": 0.049,
+"w": 0.322,
+"h": 0.884,
+"style": "clear"
+}
+],
+"handle": {
+"type": "none"
+},
+"color": "#f3f2ee"
+},
+{
+"id": "rda-moda-16-primed-translucent",
+"name": "Moda 16",
+"range": "Corinthian Moda",
+"design": 16,
+"glass_available": true,
+"codes": [
+"AMOD16",
+"AMOD16GC",
+"AMOD16GT",
+"PMOD16",
+"PMOD16GC"
+],
+"finish": "paint",
+"wood": "maple",
+"size": "single",
+"frame": {
+"stile": 0.12,
+"top": 0.049,
+"bottom": 0.067
+},
+"variant": "glass",
+"desc": "Two tall full-height clear glass lites side by side, split by a centre stile.",
+"glass": "clear",
+"parts": [
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.049,
+"w": 0.318,
+"h": 0.884,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.553,
+"y": 0.049,
+"w": 0.322,
+"h": 0.884,
+"style": "frosted"
+}
+],
+"handle": {
+"type": "none"
+},
+"color": "#f3f2ee"
+},
+{
+"id": "rda-moda-17-oak-translucent",
+"name": "Moda 17",
+"range": "Corinthian Moda",
+"design": 17,
+"glass_available": true,
+"codes": [
+"AMOD17",
+"AMOD17GC",
+"AMOD17GT",
+"PMOD17",
+"PMOD17GC"
+],
+"finish": "timber",
+"wood": "maple",
+"size": "single",
+"frame": {
+"stile": 0.138,
+"top": 0.056,
+"bottom": 0.084
+},
+"variant": "glass",
+"desc": "Two tall full-height clear glass lites side by side, split by a slim centre bar.",
+"glass": "clear",
+"parts": [
+{
+"t": "glass",
+"x": 0.138,
+"y": 0.056,
+"w": 0.332,
+"h": 0.86,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.525,
+"y": 0.056,
+"w": 0.342,
+"h": 0.86,
+"style": "frosted"
+}
+],
+"handle": {
+"type": "none"
+}
+},
+{
+"id": "rda-moda-17-primed",
+"name": "Moda 17",
+"range": "Corinthian Moda",
+"design": 17,
+"glass_available": true,
+"codes": [
+"AMOD17",
+"AMOD17GC",
+"AMOD17GT",
+"PMOD17",
+"PMOD17GC"
+],
+"finish": "paint",
+"wood": "maple",
+"size": "single",
+"frame": {
+"stile": 0.138,
+"top": 0.056,
+"bottom": 0.084
+},
+"variant": "solid",
+"desc": "Two tall full-height panels side by side, split by a slim centre bar.",
+"glass": "",
+"parts": [
+{
+"t": "panel",
+"x": 0.138,
+"y": 0.056,
+"w": 0.332,
+"h": 0.86,
+"style": "shaker"
+},
+{
+"t": "panel",
+"x": 0.525,
+"y": 0.056,
+"w": 0.342,
+"h": 0.86,
+"style": "shaker"
+}
+],
+"handle": {
+"type": "none"
+},
+"color": "#f3f2ee"
+},
+{
+"id": "rda-moda-17-glass-primed",
+"name": "Moda 17",
+"range": "Corinthian Moda",
+"design": 17,
+"glass_available": true,
+"codes": [
+"AMOD17",
+"AMOD17GC",
+"AMOD17GT",
+"PMOD17",
+"PMOD17GC"
+],
+"finish": "paint",
+"wood": "maple",
+"size": "single",
+"frame": {
+"stile": 0.138,
+"top": 0.056,
+"bottom": 0.084
+},
+"variant": "glass",
+"desc": "Two tall full-height clear glass lites side by side, split by a slim centre bar.",
+"glass": "clear",
+"parts": [
+{
+"t": "glass",
+"x": 0.138,
+"y": 0.056,
+"w": 0.332,
+"h": 0.86,
+"style": "clear"
+},
+{
+"t": "glass",
+"x": 0.525,
+"y": 0.056,
+"w": 0.342,
+"h": 0.86,
+"style": "clear"
+}
+],
+"handle": {
+"type": "none"
+},
+"color": "#f3f2ee"
+},
+{
+"id": "rda-moda-17-primed-translucent",
+"name": "Moda 17",
+"range": "Corinthian Moda",
+"design": 17,
+"glass_available": true,
+"codes": [
+"AMOD17",
+"AMOD17GC",
+"AMOD17GT",
+"PMOD17",
+"PMOD17GC"
+],
+"finish": "paint",
+"wood": "maple",
+"size": "single",
+"frame": {
+"stile": 0.138,
+"top": 0.056,
+"bottom": 0.084
+},
+"variant": "glass",
+"desc": "Two tall full-height clear glass lites side by side, split by a slim centre bar.",
+"glass": "clear",
+"parts": [
+{
+"t": "glass",
+"x": 0.138,
+"y": 0.056,
+"w": 0.332,
+"h": 0.86,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.525,
+"y": 0.056,
+"w": 0.342,
+"h": 0.86,
+"style": "frosted"
+}
+],
+"handle": {
+"type": "none"
+},
+"color": "#f3f2ee"
+},
+{
+"id": "rda-moda-18-oak-translucent",
+"name": "Moda 18",
+"range": "Corinthian Moda",
+"design": 18,
+"glass_available": true,
+"codes": [
+"AMOD18",
+"AMOD18GC",
+"AMOD18GT",
+"PMOD18",
+"PMOD18GC"
+],
+"finish": "timber",
+"wood": "maple",
+"size": "single",
+"frame": {
+"stile": 0.11,
+"top": 0.049,
+"bottom": 0.067
+},
+"variant": "glass",
+"desc": "Three full-height clear glass lites: a wide centre lite flanked by two narrow side lites.",
+"glass": "clear",
+"parts": [
+{
+"t": "glass",
+"x": 0.11,
+"y": 0.049,
+"w": 0.123,
+"h": 0.884,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.342,
+"y": 0.049,
+"w": 0.288,
+"h": 0.884,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.739,
+"y": 0.049,
+"w": 0.125,
+"h": 0.884,
+"style": "frosted"
+}
+],
+"handle": {
+"type": "none"
+}
+},
+{
+"id": "rda-moda-18-primed",
+"name": "Moda 18",
+"range": "Corinthian Moda",
+"design": 18,
+"glass_available": true,
+"codes": [
+"AMOD18",
+"AMOD18GC",
+"AMOD18GT",
+"PMOD18",
+"PMOD18GC"
+],
+"finish": "paint",
+"wood": "maple",
+"size": "single",
+"frame": {
+"stile": 0.11,
+"top": 0.049,
+"bottom": 0.067
+},
+"variant": "solid",
+"desc": "Three full-height vertical panels: a wide centre panel flanked by two narrow side panels.",
+"glass": "",
+"parts": [
+{
+"t": "panel",
+"x": 0.11,
+"y": 0.049,
+"w": 0.123,
+"h": 0.884,
+"style": "shaker"
+},
+{
+"t": "panel",
+"x": 0.342,
+"y": 0.049,
+"w": 0.288,
+"h": 0.884,
+"style": "shaker"
+},
+{
+"t": "panel",
+"x": 0.739,
+"y": 0.049,
+"w": 0.125,
+"h": 0.884,
+"style": "shaker"
+}
+],
+"handle": {
+"type": "none"
+},
+"color": "#f3f2ee"
+},
+{
+"id": "rda-moda-18-glass-primed",
+"name": "Moda 18",
+"range": "Corinthian Moda",
+"design": 18,
+"glass_available": true,
+"codes": [
+"AMOD18",
+"AMOD18GC",
+"AMOD18GT",
+"PMOD18",
+"PMOD18GC"
+],
+"finish": "paint",
+"wood": "maple",
+"size": "single",
+"frame": {
+"stile": 0.11,
+"top": 0.049,
+"bottom": 0.067
+},
+"variant": "glass",
+"desc": "Three full-height clear glass lites: a wide centre lite flanked by two narrow side lites.",
+"glass": "clear",
+"parts": [
+{
+"t": "glass",
+"x": 0.11,
+"y": 0.049,
+"w": 0.123,
+"h": 0.884,
+"style": "clear"
+},
+{
+"t": "glass",
+"x": 0.342,
+"y": 0.049,
+"w": 0.288,
+"h": 0.884,
+"style": "clear"
+},
+{
+"t": "glass",
+"x": 0.739,
+"y": 0.049,
+"w": 0.125,
+"h": 0.884,
+"style": "clear"
+}
+],
+"handle": {
+"type": "none"
+},
+"color": "#f3f2ee"
+},
+{
+"id": "rda-moda-18-primed-translucent",
+"name": "Moda 18",
+"range": "Corinthian Moda",
+"design": 18,
+"glass_available": true,
+"codes": [
+"AMOD18",
+"AMOD18GC",
+"AMOD18GT",
+"PMOD18",
+"PMOD18GC"
+],
+"finish": "paint",
+"wood": "maple",
+"size": "single",
+"frame": {
+"stile": 0.11,
+"top": 0.049,
+"bottom": 0.067
+},
+"variant": "glass",
+"desc": "Three full-height clear glass lites: a wide centre lite flanked by two narrow side lites.",
+"glass": "clear",
+"parts": [
+{
+"t": "glass",
+"x": 0.11,
+"y": 0.049,
+"w": 0.123,
+"h": 0.884,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.342,
+"y": 0.049,
+"w": 0.288,
+"h": 0.884,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.739,
+"y": 0.049,
+"w": 0.125,
+"h": 0.884,
+"style": "frosted"
+}
+],
+"handle": {
+"type": "none"
+},
+"color": "#f3f2ee"
+},
+{
+"id": "rda-moda-19-oak-translucent",
+"name": "Moda 19",
+"range": "Corinthian Moda",
+"design": 19,
+"glass_available": true,
+"codes": [
+"AMOD19",
+"AMOD19GC",
+"AMOD19GT",
+"PMOD19",
+"PMOD19GC"
+],
+"finish": "timber",
+"wood": "maple",
+"size": "single",
+"frame": {
+"stile": 0.114,
+"top": 0.049,
+"bottom": 0.067
+},
+"variant": "glass",
+"desc": "Three full-height clear glass lites: a wide centre lite with narrow side lites set close to the edges.",
+"glass": "clear",
+"parts": [
+{
+"t": "glass",
+"x": 0.114,
+"y": 0.049,
+"w": 0.128,
+"h": 0.884,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.305,
+"y": 0.049,
+"w": 0.38,
+"h": 0.884,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.748,
+"y": 0.049,
+"w": 0.129,
+"h": 0.884,
+"style": "frosted"
+}
+],
+"handle": {
+"type": "none"
+}
+},
+{
+"id": "rda-moda-19-primed",
+"name": "Moda 19",
+"range": "Corinthian Moda",
+"design": 19,
+"glass_available": true,
+"codes": [
+"AMOD19",
+"AMOD19GC",
+"AMOD19GT",
+"PMOD19",
+"PMOD19GC"
+],
+"finish": "paint",
+"wood": "maple",
+"size": "single",
+"frame": {
+"stile": 0.114,
+"top": 0.049,
+"bottom": 0.067
+},
+"variant": "solid",
+"desc": "Three full-height vertical panels: a wide centre panel with narrow side panels, set slightly closer to the edges.",
+"glass": "",
+"parts": [
+{
+"t": "panel",
+"x": 0.114,
+"y": 0.049,
+"w": 0.128,
+"h": 0.884,
+"style": "shaker"
+},
+{
+"t": "panel",
+"x": 0.305,
+"y": 0.049,
+"w": 0.38,
+"h": 0.884,
+"style": "shaker"
+},
+{
+"t": "panel",
+"x": 0.748,
+"y": 0.049,
+"w": 0.129,
+"h": 0.884,
+"style": "shaker"
+}
+],
+"handle": {
+"type": "none"
+},
+"color": "#f3f2ee"
+},
+{
+"id": "rda-moda-19-glass-primed",
+"name": "Moda 19",
+"range": "Corinthian Moda",
+"design": 19,
+"glass_available": true,
+"codes": [
+"AMOD19",
+"AMOD19GC",
+"AMOD19GT",
+"PMOD19",
+"PMOD19GC"
+],
+"finish": "paint",
+"wood": "maple",
+"size": "single",
+"frame": {
+"stile": 0.114,
+"top": 0.049,
+"bottom": 0.067
+},
+"variant": "glass",
+"desc": "Three full-height clear glass lites: a wide centre lite with narrow side lites set close to the edges.",
+"glass": "clear",
+"parts": [
+{
+"t": "glass",
+"x": 0.114,
+"y": 0.049,
+"w": 0.128,
+"h": 0.884,
+"style": "clear"
+},
+{
+"t": "glass",
+"x": 0.305,
+"y": 0.049,
+"w": 0.38,
+"h": 0.884,
+"style": "clear"
+},
+{
+"t": "glass",
+"x": 0.748,
+"y": 0.049,
+"w": 0.129,
+"h": 0.884,
+"style": "clear"
+}
+],
+"handle": {
+"type": "none"
+},
+"color": "#f3f2ee"
+},
+{
+"id": "rda-moda-19-primed-translucent",
+"name": "Moda 19",
+"range": "Corinthian Moda",
+"design": 19,
+"glass_available": true,
+"codes": [
+"AMOD19",
+"AMOD19GC",
+"AMOD19GT",
+"PMOD19",
+"PMOD19GC"
+],
+"finish": "paint",
+"wood": "maple",
+"size": "single",
+"frame": {
+"stile": 0.114,
+"top": 0.049,
+"bottom": 0.067
+},
+"variant": "glass",
+"desc": "Three full-height clear glass lites: a wide centre lite with narrow side lites set close to the edges.",
+"glass": "clear",
+"parts": [
+{
+"t": "glass",
+"x": 0.114,
+"y": 0.049,
+"w": 0.128,
+"h": 0.884,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.305,
+"y": 0.049,
+"w": 0.38,
+"h": 0.884,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.748,
+"y": 0.049,
+"w": 0.129,
+"h": 0.884,
+"style": "frosted"
+}
+],
+"handle": {
+"type": "none"
+},
+"color": "#f3f2ee"
+},
+{
+"id": "rda-moda-20-oak-translucent",
+"name": "Moda 20",
+"range": "Corinthian Moda",
+"design": 20,
+"glass_available": true,
+"codes": [
+"AMOD20",
+"AMOD20GC",
+"AMOD20GT",
+"PMOD20",
+"PMOD20GC"
+],
+"finish": "timber",
+"wood": "maple",
+"size": "single",
+"frame": {
+"stile": 0.12,
+"top": 0.049,
+"bottom": 0.067
+},
+"variant": "glass",
+"desc": "A full-width clear glass top lite over three vertical lites, a wide centre lite between two narrow ones.",
+"glass": "clear",
+"parts": [
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.049,
+"w": 0.755,
+"h": 0.2,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.296,
+"w": 0.122,
+"h": 0.637,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.351,
+"y": 0.296,
+"w": 0.289,
+"h": 0.637,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.748,
+"y": 0.296,
+"w": 0.127,
+"h": 0.637,
+"style": "frosted"
+}
+],
+"handle": {
+"type": "none"
+}
+},
+{
+"id": "rda-moda-20-primed",
+"name": "Moda 20",
+"range": "Corinthian Moda",
+"design": 20,
+"glass_available": true,
+"codes": [
+"AMOD20",
+"AMOD20GC",
+"AMOD20GT",
+"PMOD20",
+"PMOD20GC"
+],
+"finish": "paint",
+"wood": "maple",
+"size": "single",
+"frame": {
+"stile": 0.12,
+"top": 0.049,
+"bottom": 0.067
+},
+"variant": "solid",
+"desc": "A full-width top panel over three vertical panels, a wide centre panel between two narrow ones.",
+"glass": "",
+"parts": [
+{
+"t": "panel",
+"x": 0.12,
+"y": 0.049,
+"w": 0.755,
+"h": 0.2,
+"style": "shaker"
+},
+{
+"t": "panel",
+"x": 0.12,
+"y": 0.296,
+"w": 0.122,
+"h": 0.637,
+"style": "shaker"
+},
+{
+"t": "panel",
+"x": 0.351,
+"y": 0.296,
+"w": 0.289,
+"h": 0.637,
+"style": "shaker"
+},
+{
+"t": "panel",
+"x": 0.748,
+"y": 0.296,
+"w": 0.127,
+"h": 0.637,
+"style": "shaker"
+}
+],
+"handle": {
+"type": "none"
+},
+"color": "#f3f2ee"
+},
+{
+"id": "rda-moda-20-glass-primed",
+"name": "Moda 20",
+"range": "Corinthian Moda",
+"design": 20,
+"glass_available": true,
+"codes": [
+"AMOD20",
+"AMOD20GC",
+"AMOD20GT",
+"PMOD20",
+"PMOD20GC"
+],
+"finish": "paint",
+"wood": "maple",
+"size": "single",
+"frame": {
+"stile": 0.12,
+"top": 0.049,
+"bottom": 0.067
+},
+"variant": "glass",
+"desc": "A full-width clear glass top lite over three vertical lites, a wide centre lite between two narrow ones.",
+"glass": "clear",
+"parts": [
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.049,
+"w": 0.755,
+"h": 0.2,
+"style": "clear"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.296,
+"w": 0.122,
+"h": 0.637,
+"style": "clear"
+},
+{
+"t": "glass",
+"x": 0.351,
+"y": 0.296,
+"w": 0.289,
+"h": 0.637,
+"style": "clear"
+},
+{
+"t": "glass",
+"x": 0.748,
+"y": 0.296,
+"w": 0.127,
+"h": 0.637,
+"style": "clear"
+}
+],
+"handle": {
+"type": "none"
+},
+"color": "#f3f2ee"
+},
+{
+"id": "rda-moda-20-primed-translucent",
+"name": "Moda 20",
+"range": "Corinthian Moda",
+"design": 20,
+"glass_available": true,
+"codes": [
+"AMOD20",
+"AMOD20GC",
+"AMOD20GT",
+"PMOD20",
+"PMOD20GC"
+],
+"finish": "paint",
+"wood": "maple",
+"size": "single",
+"frame": {
+"stile": 0.12,
+"top": 0.049,
+"bottom": 0.067
+},
+"variant": "glass",
+"desc": "A full-width clear glass top lite over three vertical lites, a wide centre lite between two narrow ones.",
+"glass": "clear",
+"parts": [
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.049,
+"w": 0.755,
+"h": 0.2,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.296,
+"w": 0.122,
+"h": 0.637,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.351,
+"y": 0.296,
+"w": 0.289,
+"h": 0.637,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.748,
+"y": 0.296,
+"w": 0.127,
+"h": 0.637,
+"style": "frosted"
+}
+],
+"handle": {
+"type": "none"
+},
+"color": "#f3f2ee"
+},
+{
+"id": "rda-moda-21-oak-translucent",
+"name": "Moda 21",
+"range": "Corinthian Moda",
+"design": 21,
+"glass_available": true,
+"codes": [
+"AMOD21",
+"AMOD21GC",
+"AMOD21GT",
+"PMOD21",
+"PMOD21GC"
+],
+"finish": "timber",
+"wood": "maple",
+"size": "single",
+"frame": {
+"stile": 0.114,
+"top": 0.049,
+"bottom": 0.067
+},
+"variant": "glass",
+"desc": "A full-width clear glass top lite over three vertical lites, a wide centre lite between two slim side lites.",
+"glass": "clear",
+"parts": [
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.049,
+"w": 0.755,
+"h": 0.203,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.114,
+"y": 0.297,
+"w": 0.123,
+"h": 0.636,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.292,
+"y": 0.297,
+"w": 0.397,
+"h": 0.636,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.744,
+"y": 0.297,
+"w": 0.124,
+"h": 0.636,
+"style": "frosted"
+}
+],
+"handle": {
+"type": "none"
+}
+},
+{
+"id": "rda-moda-21-primed",
+"name": "Moda 21",
+"range": "Corinthian Moda",
+"design": 21,
+"glass_available": true,
+"codes": [
+"AMOD21",
+"AMOD21GC",
+"AMOD21GT",
+"PMOD21",
+"PMOD21GC"
+],
+"finish": "paint",
+"wood": "maple",
+"size": "single",
+"frame": {
+"stile": 0.114,
+"top": 0.049,
+"bottom": 0.067
+},
+"variant": "solid",
+"desc": "A full-width top panel over three vertical panels, a wide centre panel between two slim side panels.",
+"glass": "",
+"parts": [
+{
+"t": "panel",
+"x": 0.12,
+"y": 0.049,
+"w": 0.755,
+"h": 0.203,
+"style": "shaker"
+},
+{
+"t": "panel",
+"x": 0.114,
+"y": 0.297,
+"w": 0.123,
+"h": 0.636,
+"style": "shaker"
+},
+{
+"t": "panel",
+"x": 0.292,
+"y": 0.297,
+"w": 0.397,
+"h": 0.636,
+"style": "shaker"
+},
+{
+"t": "panel",
+"x": 0.744,
+"y": 0.297,
+"w": 0.124,
+"h": 0.636,
+"style": "shaker"
+}
+],
+"handle": {
+"type": "none"
+},
+"color": "#f3f2ee"
+},
+{
+"id": "rda-moda-21-glass-primed",
+"name": "Moda 21",
+"range": "Corinthian Moda",
+"design": 21,
+"glass_available": true,
+"codes": [
+"AMOD21",
+"AMOD21GC",
+"AMOD21GT",
+"PMOD21",
+"PMOD21GC"
+],
+"finish": "paint",
+"wood": "maple",
+"size": "single",
+"frame": {
+"stile": 0.114,
+"top": 0.049,
+"bottom": 0.067
+},
+"variant": "glass",
+"desc": "A full-width clear glass top lite over three vertical lites, a wide centre lite between two slim side lites.",
+"glass": "clear",
+"parts": [
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.049,
+"w": 0.755,
+"h": 0.203,
+"style": "clear"
+},
+{
+"t": "glass",
+"x": 0.114,
+"y": 0.297,
+"w": 0.123,
+"h": 0.636,
+"style": "clear"
+},
+{
+"t": "glass",
+"x": 0.292,
+"y": 0.297,
+"w": 0.397,
+"h": 0.636,
+"style": "clear"
+},
+{
+"t": "glass",
+"x": 0.744,
+"y": 0.297,
+"w": 0.124,
+"h": 0.636,
+"style": "clear"
+}
+],
+"handle": {
+"type": "none"
+},
+"color": "#f3f2ee"
+},
+{
+"id": "rda-moda-21-primed-translucent",
+"name": "Moda 21",
+"range": "Corinthian Moda",
+"design": 21,
+"glass_available": true,
+"codes": [
+"AMOD21",
+"AMOD21GC",
+"AMOD21GT",
+"PMOD21",
+"PMOD21GC"
+],
+"finish": "paint",
+"wood": "maple",
+"size": "single",
+"frame": {
+"stile": 0.114,
+"top": 0.049,
+"bottom": 0.067
+},
+"variant": "glass",
+"desc": "A full-width clear glass top lite over three vertical lites, a wide centre lite between two slim side lites.",
+"glass": "clear",
+"parts": [
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.049,
+"w": 0.755,
+"h": 0.203,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.114,
+"y": 0.297,
+"w": 0.123,
+"h": 0.636,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.292,
+"y": 0.297,
+"w": 0.397,
+"h": 0.636,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.744,
+"y": 0.297,
+"w": 0.124,
+"h": 0.636,
+"style": "frosted"
+}
+],
+"handle": {
+"type": "none"
+},
+"color": "#f3f2ee"
+},
+{
+"id": "rda-moda-22-oak-translucent",
+"name": "Moda 22",
+"range": "Corinthian Moda",
+"design": 22,
+"glass_available": true,
+"codes": [
+"AMOD22",
+"AMOD22GC",
+"AMOD22GT",
+"PMOD22",
+"PMOD22GC"
+],
+"finish": "timber",
+"wood": "maple",
+"size": "single",
+"frame": {
+"stile": 0.12,
+"top": 0.049,
+"bottom": 0.067
+},
+"variant": "glass",
+"desc": "Two medium clear glass lites at mid-height, each followed by a narrow glass slot and a short lite toward the top and bottom.",
+"glass": "clear",
+"parts": [
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.049,
+"w": 0.755,
+"h": 0.155,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.215,
+"w": 0.755,
+"h": 0.013,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.248,
+"w": 0.755,
+"h": 0.253,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.517,
+"w": 0.755,
+"h": 0.217,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.756,
+"w": 0.755,
+"h": 0.013,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.789,
+"w": 0.755,
+"h": 0.144,
+"style": "frosted"
+}
+],
+"handle": {
+"type": "none"
+}
+},
+{
+"id": "rda-moda-22-primed",
+"name": "Moda 22",
+"range": "Corinthian Moda",
+"design": 22,
+"glass_available": true,
+"codes": [
+"AMOD22",
+"AMOD22GC",
+"AMOD22GT",
+"PMOD22",
+"PMOD22GC"
+],
+"finish": "paint",
+"wood": "maple",
+"size": "single",
+"frame": {
+"stile": 0.12,
+"top": 0.049,
+"bottom": 0.067
+},
+"variant": "solid",
+"desc": "Two medium panels at mid-height, each with a narrow slot and a short panel beyond it toward the top and bottom.",
+"glass": "",
+"parts": [
+{
+"t": "panel",
+"x": 0.12,
+"y": 0.049,
+"w": 0.755,
+"h": 0.155,
+"style": "shaker"
+},
+{
+"t": "panel",
+"x": 0.12,
+"y": 0.215,
+"w": 0.755,
+"h": 0.013,
+"style": "shaker"
+},
+{
+"t": "panel",
+"x": 0.12,
+"y": 0.248,
+"w": 0.755,
+"h": 0.253,
+"style": "shaker"
+},
+{
+"t": "panel",
+"x": 0.12,
+"y": 0.517,
+"w": 0.755,
+"h": 0.217,
+"style": "shaker"
+},
+{
+"t": "panel",
+"x": 0.12,
+"y": 0.756,
+"w": 0.755,
+"h": 0.013,
+"style": "shaker"
+},
+{
+"t": "panel",
+"x": 0.12,
+"y": 0.789,
+"w": 0.755,
+"h": 0.144,
+"style": "shaker"
+}
+],
+"handle": {
+"type": "none"
+},
+"color": "#f3f2ee"
+},
+{
+"id": "rda-moda-22-glass-primed",
+"name": "Moda 22",
+"range": "Corinthian Moda",
+"design": 22,
+"glass_available": true,
+"codes": [
+"AMOD22",
+"AMOD22GC",
+"AMOD22GT",
+"PMOD22",
+"PMOD22GC"
+],
+"finish": "paint",
+"wood": "maple",
+"size": "single",
+"frame": {
+"stile": 0.12,
+"top": 0.049,
+"bottom": 0.067
+},
+"variant": "glass",
+"desc": "Two medium clear glass lites at mid-height, each followed by a narrow glass slot and a short lite toward the top and bottom.",
+"glass": "clear",
+"parts": [
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.049,
+"w": 0.755,
+"h": 0.155,
+"style": "clear"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.215,
+"w": 0.755,
+"h": 0.013,
+"style": "clear"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.248,
+"w": 0.755,
+"h": 0.253,
+"style": "clear"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.517,
+"w": 0.755,
+"h": 0.217,
+"style": "clear"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.756,
+"w": 0.755,
+"h": 0.013,
+"style": "clear"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.789,
+"w": 0.755,
+"h": 0.144,
+"style": "clear"
+}
+],
+"handle": {
+"type": "none"
+},
+"color": "#f3f2ee"
+},
+{
+"id": "rda-moda-22-primed-translucent",
+"name": "Moda 22",
+"range": "Corinthian Moda",
+"design": 22,
+"glass_available": true,
+"codes": [
+"AMOD22",
+"AMOD22GC",
+"AMOD22GT",
+"PMOD22",
+"PMOD22GC"
+],
+"finish": "paint",
+"wood": "maple",
+"size": "single",
+"frame": {
+"stile": 0.12,
+"top": 0.049,
+"bottom": 0.067
+},
+"variant": "glass",
+"desc": "Two medium clear glass lites at mid-height, each followed by a narrow glass slot and a short lite toward the top and bottom.",
+"glass": "clear",
+"parts": [
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.049,
+"w": 0.755,
+"h": 0.155,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.215,
+"w": 0.755,
+"h": 0.013,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.248,
+"w": 0.755,
+"h": 0.253,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.517,
+"w": 0.755,
+"h": 0.217,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.756,
+"w": 0.755,
+"h": 0.013,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.789,
+"w": 0.755,
+"h": 0.144,
+"style": "frosted"
+}
+],
+"handle": {
+"type": "none"
+},
+"color": "#f3f2ee"
+},
+{
+"id": "rda-moda-23-oak-translucent",
+"name": "Moda 23",
+"range": "Corinthian Moda",
+"design": 23,
+"glass_available": true,
+"codes": [
+"AMOD23",
+"AMOD23GC",
+"AMOD23GT",
+"PMOD23",
+"PMOD23GC"
+],
+"finish": "timber",
+"wood": "maple",
+"size": "single",
+"frame": {
+"stile": 0.12,
+"top": 0.049,
+"bottom": 0.067
+},
+"variant": "glass",
+"desc": "Two upper and two lower clear glass lites split by a wide centre stile, with a full-width lite across the middle.",
+"glass": "clear",
+"parts": [
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.049,
+"w": 0.327,
+"h": 0.297,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.539,
+"y": 0.049,
+"w": 0.336,
+"h": 0.297,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.393,
+"w": 0.755,
+"h": 0.197,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.634,
+"w": 0.323,
+"h": 0.299,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.553,
+"y": 0.634,
+"w": 0.322,
+"h": 0.299,
+"style": "frosted"
+}
+],
+"handle": {
+"type": "none"
+}
+},
+{
+"id": "rda-moda-23-primed",
+"name": "Moda 23",
+"range": "Corinthian Moda",
+"design": 23,
+"glass_available": true,
+"codes": [
+"AMOD23",
+"AMOD23GC",
+"AMOD23GT",
+"PMOD23",
+"PMOD23GC"
+],
+"finish": "paint",
+"wood": "maple",
+"size": "single",
+"frame": {
+"stile": 0.12,
+"top": 0.049,
+"bottom": 0.067
+},
+"variant": "solid",
+"desc": "Two upper and two lower panels side by side split by a wide centre stile, with one full-width panel across the middle.",
+"glass": "",
+"parts": [
+{
+"t": "panel",
+"x": 0.12,
+"y": 0.049,
+"w": 0.327,
+"h": 0.297,
+"style": "shaker"
+},
+{
+"t": "panel",
+"x": 0.539,
+"y": 0.049,
+"w": 0.336,
+"h": 0.297,
+"style": "shaker"
+},
+{
+"t": "panel",
+"x": 0.12,
+"y": 0.393,
+"w": 0.755,
+"h": 0.197,
+"style": "shaker"
+},
+{
+"t": "panel",
+"x": 0.12,
+"y": 0.634,
+"w": 0.323,
+"h": 0.299,
+"style": "shaker"
+},
+{
+"t": "panel",
+"x": 0.553,
+"y": 0.634,
+"w": 0.322,
+"h": 0.299,
+"style": "shaker"
+}
+],
+"handle": {
+"type": "none"
+},
+"color": "#f3f2ee"
+},
+{
+"id": "rda-moda-23-glass-primed",
+"name": "Moda 23",
+"range": "Corinthian Moda",
+"design": 23,
+"glass_available": true,
+"codes": [
+"AMOD23",
+"AMOD23GC",
+"AMOD23GT",
+"PMOD23",
+"PMOD23GC"
+],
+"finish": "paint",
+"wood": "maple",
+"size": "single",
+"frame": {
+"stile": 0.12,
+"top": 0.049,
+"bottom": 0.067
+},
+"variant": "glass",
+"desc": "Two upper and two lower clear glass lites split by a wide centre stile, with a full-width lite across the middle.",
+"glass": "clear",
+"parts": [
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.049,
+"w": 0.327,
+"h": 0.297,
+"style": "clear"
+},
+{
+"t": "glass",
+"x": 0.539,
+"y": 0.049,
+"w": 0.336,
+"h": 0.297,
+"style": "clear"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.393,
+"w": 0.755,
+"h": 0.197,
+"style": "clear"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.634,
+"w": 0.323,
+"h": 0.299,
+"style": "clear"
+},
+{
+"t": "glass",
+"x": 0.553,
+"y": 0.634,
+"w": 0.322,
+"h": 0.299,
+"style": "clear"
+}
+],
+"handle": {
+"type": "none"
+},
+"color": "#f3f2ee"
+},
+{
+"id": "rda-moda-23-primed-translucent",
+"name": "Moda 23",
+"range": "Corinthian Moda",
+"design": 23,
+"glass_available": true,
+"codes": [
+"AMOD23",
+"AMOD23GC",
+"AMOD23GT",
+"PMOD23",
+"PMOD23GC"
+],
+"finish": "paint",
+"wood": "maple",
+"size": "single",
+"frame": {
+"stile": 0.12,
+"top": 0.049,
+"bottom": 0.067
+},
+"variant": "glass",
+"desc": "Two upper and two lower clear glass lites split by a wide centre stile, with a full-width lite across the middle.",
+"glass": "clear",
+"parts": [
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.049,
+"w": 0.327,
+"h": 0.297,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.539,
+"y": 0.049,
+"w": 0.336,
+"h": 0.297,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.393,
+"w": 0.755,
+"h": 0.197,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.634,
+"w": 0.323,
+"h": 0.299,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.553,
+"y": 0.634,
+"w": 0.322,
+"h": 0.299,
+"style": "frosted"
+}
+],
+"handle": {
+"type": "none"
+},
+"color": "#f3f2ee"
+},
+{
+"id": "rda-moda-24-oak-translucent",
+"name": "Moda 24",
+"range": "Corinthian Moda",
+"design": 24,
+"glass_available": true,
+"codes": [
+"AMOD24",
+"AMOD24GC",
+"AMOD24GT",
+"PMOD24",
+"PMOD24GC"
+],
+"finish": "timber",
+"wood": "maple",
+"size": "single",
+"frame": {
+"stile": 0.12,
+"top": 0.049,
+"bottom": 0.067
+},
+"variant": "glass",
+"desc": "Two upper and two lower clear glass lites split by a slim centre bar, with a full-width lite across the middle.",
+"glass": "clear",
+"parts": [
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.049,
+"w": 0.347,
+"h": 0.298,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.517,
+"y": 0.049,
+"w": 0.358,
+"h": 0.298,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.373,
+"w": 0.755,
+"h": 0.236,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.633,
+"w": 0.347,
+"h": 0.3,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.517,
+"y": 0.633,
+"w": 0.358,
+"h": 0.3,
+"style": "frosted"
+}
+],
+"handle": {
+"type": "none"
+}
+},
+{
+"id": "rda-moda-24-primed",
+"name": "Moda 24",
+"range": "Corinthian Moda",
+"design": 24,
+"glass_available": true,
+"codes": [
+"AMOD24",
+"AMOD24GC",
+"AMOD24GT",
+"PMOD24",
+"PMOD24GC"
+],
+"finish": "paint",
+"wood": "maple",
+"size": "single",
+"frame": {
+"stile": 0.12,
+"top": 0.049,
+"bottom": 0.067
+},
+"variant": "solid",
+"desc": "Two upper and two lower panels side by side split by a slim centre bar, with one full-width panel across the middle.",
+"glass": "",
+"parts": [
+{
+"t": "panel",
+"x": 0.12,
+"y": 0.049,
+"w": 0.347,
+"h": 0.298,
+"style": "shaker"
+},
+{
+"t": "panel",
+"x": 0.517,
+"y": 0.049,
+"w": 0.358,
+"h": 0.298,
+"style": "shaker"
+},
+{
+"t": "panel",
+"x": 0.12,
+"y": 0.373,
+"w": 0.755,
+"h": 0.236,
+"style": "shaker"
+},
+{
+"t": "panel",
+"x": 0.12,
+"y": 0.633,
+"w": 0.347,
+"h": 0.3,
+"style": "shaker"
+},
+{
+"t": "panel",
+"x": 0.517,
+"y": 0.633,
+"w": 0.358,
+"h": 0.3,
+"style": "shaker"
+}
+],
+"handle": {
+"type": "none"
+},
+"color": "#f3f2ee"
+},
+{
+"id": "rda-moda-24-glass-primed",
+"name": "Moda 24",
+"range": "Corinthian Moda",
+"design": 24,
+"glass_available": true,
+"codes": [
+"AMOD24",
+"AMOD24GC",
+"AMOD24GT",
+"PMOD24",
+"PMOD24GC"
+],
+"finish": "paint",
+"wood": "maple",
+"size": "single",
+"frame": {
+"stile": 0.12,
+"top": 0.049,
+"bottom": 0.067
+},
+"variant": "glass",
+"desc": "Two upper and two lower clear glass lites split by a slim centre bar, with a full-width lite across the middle.",
+"glass": "clear",
+"parts": [
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.049,
+"w": 0.347,
+"h": 0.298,
+"style": "clear"
+},
+{
+"t": "glass",
+"x": 0.517,
+"y": 0.049,
+"w": 0.358,
+"h": 0.298,
+"style": "clear"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.373,
+"w": 0.755,
+"h": 0.236,
+"style": "clear"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.633,
+"w": 0.347,
+"h": 0.3,
+"style": "clear"
+},
+{
+"t": "glass",
+"x": 0.517,
+"y": 0.633,
+"w": 0.358,
+"h": 0.3,
+"style": "clear"
+}
+],
+"handle": {
+"type": "none"
+},
+"color": "#f3f2ee"
+},
+{
+"id": "rda-moda-24-primed-translucent",
+"name": "Moda 24",
+"range": "Corinthian Moda",
+"design": 24,
+"glass_available": true,
+"codes": [
+"AMOD24",
+"AMOD24GC",
+"AMOD24GT",
+"PMOD24",
+"PMOD24GC"
+],
+"finish": "paint",
+"wood": "maple",
+"size": "single",
+"frame": {
+"stile": 0.12,
+"top": 0.049,
+"bottom": 0.067
+},
+"variant": "glass",
+"desc": "Two upper and two lower clear glass lites split by a slim centre bar, with a full-width lite across the middle.",
+"glass": "clear",
+"parts": [
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.049,
+"w": 0.347,
+"h": 0.298,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.517,
+"y": 0.049,
+"w": 0.358,
+"h": 0.298,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.373,
+"w": 0.755,
+"h": 0.236,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.12,
+"y": 0.633,
+"w": 0.347,
+"h": 0.3,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.517,
+"y": 0.633,
+"w": 0.358,
+"h": 0.3,
+"style": "frosted"
+}
+],
+"handle": {
+"type": "none"
+},
+"color": "#f3f2ee"
+},
+{
+"id": "rda-hume-ham1-translucent",
+"name": "Hume Hampton HAM1",
+"range": "Hume",
+"design": "HAM1",
+"variant": "glass",
+"glass_available": true,
+"desc": "Primed shaker-style door with one full-height opening between the stiles and rails, glazed with clear glass.",
+"glass": "Clear",
+"finish": "paint",
+"color": "#f3f2ee",
+"frame": {
+"stile": 0.125,
+"top": 0.05,
+"bottom": 0.1
+},
+"parts": [
+{
+"t": "glass",
+"x": 0.125,
+"y": 0.05,
+"w": 0.75,
+"h": 0.85,
+"style": "frosted"
+}
+],
+"handle": {
+"type": "none"
+}
+},
+{
+"id": "rda-hume-ham4-translucent",
+"name": "Hume Hampton HAM4",
+"range": "Hume",
+"design": "HAM4",
+"variant": "glass",
+"glass_available": true,
+"desc": "Primed shaker-style door with four equal openings stacked between evenly spaced rails, glazed with clear glass.",
+"glass": "Clear",
+"finish": "paint",
+"color": "#f3f2ee",
+"frame": {
+"stile": 0.125,
+"top": 0.05,
+"bottom": 0.1
+},
+"parts": [
+{
+"t": "glass",
+"x": 0.125,
+"y": 0.05,
+"w": 0.75,
+"h": 0.183,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.125,
+"y": 0.272,
+"w": 0.75,
+"h": 0.184,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.125,
+"y": 0.497,
+"w": 0.75,
+"h": 0.183,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.125,
+"y": 0.717,
+"w": 0.75,
+"h": 0.183,
+"style": "frosted"
+}
+],
+"handle": {
+"type": "none"
+}
+},
+{
+"id": "rda-hume-ham5-translucent",
+"name": "Hume Hampton HAM5",
+"range": "Hume",
+"design": "HAM5",
+"variant": "glass",
+"glass_available": true,
+"desc": "Primed shaker-style door with a wide top opening above a rail, with two tall openings split by a centre mullion below, glazed with clear glass.",
+"glass": "Clear",
+"finish": "paint",
+"color": "#f3f2ee",
+"frame": {
+"stile": 0.125,
+"top": 0.05,
+"bottom": 0.1
+},
+"parts": [
+{
+"t": "glass",
+"x": 0.125,
+"y": 0.05,
+"w": 0.75,
+"h": 0.175,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.125,
+"y": 0.268,
+"w": 0.325,
+"h": 0.632,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.55,
+"y": 0.268,
+"w": 0.325,
+"h": 0.632,
+"style": "frosted"
+}
+],
+"handle": {
+"type": "none"
+}
+},
+{
+"id": "rda-hume-ham6-translucent",
+"name": "Hume Hampton HAM6",
+"range": "Hume",
+"design": "HAM6",
+"variant": "glass",
+"glass_available": true,
+"desc": "Primed shaker-style door with six equal horizontal openings stacked between five evenly spaced rails, glazed with clear glass.",
+"glass": "Clear",
+"finish": "paint",
+"color": "#f3f2ee",
+"frame": {
+"stile": 0.125,
+"top": 0.05,
+"bottom": 0.1
+},
+"parts": [
+{
+"t": "glass",
+"x": 0.125,
+"y": 0.05,
+"w": 0.75,
+"h": 0.107,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.125,
+"y": 0.197,
+"w": 0.75,
+"h": 0.11,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.125,
+"y": 0.347,
+"w": 0.75,
+"h": 0.109,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.125,
+"y": 0.495,
+"w": 0.75,
+"h": 0.11,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.125,
+"y": 0.645,
+"w": 0.75,
+"h": 0.107,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.125,
+"y": 0.792,
+"w": 0.75,
+"h": 0.108,
+"style": "frosted"
+}
+],
+"handle": {
+"type": "none"
+}
+},
+{
+"id": "rda-hume-ham10-translucent",
+"name": "Hume Hampton HAM10",
+"range": "Hume",
+"design": "HAM10",
+"variant": "glass",
+"glass_available": true,
+"desc": "Primed shaker-style door with one wide full-height opening and a narrow full-height opening on the lock side, split by a mullion, glazed with clear glass.",
+"glass": "Clear",
+"finish": "paint",
+"color": "#f3f2ee",
+"frame": {
+"stile": 0.125,
+"top": 0.05,
+"bottom": 0.1
+},
+"parts": [
+{
+"t": "glass",
+"x": 0.125,
+"y": 0.05,
+"w": 0.56,
+"h": 0.85,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.778,
+"y": 0.05,
+"w": 0.097,
+"h": 0.85,
+"style": "frosted"
+}
+],
+"handle": {
+"type": "none"
+}
+},
+{
+"id": "rda-hume-ham12-translucent",
+"name": "Hume Hampton HAM12",
+"range": "Hume",
+"design": "HAM12",
+"variant": "glass",
+"glass_available": true,
+"desc": "Primed shaker-style door with a wide central opening flanked by a slim full-height opening on each side, split by narrow mullions, glazed with clear glass.",
+"glass": "Clear",
+"finish": "paint",
+"color": "#f3f2ee",
+"frame": {
+"stile": 0.125,
+"top": 0.05,
+"bottom": 0.1
+},
+"parts": [
+{
+"t": "glass",
+"x": 0.125,
+"y": 0.05,
+"w": 0.048,
+"h": 0.85,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.225,
+"y": 0.05,
+"w": 0.547,
+"h": 0.85,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.825,
+"y": 0.05,
+"w": 0.05,
+"h": 0.85,
+"style": "frosted"
+}
+],
+"handle": {
+"type": "none"
+}
+},
+{
+"id": "rda-hume-ham16-translucent",
+"name": "Hume Hampton HAM16",
+"range": "Hume",
+"design": "HAM16",
+"variant": "glass",
+"glass_available": true,
+"desc": "Primed shaker-style door with a wide full-height opening with two slim full-height openings beside it on the lock side, glazed with clear glass.",
+"glass": "Clear",
+"finish": "paint",
+"color": "#f3f2ee",
+"frame": {
+"stile": 0.125,
+"top": 0.05,
+"bottom": 0.1
+},
+"parts": [
+{
+"t": "glass",
+"x": 0.125,
+"y": 0.05,
+"w": 0.547,
+"h": 0.85,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.72,
+"y": 0.05,
+"w": 0.05,
+"h": 0.85,
+"style": "frosted"
+},
+{
+"t": "glass",
+"x": 0.818,
+"y": 0.05,
+"w": 0.057,
+"h": 0.85,
+"style": "frosted"
+}
+],
+"handle": {
+"type": "none"
+}
+}
+]
