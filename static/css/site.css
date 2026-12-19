@@ -22,17 +22,24 @@ h3{font-size:16px;margin:0 0 6px}
 /* header */
 /* Top bar, header and the turning strip */
 .wx{max-width:1440px;margin:0 auto;padding:0 40px}
-.util{background:var(--dark);color:#d9d2c8;font-size:12.5px}
-.util-in{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:34px}
-.util a{color:#fff;text-decoration:none}.util a:hover{color:#fff;text-decoration:underline}
+.util{background:#f4f1ec;color:#4a423a;font-size:12.5px;font-weight:500}
+.util-in{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:36px}
+.util a{color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:6px;transition:color .25s}
+.util a:hover{color:var(--cu)}
 .util-r{display:flex;align-items:center}
-.util-r>*+*{border-left:1px solid #555;margin-left:16px;padding-left:16px}
-.util-p{font-weight:600}.m-only{display:none}
-.top{background:#fff;color:var(--ink);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.util-r>*+*{margin-left:14px;padding-left:14px;border-left:1px solid #d3cbc0}
+.util-p{font-weight:600}.util-p svg{color:var(--cu)}
+.m-only{display:none}
+.top{background:#fff;color:var(--ink);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;transition:box-shadow .5s var(--ease),border-color .5s}
+.lifted .top{border-color:transparent;box-shadow:0 1px 0 rgba(29,26,23,.06),0 14px 30px -18px rgba(29,26,23,.35)}
 .top-in{display:flex;align-items:center;gap:24px;min-height:72px}
 .logo{display:flex;align-items:center;gap:12px;color:var(--ink);text-decoration:none;flex:none}
 .logo:hover{color:var(--ink)}
-.logo .lg{width:56px;height:31px;color:var(--logo);display:block}
+.logo .lg{width:58px;height:37px;display:block;border-radius:6px;box-shadow:0 1px 1px rgba(10,20,40,.25),0 6px 14px -6px rgba(10,20,40,.55)}
+.logo-mk{position:relative;display:block;border-radius:6px;overflow:hidden;flex:none}
+.logo-mk::after{content:'';position:absolute;top:-20%;bottom:-20%;left:-60%;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55) 50%,transparent);transform:skewX(-18deg);animation:sheen 1.6s .5s var(--ease) both}
+.logo:hover .logo-mk::after{animation:sheen 1.1s var(--ease) both}
+@keyframes sheen{from{left:-60%}to{left:130%}}
 .logo-text{font-weight:600;font-size:13px;letter-spacing:.16em;white-space:nowrap}
 .mainnav{display:flex;margin:0 auto}
 .mainnav a{position:relative;color:var(--ink);text-decoration:none;font-weight:500;font-size:15.5px;padding:10px 13px}
@@ -47,17 +54,42 @@ h3{font-size:16px;margin:0 0 6px}
 .qbtn{display:flex;align-items:center;gap:8px;color:var(--ink);text-decoration:none;font-weight:500;white-space:nowrap}
 .qbtn:hover{color:var(--cu)}
 .qbtn #qcount{background:var(--ink);color:#fff;font-size:12px;font-weight:600;border-radius:10px;padding:1px 7px;min-width:20px;text-align:center}
-.promo{position:relative;background:var(--soft);height:54px;overflow:hidden}
+/* The message strip: deep navy (the badge colour), a slow drifting light behind, messages that slide in out of a blur,
+   a gold light sweep on every change and a thin gold bar that fills while each message shows. */
+.promo{position:relative;height:66px;overflow:hidden;color:#eef1f6;background:linear-gradient(90deg,#0f1a2e,#1d2f4e 50%,#0f1a2e);isolation:isolate}
+.promo::before{content:'';position:absolute;inset:-60% -20%;z-index:-1;background:radial-gradient(closest-side,rgba(214,150,92,.30),transparent 70%) 0 0/38% 100% no-repeat,radial-gradient(closest-side,rgba(120,160,230,.20),transparent 70%) 100% 0/34% 100% no-repeat;animation:drift 16s ease-in-out infinite alternate}
+@keyframes drift{from{background-position:8% 50%,92% 50%}to{background-position:62% 50%,30% 50%}}
+.promo::after{content:'';position:absolute;top:0;bottom:0;left:-30%;width:22%;z-index:1;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(255,226,170,.16) 45%,rgba(255,240,210,.28) 50%,rgba(255,226,170,.16) 55%,transparent);transform:skewX(-20deg);opacity:0}
+.promo.sweep::after{animation:sweep 1.25s var(--ease)}
+@keyframes sweep{0%{left:-30%;opacity:1}100%{left:115%;opacity:1}}
 .promo-in{position:absolute;inset:0}
-.promo-m{position:absolute;inset:0;margin:0;display:flex;align-items:center;justify-content:center;gap:4px 12px;flex-wrap:wrap;padding:0 72px;text-align:center;font-size:14.5px;opacity:0;transform:translateY(10px);transition:opacity .5s var(--ease),transform .5s var(--ease);pointer-events:none}
-.promo-m.on{opacity:1;transform:none;pointer-events:auto}
-.promo-m b{font-weight:600;font-size:15px}
-.promo-m a{color:var(--ink);font-weight:500;text-underline-offset:3px}
-.promo-b{position:absolute;top:50%;margin-top:-20px;z-index:2;width:40px;height:40px;border:0;border-radius:20px;background:none;color:#444;cursor:pointer;display:grid;place-items:center;padding:0}
-.promo-b:hover{background:#e4ddd2}.promo-l{left:24px}.promo-r{right:24px}
-.promo-p{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);display:flex;gap:5px}
-.promo-p i{width:5px;height:5px;border-radius:3px;background:#cbc2b6;transition:width .4s var(--ease),background .4s}
-.promo-p i.on{width:16px;background:#555}
+.promo-m{position:absolute;inset:0;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0 80px 6px;text-align:center;opacity:0;pointer-events:none;transform:translateX(56px);filter:blur(8px);transition:opacity .6s var(--ease),transform .8s var(--ease),filter .7s var(--ease)}
+.promo-m.from-l{transform:translateX(-56px)}
+.promo-m.to-l{transform:translateX(-56px)}.promo-m.to-r{transform:translateX(56px)}
+.promo-m.still{transition:none}
+.promo-m.on{opacity:1;transform:none;filter:none;pointer-events:auto}
+.promo-m b{font-weight:600;font-size:15px;letter-spacing:.01em;color:#fff;display:inline-flex;align-items:center;gap:8px}
+.pm-t{font-size:13.5px;color:#b9c3d4}
+.promo-m .pm-t{transition:opacity .9s .12s var(--ease),transform .9s .12s var(--ease)}
+.promo-m:not(.on) .pm-t{opacity:0;transform:translateX(18px)}
+.promo-m a{color:#f0c891;font-weight:500;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;padding-bottom:1px;transition:background-size .35s var(--ease),color .25s}
+.promo-m a:hover{color:#ffe2b4;background-size:0 1px;background-position:100% 100%}
+/* Christmas: the title in moving gold, two small stars that twinkle */
+.pm-xm b{background:linear-gradient(100deg,#e9c27e 20%,#fff5dc 40%,#e9c27e 60%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gold 4.5s linear infinite;font-size:16px}
+.pm-star{color:#f0c891;animation:tw 2.4s ease-in-out infinite}
+.pm-star+.pm-star,b .pm-star:last-child{animation-delay:1.2s}
+@keyframes gold{to{background-position:-250% 0}}
+@keyframes tw{0%,100%{opacity:.55;transform:scale(.8) rotate(0)}50%{opacity:1;transform:scale(1.15) rotate(36deg)}}
+.promo-b{position:absolute;top:50%;margin-top:-20px;z-index:2;width:40px;height:40px;border:0;border-radius:20px;background:rgba(255,255,255,.06);color:#dfe5ee;cursor:pointer;display:grid;place-items:center;padding:0;transition:background .25s,transform .35s var(--ease)}
+.promo-b:hover{background:rgba(255,255,255,.16)}.promo-l{left:24px}.promo-r{right:24px}
+.promo-l:hover{transform:translateX(-2px)}.promo-r:hover{transform:translateX(2px)}
+.promo-p{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);display:flex;gap:6px;z-index:2}
+.promo-p i{position:relative;width:6px;height:3px;border-radius:2px;background:rgba(255,255,255,.25);overflow:hidden;transition:width .5s var(--ease)}
+.promo-p i.on{width:28px}
+.promo-p i b{position:absolute;inset:0;transform:scaleX(0);transform-origin:left;background:linear-gradient(90deg,#c98a4f,#f4d29a);box-shadow:0 0 8px rgba(244,210,154,.8)}
+.promo-p i.on b{animation:pm-fill 6.5s linear forwards}
+.promo:hover .promo-p i.on b,.promo:focus-within .promo-p i.on b{animation-play-state:paused}
+@keyframes pm-fill{to{transform:scaleX(1)}}
 
 /* layout */
 .cols{display:grid;grid-template-columns:250px 1fr;gap:24px;padding-top:20px;padding-bottom:40px}
@@ -446,7 +478,8 @@ h1,h2,.duo h2{font-family:inherit;letter-spacing:-.015em}
 .rv-on .arch img{transform:scale(1.1)}.rv-on .arch.in img{transform:none}
 @media (prefers-reduced-motion:reduce){
  .hh-img img,.hh-t>*{animation:none}
- .promo-m,.mainnav a::after,.pill i,.rg-i,.job img,.ft img,.go,.st-i img,.arch img{transition:none}
+ .promo::before,.pm-xm b,.pm-star,.logo-mk::after,.promo-p i.on b{animation:none}.promo.sweep::after{animation:none}
+ .promo-m,.promo-m .pm-t,.mainnav a::after,.pill i,.rg-i,.job img,.ft img,.go,.st-i img,.arch img{transition:none}
  .job:hover img,.st:hover .st-i img{transform:none}
 }
 @media (max-width:1180px){
@@ -459,14 +492,14 @@ h1,h2,.duo h2{font-family:inherit;letter-spacing:-.015em}
 @media (max-width:900px){
  .wx{padding:0 18px}
  .sc{margin:0 -18px;padding:6px 18px 10px;scroll-padding:0 18px}
- .util-t,.util-a,.util-w{display:none}.m-only{display:inline}
- .util-in{justify-content:center}.util-r>*+*{margin-left:14px;padding-left:14px}
+ .util-t,.util-w{display:none}
+ .util-in{justify-content:center}
  .top{position:static}
  .top-in{gap:10px 16px}
- .logo .lg{width:48px;height:27px}.logo-text{font-size:11.5px}
+ .logo .lg{width:50px;height:32px}.logo-text{font-size:11.5px}
  .search{order:4;flex:1 1 100%;margin:0 0 12px}
  .qbtn{margin-left:auto;font-size:14.5px}
- .promo{height:64px}.promo-m{padding:0 50px;font-size:13.5px;gap:0 8px;line-height:1.35}.promo-m b{font-size:13.5px}.promo-l{left:4px}.promo-r{right:4px}
+ .promo-l{left:6px}.promo-r{right:6px}.pm-t{font-size:13px}
  .hh{height:auto;min-height:0}
  .hh-img{position:relative;height:56vh;min-height:340px}
  .hh::after{background:linear-gradient(0deg,rgba(15,10,6,.92) 0%,rgba(15,10,6,.86) 38%,rgba(15,10,6,.2) 62%,rgba(15,10,6,0) 76%)}
@@ -489,5 +522,5 @@ h1,h2,.duo h2{font-family:inherit;letter-spacing:-.015em}
  .arch .lg{width:150px}
 }
 @media (max-width:420px){.logo-text span{display:none}.hh h1{font-size:40px}.easy{grid-template-columns:1fr}}
-@media (max-width:600px){.promo{height:52px}.promo-m span{display:none}.promo-m{gap:0 10px}}
+@media (max-width:600px){.promo{height:62px}.pm-x{display:none}.promo-m{padding:0 50px 6px}.promo-m b{font-size:14px}}
 @media (max-width:900px){.mainnav a{padding:10px 11px;font-size:15px}}

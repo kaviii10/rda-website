@@ -134,5 +134,5 @@ button.btnl{background:#fff;font:inherit;font-size:14px;cursor:pointer}
 .tools .search{margin:0;flex:1;min-width:180px}
 
 /* the real rda logo (drawn as lines) */
-.alg{padding:6px 8px!important;font:inherit!important}.alg .lg{width:36px;height:20px;display:block;color:#fff}
-.qlogo .qlg{background:none!important;padding:0!important}.qlg .lg{width:64px;height:36px;display:block;color:#965635}
+.alg{padding:0!important;background:none!important;font:inherit!important}.alg .lg{width:44px;height:28px;display:block;border-radius:5px}
+.qlogo .qlg{background:none!important;padding:0!important}.qlg .lg{width:70px;height:45px;display:block;border-radius:6px}

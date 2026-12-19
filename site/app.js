@@ -21,13 +21,20 @@
       .sort(function (a, b) { return (a.order || 0) - (b.order || 0) || String(a.code).localeCompare(b.code); });
   }
   // The Royal Doors "rda" logo, drawn as lines so it stays sharp at any size and takes the text colour.
-  var LOGO = '<svg class="lg" viewBox="28 3.25 108 59.75" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="8.5"><path d="M32.25 63V43a15.75 15.75 0 0 1 31.5 0M55.75 43a15.75 15.75 0 0 0 31.5 0M71.5 27.25A15.75 15.75 0 0 1 87.25 43M87.25 3.25V63M131.75 43V63"/><circle cx="116" cy="43" r="15.75"/></g></svg>';
+  // The Royal Doors logo: white "rda" stitched on navy, like the embroidered badge on Bala's jacket.
+  // The letters are drawn twice: a soft shadow under them (raised thread) and fine cross-lines along each stroke (satin stitch).
+  var RDA = '<path d="M32.25 63V43a15.75 15.75 0 0 1 31.5 0M55.75 43a15.75 15.75 0 0 0 31.5 0M71.5 27.25A15.75 15.75 0 0 1 87.25 43M87.25 3.25V63M131.75 43V63"/><circle cx="116" cy="43" r="15.75"/>';
+  // Each stroke is laid as a base and then fine cross threads, stems last, so they sit on top like real embroidery.
+  var LOGO = '<svg class="lg" viewBox="0 0 100 64" aria-hidden="true" focusable="false"><rect width="100" height="64" rx="10" fill="#1d2f4e"/><g transform="translate(15.5 10.5) scale(.64) translate(-28 -3.25)" fill="none" stroke-width="9">' +
+    '<g stroke="#0b1528" stroke-opacity=".6" stroke-width="9.8" transform="translate(.3 1.5)">' + RDA + '</g><path d="M32.25 63V43a15.75 15.75 0 0 1 31.5 0" stroke="#d9dee7"/><path d="M32.25 63V43a15.75 15.75 0 0 1 31.5 0" stroke="#fff" stroke-dasharray=".95 .5"/><path d="M55.75 43a15.75 15.75 0 0 0 31.5 0" stroke="#d9dee7"/><path d="M55.75 43a15.75 15.75 0 0 0 31.5 0" stroke="#fff" stroke-dasharray=".95 .5"/><path d="M71.5 27.25A15.75 15.75 0 0 1 87.25 43" stroke="#d9dee7"/><path d="M71.5 27.25A15.75 15.75 0 0 1 87.25 43" stroke="#fff" stroke-dasharray=".95 .5"/><circle cx="116" cy="43" r="15.75" stroke="#d9dee7"/><circle cx="116" cy="43" r="15.75" stroke="#fff" stroke-dasharray=".95 .5"/><path d="M87.25 3.25V63" stroke="#d9dee7"/><path d="M87.25 3.25V63" stroke="#fff" stroke-dasharray=".95 .5"/><path d="M131.75 43V63" stroke="#d9dee7"/><path d="M131.75 43V63" stroke="#fff" stroke-dasharray=".95 .5"/></g></svg>';
+  var LOGO_LINE = '<svg class="lg" viewBox="28 3.25 108 59.75" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="8.5">' + RDA + '</g></svg>';
   var ARR = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   var ARL = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   var REDUCE = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   // The strip under the header turns over by itself (only true, standing facts; no countdowns or "only 2 left").
   function promos(s) {
     return [
+      festive(s) ? ['Merry Christmas', String(s.season_message || 'And a happy New Year from all of us at Royal Doors Australia.').replace(/^Merry Christmas,? (and )?/i, function (m, a) { return a ? 'And ' : ''; }), '', '', 'xm'] : null,
       ['Made to order', 'Every door is made for your job' + (s.lead_time ? ', ' + s.lead_time + ' from your purchase order.' : '.'), '/delivery/', 'Delivery & lead times'],
       ['Builders & resellers', 'Ask us about trade pricing and ordering.', '/trade-account/', 'Trade enquiries'],
       ['One list, one quote', 'Add doors and hardware as you browse, then send us the list.', '/quote/', 'Your quote list'],
@@ -83,9 +90,8 @@
     document.body.classList.toggle('xmas', xmas);
     snow(xmas);
     app.innerHTML = '<a class="skip" href="#main">Skip to content</a>' +
-      (xmas ? '<div class="xmas-bar" role="note"><img src="' + u('/static/img/holly.svg') + '" alt="">' + esc(s.season_message || 'Merry Christmas and a happy New Year from all of us at Royal Doors Australia') + '<img src="' + u('/static/img/holly.svg') + '" alt=""></div>' : '') +
-      '<div class="util"><div class="wx util-in"><span class="util-t">' + esc(s.tagline) + '</span><span class="util-r"><span class="util-a">' + esc(s.address) + '</span><a class="util-p" href="tel:' + esc(tel(s.phone)) + '"><span class="m-only">Call </span>' + esc(s.phone) + '</a><a class="util-w" href="' + u('/where-to-buy/') + '">Where to buy</a><a href="' + u('/trade-account/') + '">Trade enquiries</a></span></div></div>' +
-      '<header class="top"><div class="wx top-in"><a class="logo" href="' + u('/') + '" aria-label="Royal Doors Australia, home">' + LOGO + '<span class="logo-text">ROYAL DOORS <span>AUSTRALIA</span></span></a>' +
+      '<div class="util"><div class="wx util-in"><span class="util-t">' + esc(s.tagline) + '</span><span class="util-r"><a class="util-w" href="' + u('/where-to-buy/') + '">Where to buy</a><a class="util-w" href="' + u('/trade-account/') + '">Trade enquiries</a><a href="' + u('/contact/') + '">Contact</a><a class="util-p" href="tel:' + esc(tel(s.phone)) + '"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M6.6 3.5 9 3l1.6 4.2-2 1.4a11 11 0 0 0 5.8 5.8l1.4-2L20 14v2.4c0 1-.8 1.7-1.8 1.6C10.5 17.4 6 12.9 5 5.3 4.9 4.3 5.6 3.5 6.6 3.5z" fill="currentColor"/></svg>' + esc(s.phone) + '</a></span></div></div>' +
+      '<header class="top"><div class="wx top-in"><a class="logo" href="' + u('/') + '" aria-label="Royal Doors Australia, home"><span class="logo-mk">' + LOGO + '</span><span class="logo-text">ROYAL DOORS <span>AUSTRALIA</span></span></a>' +
       '<nav class="mainnav" aria-label="Main">' + nav.map(function (n) { return '<a href="' + u(n[0]) + '"' + (here(n[0]) ? ' class="on" aria-current="page"' : '') + '>' + n[1] + '</a>'; }).join('') + '</nav>' +
       '<form class="search" action="' + u('/search/') + '" method="get" role="search"><input name="q" type="search" placeholder="Search doors" aria-label="Search doors, codes, timbers"><button aria-label="Search"><svg viewBox="0 0 24 24" width="18" height="18"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></form>' +
       '<a class="qbtn" href="' + u('/quote/') + '">Quote list <span id="qcount">0</span></a></div></header>' +
@@ -107,22 +113,34 @@
   function promoStrip(s) {
     var m = promos(s); if (!m.length) return '';
     promoAt = promoAt % m.length;
-    return '<div class="promo" role="region" aria-label="Good to know"><button class="promo-b promo-l" data-promo="-1" aria-label="Previous message">' + ARL + '</button><div class="promo-in" aria-live="polite">' +
-      m.map(function (x, i) { return '<p class="promo-m' + (i === promoAt ? ' on' : '') + '"' + (i === promoAt ? '' : ' aria-hidden="true"') + '><b>' + esc(x[0]) + '</b> <span>' + esc(x[1]) + '</span> <a href="' + u(x[2]) + '"' + (i === promoAt ? '' : ' tabindex="-1"') + '>' + esc(x[3]) + '</a></p>'; }).join('') +
-      '</div><button class="promo-b promo-r" data-promo="1" aria-label="Next message">' + ARR + '</button><span class="promo-p" aria-hidden="true">' + m.map(function (x, i) { return '<i' + (i === promoAt ? ' class="on"' : '') + '></i>'; }).join('') + '</span></div>';
+    var star = '<svg class="pm-star" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M12 2.5l2.6 6.1 6.6.6-5 4.4 1.5 6.5L12 16.7l-5.7 3.4 1.5-6.5-5-4.4 6.6-.6z" fill="currentColor"/></svg>';
+    return '<div class="promo' + (m[0][4] && promoAt === 0 ? ' is-xm' : '') + '" role="region" aria-label="Good to know"><button class="promo-b promo-l" data-promo="-1" aria-label="Previous message">' + ARL + '</button><div class="promo-in" aria-live="polite">' +
+      m.map(function (x, i) { var on = i === promoAt; return '<p class="promo-m' + (on ? ' on' : '') + (x[4] ? ' pm-xm' : '') + '"' + (on ? '' : ' aria-hidden="true"') + '><b>' + (x[4] ? star : '') + esc(x[0]) + (x[4] ? star : '') + '</b><span class="pm-t"><span class="pm-x">' + esc(x[1]) + '</span>' +
+        (x[2] ? ' <a href="' + u(x[2]) + '"' + (on ? '' : ' tabindex="-1"') + '>' + esc(x[3]) + '</a>' : '') + '</span></p>'; }).join('') +
+      '</div><button class="promo-b promo-r" data-promo="1" aria-label="Next message">' + ARR + '</button><span class="promo-p" aria-hidden="true">' + m.map(function (x, i) { return '<i' + (i === promoAt ? ' class="on"' : '') + '><b></b></i>'; }).join('') + '</span></div>';
   }
+  // Slides to the next message (or back): the old one leaves one way, the new one comes in from the other side.
   function promoGo(step) {
     var box = document.querySelector('.promo'); if (!box) return;
-    var ms = box.querySelectorAll('.promo-m'), ps = box.querySelectorAll('.promo-p i'); if (!ms.length) return;
-    promoAt = (promoAt + step + ms.length) % ms.length;
-    for (var i = 0; i < ms.length; i++) {
-      var on = i === promoAt; ms[i].classList.toggle('on', on); if (ps[i]) ps[i].classList.toggle('on', on);
+    var ms = box.querySelectorAll('.promo-m'), ps = box.querySelectorAll('.promo-p i'), n = ms.length; if (n < 2) return;
+    var old = ms[promoAt]; promoAt = (promoAt + step + n) % n; var nu = ms[promoAt];
+    nu.classList.add('still'); nu.classList.toggle('from-l', step < 0); void nu.offsetWidth; nu.classList.remove('still');
+    old.classList.remove('on'); old.classList.toggle('to-r', step < 0); old.classList.toggle('to-l', step > 0);
+    nu.classList.remove('to-l', 'to-r', 'from-l'); nu.classList.add('on');
+    box.classList.toggle('is-xm', nu.classList.contains('pm-xm'));
+    box.classList.remove('sweep'); void box.offsetWidth; if (!REDUCE) box.classList.add('sweep');
+    for (var i = 0; i < n; i++) {
+      var on = i === promoAt; if (ps[i]) ps[i].classList.toggle('on', on);
       if (on) ms[i].removeAttribute('aria-hidden'); else ms[i].setAttribute('aria-hidden', 'true');
       var a = ms[i].querySelector('a'); if (a) { if (on) a.removeAttribute('tabindex'); else a.setAttribute('tabindex', '-1'); }
     }
   }
-  // Turns every 6 seconds; holds still while the pointer or keyboard is on it, while the tab is hidden, and for "reduce motion".
-  if (!REDUCE) setInterval(function () { var b = document.querySelector('.promo'); if (b && !document.hidden && !b.matches(':hover') && !b.contains(document.activeElement)) promoGo(1); }, 6000);
+  // The little bar under the messages fills over 6 seconds, then the strip moves on. It holds while the pointer
+  // or keyboard is on the strip (CSS pauses the bar), and there is no timer at all for "reduce motion".
+  document.addEventListener('animationend', function (e) { if (e.animationName === 'pm-fill' && e.target.closest('.promo-p i.on')) promoGo(1); });
+  // The header lifts with a soft shadow once the page scrolls under it.
+  var lifted = false;
+  window.addEventListener('scroll', function () { var t = window.scrollY > 40; if (t !== lifted) { lifted = t; document.documentElement.classList.toggle('lifted', t); } }, { passive: true });
 
   // Sections ease into place as they come into view (once). Off for "reduce motion" and old browsers: then everything simply shows.
   var seen = window.IntersectionObserver && !REDUCE ? new IntersectionObserver(function (es) {
@@ -247,7 +265,7 @@
     var map = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent((s.company || '') + ', ' + (s.address || ''));
     var end = '<section class="end"><div class="wx end-g"><div' + RV + '><h2>Come and see<br>the doors.</h2><p class="end-a">' + esc(s.address) + '<br><a href="tel:' + esc(tel(s.phone)) + '">' + esc(s.phone) + '</a> · <a href="mailto:' + esc(s.email) + '">' + esc(s.email) + '</a></p>' +
       '<p class="pills"><a class="pill pw" href="' + esc(map) + '" target="_blank" rel="noopener">Get directions <i>' + ARR + '</i></a><a class="pill po" href="tel:' + esc(tel(s.phone)) + '">Call ' + esc(s.contact_name || 'us') + '</a></p></div>' +
-      '<div class="arch"' + RV + '><img src="' + H + 'end.jpg" alt="" loading="lazy" width="1000" height="562">' + LOGO + '</div></div></section>';
+      '<div class="arch"' + RV + '><img src="' + H + 'end.jpg" alt="" loading="lazy" width="1000" height="562">' + LOGO_LINE + '</div></div></section>';
 
     frame('', hero + range + xm + job + featured + story + easy + end, null, null, 'full');
   };
