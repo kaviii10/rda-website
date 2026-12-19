@@ -94,8 +94,9 @@
     var m = s.season || 'auto', d = new Date();
     return m === 'on' || (m === 'auto' && (d.getMonth() === 11 || (d.getMonth() === 0 && d.getDate() <= 6)));
   }
+  var STOCK = { in_stock: 'In stock', made_to_order: 'Made to order', unavailable: 'Currently unavailable' };
   function card(d) {
-    return '<a class="card" href="' + u('/door/' + esc(d.id) + '/') + '">' + (d.new ? '<span class="tag">New</span>' : '') +
+    return '<a class="card" href="' + u('/door/' + esc(d.id) + '/') + '">' + (d.new ? '<span class="tag">New</span>' : '') + (STOCK[d.stock] ? '<span class="stk stk-' + esc(d.stock) + '">' + STOCK[d.stock] + '</span>' : '') +
       '<span class="ph"><img src="' + esc(img(d.photo)) + '" alt="' + esc(d.code + ' ' + d.name) + '" loading="lazy" width="250" height="325"></span><span class="nm"><b>' + esc(d.code) + '</b> ' + esc(d.name) + '</span></a>';
   }
   function grid(ds) { return ds.length ? '<div class="grid">' + ds.map(card).join('') + '</div>' : '<p class="muted">No doors here yet.</p>'; }
@@ -156,18 +157,26 @@
     var sizes = d.sizes || [];
     var sizeSel = sizes.length ? '<label>Size (height × width × thickness)<select name="size">' + sizes.map(function (x) { return '<option>' + esc(x) + '</option>'; }).join('') + '<option>Custom size: tell us in the quote</option></select></label>' : '<label>Size<input name="size" placeholder="e.g. 2040 × 820 × 40 mm"></label>';
     var timSel = '<label>Timber<select name="timber">' + tims.map(function (t) { return '<option>' + esc(t.name) + '</option>'; }).join('') + '<option>Not sure yet</option></select></label>';
-    var rows = [['Code', esc(d.code)], ['Range', esc(k.name)], ['Glass', esc(d.glass || '—')], ['Timbers', esc(tims.map(function (t) { return t.name; }).join(', '))],
-      ['Sizes', sizes.map(esc).join('<br>') || 'Made to your size: ask us'], ['Lead time', esc(s.lead_time)], ['Warranty', esc((s.warranty_years || '1') + ' year')]];
+    var rows = [['Code', esc(d.code)], ['Range', esc(k.name)]];
+    if (d.type) rows.push(['Type', esc(d.type)]);
+    rows.push(['Glass', esc(d.glass || '—')], ['Timbers', esc(tims.map(function (t) { return t.name; }).join(', '))],
+      ['Sizes', sizes.map(esc).join('<br>') || 'Made to your size: ask us'], ['Lead time', esc(s.lead_time)], ['Warranty', esc((s.warranty_years || '1') + ' year')]);
+    (Array.isArray(d.details) ? d.details : []).forEach(function (x) { if (Array.isArray(x) && x[0]) rows.push([esc(x[0]), esc(x[1])]); });
+    var pics = [d.photo].concat(Array.isArray(d.photos) ? d.photos : []).filter(Boolean);
     var work = (C.gallery || []).filter(function (g) { return g.door === d.id; });
     var rel = doors(d.category).filter(function (x) { return x.id !== d.id; }).slice(0, 3);
-    frame(d.code + ' ' + d.name, '<div class="prod"><div class="prod-img"><img src="' + esc(img(d.photo)) + '" alt="' + esc(d.code + ' ' + d.name) + '" width="500" height="650">' + (d.photo_note ? '<p class="ph-note">' + esc(d.photo_note) + ': actual door may differ</p>' : '') + '</div>' +
-      '<div class="prod-info"><p class="code">' + esc(d.code) + '</p><h1>' + esc(d.name) + '</h1><p class="price">' + esc(d.price || 'Price on request') + '</p>' + paras(d.description) +
+    frame(d.code + ' ' + d.name, '<div class="prod"><div class="prod-img"><img id="mainpic" src="' + esc(img(d.photo)) + '" alt="' + esc(d.code + ' ' + d.name) + '" width="500" height="650">' + (d.photo_note ? '<p class="ph-note">' + esc(d.photo_note) + ': actual door may differ</p>' : '') +
+      (pics.length > 1 ? '<div class="pthumbs">' + pics.map(function (p2, i) { return '<button type="button" data-pic="' + esc(img(p2)) + '"' + (i ? '' : ' class="on"') + ' aria-label="Photo ' + (i + 1) + '"><img src="' + esc(img(p2)) + '" alt="" loading="lazy"></button>'; }).join('') + '</div>' : '') + '</div>' +
+      '<div class="prod-info"><p class="code">' + esc(d.code) + '</p><h1>' + esc(d.name) + '</h1><p class="price">' + esc(d.price || 'Price on request') + '</p>' + (STOCK[d.stock] ? '<p class="stk stk-' + esc(d.stock) + '">' + STOCK[d.stock] + '</p>' : '') + paras(d.description) +
       '<form class="addq">' + sizeSel + timSel + '<label>Quantity<input name="qty" type="number" min="1" value="1"></label><button class="btn" type="submit">Add to quote list</button><p class="added" role="status" hidden>Added. <a href="' + u('/quote/') + '">View quote list ›</a></p></form>' +
       '<p class="small">Questions? Call <a href="tel:' + esc(tel(s.phone)) + '">' + esc(s.phone) + '</a> or <a href="' + u('/contact/') + '">send us a message</a>.</p></div></div>' +
       '<h2>Specifications</h2><table class="spec">' + rows.map(function (r) { return '<tr><th>' + r[0] + '</th><td>' + r[1] + '</td></tr>'; }).join('') + '</table>' +
       (work.length ? '<section class="panel"><h2>Our work: ' + esc(d.code) + '</h2><div class="gal">' + work.map(fig).join('') + '</div></section>' : '') +
       (rel.length ? '<section class="panel"><h2>More ' + esc(k.name.toLowerCase()) + '</h2>' + grid(rel) + '</section>' : ''),
       [['Doors', '/doors/'], [k.name, '/doors/' + k.id + '/'], [d.code]], d.id);
+    Array.prototype.forEach.call(app.querySelectorAll('[data-pic]'), function (bt) {
+      bt.addEventListener('click', function () { app.querySelector('#mainpic').src = bt.getAttribute('data-pic'); Array.prototype.forEach.call(app.querySelectorAll('[data-pic]'), function (x) { x.classList.toggle('on', x === bt); }); });
+    });
     var f = app.querySelector('form.addq');
     f.addEventListener('submit', function (e) {
       e.preventDefault();

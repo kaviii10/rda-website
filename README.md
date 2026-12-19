@@ -14,10 +14,14 @@ A simple door catalogue in the style Bala asked for: product range on the left, 
 
 | Page | What it does |
 |---|---|
-| **Doors** | Add, change or delete a door: code, name, range, description, sizes (one per line), timbers, glass, optional price (empty shows “Price on request”), photo (take it with the phone), Most popular / New / Hide. |
+| **Orders** | Every quote request and message from the website, with the doors, sizes and timbers. Move each one through *New → Quoted → Ordered → Being made → Ready → Delivered* (or *Closed*), add a due date and private notes, and see its timeline. Tabs show how many are at each step; overdue ones are flagged. Search by name, phone, suburb or door. |
+| **Quotes** | From an order tap *Make a quote*: the doors are filled in, he types the prices (ex GST), delivery and notes, and it works out GST and the total. *Print or save as PDF* makes the quote to send; *Email it* opens an email to the customer with a summary. Saving marks a new order as Quoted. |
+| **Customers** | Everyone who has sent an enquiry, grouped by phone number, with how many orders and how much was won. Tap a name to see all their orders. |
+| **Numbers** | Open orders, waiting for a reply, overdue, won this year, open quotes, win rate, enquiries per week, doors asked for most, top suburbs. |
+| **Phone alerts** | On the Orders page: *Turn on alerts* on each phone or computer. A new enquiry then pops up as a notification. On iPhone the admin must be added to the Home Screen first and opened from there. *Send a test alert* checks it. |
+| **Doors** | Add, change or delete a door: code, name, range (or a new range typed right there), type (hinged, pivot, sliding… or his own), description, sizes, timbers (or a new timber typed there), glass, extra details (*label \| value* lines such as *Fire rating \| 30 minutes*, shown under Specifications), stock label (*In stock*, *Made to order*, *Currently unavailable*), price, main photo plus up to 8 more photos, Most popular / New / Hide. |
 | **Our work** | Upload photos of real orders from the phone camera, with a caption, the door and a date. They show on *Our work* and on that door's page. The computer renders are marked “Render”; tick the box to remove them when the first real photos go up. |
-| **Enquiries** | Quote requests and messages from the website, newest first, with the doors, sizes and timbers. Tap the phone number to call. Mark answered, or delete. |
-| **Business details** | Phone, email, address, hours, ABN, lead time, warranty, banner text and photo, About/Delivery/Terms/Trade text, resellers. |
+| **Business details** | Phone, email, address, hours, ABN, lead time, warranty, banner text and photo, quote validity and the notes printed on every quote, About/Delivery/Terms/Trade text, resellers. |
 | **Ranges, Timbers** | Rename or add ranges and timbers. |
 | **History** | Every save keeps the version before it. Restore one to undo a mistake. |
 | **Password** | Change the admin password. |
@@ -29,6 +33,10 @@ A simple door catalogue in the style Bala asked for: product range on the left, 
 **Add to Home Screen:** open the admin on the phone, then Share → *Add to Home Screen* (iPhone) or ⋮ → *Add to Home screen* (Android). It gets the rda icon and opens like an app.
 
 **Christmas theme:** from 1 December to 6 January the site shows a festive bar and a picture of a kid opening an RDA door (under the product range; on phones, on the home page). *Business details → Christmas theme* sets it to automatic, always on, or off, and changes the message.
+
+**How alerts work:** when an enquiry is saved, the database calls the `notify-new` Edge Function (with a secret key kept in `private.secrets`), which sends a web push to every device that turned alerts on. Setup on a new project: deploy `supabase/functions/notify-new` with JWT checking off, set the function secrets `NOTIFY_KEY` (same value as `private.secrets.notify_key`), `VAPID_PUBLIC`, `VAPID_PRIVATE`, `VAPID_SUBJECT` and `ADMIN_URL`, put `VAPID_PUBLIC` in `supabase/config.json` as `vapid_public`, and run `update private.secrets set notify_url = 'https://<project>.supabase.co/functions/v1/notify-new';`.
+
+**Email alerts to Outlook (optional, free):** make a free account at resend.com **using Bala's own email address**, create an API key, and save it as the function secret `RESEND_API_KEY`, plus `ALERT_EMAIL` = that same address. Each new enquiry then also arrives as an email in his Outlook inbox. (Emailing customers directly from the website needs a verified domain such as royaldoors.com.au; until then quotes go out as a PDF from his own email.)
 
 **Adding another admin** (for example a staff member): in Supabase, go to *Authentication → Users → Add user* (tick *Auto confirm*), then in the *SQL editor* run `insert into public.admins (email) values ('their@email');`.
 

@@ -1,5 +1,5 @@
 /* Royal Doors Australia: website admin. Bala logs in with his email and password (Supabase Auth),
-   then edits the catalogue, uploads photos and reads enquiries. Changes show on the website straight away. */
+   then tracks orders and quotes, edits the catalogue and uploads photos. Changes show on the website straight away. */
 (function () {
   'use strict';
   var CFG = window.RDA_CONFIG || {};
@@ -26,8 +26,8 @@
   function busy(btn, on) { if (btn) { btn.disabled = on; if (on) { btn.dataset.t = btn.textContent; btn.textContent = 'Saving…'; } else if (btn.dataset.t) btn.textContent = btn.dataset.t; } }
 
   function shell(body) {
-    var nav = me ? '<nav class="anav"><a href="#doors">Doors</a><a href="#work">Our work</a><a href="#enquiries">Enquiries</a><a href="#settings">Business details</a><a href="#ranges">Ranges</a><a href="#timbers">Timbers</a><a href="#history">History</a><a href="#password">Password</a><a href="' + BASE + '/" target="_blank">View website ↗</a><button id="logout">Log out</button></nav>' : '';
-    root.innerHTML = '<header class="ah"><a href="#doors" class="alogo"><span>rda</span> Website admin</a>' + nav + '</header><main class="am">' + (flash ? '<p class="msg" role="status">' + esc(flash) + '</p>' : '') + body + '</main>';
+    var nav = me ? '<nav class="anav"><a href="#orders">Orders</a><a href="#customers">Customers</a><a href="#numbers">Numbers</a><a href="#doors">Doors</a><a href="#work">Our work</a><a href="#settings">Business details</a><a href="#ranges">Ranges</a><a href="#timbers">Timbers</a><a href="#history">History</a><a href="#password">Password</a><a href="' + BASE + '/" target="_blank">View website ↗</a><button id="logout">Log out</button></nav>' : '';
+    root.innerHTML = '<header class="ah"><a href="#orders" class="alogo"><span>rda</span> Website admin</a>' + nav + '</header><main class="am">' + (flash ? '<p class="msg" role="status">' + esc(flash) + '</p>' : '') + body + '</main>';
     flash = '';
     var lo = $('#logout'); if (lo) lo.onclick = function () { sb.auth.signOut().then(function () { history.replaceState(null, '', location.pathname); start(); }); };
     window.scrollTo(0, 0);
@@ -127,7 +127,7 @@
         '<div class="actions"><button class="primary" id="go" disabled>Continue</button></div></div>');
       $('#copy').onclick = function () { if (navigator.clipboard) navigator.clipboard.writeText(code).then(function () { $('#copy').textContent = 'Copied'; }); };
       $('#ok').onchange = function () { $('#go').disabled = !this.checked; };
-      $('#go').onclick = function () { history.replaceState(null, '', location.pathname + '#doors'); route(); };
+      $('#go').onclick = function () { history.replaceState(null, '', location.pathname + '#orders'); route(); };
     });
   }
   function vPassword(first) {
@@ -141,7 +141,7 @@
       var b = f.querySelector('button'); busy(b, true);
       sb.auth.updateUser({ password: f.elements.pw.value, data: { must_change_password: false } }).then(function (r) {
         busy(b, false); if (r.error) return fail(r.error);
-        flash = 'Password saved.'; recovering = false; if (r.data && r.data.user) me = r.data.user; history.replaceState(null, '', location.pathname + '#doors'); start();
+        flash = 'Password saved.'; recovering = false; if (r.data && r.data.user) me = r.data.user; history.replaceState(null, '', location.pathname + '#orders'); start();
       });
     };
   }
@@ -153,43 +153,69 @@
     var ds = C.doors.slice().sort(function (a, b) { return ((ko[a.category] == null ? 99 : ko[a.category]) - (ko[b.category] == null ? 99 : ko[b.category])) || (a.order || 0) - (b.order || 0) || String(a.code).localeCompare(b.code); });
     shell('<div class="bar"><h1>Doors <small>' + ds.length + '</small></h1><a class="primary" href="#door/new">+ Add a door</a></div><table class="list doorlist"><tr><th></th><th>Door</th><th>Range</th><th>Sizes</th><th>Shown as</th><th></th></tr>' +
       ds.map(function (d) {
-        var flags = [d.popular && 'Popular', d.new && 'New', d.hidden && 'Hidden'].filter(Boolean).join(' ');
+        var flags = [d.popular && 'Popular', d.new && 'New', d.hidden && 'Hidden', { in_stock: 'In stock', made_to_order: 'Made to order', unavailable: 'Unavailable' }[d.stock]].filter(Boolean).join(', ');
         return '<tr' + (d.hidden ? ' class="hid"' : '') + '><td><img src="' + esc(img(d.photo)) + '" alt="" class="mini"></td><td><a href="#door/' + esc(d.id) + '"><b>' + esc(d.code) + '</b></a><br>' + esc(d.name) + '</td><td>' + esc(kn[d.category] || d.category) + '</td><td>' + (d.sizes || []).length + '</td><td>' + esc(flags) + '</td>' +
           '<td><a class="btnl" href="#door/' + esc(d.id) + '">Edit</a> <a class="btnl" href="' + BASE + '/door/' + esc(d.id) + '/" target="_blank">View ↗</a></td></tr>';
       }).join('') + '</table>');
   }
   function vDoor(id) {
     var isNew = id === 'new';
-    var d = isNew ? { code: '', name: '', category: (C.categories[0] || {}).id, description: '', sizes: [], timbers: [], glass: '', price: '', photo: '', photo_note: '', popular: false, new: true, hidden: false, order: C.doors.length } :
+    var d = isNew ? { code: '', name: '', category: (C.categories[0] || {}).id, description: '', sizes: [], timbers: [], glass: '', type: '', details: [], photos: [], price: '', photo: '', photo_note: '', popular: false, new: true, hidden: false, order: C.doors.length } :
       C.doors.filter(function (x) { return x.id === id; })[0];
     if (!d) { flash = 'That door was not found.'; goTo('#doors'); return; }
     shell('<h1>' + (isNew ? 'Add a door' : 'Edit ' + esc(d.code)) + '</h1><form class="aform" id="f">' +
       '<div class="two"><label>Code <small>shown on the site, e.g. RDA 3V</small><input name="code" required value="' + esc(d.code) + '"></label><label>Name<input name="name" required value="' + esc(d.name) + '"></label></div>' +
-      '<div class="two"><label>Range<select name="category">' + C.categories.map(function (k) { return '<option value="' + esc(k.id) + '"' + (k.id === d.category ? ' selected' : '') + '>' + esc(k.name) + '</option>'; }).join('') + '</select></label>' +
+      '<div class="two"><div class="stack"><label>Range<select name="category">' + C.categories.map(function (k) { return '<option value="' + esc(k.id) + '"' + (k.id === d.category ? ' selected' : '') + '>' + esc(k.name) + '</option>'; }).join('') + '<option value="__new">+ New range…</option></select></label>' +
+        '<label id="newcat" hidden>New range name<input name="new_category" maxlength="60" placeholder="e.g. Barn Doors"></label></div>' +
       '<label>Price <small>leave empty to show “Price on request”</small><input name="price" value="' + esc(d.price) + '" placeholder="e.g. From $1,250 + GST"></label></div>' +
       '<label>Description<textarea name="description" rows="4">' + esc(d.description) + '</textarea></label>' +
       '<div class="two"><label>Sizes <small>one per line: height × width × thickness</small><textarea name="sizes" rows="6" placeholder="2040 × 820 × 40 mm">' + esc((d.sizes || []).join('\n')) + '</textarea></label>' +
-      '<label>Glass <small>e.g. Frosted, Clear. Empty if none</small><input name="glass" value="' + esc(d.glass) + '"></label></div>' +
-      '<fieldset><legend>Timbers available <small>tick none to offer all timbers</small></legend>' + C.timbers.map(function (t) { return '<label class="chk"><input type="checkbox" name="timbers" value="' + esc(t.id) + '"' + ck((d.timbers || []).indexOf(t.id) > -1) + '> ' + esc(t.name) + '</label>'; }).join('') + '</fieldset>' +
+      '<div class="stack"><label>Type <small>pick one or type your own</small><input name="type" list="types" maxlength="60" value="' + esc(d.type) + '" placeholder="e.g. Pivot"></label>' +
+        '<label>Glass <small>pick one or type your own. Empty if none</small><input name="glass" list="glasses" maxlength="60" value="' + esc(d.glass) + '"></label></div></div>' +
+      '<datalist id="types">' + ['Hinged', 'Pivot', 'Sliding', 'Cavity slider', 'Barn', 'Bi-fold', 'French (pair)', 'Stacker'].map(function (x) { return '<option value="' + x + '">'; }).join('') + '</datalist>' +
+      '<datalist id="glasses">' + ['Frosted', 'Clear', 'Tinted', 'Laminated', 'Double glazed', 'Leadlight', 'Reeded'].map(function (x) { return '<option value="' + x + '">'; }).join('') + '</datalist>' +
+      '<label>Extra details <small>one per line: label | value, e.g. Fire rating | 30 minutes. Shown under Specifications</small><textarea name="details" rows="3" placeholder="Hardware | Stainless pull handle, 1200 mm">' + esc((d.details || []).map(function (x) { return x[0] + ' | ' + x[1]; }).join('\n')) + '</textarea></label>' +
+      '<fieldset><legend>Timbers available <small>tick none to offer all timbers</small></legend>' + C.timbers.map(function (t) { return '<label class="chk"><input type="checkbox" name="timbers" value="' + esc(t.id) + '"' + ck((d.timbers || []).indexOf(t.id) > -1) + '> ' + esc(t.name) + '</label>'; }).join('') +
+        '<label>A timber that is not listed? <small>type its name and it is added (add a swatch photo later under Timbers)</small><input name="new_timber" maxlength="60" placeholder="e.g. Spotted Gum"></label></fieldset>' +
       '<fieldset><legend>Photo</legend><img class="thumb" id="prev" src="' + esc(img(d.photo)) + '" alt=""><label>Take or choose a new photo <small>a straight-on shot on a plain background looks best</small><input type="file" name="photo" accept="image/*"></label>' +
-      '<label>Photo note <small>“Illustration” for a computer render. Clear it when you upload a real photo</small><input name="photo_note" value="' + esc(d.photo_note) + '"></label></fieldset>' +
-      '<fieldset><legend>Show on the website</legend><label class="chk"><input type="checkbox" name="popular"' + ck(d.popular) + '> Most popular (home page)</label><label class="chk"><input type="checkbox" name="new"' + ck(d.new) + '> New in the range (home page)</label><label class="chk"><input type="checkbox" name="hidden"' + ck(d.hidden) + '> Hide from the website</label>' +
+      '<label>Photo note <small>“Illustration” for a computer render. Clear it when you upload a real photo</small><input name="photo_note" value="' + esc(d.photo_note) + '"></label>' +
+        '<div class="gis small">' + (d.photos || []).map(function (u2, i) { return '<div class="gi"><img src="' + esc(img(u2)) + '" alt=""><label class="chk"><input type="checkbox" name="rmphoto" value="' + i + '"> Remove</label></div>'; }).join('') + '</div>' +
+        '<label>More photos <small>other angles, inside, details. Up to 8 in all</small><input type="file" name="more" accept="image/*" multiple></label></fieldset>' +
+      '<fieldset><legend>Show on the website</legend><label class="short2">Stock label <small>shown on the door</small><select name="stock">' + [['', 'No label'], ['in_stock', 'In stock'], ['made_to_order', 'Made to order'], ['unavailable', 'Currently unavailable']].map(function (o) { return '<option value="' + o[0] + '"' + ((d.stock || '') === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></label><label class="chk"><input type="checkbox" name="popular"' + ck(d.popular) + '> Most popular (home page)</label><label class="chk"><input type="checkbox" name="new"' + ck(d.new) + '> New in the range (home page)</label><label class="chk"><input type="checkbox" name="hidden"' + ck(d.hidden) + '> Hide from the website</label>' +
       '<label class="short">Order in lists <small>lower numbers first</small><input name="order" type="number" value="' + esc(d.order || 0) + '"></label></fieldset>' +
       '<div class="actions"><button class="primary">' + (isNew ? 'Add door' : 'Save changes') + '</button><a href="#doors">Cancel</a></div></form>' +
       (isNew ? '' : '<button class="danger" id="del">Delete this door</button>'));
     var f = $('#f');
+    f.elements.category.onchange = function () { $('#newcat').hidden = this.value !== '__new'; if (this.value === '__new') f.elements.new_category.focus(); };
     f.elements.photo.onchange = function () { if (this.files[0]) { $('#prev').src = URL.createObjectURL(this.files[0]); if (/illustration/i.test(f.elements.photo_note.value)) f.elements.photo_note.value = ''; } };
     f.onsubmit = function (e) {
       e.preventDefault(); var b = f.querySelector('button.primary'); busy(b, true);
-      var file = f.elements.photo.files[0];
-      (file ? upload(file, 'doors') : Promise.resolve(null)).then(function (photoUrl) {
+      var file = f.elements.photo.files[0], newCat = val(f, 'new_category'), newTim = val(f, 'new_timber');
+      if (val(f, 'category') === '__new' && !newCat) { busy(b, false); return alert('Type a name for the new range.'); }
+      var keep = (d.photos || []).filter(function (x, i) { return !$$('input[name=rmphoto]:checked').some(function (c) { return +c.value === i; }); });
+      var more = Array.prototype.slice.call(f.elements.more.files).slice(0, Math.max(0, 8 - keep.length));
+      Promise.all([file ? upload(file, 'doors') : null].concat(more.map(function (m) { return upload(m, 'doors'); }))).then(function (urls) {
+        var photoUrl = urls[0], extra = keep.concat(urls.slice(1));
         var fields = { code: val(f, 'code'), name: val(f, 'name'), category: val(f, 'category'), description: val(f, 'description'), price: val(f, 'price'), glass: val(f, 'glass'),
           sizes: val(f, 'sizes').split('\n').map(function (x) { return x.trim(); }).filter(Boolean),
           timbers: $$('input[name=timbers]:checked').map(function (x) { return x.value; }), photo_note: val(f, 'photo_note'),
-          popular: checked(f, 'popular'), new: checked(f, 'new'), hidden: checked(f, 'hidden'), order: parseInt(val(f, 'order'), 10) || 0 };
+          popular: checked(f, 'popular'), new: checked(f, 'new'), hidden: checked(f, 'hidden'), stock: val(f, 'stock'), order: parseInt(val(f, 'order'), 10) || 0,
+          type: val(f, 'type'), photos: extra,
+          details: val(f, 'details').split('\n').map(function (l) { var i = l.indexOf('|'); return i < 0 ? [l.trim(), ''] : [l.slice(0, i).trim(), l.slice(i + 1).trim()]; }).filter(function (x) { return x[0]; }).slice(0, 30) };
         if (photoUrl) fields.photo = photoUrl;
         return save(function (data) {
           var x;
+          if (fields.category === '__new') { // a new range typed in the door form
+            var cid = slug(newCat), same = data.categories.filter(function (k) { return k.id === cid || k.name.toLowerCase() === newCat.toLowerCase(); })[0];
+            if (!same) data.categories.push({ id: cid, name: newCat, intro: '' });
+            fields.category = same ? same.id : cid;
+          }
+          if (newTim) { // a new timber typed in the door form
+            var tid = slug(newTim), t = data.timbers.filter(function (y) { return y.id === tid || y.name.toLowerCase() === newTim.toLowerCase(); })[0];
+            if (!t) { t = { id: tid, name: newTim, note: '', photo: '' }; data.timbers.push(t); }
+            if (fields.timbers.length && fields.timbers.indexOf(t.id) < 0) fields.timbers.push(t.id);
+            if (!fields.timbers.length) fields.timbers = [t.id];
+          }
           if (isNew) {
             var nid = slug(fields.code), n = 2, base = nid;
             while (data.doors.some(function (y) { return y.id === nid; })) nid = base + '-' + n++;
@@ -258,23 +284,241 @@
     };
   }
 
-  // ── enquiries ────────────────────────────────────────────────────────────────
-  function vEnquiries() {
-    shell('<h1>Enquiries</h1><p class="muted">Loading…</p>');
-    sb.from('enquiries').select('id, created_at, kind, name, phone, email, suburb, business, abn, message, items, done').order('created_at', { ascending: false }).limit(300).then(function (r) {
-      if (r.error) { shell('<h1>Enquiries</h1><p class="err">Could not load the enquiries: ' + esc(r.error.message) + '</p>'); return; }
-      var es = r.data, open = es.filter(function (e) { return !e.done; }).length;
-      shell('<h1>Enquiries <small>' + open + ' to answer, ' + es.length + ' in all</small></h1>' + (!es.length ? '<p class="muted">No enquiries yet. Messages and quote requests from the website appear here.</p>' : es.map(function (e) {
-        var when = new Date(e.created_at).toLocaleString('en-AU', { dateStyle: 'medium', timeStyle: 'short' });
-        var rows = [['Name', e.name], ['Phone', e.phone ? '<a href="tel:' + esc(e.phone.replace(/[^0-9+]/g, '')) + '">' + esc(e.phone) + '</a>' : ''], ['Email', e.email ? '<a href="mailto:' + esc(e.email) + '">' + esc(e.email) + '</a>' : ''], ['Suburb', esc(e.suburb)], ['Business', esc(e.business)], ['ABN', esc(e.abn)]]
-          .filter(function (x) { return x[1]; }).map(function (x) { return '<tr><th>' + x[0] + '</th><td>' + (x[0] === 'Name' ? esc(x[1]) : x[1]) + '</td></tr>'; }).join('');
-        var items = (e.items || []).map(function (x) { return '<li>' + esc(x.qty) + ' × ' + esc(x.code) + ' ' + esc(x.name) + ': ' + esc(x.size) + ', ' + esc(x.timber) + '</li>'; }).join('');
-        return '<article class="enq' + (e.done ? ' done' : '') + '"><h2>' + esc(e.kind) + ' <small>' + esc(when) + (e.done ? ' · answered' : '') + '</small></h2><table>' + rows + '</table>' + (items ? '<ul>' + items + '</ul>' : '') +
-          (e.message ? '<p>' + esc(e.message).replace(/\n/g, '<br>') + '</p>' : '') + '<div class="actions"><button class="btnl" data-done="' + e.id + '" data-v="' + (!e.done) + '">' + (e.done ? 'Mark as not answered' : 'Mark as answered') + '</button><button class="btnl" data-del="' + e.id + '">Delete</button></div></article>';
-      }).join('')));
-      $$('[data-done]').forEach(function (b) { b.onclick = function () { sb.from('enquiries').update({ done: b.dataset.v === 'true' }).eq('id', b.dataset.done).then(function (r2) { if (r2.error) return fail(r2.error); vEnquiries(); }); }; });
-      $$('[data-del]').forEach(function (b) { b.onclick = function () { if (confirm('Delete this enquiry?')) sb.from('enquiries').delete().eq('id', b.dataset.del).then(function (r2) { if (r2.error) return fail(r2.error); vEnquiries(); }); }; });
+  // ── orders: every enquiry and quote request, tracked from New to Delivered ────
+  var STATUS = [['new', 'New'], ['quoted', 'Quoted'], ['ordered', 'Ordered'], ['making', 'Being made'], ['ready', 'Ready'], ['delivered', 'Delivered'], ['closed', 'Closed']];
+  var SNAME = {}; STATUS.forEach(function (x) { SNAME[x[0]] = x[1]; });
+  var OPEN = ['new', 'quoted', 'ordered', 'making', 'ready'], WON = ['ordered', 'making', 'ready', 'delivered'];
+  var ECOLS = 'id, created_at, kind, name, phone, email, suburb, business, abn, message, items, status, status_at, notes, due_date, quote, log';
+  function when(t) { return new Date(t).toLocaleString('en-AU', { dateStyle: 'medium', timeStyle: 'short' }); }
+  function day(t) { return new Date(t).toLocaleDateString('en-AU', { dateStyle: 'medium' }); }
+  function today() { var d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); }
+  function money(n) { n = Math.round((+n || 0) * 100) / 100; return (n < 0 ? '−$' : '$') + Math.abs(n).toLocaleString('en-AU', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function num(v, max, neg) { // "$1,250.50" → 1250.5. Anything unclear counts as 0; only prices may be negative (a discount line)
+    var t = String(v == null ? '' : v).replace(/[$,\s]/g, ''); if (!/^-?\d*\.?\d+$/.test(t)) return 0;
+    var n = parseFloat(t); if (!isFinite(n) || (n < 0 && !neg)) return 0; max = max || 1e7; return Math.max(-max, Math.min(n, max)); }
+  function qtot(q) { var sub = (q.lines || []).reduce(function (a, l) { return a + num(l.qty, 9999) * num(l.unit, 0, true); }, 0) + num(q.delivery); sub = Math.round(sub * 100) / 100; var gst = Math.round(sub * 10) / 100; return { sub: sub, gst: gst, total: Math.round((sub + gst) * 100) / 100 }; }
+  // One customer = same phone number (or email, if no phone).
+  function ckey(e) { var p = String(e.phone || '').replace(/\D/g, ''); if (/^61\d{9}$/.test(p)) p = '0' + p.slice(2); return p || String(e.email || '').toLowerCase().trim() || ('name:' + String(e.name || '').toLowerCase().trim()); }
+  function isOpen(e) { return OPEN.indexOf(e.status) > -1; }
+  function overdue(e) { return isOpen(e) && e.due_date && e.due_date < today(); }
+  function loadEnq(then) {
+    shell('<p class="loading">Loading…</p>');
+    sb.from('enquiries').select(ECOLS).order('created_at', { ascending: false }).limit(2000).then(function (r) {
+      if (r.error) { shell('<h1>Orders</h1><p class="err">Could not load the orders: ' + esc(r.error.message) + '</p><p><button class="primary" id="retry">Try again</button></p>'); $('#retry').onclick = route; return; }
+      then(r.data || []);
     });
+  }
+  function pill(s) { return '<span class="pill st-' + esc(s) + '">' + esc(SNAME[s] || s) + '</span>'; }
+  function enqCard(e) {
+    var rows = [['Name', esc(e.name)], ['Phone', e.phone ? '<a href="tel:' + esc(String(e.phone).replace(/[^0-9+]/g, '')) + '">' + esc(e.phone) + '</a>' : ''], ['Email', e.email ? '<a href="mailto:' + esc(encodeURIComponent(e.email)) + '">' + esc(e.email) + '</a>' : ''], ['Suburb', esc(e.suburb)], ['Business', esc(e.business)], ['ABN', esc(e.abn)]]
+      .filter(function (x) { return x[1]; }).map(function (x) { return '<tr><th>' + x[0] + '</th><td>' + x[1] + '</td></tr>'; }).join('');
+    var items = (Array.isArray(e.items) ? e.items : []).map(function (x) { x = x || {}; return '<li>' + esc(x.qty || 1) + ' × ' + esc([String((x.code || '') + ' ' + (x.name || '')).trim(), x.size, x.timber].filter(Boolean).join(', ')) + '</li>'; }).join('');
+    var tl = (Array.isArray(e.log) ? e.log : []).map(function (x) { return esc(SNAME[x.status] || x.status) + ' <span>' + esc(day(x.at)) + '</span>'; }).join(' → ');
+    var q = e.quote && e.quote.lines ? qtot(e.quote) : null;
+    return '<article class="enq st-' + esc(e.status) + '" id="e' + e.id + '"><div class="eh"><h2>' + esc(e.kind) + ' <small>#' + e.id + ' · ' + esc(when(e.created_at)) + '</small></h2>' + pill(e.status) +
+      (overdue(e) ? '<span class="pill late">Overdue</span>' : '') + '</div><table>' + rows + '</table>' + (items ? '<ul>' + items + '</ul>' : '') +
+      (e.message ? '<p class="emsg">' + esc(e.message).replace(/\n/g, '<br>') + '</p>' : '') +
+      (q ? '<p class="qline">Quote ' + esc(e.quote.no) + ': <b>' + money(q.total) + '</b> inc GST</p>' : '') +
+      '<form class="track" data-id="' + e.id + '"><div class="two tight"><label>Status<select name="status">' + STATUS.map(function (x) { return '<option value="' + x[0] + '"' + (x[0] === e.status ? ' selected' : '') + '>' + x[1] + '</option>'; }).join('') + '</select></label>' +
+      '<label>Due date <small>optional</small><input type="date" name="due" value="' + esc(e.due_date || '') + '"></label></div>' +
+      '<details' + (e.notes ? ' open' : '') + '><summary>' + (e.notes ? 'Notes' : 'Add a note') + ' <small>only you see these</small></summary><textarea name="notes" rows="2" maxlength="4000" aria-label="Notes">' + esc(e.notes || '') + '</textarea></details>' +
+      '<div class="actions wrap"><button class="primary sm">Save</button><a class="btnl" href="#quote/' + e.id + '">' + (e.quote ? 'Open quote' : 'Make a quote') + '</a>' +
+      '<a class="btnl" href="#orders/c/' + encodeURIComponent(ckey(e)) + '">Customer history</a><button type="button" class="btnl" data-del="' + e.id + '">Delete</button></div></form>' +
+      (tl ? '<p class="tl">' + tl + '</p>' : '') + '</article>';
+  }
+  function wireCards() {
+    $$('form.track').forEach(function (f) {
+      f.onsubmit = function (ev) {
+        ev.preventDefault(); var b = f.querySelector('button.primary'); busy(b, true);
+        sb.from('enquiries').update({ status: val(f, 'status'), due_date: val(f, 'due') || null, notes: val(f, 'notes') || null }).eq('id', f.dataset.id).then(function (r) {
+          busy(b, false); if (r.error) return fail(r.error); flash = 'Saved order #' + f.dataset.id + '.'; route();
+        });
+      };
+    });
+    $$('[data-del]').forEach(function (b) {
+      b.onclick = function () { if (confirm('Delete this enquiry for good?')) sb.from('enquiries').delete().eq('id', b.dataset.del).then(function (r) { if (r.error) return fail(r.error); flash = 'Deleted.'; route(); }); };
+    });
+  }
+  function vOrders(filter) {
+    filter = filter || 'open';
+    loadEnq(function (es) {
+      var count = function (f) { return es.filter(f).length; };
+      var tabs = [['open', 'Open', count(isOpen)]].concat(STATUS.map(function (x) { return [x[0], x[1], count(function (e) { return e.status === x[0]; })]; }), [['all', 'All', es.length]]);
+      var title = 'Orders', list, cm = filter.match(/^c\/(.+)$/), im = filter.match(/^id\/(\d+)$/);
+      if (cm) { list = es.filter(function (e) { return ckey(e) === cm[1]; }); title = 'Customer: ' + esc(list[0] ? list[0].name : 'not found'); }
+      else if (im) { list = es.filter(function (e) { return String(e.id) === im[1]; }); title = 'Order #' + im[1]; }
+      else list = es.filter(filter === 'open' ? isOpen : filter === 'all' ? function () { return true; } : function (e) { return e.status === filter; });
+      if (filter === 'open') list.sort(function (a, b) { return (overdue(b) - overdue(a)) || ((a.status === 'new') ? -1 : 0) - ((b.status === 'new') ? -1 : 0) || String(a.due_date || '9999').localeCompare(String(b.due_date || '9999')); });
+      shell('<div class="bar"><h1>' + title + '</h1>' + (cm || im ? '<a class="btnl" href="#orders">All open orders</a>' : '') + '</div>' +
+        '<div class="alerts" id="alerts"></div>' +
+        (cm || im ? '' : '<nav class="tabs">' + tabs.map(function (t) { return '<a href="#orders/' + t[0] + '"' + (t[0] === filter ? ' class="on"' : '') + '>' + t[1] + ' <b>' + t[2] + '</b></a>'; }).join('') + '</nav>' +
+          '<input class="search" id="q" type="search" placeholder="Search name, phone, suburb, door…">') +
+        '<div id="elist">' + (list.length ? list.map(enqCard).join('') : '<p class="muted">' + (es.length ? 'Nothing here.' : 'No enquiries yet. Messages and quote requests from the website appear here.') + '</p>') + '</div>');
+      wireCards(); alertsBox();
+      var qi = $('#q');
+      if (qi) qi.oninput = function () {
+        var t = qi.value.trim().toLowerCase();
+        var hit = !t ? list : es.filter(function (e) { return [e.name, e.phone, e.email, e.suburb, e.business, e.message, JSON.stringify(e.items || []), '#' + e.id].join(' ').toLowerCase().indexOf(t) > -1; });
+        $('#elist').innerHTML = hit.length ? hit.map(enqCard).join('') : '<p class="muted">No match.</p>'; wireCards();
+      };
+    });
+  }
+
+  // ── customers ────────────────────────────────────────────────────────────────
+  function vCustomers() {
+    loadEnq(function (es) {
+      var by = Object.create(null), order = [];
+      es.forEach(function (e) { var k = ckey(e); if (!by[k]) { by[k] = []; order.push(k); } by[k].push(e); });
+      var rows = order.map(function (k) {
+        var xs = by[k], e = xs[0], won = xs.filter(function (x) { return WON.indexOf(x.status) > -1 && x.quote; }).reduce(function (a, x) { return a + qtot(x.quote).total; }, 0);
+        return { k: k, e: e, n: xs.length, open: xs.filter(isOpen).length, won: won, text: [e.name, e.business, e.phone, e.email, e.suburb].join(' ').toLowerCase() };
+      });
+      function table(rs) {
+        return rs.length ? '<table class="list custs"><tr><th>Customer</th><th>Phone</th><th>Suburb</th><th>Orders</th><th>Won</th><th>Last</th></tr>' + rs.map(function (r) {
+          return '<tr><td><a href="#orders/c/' + encodeURIComponent(r.k) + '"><b>' + esc(r.e.name) + '</b></a>' + (r.e.business ? '<br><small>' + esc(r.e.business) + '</small>' : '') + '</td><td>' + (r.e.phone ? '<a href="tel:' + esc(String(r.e.phone).replace(/[^0-9+]/g, '')) + '">' + esc(r.e.phone) + '</a>' : esc(r.e.email)) + '</td><td>' + esc(r.e.suburb) + '</td>' +
+            '<td>' + r.n + (r.open ? ' <small>(' + r.open + ' open)</small>' : '') + '</td><td>' + (r.won ? money(r.won) : '') + '</td><td>' + esc(day(r.e.created_at)) + '</td></tr>';
+        }).join('') + '</table>' : '<p class="muted">No customers yet. Everyone who sends an enquiry is listed here.</p>';
+      }
+      shell('<div class="bar"><h1>Customers <small>' + rows.length + '</small></h1></div><p class="muted">Everyone who has sent an enquiry, grouped by phone number. Tap a name to see all their orders.</p>' +
+        '<input class="search" id="q" type="search" placeholder="Search name, business, phone, suburb…"><div id="clist">' + table(rows) + '</div>');
+      $('#q').oninput = function () { var t = this.value.trim().toLowerCase(); $('#clist').innerHTML = table(rows.filter(function (r) { return !t || r.text.indexOf(t) > -1; })); };
+    });
+  }
+
+  // ── numbers ──────────────────────────────────────────────────────────────────
+  function bars(rows, unit) { // rows: [label, value]; one series, so one colour and the value printed beside each bar
+    var max = Math.max.apply(null, rows.map(function (r) { return r[1]; }).concat([1]));
+    return rows.length ? '<div class="hbars">' + rows.map(function (r) {
+      return '<div class="hb" title="' + esc(r[0] + ': ' + r[1] + ' ' + unit) + '"><span class="hbl">' + esc(r[0]) + '</span><span class="hbt"><i data-w="' + (r[1] ? Math.max(2, Math.round(r[1] / max * 100)) : 0) + '"></i></span><b>' + r[1] + '</b></div>';
+    }).join('') + '</div>' : '<p class="muted">Not enough data yet.</p>';
+  }
+  function vNumbers() {
+    loadEnq(function (es) {
+      var now = new Date(), year = now.getFullYear();
+      var won = es.filter(function (e) { return WON.indexOf(e.status) > -1; }), lost = es.filter(function (e) { return e.status === 'closed'; });
+      var wonYear = won.filter(function (e) { return new Date(e.created_at).getFullYear() === year; });
+      var wonValue = wonYear.reduce(function (a, e) { return a + (e.quote ? qtot(e.quote).total : 0); }, 0);
+      var quoted = es.filter(function (e) { return e.quote; }), quotedValue = quoted.filter(function (e) { return e.status === 'quoted'; }).reduce(function (a, e) { return a + qtot(e.quote).total; }, 0);
+      var tiles = [['Open orders', es.filter(isOpen).length], ['Waiting for a reply', es.filter(function (e) { return e.status === 'new'; }).length], ['Overdue', es.filter(overdue).length],
+        ['Won this year', wonYear.length + (wonValue ? ' · ' + money(wonValue) : '')], ['Open quotes', money(quotedValue)], ['Win rate', won.length + lost.length ? Math.round(won.length / (won.length + lost.length) * 100) + '%' : '–']];
+      // enquiries per week, last 8 weeks (weeks start Monday)
+      var mon = new Date(now); mon.setHours(0, 0, 0, 0); mon.setDate(mon.getDate() - ((mon.getDay() + 6) % 7));
+      var weeks = []; for (var i = 7; i >= 0; i--) { var a = new Date(mon); a.setDate(a.getDate() - 7 * i); var b = new Date(a); b.setDate(b.getDate() + 7);
+        weeks.push([(i === 0 ? 'This week' : a.toLocaleDateString('en-AU', { day: 'numeric', month: 'short' })), es.filter(function (e) { var t = new Date(e.created_at); return t >= a && t < b; }).length]); }
+      var doors = Object.create(null), subs = Object.create(null);
+      es.forEach(function (e) {
+        (Array.isArray(e.items) ? e.items : []).forEach(function (x) { var k = String(x.code || '').trim(); if (k) doors[k] = (doors[k] || 0) + (Math.floor(num(x.qty, 999)) || 1); });
+        var s = String(e.suburb || '').trim(); if (s) { s = s.replace(/\b\w/g, function (c) { return c.toUpperCase(); }); subs[s] = (subs[s] || 0) + 1; }
+      });
+      var top = function (o, n) { return Object.keys(o).map(function (k) { return [k, o[k]]; }).sort(function (a, b) { return b[1] - a[1]; }).slice(0, n); };
+      shell('<h1>Numbers</h1><div class="tiles">' + tiles.map(function (t) { return '<div class="tile"><span>' + esc(t[0]) + '</span><b>' + esc(t[1]) + '</b></div>'; }).join('') + '</div>' +
+        '<section class="card2"><h2>Enquiries per week</h2>' + bars(weeks, 'enquiries') + '</section>' +
+        '<div class="two"><section class="card2"><h2>Doors asked for most</h2>' + bars(top(doors, 8), 'doors') + '</section><section class="card2"><h2>Top suburbs</h2>' + bars(top(subs, 8), 'enquiries') + '</section></div>' +
+        '<p class="muted">Won = Ordered, Being made, Ready or Delivered. Win rate compares won orders with closed ones. Money uses the quotes made here, including GST.</p>');
+      $$('.hbt i').forEach(function (el) { el.style.width = el.dataset.w + '%'; });
+    });
+  }
+
+  // ── quotes: a printable quote (or PDF) made from an enquiry ──────────────────
+  function priceOf(code) { var d = C.doors.filter(function (x) { return x.code === code; })[0]; var m = d && String(d.price || '').replace(/,/g, '').match(/\d+(\.\d+)?/); return m ? m[0] : ''; }
+  function vQuote(id) {
+    shell('<p class="loading">Loading…</p>');
+    sb.from('enquiries').select(ECOLS).eq('id', id).maybeSingle().then(function (r) {
+      if (r.error) return shell('<p class="err">' + esc(r.error.message) + '</p>');
+      var e = r.data; if (!e) { flash = 'That order was not found.'; return goTo('#orders'); }
+      var s = C.settings || {};
+      var q = e.quote || { no: 'Q-' + String(e.id).padStart(5, '0'), date: today(), valid_days: parseInt(s.quote_valid_days, 10) || 30, delivery: '', notes: s.quote_terms || '',
+        lines: (Array.isArray(e.items) && e.items.length ? e.items : [{}]).map(function (x) { return { desc: x.code ? [x.code + ' ' + (x.name || ''), x.size, x.timber].filter(Boolean).join(', ') : '', qty: x.qty || 1, unit: x.code ? priceOf(x.code) : '' }; }) };
+      function read() {
+        var f = $('#qf');
+        q.lines = $$('[data-l]').map(function (row) { return { desc: row.querySelector('[name=desc]').value.slice(0, 300), qty: row.querySelector('[name=qty]').value, unit: row.querySelector('[name=unit]').value }; }).slice(0, 60);
+        q.delivery = val(f, 'delivery'); q.notes = val(f, 'notes').slice(0, 3000); q.valid_days = Math.max(1, Math.min(365, parseInt(val(f, 'valid_days'), 10) || 30)); q.date = val(f, 'date') || today();
+      }
+      function doc() {
+        var t = qtot(q), until = new Date(q.date); until.setDate(until.getDate() + (+q.valid_days || 30));
+        var biz = [s.address, s.phone && 'Phone ' + s.phone, s.email, s.abn && 'ABN ' + s.abn].filter(Boolean).map(esc).join('<br>');
+        var to = [e.business, e.suburb, e.phone, e.email].filter(Boolean).map(esc).join('<br>');
+        return '<div class="qhead"><div><p class="qlogo"><span>rda</span> ' + esc(s.company || 'Royal Doors Australia') + '</p><p>' + biz + '</p></div><div class="qmeta"><h2>Quote</h2><p><b>' + esc(q.no) + '</b><br>Date ' + esc(day(q.date)) + '<br>Valid until ' + esc(day(until)) + '</p></div></div>' +
+          '<p class="qto"><small>Quote for</small><br><b>' + esc(e.name) + '</b><br>' + to + '</p>' +
+          '<table class="qt"><tr><th>Description</th><th>Qty</th><th>Unit price<br><small>ex GST</small></th><th>Amount</th></tr>' + q.lines.filter(function (l) { return l.desc || num(l.unit, 0, true); }).map(function (l) {
+            return '<tr><td>' + esc(l.desc) + '</td><td>' + esc(num(l.qty, 9999)) + '</td><td>' + money(num(l.unit, 0, true)) + '</td><td>' + money(num(l.qty, 9999) * num(l.unit, 0, true)) + '</td></tr>';
+          }).join('') + (num(q.delivery) ? '<tr><td>Delivery</td><td></td><td></td><td>' + money(num(q.delivery)) + '</td></tr>' : '') +
+          '<tr class="sum"><td colspan="3">Subtotal (ex GST)</td><td>' + money(t.sub) + '</td></tr><tr class="sum"><td colspan="3">GST 10%</td><td>' + money(t.gst) + '</td></tr><tr class="sum tot"><td colspan="3">Total (inc GST)</td><td>' + money(t.total) + '</td></tr></table>' +
+          (q.notes ? '<div class="qnotes">' + esc(q.notes).replace(/\n/g, '<br>') + '</div>' : '') + '<p class="qfoot">All prices in Australian dollars.</p>';
+      }
+      function lineRow(l, i) { return '<tr data-l="' + i + '"><td><input name="desc" maxlength="300" value="' + esc(l.desc) + '" placeholder="e.g. RDA HPK, 2040 × 820, Merbau"></td><td><input name="qty" inputmode="decimal" value="' + esc(l.qty) + '"></td><td><input name="unit" inputmode="decimal" value="' + esc(l.unit) + '" placeholder="0.00"></td><td><button type="button" class="btnl" data-rm="' + i + '" aria-label="Remove line">✕</button></td></tr>'; }
+      function draw() {
+        shell('<div class="bar noprint"><h1>Quote ' + esc(q.no) + ' <small>for ' + esc(e.name) + '</small></h1><a class="btnl" href="#order/' + e.id + '">Back to the order</a></div>' +
+          '<form class="aform noprint" id="qf"><table class="qlines"><tr><th>Description</th><th>Qty</th><th>Unit price ex GST ($) <small>minus for a discount</small></th><th></th></tr>' + q.lines.map(lineRow).join('') + '</table>' +
+          '<div class="actions"><button type="button" class="btnl" id="addl">+ Add a line</button></div>' +
+          '<div class="two"><label>Delivery ($, ex GST) <small>leave empty for pick-up</small><input name="delivery" inputmode="decimal" value="' + esc(q.delivery) + '"></label><label>Quote date<input type="date" name="date" value="' + esc(q.date) + '"></label></div>' +
+          '<div class="two"><label>Valid for (days)<input name="valid_days" inputmode="numeric" value="' + esc(q.valid_days) + '"></label></div>' +
+          '<label>Notes and terms <small>printed at the bottom</small><textarea name="notes" rows="4" maxlength="3000">' + esc(q.notes) + '</textarea></label>' +
+          '<div class="actions wrap"><button class="primary">Save quote</button><button type="button" class="btnl" id="print">Print or save as PDF</button>' + (e.email ? '<a class="btnl" id="mail" href="#">Email it</a>' : '') + '</div>' +
+          '<p class="muted">Saving marks a new order as Quoted. To send it: Print or save as PDF, then attach the PDF to an email or text.</p></form>' +
+          '<h2 class="noprint">Preview</h2><div class="qdoc" id="qdoc">' + doc() + '</div>');
+        var f = $('#qf');
+        f.oninput = function () { read(); $('#qdoc').innerHTML = doc(); };
+        $('#addl').onclick = function () { read(); if (q.lines.length < 60) q.lines.push({ desc: '', qty: 1, unit: '' }); draw(); };
+        $$('[data-rm]').forEach(function (b) { b.onclick = function () { read(); q.lines.splice(+b.dataset.rm, 1); if (!q.lines.length) q.lines.push({ desc: '', qty: 1, unit: '' }); draw(); }; });
+        function store() { read(); return sb.from('enquiries').update({ quote: q, status: e.status === 'new' ? 'quoted' : e.status }).eq('id', e.id).then(function (r2) { if (r2.error) throw r2.error; e.quote = q; if (e.status === 'new') e.status = 'quoted'; }); }
+        f.onsubmit = function (ev) { ev.preventDefault(); var b = f.querySelector('button.primary'); busy(b, true); store().then(function () { busy(b, false); flash = 'Quote saved.'; draw(); }).catch(function (x) { busy(b, false); fail(x); }); };
+        $('#print').onclick = function () { store().then(function () { window.print(); }).catch(fail); };
+        var m = $('#mail');
+        if (m) m.onclick = function (ev) {
+          ev.preventDefault(); read(); var t = qtot(q);
+          var body = ['Hi ' + e.name + ',', '', 'Thanks for your enquiry. Here is our quote ' + q.no + ':', ''].concat(q.lines.filter(function (l) { return l.desc; }).map(function (l) { return '- ' + num(l.qty, 9999) + ' x ' + l.desc + ': ' + money(num(l.qty, 9999) * num(l.unit, 0, true)); }),
+            num(q.delivery) ? ['- Delivery: ' + money(num(q.delivery))] : [], ['', 'Total ' + money(t.total) + ' inc GST (' + money(t.gst) + ' GST).', '', 'The full quote is attached as a PDF.', '', (s.company || 'Royal Doors Australia'), s.phone || '']).join('\n');
+          store().then(function () { location.href = 'mailto:' + encodeURIComponent(e.email) + '?subject=' + encodeURIComponent('Quote ' + q.no + ' from ' + (s.short || s.company || 'Royal Doors Australia')) + '&body=' + encodeURIComponent(body); }).catch(fail);
+        };
+      }
+      draw();
+    });
+  }
+
+  // ── phone alerts (web push) ──────────────────────────────────────────────────
+  function b64u(s) { s = s.replace(/-/g, '+').replace(/_/g, '/'); var raw = atob(s + '==='.slice((s.length + 3) % 4)), out = new Uint8Array(raw.length); for (var i = 0; i < raw.length; i++) out[i] = raw.charCodeAt(i); return out; }
+  function device() { var ua = navigator.userAgent; return /iPhone/.test(ua) ? 'iPhone' : /iPad/.test(ua) ? 'iPad' : /Android/.test(ua) ? 'Android phone' : /Mac/.test(ua) ? 'Mac' : /Windows/.test(ua) ? 'Windows computer' : 'Computer'; }
+  function alertsBox() {
+    var el = $('#alerts'); if (!el) return;
+    var ios = /iPhone|iPad|iPod/.test(navigator.userAgent), app = navigator.standalone || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
+    if (!('serviceWorker' in navigator) || !('PushManager' in window) || !window.Notification || !CFG.vapidPublic) {
+      el.innerHTML = ios && !app ? '<b>Phone alerts:</b> on an iPhone, first add this admin to your Home Screen (Share, then Add to Home Screen). Open it from the new icon, then turn alerts on here.' : '<b>Phone alerts</b> do not work in this browser. Try Chrome, Safari or Edge.';
+      return;
+    }
+    var reg;
+    navigator.serviceWorker.register(BASE + '/admin/sw.js', { scope: BASE + '/admin/' }).then(function (r) { reg = r; return navigator.serviceWorker.ready; }).then(function () { return reg.pushManager.getSubscription(); }).then(function (sub) {
+      if (sub && Notification.permission === 'granted') {
+        sb.from('push_subs').select('id').eq('endpoint', sub.endpoint).then(function (r) { if (!r.error && !r.data.length) saveSub(sub); }); // put it back if it was removed
+        el.innerHTML = '<b>Phone alerts are on</b> for this ' + esc(device()) + '. <button type="button" class="btnl" id="atest">Send a test alert</button> <button type="button" class="btnl" id="aoff">Turn off</button>';
+        $('#atest').onclick = testAlert;
+        $('#aoff').onclick = function () { sb.from('push_subs').delete().eq('endpoint', sub.endpoint).then(function () { return sub.unsubscribe(); }).then(alertsBox); };
+      } else {
+        el.innerHTML = Notification.permission === 'denied' ? '<b>Phone alerts are blocked</b> for this site. Allow notifications for it in your phone or browser settings, then reload.' :
+          'Get an alert on this ' + esc(device()) + ' when a new enquiry comes in. <button type="button" class="primary sm" id="aon">Turn on alerts</button>';
+        var on = $('#aon');
+        if (on) on.onclick = function () {
+          on.disabled = true;
+          Notification.requestPermission().then(function (p) {
+            if (p !== 'granted') return alertsBox();
+            return reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64u(CFG.vapidPublic) }).then(saveSub).then(function () { flash = 'Alerts are on. Send a test to check.'; route(); });
+          }).catch(function (x) { on.disabled = false; fail(x); });
+        };
+      }
+    }).catch(function () { el.innerHTML = '<b>Phone alerts</b> could not start here.'; });
+  }
+  function saveSub(sub) {
+    var j = sub.toJSON();
+    return sb.from('push_subs').delete().eq('endpoint', j.endpoint).then(function () {
+      return sb.from('push_subs').insert({ endpoint: j.endpoint, p256dh: j.keys.p256dh, auth: j.keys.auth, label: device() });
+    }).then(function (r) { if (r.error) throw r.error; });
+  }
+  function testAlert() {
+    var b = $('#atest'); b.disabled = true; b.textContent = 'Sending…';
+    sb.auth.getSession().then(function (r) {
+      return fetch(CFG.supabaseUrl + '/functions/v1/notify-new', { method: 'POST', headers: { apikey: CFG.supabaseKey, Authorization: 'Bearer ' + r.data.session.access_token, 'Content-Type': 'application/json' }, body: '{"test":true}' });
+    }).then(function (x) { return x.json(); }).then(function (j) { b.textContent = j.ok ? (j.sent ? 'Sent. Check your notifications.' : 'Nothing sent. Turn alerts off and on again.') : 'That did not work.'; })
+      .catch(function () { b.textContent = 'No connection. Try again.'; b.disabled = false; });
   }
 
   // ── business details ─────────────────────────────────────────────────────────
@@ -287,6 +531,7 @@
       '<div class="two">' + f('address', 'Address') + f('abn', 'ABN') + '</div><div class="two">' + f('hours', 'Opening hours', 'leave empty to hide') + f('lead_time', 'Lead time') + '</div>' +
       '<div class="two">' + f('years_in_trade', 'Years in the trade', 'e.g. 20+ (shown on the home page)') + '</div>' + '<div class="two">' + f('warranty_years', 'Warranty (years)') + f('prices_note', 'Prices note', 'shown in the footer') + '</div>' +
       '<fieldset><legend>Home page</legend>' + f('hero_title', 'Banner heading') + t('hero_text', 'Banner text', 3) + '<img class="thumb" id="prev" src="' + esc(img(s.hero_photo || '/static/img/hero-entry.jpg')) + '" alt=""><label>Banner photo <small>a wide photo works best</small><input type="file" name="hero" accept="image/*"></label></fieldset>' +
+      '<fieldset><legend>Quotes</legend><div class="two">' + f('quote_valid_days', 'Quotes valid for (days)', 'e.g. 30') + '</div>' + t('quote_terms', 'Notes and terms on every new quote', 4) + '</fieldset>' +
       '<fieldset><legend>Christmas theme</legend><label>Show it<select name="season">' + [['auto', 'Automatically, 1 December to 6 January'], ['on', 'Always on'], ['off', 'Off']].map(function (o) { return '<option value="' + o[0] + '"' + ((s.season || 'auto') === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></label>' +
       f('season_message', 'Christmas message', 'shown in the bar at the top') + '</fieldset>' +
       '<fieldset><legend>Page text <small>leave a blank line between paragraphs</small></legend>' + t('about', 'About us', 8) + t('delivery', 'Delivery') + t('terms', 'Terms & warranty', 8) + t('trade', 'Trade enquiries', 3) + t('gallery_intro', 'Our work (intro)', 2) + '</fieldset>' +
@@ -298,7 +543,7 @@
       e.preventDefault(); var b = fm.querySelector('button'); busy(b, true);
       var file = fm.elements.hero.files[0];
       (file ? upload(file, 'site') : Promise.resolve(null)).then(function (heroUrl) {
-        var keys = ['company', 'short', 'phone', 'email', 'address', 'abn', 'hours', 'lead_time', 'warranty_years', 'prices_note', 'hero_title', 'hero_text', 'about', 'delivery', 'terms', 'trade', 'gallery_intro', 'season', 'season_message', 'years_in_trade'];
+        var keys = ['company', 'short', 'phone', 'email', 'address', 'abn', 'hours', 'lead_time', 'warranty_years', 'prices_note', 'hero_title', 'hero_text', 'about', 'delivery', 'terms', 'trade', 'gallery_intro', 'season', 'season_message', 'years_in_trade', 'quote_valid_days', 'quote_terms'];
         var vals = {}; keys.forEach(function (k) { vals[k] = val(fm, k).replace(/\r\n/g, '\n'); });
         var resellers = val(fm, 'resellers').split('\n').filter(function (l) { return l.trim(); }).map(function (l) { var p = l.split('|').map(function (x) { return x.trim(); }); return { name: p[0] || '', address: p[1] || '', phone: p[2] || '' }; });
         return save(function (data) { Object.keys(vals).forEach(function (k) { data.settings[k] = vals[k]; }); data.settings.resellers = resellers; if (heroUrl) data.settings.hero_photo = heroUrl; });
@@ -374,8 +619,12 @@
     var h = location.hash.replace(/^#/, ''), m;
     if (recovering || h === 'password') return vPassword(recovering);
     if ((m = h.match(/^door\/([a-z0-9-]+)$/))) return vDoor(m[1]);
-    var v = { work: vWork, enquiries: vEnquiries, settings: vSettings, ranges: vRanges, timbers: vTimbers, history: vHistory }[h];
-    (v || vDoors)();
+    if ((m = h.match(/^order\/(\d+)$/))) return vOrders('id/' + m[1]);
+    if ((m = h.match(/^quote\/(\d+)$/))) return vQuote(m[1]);
+    if ((m = h.match(/^orders\/c\/(.+)$/))) { try { return vOrders('c/' + decodeURIComponent(m[1])); } catch (x) { return vOrders(); } }
+    if ((m = h.match(/^orders\/([a-z]+)$/))) return vOrders(m[1]);
+    var v = { orders: vOrders, enquiries: vOrders, customers: vCustomers, numbers: vNumbers, doors: vDoors, work: vWork, settings: vSettings, ranges: vRanges, timbers: vTimbers, history: vHistory }[h];
+    (v || vOrders)();
   }
   function start() {
     return sb.auth.getSession().then(function (r) {

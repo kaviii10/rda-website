@@ -14,7 +14,7 @@ E = lambda s: html.escape(str(s or ''), quote=True)
 def csp(sb):
     """Browser security policy: only this site's own files run, and only Supabase is contacted."""
     return ("default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob: " + sb + "; "
-            "connect-src " + (sb or "'self'") + "; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'")
+            "connect-src 'self' " + sb + "; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'")
 
 
 def shell(base, s, noindex, title, admin=False, sb=''):
@@ -53,7 +53,7 @@ def build(out, base='', noindex=False):
     os.makedirs(os.path.join(out, 'data'))
     shutil.copy(os.path.join(ROOT, 'data', 'catalogue.json'), os.path.join(out, 'data', 'catalogue.json'))
     with open(os.path.join(js, 'config.js'), 'w') as f:
-        f.write('window.RDA_CONFIG=' + json.dumps({'base': base, 'supabaseUrl': cfg.get('url', ''), 'supabaseKey': cfg.get('anon_key', '')}) + ';\n')
+        f.write('window.RDA_CONFIG=' + json.dumps({'base': base, 'supabaseUrl': cfg.get('url', ''), 'supabaseKey': cfg.get('anon_key', ''), 'vapidPublic': cfg.get('vapid_public', '')}) + ';\n')
     sb = cfg.get('url', '')
     page = shell(base, s, noindex, f'{s.get("short", "Royal Doors Australia")} | {s.get("tagline", "")}', sb=sb)
     # Every page is the same small file; the script draws the right page for the address.
@@ -65,6 +65,7 @@ def build(out, base='', noindex=False):
     open(os.path.join(out, '404.html'), 'w', encoding='utf-8').write(page)  # doors added later still open
     os.makedirs(os.path.join(out, 'admin'))
     open(os.path.join(out, 'admin', 'index.html'), 'w', encoding='utf-8').write(shell(base, s, True, 'Website admin | Royal Doors Australia', admin=True, sb=sb))
+    shutil.copy(os.path.join(ROOT, 'site', 'admin-sw.js'), os.path.join(out, 'admin', 'sw.js'))  # phone alerts (web push)
     with open(os.path.join(out, 'admin', 'manifest.webmanifest'), 'w') as f:  # "Add to Home Screen" opens the admin like an app
         json.dump({'name': 'RDA website admin', 'short_name': 'RDA admin', 'start_url': base + '/admin/', 'scope': base + '/admin/', 'display': 'standalone',
                    'background_color': '#f3f3f3', 'theme_color': '#2a2a2a',

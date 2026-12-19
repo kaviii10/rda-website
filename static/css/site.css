@@ -306,3 +306,15 @@ h1{font-size:30px}
 .sf.s47{left:50.5%;width:4px;height:4px;animation-duration:9.4s,3.4s;animation-delay:-8.4s,-1.4s;opacity:0.92}
 @media (prefers-reduced-motion:reduce){.snowfall{display:none}.card,.cat{transition:none}.card:hover,.cat:hover{transform:none}}
 @media print{.snowfall{display:none}}
+
+/* Stock label on door cards and door pages */
+.card{position:relative}
+.card .stk{position:absolute;top:10px;right:10px;font-size:11px;font-weight:700;padding:3px 8px;border-radius:20px;z-index:1}
+p.stk{display:inline-block;font-size:13px;font-weight:700;padding:4px 12px;border-radius:20px;margin:0 0 12px}
+.stk-in_stock{background:#e3f1e4;color:#225c2a}
+.stk-made_to_order{background:#f3e7dc;color:#7f3f21}
+.stk-unavailable{background:#eee;color:#555}
+.pthumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.pthumbs button{border:2px solid #e3d6c8;background:#fff;padding:2px;border-radius:6px;cursor:pointer;width:64px;height:80px}
+.pthumbs button.on{border-color:var(--cu)}
+.pthumbs img{width:100%;height:100%;object-fit:contain}

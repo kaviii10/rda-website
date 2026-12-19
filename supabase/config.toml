@@ -1,0 +1,8 @@
+# Edge Function settings (used by `supabase functions deploy`).
+# Both functions check their own callers, so the gateway's JWT check is off:
+# notify-new is called by the database with a secret key; reset-password is used before logging in.
+[functions.notify-new]
+verify_jwt = false
+
+[functions.reset-password]
+verify_jwt = false

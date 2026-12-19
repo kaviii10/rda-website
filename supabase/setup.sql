@@ -34,14 +34,49 @@ create table if not exists public.enquiries (
   business text check (char_length(business) <= 200),
   abn text check (char_length(abn) <= 40),
   message text check (char_length(message) <= 4000),
-  items jsonb not null default '[]' check (jsonb_typeof(items) = 'array' and jsonb_array_length(items) <= 100 and pg_column_size(items) < 40000),
-  done boolean not null default false
+  items jsonb not null default '[]' check (jsonb_typeof(items) = 'array' and jsonb_array_length(items) <= 100 and pg_column_size(items) < 40000)
 );
 alter table public.enquiries add column if not exists sender text; -- salted hash of the sender's IP address, only for the spam limit
+-- Order tracking: where each enquiry is up to, Bala's own notes, a due date, the quote he sent and a timeline.
+alter table public.enquiries add column if not exists status text not null default 'new';
+alter table public.enquiries add column if not exists status_at timestamptz not null default now();
+alter table public.enquiries add column if not exists notes text;
+alter table public.enquiries add column if not exists due_date date;
+alter table public.enquiries add column if not exists quote jsonb;
+alter table public.enquiries add column if not exists log jsonb not null default '[]';
+do $$ begin
+  alter table public.enquiries add constraint enquiries_status_chk check (status in ('new', 'quoted', 'ordered', 'making', 'ready', 'delivered', 'closed'));
+exception when duplicate_object then null; end $$;
+do $$ begin
+  alter table public.enquiries add constraint enquiries_notes_chk check (char_length(notes) <= 4000);
+exception when duplicate_object then null; end $$;
+do $$ begin
+  alter table public.enquiries add constraint enquiries_quote_chk check (quote is null or (jsonb_typeof(quote) = 'object' and pg_column_size(quote) < 40000));
+exception when duplicate_object then null; end $$;
+do $$ begin
+  if exists (select 1 from information_schema.columns where table_schema = 'public' and table_name = 'enquiries' and column_name = 'done') then
+    update public.enquiries set status = 'closed' where done and status = 'new';
+    alter table public.enquiries drop column done;
+  end if;
+end $$;
+create index if not exists enquiries_created_idx on public.enquiries (created_at desc);
+
+-- Phone alerts (web push): one row per phone or computer that Bala turned alerts on for.
+create table if not exists public.push_subs (
+  id bigint generated always as identity primary key,
+  user_id uuid not null default auth.uid() references auth.users (id) on delete cascade,
+  endpoint text not null unique check (char_length(endpoint) <= 1000 and endpoint ~ '^https://'),
+  p256dh text not null check (char_length(p256dh) between 20 and 200),
+  auth text not null check (char_length(auth) between 8 and 100),
+  label text check (char_length(label) <= 100),
+  created_at timestamptz not null default now()
+);
 
 -- Private: a random salt for hashing IPs, password recovery codes, and reset attempts.
 create table if not exists private.secrets (id int primary key default 1 check (id = 1), salt text not null default encode(extensions.gen_random_bytes(24), 'hex'));
 insert into private.secrets (id) values (1) on conflict do nothing;
+alter table private.secrets add column if not exists notify_key text not null default encode(extensions.gen_random_bytes(24), 'hex');
+alter table private.secrets add column if not exists notify_url text; -- https://<project>.supabase.co/functions/v1/notify-new (set once, see README)
 create table if not exists private.recovery_codes (user_id uuid primary key references auth.users (id) on delete cascade, code_hash text not null, created_at timestamptz not null default now());
 create table if not exists private.reset_attempts (id bigint generated always as identity primary key, email text not null, at timestamptz not null default now(), ok boolean not null default false);
 
@@ -80,10 +115,17 @@ create or replace function private.enquiry_guard() returns trigger
 language plpgsql security definer set search_path = '' as $$
 declare ip text; recent int; mine int;
 begin
-  ip := split_part(coalesce(current_setting('request.headers', true)::json ->> 'x-forwarded-for', ''), ',', 1);
+  -- Cloudflare sets cf-connecting-ip and refuses requests that try to set it themselves; the first
+  -- x-forwarded-for value can be faked by the sender, so it is only a fallback (its last value).
+  ip := coalesce(nullif(current_setting('request.headers', true)::json ->> 'cf-connecting-ip', ''),
+                 trim(regexp_replace(coalesce(current_setting('request.headers', true)::json ->> 'x-forwarded-for', ''), '^.*,', '')));
   new.sender := encode(extensions.digest((select salt from private.secrets where id = 1) || ip, 'sha256'), 'hex');
+  if new.email is not null and new.email <> '' and new.email !~ '^[^@\s?&#<>"]+@[^@\s?&#<>"]+\.[A-Za-z]{2,}$' then
+    raise exception 'Please check the email address.' using errcode = 'P0001';
+  end if;
   new.created_at := now();
-  new.done := false;
+  new.status := 'new'; new.status_at := now(); new.notes := null; new.due_date := null; new.quote := null;
+  new.log := jsonb_build_array(jsonb_build_object('at', now(), 'status', 'new'));
   select count(*) filter (where e.sender = new.sender), count(*) into mine, recent
     from public.enquiries e where e.created_at > now() - interval '10 minutes';
   if mine >= 5 or recent >= 60 then
@@ -94,6 +136,81 @@ end $$;
 revoke all on function private.enquiry_guard() from public, anon, authenticated;
 drop trigger if exists enquiry_guard_trg on public.enquiries;
 create trigger enquiry_guard_trg before insert on public.enquiries for each row execute function private.enquiry_guard();
+
+-- When Bala changes an order's status, note when (and keep the last 50 steps as a timeline).
+create or replace function private.enquiry_on_update() returns trigger
+language plpgsql security definer set search_path = '' as $$
+begin
+  new.created_at := old.created_at; new.sender := old.sender;
+  if new.status is distinct from old.status then
+    new.status_at := now();
+    new.log := (select coalesce(jsonb_agg(x order by n), '[]'::jsonb) from (
+      select x, n from jsonb_array_elements(coalesce(old.log, '[]'::jsonb) || jsonb_build_array(jsonb_build_object('at', now(), 'status', new.status))) with ordinality t(x, n)
+      order by n desc limit 50) y);
+  else
+    new.log := old.log; new.status_at := old.status_at;
+  end if;
+  return new;
+end $$;
+revoke all on function private.enquiry_on_update() from public, anon, authenticated;
+drop trigger if exists enquiry_update_trg on public.enquiries;
+create trigger enquiry_update_trg before update on public.enquiries for each row execute function private.enquiry_on_update();
+
+-- New enquiry: ask the notify-new Edge Function to send a phone alert. Never blocks the enquiry.
+create extension if not exists pg_net with schema extensions;
+create or replace function private.enquiry_notify() returns trigger
+language plpgsql security definer set search_path = '' as $$
+declare k text; u text; hour_n int; day_n int;
+begin
+  select notify_key, notify_url into k, u from private.secrets where id = 1;
+  -- Alert limit, so a flood of fake enquiries cannot flood Bala's phone or use up the email quota:
+  -- up to 8 alerts an hour (the 9th says "many enquiries") and 40 a day.
+  select count(*) filter (where e.created_at > now() - interval '1 hour'), count(*) into hour_n, day_n
+    from public.enquiries e where e.created_at > now() - interval '1 day';
+  if u is not null and hour_n <= 9 and day_n <= 40 then
+    perform net.http_post(url := u, body := jsonb_build_object('id', new.id, 'many', hour_n = 9),
+      headers := jsonb_build_object('Content-Type', 'application/json', 'x-notify-key', k), timeout_milliseconds := 8000);
+  end if;
+  return null;
+exception when others then return null;
+end $$;
+revoke all on function private.enquiry_notify() from public, anon, authenticated;
+drop trigger if exists enquiry_notify_trg on public.enquiries;
+create trigger enquiry_notify_trg after insert on public.enquiries for each row execute function private.enquiry_notify();
+
+-- Devices that get alerts: only those of people who are still admins (used by the notify-new function).
+create or replace function public.alert_targets() returns table (id bigint, endpoint text, p256dh text, auth text, user_id uuid)
+language sql stable security definer set search_path = '' as $$
+  select p.id, p.endpoint, p.p256dh, p.auth, p.user_id from public.push_subs p join auth.users u on u.id = p.user_id
+   where exists (select 1 from public.admins a where lower(a.email) = lower(u.email))
+$$;
+revoke all on function public.alert_targets() from public, anon, authenticated;
+grant execute on function public.alert_targets() to service_role;
+
+-- Removing someone from admins also switches off their alerts.
+create or replace function private.admin_removed() returns trigger
+language plpgsql security definer set search_path = '' as $$
+begin
+  delete from public.push_subs p using auth.users u where u.id = p.user_id and lower(u.email) = lower(old.email);
+  return old;
+end $$;
+revoke all on function private.admin_removed() from public, anon, authenticated;
+drop trigger if exists admin_removed_trg on public.admins;
+create trigger admin_removed_trg after delete on public.admins for each row execute function private.admin_removed();
+
+-- At most 10 devices with alerts per admin.
+create or replace function private.push_guard() returns trigger
+language plpgsql security definer set search_path = '' as $$
+begin
+  new.user_id := auth.uid(); new.created_at := now();
+  if (select count(*) from public.push_subs p where p.user_id = auth.uid()) >= 10 then
+    raise exception 'Alerts are on for 10 devices already. Turn one off first.' using errcode = 'P0001';
+  end if;
+  return new;
+end $$;
+revoke all on function private.push_guard() from public, anon, authenticated;
+drop trigger if exists push_guard_trg on public.push_subs;
+create trigger push_guard_trg before insert on public.push_subs for each row execute function private.push_guard();
 
 -- ── password recovery codes (instead of email, which the free plan cannot send to Bala) ─────────────────
 -- The admin page makes a random 16-character code, shows it once, and stores only its bcrypt hash here.
@@ -147,6 +264,7 @@ alter table public.site enable row level security;
 alter table public.site_history enable row level security;
 alter table public.admins enable row level security;
 alter table public.enquiries enable row level security;
+alter table public.push_subs enable row level security;
 alter table private.secrets enable row level security;
 alter table private.recovery_codes enable row level security;
 alter table private.reset_attempts enable row level security;
@@ -170,15 +288,28 @@ create policy "admins update enquiries" on public.enquiries for update to authen
 drop policy if exists "admins delete enquiries" on public.enquiries;
 create policy "admins delete enquiries" on public.enquiries for delete to authenticated using (private.is_admin());
 
+drop policy if exists "admins add their own alert devices" on public.push_subs;
+create policy "admins add their own alert devices" on public.push_subs for insert to authenticated with check (private.is_admin() and user_id = auth.uid());
+drop policy if exists "admins see their own alert devices" on public.push_subs;
+create policy "admins see their own alert devices" on public.push_subs for select to authenticated using (private.is_admin() and user_id = auth.uid());
+drop policy if exists "admins remove their own alert devices" on public.push_subs;
+create policy "admins remove their own alert devices" on public.push_subs for delete to authenticated using (user_id = auth.uid());
+
 -- Only the columns each role needs: the public cannot see who saved last, or send fields it should not set.
-revoke all on public.site, public.site_history, public.admins, public.enquiries from anon, authenticated;
+revoke all on public.site, public.site_history, public.admins, public.enquiries, public.push_subs from anon, authenticated;
 grant select (id, data, updated_at) on public.site to anon, authenticated;
 grant update (data) on public.site to authenticated;
 grant insert (id, data) on public.site to authenticated;
 grant select on public.site_history to authenticated;
 grant insert (kind, name, phone, email, suburb, business, abn, message, items) on public.enquiries to anon, authenticated;
-grant select (id, created_at, kind, name, phone, email, suburb, business, abn, message, items, done) on public.enquiries to authenticated;
-grant update (done) on public.enquiries to authenticated;
+grant select (id, created_at, kind, name, phone, email, suburb, business, abn, message, items, status, status_at, notes, due_date, quote, log) on public.enquiries to authenticated;
+grant update (status, notes, due_date, quote) on public.enquiries to authenticated;
+grant insert (endpoint, p256dh, auth, label) on public.push_subs to authenticated;
+grant select (id, endpoint, label, created_at) on public.push_subs to authenticated;
+grant delete on public.push_subs to authenticated;
+-- The notify-new Edge Function (service role) reads new enquiries and the alert devices, and removes dead devices.
+grant select on public.enquiries to service_role;
+grant select, delete on public.push_subs to service_role;
 grant delete on public.enquiries to authenticated;
 
 -- ── photos: anyone can view, only admins can upload or delete. 10 MB per file, images only ───────────────

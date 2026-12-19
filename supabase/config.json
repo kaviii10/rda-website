@@ -1,5 +1,6 @@
 {
  "url": "https://zlxjnkdacriaiysuduqj.supabase.co",
  "anon_key": "sb_publishable_FAUElhtI04iBJTGLqyIjiQ_JOJyPyuY",
- "note": "Public browser key (publishable). Safe to share; the database rules decide what it can do."
+ "note": "Public browser key (publishable) and the public half of the phone-alert key. Safe to share; the database rules decide what they can do.",
+ "vapid_public": "BATl2QnoWGDkP7iV8XrnG7hrocei1KG0Gu1AgqPDiOESMXJhghSoUhgHNaIFvSFLFCHri3gcr7iF1hqFB_oKdhQ"
 }
