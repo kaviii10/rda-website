@@ -28,7 +28,7 @@ def shell(base, s, noindex, title, admin=False, sb=''):
 <noscript><div class="wrap"><h1>{E(s.get("company"))}</h1><p>Please turn on JavaScript to see our doors, or call <a href="tel:{E(s.get("phone", "").replace(" ", ""))}">{E(s.get("phone"))}</a>
 or email <a href="mailto:{E(s.get("email"))}">{E(s.get("email"))}</a>.</p></div></noscript>''')
     scripts = (f'<script src="{base}/static/js/config.js"></script>' +
-               (f'<script src="{base}/static/js/vendor/supabase.js"></script><script src="{base}/static/js/admin.js"></script>' if admin else f'<script src="{base}/static/js/xmas.js"></script><script src="{base}/static/js/app.js"></script>'))
+               (f'<script src="{base}/static/js/vendor/supabase.js"></script><script src="{base}/static/js/admin.js"></script>' if admin else f'<script src="{base}/static/js/app.js"></script>'))
     return f'''<!DOCTYPE html><html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">{robots}
 <meta http-equiv="Content-Security-Policy" content="{csp(sb)}"><meta name="referrer" content="strict-origin-when-cross-origin">{app_meta}
 <title>{E(title)}</title><meta name="description" content="{E(s.get("hero_text"))}">
@@ -46,7 +46,7 @@ def build(out, base='', noindex=False):
     if os.path.exists(out): shutil.rmtree(out)
     shutil.copytree(os.path.join(ROOT, 'static'), os.path.join(out, 'static'))
     js = os.path.join(out, 'static', 'js')
-    for f in ('app.js', 'admin.js', 'xmas.js'): shutil.copy(os.path.join(ROOT, 'site', f), os.path.join(js, f))
+    for f in ('app.js', 'admin.js'): shutil.copy(os.path.join(ROOT, 'site', f), os.path.join(js, f))
     shutil.copytree(os.path.join(ROOT, 'site', 'vendor'), os.path.join(js, 'vendor'))
     for f in ('quote.js',):  # used only by the Python server version
         if os.path.exists(os.path.join(js, f)): os.remove(os.path.join(js, f))
