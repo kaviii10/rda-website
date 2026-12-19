@@ -630,8 +630,9 @@ def pw_form(csrf):
 
 
 # ── static export ───────────────────────────────────────────────────────────────────────────────────────
-def export(out):
-    c = cat(); out = os.path.abspath(out)
+def export(out, base='', noindex=False):
+    """base: the folder the site lives under, e.g. '/rda-website' on GitHub Pages. noindex: keep a preview out of Google."""
+    c = cat(); out = os.path.abspath(out); base = '/' + base.strip('/') if base.strip('/') else ''
     if os.path.exists(out): shutil.rmtree(out)
     for path, fn in public_routes(c).items():
         html_ = fn()
@@ -645,13 +646,15 @@ def export(out):
     shutil.copytree(STATIC, os.path.join(out, 'static'))
     if os.path.isdir(UPLOADS): shutil.copytree(UPLOADS, os.path.join(out, 'uploads'))
     s = c['settings']
-    idx = [{'id': d['id'], 'code': d['code'], 'name': d['name'], 'photo': d.get('photo', ''), 'text': ' '.join([d['code'], d['name'], d.get('description', ''), d.get('category', ''), d.get('glass', '')]).lower()} for d in visible_doors(c)]
+    idx = [{'id': d['id'], 'code': d['code'], 'name': d['name'], 'photo': base + d.get('photo', ''), 'text': ' '.join([d['code'], d['name'], d.get('description', ''), d.get('category', ''), d.get('glass', '')]).lower()} for d in visible_doors(c)]
     with open(os.path.join(out, 'static', 'js', 'site-data.js'), 'w', encoding='utf-8') as f:
-        f.write('window.RDA_STATIC=' + json.dumps({'email': s.get('email', ''), 'doors': idx}) + ';')
+        f.write('window.RDA_STATIC=' + json.dumps({'email': s.get('email', ''), 'base': base, 'doors': idx}) + ';')
     for root, _, files in os.walk(out):  # every page loads the small static helper
         for fn in files:
             if fn.endswith('.html'):
                 p = os.path.join(root, fn); t = open(p, encoding='utf-8').read().replace('<script src="/static/js/quote.js" defer></script>', '<script src="/static/js/site-data.js"></script><script src="/static/js/quote.js" defer></script>')
+                if base: t = re.sub(r'((?:href|src|action|data-photo)=")/(?!/)', r'\g<1>' + base + '/', t)
+                if noindex: t = t.replace('<meta charset="utf-8">', '<meta charset="utf-8"><meta name="robots" content="noindex">', 1)
                 open(p, 'w', encoding='utf-8').write(t)
     print('Exported', len(public_routes(c)), 'pages to', out)
 
@@ -663,7 +666,8 @@ def main():
         if len(pw) < 8 or pw != getpass.getpass('Again: '): sys.exit('Passwords must match and be at least 8 characters.')
         a['pw'] = hash_pw(pw); save(ADMIN_FILE, a); print('Password saved.'); return
     if '--export' in args:
-        export(args[args.index('--export') + 1] if len(args) > args.index('--export') + 1 else 'site-export'); return
+        i = args.index('--export'); out = args[i + 1] if len(args) > i + 1 and not args[i + 1].startswith('--') else 'site-export'
+        export(out, args[args.index('--base') + 1] if '--base' in args else '', '--noindex' in args); return
     port = int(args[args.index('--port') + 1]) if '--port' in args else 8000
     host = '0.0.0.0' if '--public' in args else '127.0.0.1'
     from wsgiref.simple_server import make_server, WSGIServer, WSGIRequestHandler

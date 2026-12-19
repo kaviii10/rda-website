@@ -25,6 +25,10 @@ A simple door catalogue in the style Bala asked for: product range on the left, 
 
 Big phone photos are made smaller automatically. Every save keeps a backup copy in `data/backups/` (the last 20), so a mistake can be undone.
 
+## Preview on GitHub Pages
+
+Each push to `main` rebuilds the public pages and publishes them at **https://kaviii10.github.io/rda-website/** (see `.github/workflows/pages.yml`). That copy has no admin: the quote and contact forms open an email instead. It is marked *noindex* so Google does not list it next to royaldoors.com.au. Remove `--noindex` from the workflow when it becomes the real site.
+
 ## Putting it online (so the admin works from the phone)
 
 While the website runs on one computer, only that computer can use it. To update doors from the phone at a job, the website must run on a web host. Two easy options:

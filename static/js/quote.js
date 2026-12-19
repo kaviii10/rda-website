@@ -2,6 +2,7 @@
 (function () {
   var KEY = 'rda-quote';
   var S = window.RDA_STATIC; // set only in the static export (no server)
+  var B = (S && S.base) || ''; // folder the site lives under, e.g. /rda-website
   function get() { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } }
   function set(l) { try { localStorage.setItem(KEY, JSON.stringify(l)); } catch (e) {} count(); }
   function count() {
@@ -27,7 +28,7 @@
     var l = get(), hid = document.getElementById('qitems');
     if (hid) hid.value = JSON.stringify(l);
     if (!box) return;
-    if (!l.length) { box.innerHTML = '<p class="muted">Your quote list is empty. <a href="/doors/">Browse the doors ›</a></p>'; return; }
+    if (!l.length) { box.innerHTML = '<p class="muted">Your quote list is empty. <a href="' + B + '/doors/">Browse the doors ›</a></p>'; return; }
     box.innerHTML = l.map(function (x, i) {
       return '<div class="qrow"><img src="' + esc(x.photo) + '" alt=""><p><b>' + esc(x.qty) + ' × ' + esc(x.code) + '</b> ' + esc(x.name) +
         '<br>' + esc(x.size) + '<br>' + esc(x.timber) + '</p><button type="button" data-i="' + i + '">Remove</button></div>';
@@ -67,7 +68,7 @@
     if (words.length) {
       var res = S.doors.filter(function (d) { return words.every(function (w) { return d.text.indexOf(w) > -1; }); });
       sres.innerHTML = '<p>' + res.length + ' result' + (res.length === 1 ? '' : 's') + ' for “' + esc(q) + '”.</p><div class="grid">' + res.map(function (d) {
-        return '<a class="card" href="/door/' + esc(d.id) + '/"><span class="ph"><img src="' + esc(d.photo) + '" alt=""></span><span class="nm"><b>' + esc(d.code) + '</b> ' + esc(d.name) + '</span></a>';
+        return '<a class="card" href="' + B + '/door/' + esc(d.id) + '/"><span class="ph"><img src="' + esc(d.photo) + '" alt=""></span><span class="nm"><b>' + esc(d.code) + '</b> ' + esc(d.name) + '</span></a>';
       }).join('') + '</div>';
     }
   }
