@@ -285,7 +285,7 @@
     var res = (s.resellers || []).map(function (r) { return [r.name, r.address, r.phone].join(' | '); }).join('\n');
     shell('<h1>Business details</h1><form class="aform" id="f"><div class="two">' + f('company', 'Company name') + f('short', 'Short name') + '</div><div class="two">' + f('phone', 'Phone') + f('email', 'Email') + '</div>' +
       '<div class="two">' + f('address', 'Address') + f('abn', 'ABN') + '</div><div class="two">' + f('hours', 'Opening hours', 'leave empty to hide') + f('lead_time', 'Lead time') + '</div>' +
-      '<div class="two">' + f('warranty_years', 'Warranty (years)') + f('prices_note', 'Prices note', 'shown in the footer') + '</div>' +
+      '<div class="two">' + f('years_in_trade', 'Years in the trade', 'e.g. 20+ (shown on the home page)') + '</div>' + '<div class="two">' + f('warranty_years', 'Warranty (years)') + f('prices_note', 'Prices note', 'shown in the footer') + '</div>' +
       '<fieldset><legend>Home page</legend>' + f('hero_title', 'Banner heading') + t('hero_text', 'Banner text', 3) + '<img class="thumb" id="prev" src="' + esc(img(s.hero_photo || '/static/img/hero-entry.jpg')) + '" alt=""><label>Banner photo <small>a wide photo works best</small><input type="file" name="hero" accept="image/*"></label></fieldset>' +
       '<fieldset><legend>Christmas theme</legend><label>Show it<select name="season">' + [['auto', 'Automatically, 1 December to 6 January'], ['on', 'Always on'], ['off', 'Off']].map(function (o) { return '<option value="' + o[0] + '"' + ((s.season || 'auto') === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></label>' +
       f('season_message', 'Christmas message', 'shown in the bar at the top') + '</fieldset>' +
@@ -298,7 +298,7 @@
       e.preventDefault(); var b = fm.querySelector('button'); busy(b, true);
       var file = fm.elements.hero.files[0];
       (file ? upload(file, 'site') : Promise.resolve(null)).then(function (heroUrl) {
-        var keys = ['company', 'short', 'phone', 'email', 'address', 'abn', 'hours', 'lead_time', 'warranty_years', 'prices_note', 'hero_title', 'hero_text', 'about', 'delivery', 'terms', 'trade', 'gallery_intro', 'season', 'season_message'];
+        var keys = ['company', 'short', 'phone', 'email', 'address', 'abn', 'hours', 'lead_time', 'warranty_years', 'prices_note', 'hero_title', 'hero_text', 'about', 'delivery', 'terms', 'trade', 'gallery_intro', 'season', 'season_message', 'years_in_trade'];
         var vals = {}; keys.forEach(function (k) { vals[k] = val(fm, k).replace(/\r\n/g, '\n'); });
         var resellers = val(fm, 'resellers').split('\n').filter(function (l) { return l.trim(); }).map(function (l) { var p = l.split('|').map(function (x) { return x.trim(); }); return { name: p[0] || '', address: p[1] || '', phone: p[2] || '' }; });
         return save(function (data) { Object.keys(vals).forEach(function (k) { data.settings[k] = vals[k]; }); data.settings.resellers = resellers; if (heroUrl) data.settings.hero_photo = heroUrl; });

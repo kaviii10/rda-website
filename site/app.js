@@ -56,6 +56,7 @@
     var addr = esc(s.address || '').replace(', ', '<br>');
     var xmas = festive(s);
     document.body.classList.toggle('xmas', xmas);
+    snow(xmas);
     app.innerHTML = '<a class="skip" href="#main">Skip to content</a>' +
       (xmas ? '<div class="xmas-bar" role="note"><img src="' + u('/static/img/holly.svg') + '" alt="">' + esc(s.season_message || 'Merry Christmas and a happy New Year from all of us at Royal Doors Australia') + '<img src="' + u('/static/img/holly.svg') + '" alt=""></div>' : '') +
       '<header class="top"><div class="wrap top-in"><a class="logo" href="' + u('/') + '" aria-label="Royal Doors Australia, home"><span class="logo-mark">rda</span><span class="logo-text">ROYAL DOORS<small>AUSTRALIA</small></span></a>' +
@@ -74,6 +75,15 @@
   // The Christmas scene (site/xmas.js) sits under the product range. The door opens once per visit;
   // pages opened later show it already open (the snow keeps falling).
   var loadedAt = Date.now();
+  // Snow falling across the whole page (behind nothing, clicks pass through). Off for "reduce motion" (CSS).
+  function snow(on) {
+    var el = document.querySelector('.snowfall');
+    if (!on) { if (el) el.remove(); return; }
+    if (el) return;
+    el = document.createElement('div'); el.className = 'snowfall'; el.setAttribute('aria-hidden', 'true');
+    var h = ''; for (var i = 0; i < 48; i++) h += '<i class="sf s' + i + '"></i>';
+    el.innerHTML = h; document.body.appendChild(el);
+  }
   function played() {
     try { if (sessionStorage.getItem('rda-xmas-played')) return true; } catch (e) {}
     if (Date.now() - loadedAt > 6000) { try { sessionStorage.setItem('rda-xmas-played', '1'); } catch (e) {} return true; }
@@ -105,9 +115,29 @@
   var P = {};
   P.home = function () {
     var s = S(), ds = doors();
-    var pop = ds.filter(function (d) { return d.popular; }).slice(0, 6), nw = ds.filter(function (d) { return d.new; }).slice(0, 6);
-    frame('', '<h1 class="sr">' + esc(s.short) + '</h1><section class="hero"><div class="hero-txt"><h2>' + esc(s.hero_title) + '</h2><p>' + esc(s.hero_text) + '</p><a class="btn" href="' + u('/doors/') + '">View our doors</a></div><img src="' + esc(img(s.hero_photo || '/static/img/hero-entry.jpg')) + '" alt="" width="1200" height="675"></section>' +
-      (festive(s) && window.RDA_XMAS ? window.RDA_XMAS('inline', played()) : '') + '<section class="panel"><h2>Most popular doors</h2>' + grid(pop) + '</section>' + (nw.length ? '<section class="panel"><h2>New in the range</h2>' + grid(nw) + '</section>' : '') +
+    var pop = ds.filter(function (d) { return d.popular; }).slice(0, 8); pop = pop.length > 4 ? pop.slice(0, pop.length - pop.length % 4) : pop; var nw = ds.filter(function (d) { return d.new; }).slice(0, 4);
+    var tims = C.timbers || [], work = (C.gallery || []).slice(0, 3);
+    var head = function (title, link, label) { return '<div class="sec-h"><h2>' + esc(title) + '</h2>' + (link ? '<a href="' + u(link) + '">' + esc(label) + ' ›</a>' : '') + '</div>'; };
+    var facts = [s.years_in_trade ? [s.years_in_trade + ' years', 'in the timber door trade'] : null, ['Made to order', 'in your size and timber'], [tims.length + ' timbers', 'from oak to merbau'], [s.lead_time || '', 'from order to delivery']]
+      .filter(function (f) { return f && f[0]; });
+    var step = function (n, icon, t, d) { return '<li><span class="step-i">' + icon + '</span><b><i>' + n + '</i>' + esc(t) + '</b><span>' + esc(d) + '</span></li>'; };
+    var ic = function (p) { return '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="' + p + '" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'; };
+    frame('', '<h1 class="sr">' + esc(s.short) + '</h1>' +
+      '<section class="hero2"><img src="' + esc(img(s.hero_photo || '/static/img/hero-entry.jpg')) + '" alt="" width="1200" height="675"><div class="hero2-txt">' +
+      '<p class="eyebrow">Royal Doors Australia · Girraween, Sydney</p><h2>' + esc(s.hero_title) + '</h2><p>' + esc(s.hero_text) + '</p>' +
+      '<p class="hero2-btns"><a class="btn" href="' + u('/doors/') + '">View our doors</a> <a class="btn ghost" href="' + u('/quote/') + '">Get a quote</a></p></div></section>' +
+      '<ul class="facts">' + facts.map(function (f) { return '<li><b>' + esc(f[0]) + '</b><span>' + esc(f[1]) + '</span></li>'; }).join('') + '</ul>' +
+      (festive(s) && window.RDA_XMAS ? window.RDA_XMAS('inline', played()) : '') +
+      '<section class="panel">' + head('Most popular doors', '/doors/', 'See all doors') + grid(pop) + '</section>' +
+      (tims.length ? '<section class="panel">' + head('Choose your timber', '/timbers/', 'About our timbers') + '<div class="swatches">' + tims.map(function (t) { return '<a href="' + u('/timbers/') + '"><img src="' + esc(img(t.photo)) + '" alt="" width="84" height="84" loading="lazy"><span>' + esc(t.name) + '</span></a>'; }).join('') + '</div></section>' : '') +
+      '<section class="panel steps-p">' + head('How ordering works') + '<ol class="steps">' +
+      step(1, ic('M4 20V6l8-3 8 3v14M9 20v-6h6v6'), 'Pick a door', 'Browse the range and add the doors you like to your quote list.') +
+      step(2, ic('M4 7h16M4 12h16M4 17h10'), 'Choose size and timber', 'Standard sizes or made to measure, in the timber you want.') +
+      step(3, ic('M4 5h16v12H8l-4 4z'), 'Send your quote list', 'We reply with prices and a delivery date.') +
+      step(4, ic('M3 17h13V7H3zM16 10h4l1 3v4h-5M7 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM18 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4z'), 'Made and delivered', (s.lead_time ? s.lead_time + ' from order. ' : '') + 'Pick up from Girraween or ask about delivery.') +
+      '</ol></section>' +
+      (nw.length ? '<section class="panel">' + head('New in the range', '/doors/', 'See all doors') + grid(nw) + '</section>' : '') +
+      (work.length ? '<section class="panel">' + head('Our work', '/gallery/', 'See more') + '<div class="gal">' + work.map(fig).join('') + '</div></section>' : '') +
       '<section class="duo"><div class="duo-a"><h2>Trade enquiries</h2><p>Builders, resellers and joiners: ask about trade pricing and ordering.</p><a class="btn" href="' + u('/trade-account/') + '">Find out more</a></div>' +
       '<div class="duo-b"><h2>About us</h2>' + paras(String(s.about || '').split(/\n\s*\n/)[0]) + '<p><a href="' + u('/about/') + '">More about Royal Doors Australia ›</a></p></div></section>');
   };
