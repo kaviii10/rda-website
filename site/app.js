@@ -144,11 +144,13 @@
       '<form class="search" action="' + u('/search/') + '" method="get" role="search"><input name="q" type="search" placeholder="Search doors" aria-label="Search doors, codes, timbers"><button aria-label="Search"><svg viewBox="0 0 24 24" width="18" height="18"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></form>' +
       hpills(s) + '<a class="qbtn" href="' + u('/quote/') + '">Quote list <span id="qcount">0</span></a><button type="button" class="m-srch" data-menu="1" aria-label="Search and menu">' + LENS + '</button></div></header>' +
       promoStrip(s) + main +
-      closing(s) + '<footer class="foot cf" data-bg="ink"><div class="wx cf-g"><nav class="cf-big" aria-label="The site">' + nav.map(function (n) { return '<a href="' + u(n[0]) + '">' + n[1] + '</a>'; }).join('') + '</nav>' +
-      '<div class="cf-sm"><div><h3>Warehouse</h3><p>' + addr + '</p><p><a href="tel:' + esc(tel(s.phone)) + '">' + esc(s.phone) + '</a><br><a href="mailto:' + esc(s.email) + '">' + esc(s.email) + '</a></p><p><a class="tl" href="' + esc(directions(s.company || '', s.address || '')) + '" target="_blank" rel="noopener">Get directions <i>' + ARR + '</i></a></p></div>' +
+      closing(s) + '<footer class="foot cf" data-bg="ink"><div class="wx cf-g"><div class="cf-ld"><h2>Trade account?</h2><p>Builders, resellers and joiners: ask us about trade pricing and ordering.</p>' +
+      '<p class="cf-bt"><a class="pill cf-t" href="' + u('/trade-account/') + '">Trade enquiries <i>' + ARR + '</i></a><a class="pill cf-o" href="' + u('/where-to-buy/') + '">Where to buy</a></p></div>' +
+      '<div class="cf-sm"><div><h3>The site</h3><p>' + nav.map(function (n) { return '<a href="' + u(n[0]) + '">' + n[1] + '</a>'; }).join('<br>') + '</p></div>' +
       '<div><h3>Shop by range</h3><p>' + rgList().map(function (g) { return '<a href="' + esc(g.href) + '">' + esc(g.name) + '</a>'; }).join('<br>') + '</p></div>' +
-      '<div><h3>Customer service</h3><p><a href="' + u('/quote/') + '">Your quote list</a><br><a href="' + u('/delivery/') + '">Delivery</a><br><a href="' + u('/trade-account/') + '">Trade enquiries</a><br><a href="' + u('/where-to-buy/') + '">Where to buy</a><br><a href="' + u('/terms/') + '">Terms &amp; warranty</a><br><a href="' + u('/timbers/') + '">Timber species</a></p></div></div>' +
-      '<p class="cf-b"><span>© ' + esc(s.company) + ' ' + new Date().getFullYear() + '. ' + esc(s.tagline || '') + '.</span><span>' + esc(s.prices_note) + '</span></p></div></footer>' +
+      '<div><h3>Customer service</h3><p><a href="' + u('/quote/') + '">Your quote list</a><br><a href="' + u('/delivery/') + '">Delivery</a><br><a href="' + u('/trade-account/') + '">Trade enquiries</a><br><a href="' + u('/where-to-buy/') + '">Where to buy</a><br><a href="' + u('/terms/') + '">Terms &amp; warranty</a><br><a href="' + u('/timbers/') + '">Timber species</a></p></div>' +
+      '<div class="cf-wh"><h3>Warehouse</h3><p>' + addr + '</p><p><a href="tel:' + esc(tel(s.phone)) + '">' + esc(s.phone) + '</a><br><a href="mailto:' + esc(s.email) + '">' + esc(s.email) + '</a></p><p><a class="tl" href="' + esc(directions(s.company || '', s.address || '')) + '" target="_blank" rel="noopener">Get directions <i>' + ARR + '</i></a></p></div></div>' +
+      '<p class="cf-b"><span>' + esc(s.company) + ' © ' + new Date().getFullYear() + '</span><a href="' + u('/terms/') + '">Terms &amp; warranty</a><span class="cf-pn">' + esc(s.prices_note) + '</span></p></div></footer>' +
       // Phones: a bar under the thumb (call, menu, quote list) and the menu sheet it opens.
       '<nav class="tbar" aria-label="Quick links"><a class="tb" href="tel:' + esc(tel(s.phone)) + '">' + PHONE + 'Call</a><button type="button" class="tb" data-menu="1" aria-controls="msheet" aria-expanded="false">' + MENU + 'Menu</button><a class="tb tb-q" href="' + u('/quote/') + '">Quote list <span class="tb-n qn">0</span><span class="tb-tr" aria-hidden="true"><i></i><i></i><i></i><i></i></span></a></nav>' +
       '<div class="sbd" data-menu="0" aria-hidden="true"></div><div class="msheet" id="msheet" role="dialog" aria-modal="true" aria-label="Menu"><div class="range-hd"><p class="range-t">Menu</p><button type="button" class="range-x" data-menu="0" aria-label="Close the menu">' + XI + '</button></div>' +
@@ -403,12 +405,13 @@
   // takes over its slot by itself. 'heritage' is the black and white photo from Business details (heritage_photo),
   // a slide only when there is one. No clip plays twice on one page.
   var MEDIA = {
-    hero: [['hero-1', 'people/child-through-timber-doors'], 'heritage', ['hero-2', 'people/joiner-planing-bench']],
+    hero: [['hero-1', 'people/child-through-timber-doors'], 'heritage', ['hero-2', 'people/timber-door-delivery'], ['hero-3', 'people/joiner-planing-bench']],
     cedar5: ['loops/cedar5-swing'],   // Cedar 5 opening a few degrees (Blender); the render on its stage until then
     madrid: ['loops/pull-handle'],    // the Blender pull-handle loop; the catalogue render on its stage until then
     closing: ['closing', 'people/joiner-plough-plane-detail'],
     about: ['people/workshop-panel-saw', 'people/joiner-planing-bench'],
-    how: ['people/joiner-planing-window']
+    how: ['people/joiner-planing-window'],
+    band: ['people/timber-boards-stacked-light']   // behind the dark lead-time band on the home page, dimmed
   };
   // Free stock clips (Pexels, see the credits) carry a "Mood footage" tag; RDA's own footage carries none.
   function isStock(n) { return /^people\//.test(n); }
@@ -567,7 +570,7 @@
   // hand; they glide on again 3 seconds after you let go. They hold while the pointer or keyboard is on them, and a
   // small button stops them. No arrows, no scrollbar, no progress bar. "Reduce motion": a plain wrapped grid.
   function glideRow(items, cls, label, secs) {
-    var dup = items.map(function (h) { return h.replace(/^<a /, '<a data-dup aria-hidden="true" tabindex="-1" '); });
+    var dup = items.map(function (h) { return h.replace(/^<(\w+) /, '<$1 data-dup aria-hidden="true" ').replace(/<(a|button) /g, '<$1 tabindex="-1" ').replace(/ (id|aria-controls)="([^"]+)"/g, ' $1="$2-d"'); });
     return '<div class="gl ' + (cls || '') + (REDUCE ? ' gl-w' : '') + '" data-s="' + (secs || 50) + '" role="region" aria-label="' + esc(label) + '"><div class="gl-sc"><div class="gl-t">' + items.join('') + (REDUCE ? '' : dup.join('')) + '</div></div>' +
       (REDUCE ? '' : '<button type="button" class="gl-p" aria-label="Pause the moving row">' + PAUSE + PLAY + '</button>') + '</div>';
   }
@@ -686,6 +689,63 @@
     for (var i = 0; out.length < 8 && i < 40; i++) order.forEach(function (c) { if (out.length < 8 && by[c][i]) out.push(by[c][i]); });
     return out;
   }
+  // Why builders order from us: true facts already on the site, each over a picture with a carpenter's-crayon mark
+  // drawn on it by hand (it draws itself once, the first time the card comes on screen; "reduce motion": already drawn).
+  var MK = {
+    bench: ['M241 303C246 302 259 296 269 295C278 293 287 293 297 293C306 294 316 293 325 295C335 297 345 299 353 303C362 307 369 313 375 319C381 325 385 333 388 340C390 347 393 356 392 363C390 370 384 377 380 384C375 391 371 396 365 403C360 409 355 416 348 421C340 426 330 430 320 432C311 435 299 438 289 437C279 437 268 433 259 429C250 425 241 420 234 415C228 409 224 402 219 396C214 389 208 383 204 376C201 369 197 361 197 353C197 345 199 336 203 329C207 321 213 313 220 308C227 302 237 297 247 294C257 292 268 292 278 291C288 290 303 289 308 288'],
+    saw: ['M74 323C79 321 93 315 105 312C116 309 129 307 141 306C154 305 169 305 181 307C194 309 206 313 216 318C226 322 235 328 241 335C246 341 246 348 248 355C250 362 254 368 255 374C256 381 257 389 255 395C252 402 246 409 238 415C231 421 222 428 210 431C199 435 184 435 171 436C157 437 144 438 132 437C120 436 108 433 96 430C85 427 73 425 62 421C52 417 40 413 33 407C25 401 20 394 17 387C13 380 11 372 13 365C15 358 21 351 27 345C33 339 40 332 49 327C58 322 69 318 80 315C91 311 104 309 116 307C129 305 150 302 156 301'],
+    shav: ['M120 394C126 393 142 389 155 387C168 385 183 383 196 384C209 384 223 387 235 389C247 391 259 393 269 396C279 399 288 402 296 406C303 410 310 414 316 418C322 422 330 427 331 432C332 437 328 442 324 447C320 452 314 457 305 460C296 464 282 467 271 469C259 471 247 473 234 474C222 476 209 477 196 478C183 479 168 479 154 478C141 477 127 475 116 472C104 469 93 465 84 461C76 457 70 452 66 447C62 442 61 437 62 432C64 427 68 422 73 418C77 413 83 409 89 404C96 400 102 394 113 391C123 388 139 386 153 384C167 382 189 381 196 380'],
+    door: ['M128 352C128 341 128 308 129 286C130 265 133 243 133 221C133 199 130 177 130 155C129 133 130 111 130 90C131 68 127 36 132 24C137 12 151 20 162 19C172 19 184 22 195 22C206 23 217 23 228 23C240 23 257 13 262 24C267 35 259 68 258 90C258 111 260 133 259 155C259 177 257 199 257 221C258 243 262 265 262 286C263 308 258 341 261 352C264 363 277 354 280 354',
+      'M239 193C240 193 244 190 246 191C248 191 250 193 252 195C253 197 253 200 253 202C252 205 250 207 248 208C246 209 243 209 241 208C239 208 236 206 235 204C234 202 234 198 235 196C236 194 240 192 241 191'],
+    lever: ['M212 334C216 333 228 328 236 327C245 326 254 326 263 327C271 327 280 329 287 330C295 332 303 334 310 336C318 339 327 341 333 345C339 348 345 353 347 358C350 363 350 369 349 374C348 379 345 384 340 389C336 393 330 397 324 400C318 404 312 406 305 409C298 412 291 415 283 417C275 419 265 421 256 421C247 421 237 419 229 418C220 416 211 413 204 410C198 406 195 401 191 396C188 391 185 387 183 382C181 377 181 373 180 368C180 363 178 357 180 352C182 347 188 342 194 337C200 333 208 329 217 327C225 325 236 324 245 324C254 323 268 326 272 326'],
+    grain: ['M76 208C81 205 96 196 108 192C120 188 133 184 146 181C159 179 173 179 187 177C200 176 214 172 228 172C243 172 258 173 272 175C287 178 302 181 313 186C324 191 333 199 340 205C346 212 351 220 354 227C357 235 358 242 357 249C357 257 353 264 349 271C346 278 344 286 338 292C331 299 322 305 312 311C301 316 289 322 276 326C263 330 248 334 233 334C218 335 201 333 187 331C172 329 159 325 146 322C133 318 120 314 109 309C99 304 89 298 81 292C73 286 66 279 59 272C53 264 44 256 43 248C41 240 46 232 51 224C56 216 65 209 75 202C84 196 98 191 110 187C122 182 142 177 149 175'],
+    tick: ['M268 300C271 303 278 311 284 318C290 324 296 340 302 338C308 336 314 317 321 304C328 292 338 276 344 264C351 252 360 240 362 235']
+  };
+  function mark(k) {
+    return '<svg class="wy-k" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' + MK[k].map(function (d) {
+      return '<path class="wy-k1" pathLength="1" d="' + d + '"/><path class="wy-k2" pathLength="1" transform="translate(3 2)" d="' + d + '"/>';
+    }).join('') + '</svg>';
+  }
+  function whyCards(s) {
+    var P0 = function (n) { return MF[n + '-phone.jpg'] ? u('/static/video/' + n + '-phone.jpg') : ''; };
+    var ts = (C.timbers || []).length;
+    var dv = !!P0('people/timber-door-delivery'), gr = !!P0('people/timber-grain-macro');
+    var l = [['Made to order', 'Made to your size and timber', '/delivery/', 'Delivery & lead times', dv ? P0('people/timber-door-delivery') : P0('people/joiner-planing-bench'), dv ? 'lever' : 'bench', dv ? 'A timber entrance door with a lever handle' : 'A joiner planing timber at a bench'],
+      s.warranty_years ? ['Warranty', s.warranty_years + '-year warranty', '/terms/', 'Terms & warranty', u('/static/img/home/cedar5-door.jpg'), 'tick', 'Cedar 5 door, front view', 'Visualisation'] : null,
+      ['Trade', 'Trade enquiries welcome', '/trade-account/', 'Trade', P0('people/workshop-panel-saw'), 'saw', 'A joiner cutting a timber panel in a workshop'],
+      ts ? ['Timber', ts + ' timbers', '/timbers/', 'Timber species', gr ? P0('people/timber-grain-macro') : P0('people/joiner-plough-plane-detail'), gr ? 'grain' : 'shav', gr ? 'Timber grain, close up' : 'Timber shavings under a plough plane'] : null,
+      ['Buy direct', 'Where to buy', '/where-to-buy/', 'Girraween, and resellers', P0('people/child-through-timber-doors'), 'door', 'A child walking through open timber doors']];
+    return l.filter(function (x) { return x && x[4]; }).map(function (x) {
+      var still = !x[7];
+      return '<a class="wy-c" href="' + u(x[2]) + '"><span class="wy-f' + (still ? '' : ' wy-v') + '"><img src="' + esc(x[4]) + '" alt="' + esc(x[6]) + '" loading="lazy" width="' + (still ? 720 : 326) + '" height="' + (still ? 900 : 635) + '">' + mark(x[5]) +
+        '<span class="wy-g">' + esc(x[0]) + '</span><span class="mood">' + (still ? 'Mood footage' : esc(x[7])) + '</span></span><b class="wy-t"><span>' + nums(esc(x[1])) + '</span><i>' + ARR + '</i></b><small>' + esc(x[3]) + '</small></a>';
+    });
+  }
+  // Help and services: the customer-service pages, each in a line of the site's own words.
+  var IC = {
+    truck: '<path d="M4 12h22v18H4zM26 17h8l5 7v6H26"/><circle cx="11" cy="32" r="3.5"/><circle cx="31" cy="32" r="3.5"/>',
+    trade: '<path d="M6 34V14h28v20zM15 14V9h10v5M6 22h28M18 20v5h4v-5"/>',
+    pin: '<path d="M20 37s-11-11-11-20a11 11 0 0 1 22 0c0 9-11 20-11 20z"/><circle cx="20" cy="17" r="4"/>',
+    tick: '<path d="M20 4 7 9v10c0 8 6 14 13 17 7-3 13-9 13-17V9z"/><path d="m14 20 4.5 4.5L27 16"/>',
+    grain: '<rect x="6" y="6" width="28" height="28"/><path d="M6 14c6 0 8-4 14-4s8 4 14 4M6 22c7 0 7 5 14 5s7-5 14-5M15 6c0 6 4 10 4 16s-3 8-3 12"/>',
+    talk: '<path d="M6 8h28v19H17l-7 6v-6H6z"/><path d="M12 15h16M12 20h10"/>'
+  };
+  function helpCards(s) {
+    var rs = (Array.isArray(s.resellers) ? s.resellers : []).filter(function (r) { return r && r.name; }), ts = (C.timbers || []).length, dl = plist(s.delivery);
+    return [['truck', 'Delivery & lead times', dl[0] || 'Talk to us about delivery or pick-up from our Girraween warehouse.', '/delivery/'],
+      ['trade', 'Trade enquiries', 'Ask us about trade pricing and ordering.', '/trade-account/'],
+      ['pin', 'Where to buy', 'Buy direct from our Girraween warehouse' + (rs.length ? ', or from ' + rs.length + ' resellers in Sydney.' : '.'), '/where-to-buy/'],
+      ['tick', 'Terms & warranty', s.warranty_years ? 'Doors carry a ' + s.warranty_years + '-year warranty against manufacturing defects.' : 'Prices are quoted on request.', '/terms/'],
+      ts ? ['grain', 'Timber species', 'Our doors are made in ' + ts + ' timbers. Ask to see a sample.', '/timbers/'] : null,
+      ['talk', 'Contact us', 'Visit the warehouse in Girraween, call, or send us a message.', '/contact/']].filter(Boolean).map(function (x) {
+      return '<a class="hl-c" href="' + u(x[3]) + '"><svg class="hl-i" viewBox="0 0 40 40" width="44" height="44" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">' + IC[x[0]] + '</g></svg>' +
+        '<b>' + esc(x[1]) + '</b><span>' + esc(x[2]) + '</span><i class="hl-go" aria-hidden="true">' + ARR + '</i></a>';
+    });
+  }
+  // A scene in a gliding row (when there is more than one): the picture at its own shape, its hotspots on top.
+  function sceneCard(sc, n) {
+    return '<div class="sx-c"><div class="sx-l"><img src="' + esc(img(sc.img)) + '" alt="' + esc(sc.alt) + '" loading="lazy" width="' + sc.w + '" height="' + sc.h + '">' + sc.spots.map(function (p, i) { return sceneSpot(p, n + '-' + i); }).join('') + '</div><span class="sn-tag">' + esc(sc.tag) + '</span></div>';
+  }
   function hcard(d) { return card(d).replace(' data-rv="c"', '').replace('<span class="tag">New</span>', '').replace('class="card ', 'class="card hcd '); }
   P.home = function () {
     var s = S(), all = doors(), H = u('/static/img/home/');
@@ -725,12 +785,22 @@
     var kraft = '<section class="kr" data-bg="kraft"><div class="mq" aria-hidden="true"><div class="mq-t">' + mq + mq + '</div></div>' +
       (jobs.length ? '<div class="wx kr-b"><div class="kr-h"><h2>Shop by job.</h2><p>Start with the room you\u2019re working on. Every door is made to order in your choice of timber and size' + (s.lead_time ? ', ' + esc(s.lead_time) + ' from your purchase order.' : '.') + '</p></div><div class="kr-j">' + jobs.join('') + '</div></div>' : '') + '</section>';
 
-    // 5. Made to order, beside a scene with hotspots on the doors in it.
-    var sc0 = SCENES[0], spots = sc0.spots.map(sceneSpot).join('');
-    var scene = '<section class="sn" data-bg="kraft"><a class="sn-o" href="' + u('/doors/') + '"><h2>Made to<br>order.</h2><p>In your size, in your timber.' + (s.lead_time ? ' ' + esc(s.lead_time) + ' from your purchase order.' : '') + '</p><i class="sn-go" aria-label="See the doors">' + BAR + '</i></a>' +
-      '<div class="sn-s"><div class="sn-l"><img src="' + esc(img(sc0.img)) + '" alt="' + esc(sc0.alt) + '" loading="lazy" width="' + sc0.w + '" height="' + sc0.h + '">' + spots + '</div><span class="sn-tag">' + esc(sc0.tag) + '</span></div></section>';
+    // 5. Why builders order from us: a gliding row of true facts, each with a hand-drawn mark.
+    var wy = whyCards(s);
+    var why = wy.length ? '<section class="hz wy" data-bg="kraft"><div class="wx hz-h"><h2>Why builders order from us.</h2></div>' + glideRow(wy, 'gl-wy', 'Why builders order from us', 44) +
+      '<svg class="wy-defs" aria-hidden="true" focusable="false"><filter id="wy-cr" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter></svg></section>' : '';
 
-    // 6. Two products, each half colour and half moving picture: Cedar 5 on Navy, the Madrid 1800 pull on Red Oxide.
+    // 6. See them in place: scenes with hotspots on the doors in them. One scene sits beside an orange panel; more
+    // than one glide by in a row.
+    var scene;
+    if (SCENES.length > 1) scene = '<section class="hz sx" data-bg="kraft"><div class="wx hz-h"><h2>See them in place. <span>Tap a dot for the door.</span></h2></div>' + glideRow(SCENES.map(sceneCard), 'gl-sx', 'See them in place', 70) + '</section>';
+    else {
+      var sc0 = SCENES[0], spots = sc0.spots.map(sceneSpot).join('');
+      scene = '<section class="sn" data-bg="kraft"><a class="sn-o" href="' + u('/doors/') + '"><h2>See them<br>in place.</h2><p>Tap a dot for the door. Every one is made in your size, in your timber.</p><i class="sn-go" aria-label="See the doors">' + BAR + '</i></a>' +
+        '<div class="sn-s"><div class="sn-l"><img src="' + esc(img(sc0.img)) + '" alt="' + esc(sc0.alt) + '" loading="lazy" width="' + sc0.w + '" height="' + sc0.h + '">' + spots + '</div><span class="sn-tag">' + esc(sc0.tag) + '</span></div></section>';
+    }
+
+    // 7. Two products, each half colour and half moving picture: Cedar 5 on Navy, the Madrid 1800 pull on Red Oxide.
     var c5 = findDoor('rda-ent-5cedar'), md = findDoor('rda-hw-madrid-pull-1800');
     var panel = function (d, cls, slot, still, word) {
       if (!d) return '';
@@ -742,7 +812,12 @@
     var splits = panel(c5, 'sp2-navy', 'cedar5', '<img class="sp2-door" src="' + H + 'cedar5-door.jpg" alt="Cedar 5, front view" loading="lazy" width="326" height="635"><span class="sp2-fl" aria-hidden="true"></span>', 'See the door') +
       panel(md, 'sp2-oxide sp2-rev', 'madrid', md ? '<img class="sp2-hw" src="' + esc(img(md.photo)) + '" alt="' + esc(md.name) + '" loading="lazy" width="500" height="650">' : '', 'See the handle');
 
-    frame('', hero + range + some + kraft + scene + splits, null, null, 'full');
+    // 8. Help and services, then a dark band with the lead time just above the closing film.
+    var help = '<section class="hz hl" data-bg="paper"><div class="wx hz-h"><h2>Help and services.</h2><a class="pill hl-all" href="' + u('/contact/') + '">See all <i>' + ARR + '</i></a></div>' + glideRow(helpCards(s), 'gl-hl', 'Help and services', 52) + '</section>';
+    var bv = vPick(MEDIA.band);
+    var band = s.lead_time ? '<section class="ib' + (bv ? ' ib-f' : '') + '" data-bg="ink">' + (bv ? film(bv, 'ib-v') : '') + '<div class="wx ib-in"><p>Made to order: <span>' + esc(s.lead_time) + ' from your purchase order.</span></p><a class="pill ib-p" href="' + u('/delivery/') + '">Delivery &amp; lead times <i>' + ARR + '</i></a></div></section>' : '';
+
+    frame('', hero + range + some + kraft + why + scene + splits + help + band, null, null, 'full');
     homeMotion();
   };
   // The home page's moving parts: slides, the header pills, the page colour as you scroll.
@@ -767,6 +842,12 @@
       el += 500; if (el === 4500) wake((at + 1) % sl.length); if (el >= 7000) h._go(at + 1);
     }, 500);
     if (!window.IntersectionObserver) return;
+    var wy = app.querySelector('.wy');
+    if (wy && !REDUCE) {
+      wy.classList.add('wy-a');
+      var o3 = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); o3.unobserve(e.target); } }); }, { threshold: 0.6 });
+      Array.prototype.forEach.call(wy.querySelectorAll('.wy-f'), function (x) { o3.observe(x); }); homeIO.push(o3);
+    }
     var cta = h.querySelector('.ih-c');
     var o1 = new IntersectionObserver(function (es) { es.forEach(function (e) { de.classList.toggle('hq-on', !e.isIntersecting && e.boundingClientRect.top < 0); }); });
     o1.observe(cta); homeIO.push(o1);
@@ -794,7 +875,10 @@
     var swap = function () { w.innerHTML = glideRow(HROWS[f], 'gl-pd', 'Some of our doors', 56); glides(); var ims = w.querySelectorAll('img.pi'); for (var i = 0; i < ims.length; i++) if (ims[i].complete) tone(ims[i]); w.classList.remove('fo'); };
     if (REDUCE) swap(); else { w.classList.add('fo'); setTimeout(swap, 200); }
   });
-  function hsSet(hs, on) { hs.classList.toggle('on', !!on); var b = hs.querySelector('.hs-d'); if (b) b.setAttribute('aria-expanded', on ? 'true' : 'false'); }
+  function hsSet(hs, on) {
+    hs.classList.toggle('on', !!on); var b = hs.querySelector('.hs-d'); if (b) b.setAttribute('aria-expanded', on ? 'true' : 'false');
+    var g = hs.closest('.gl'); if (g && g._g) g._g.until = on ? Infinity : now() + 3000; // a scene in a gliding row holds still while its card is open
+  }
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { var o = document.querySelector('.hs.on'); if (o) { hsSet(o, 0); o.querySelector('.hs-d').focus(); } } });
   // A range card: the first design's picture, the range name and how many designs it has.
   // The door that shows a range best: glass, a colour, or the busiest groove pattern, and never a design another
@@ -1213,7 +1297,11 @@
     '<a href="https://www.pexels.com/video/a-man-working-at-a-carpentry-workshop-7492602/" rel="noopener" target="_blank">A Man Working at a Carpentry Workshop</a> by cottonbro studio; ' +
     '<a href="https://www.pexels.com/video/5972622/" rel="noopener" target="_blank">a joiner planing at a bench</a>, ' +
     '<a href="https://www.pexels.com/video/5972641/" rel="noopener" target="_blank">a joiner planing by a window</a> and ' +
-    '<a href="https://www.pexels.com/video/5973233/" rel="noopener" target="_blank">a plough plane, close up</a>, by a Pexels contributor.</p>' +
+    '<a href="https://www.pexels.com/video/5973233/" rel="noopener" target="_blank">a plough plane, close up</a>, by a Pexels contributor. ' +
+    'Footage from Mixkit (Mixkit Stock Video Free License), trimmed, looped, cropped and colour graded: ' +
+    '<a href="https://mixkit.co/free-stock-video/delivering-a-package-to-the-door-of-a-house-31155/" rel="noopener" target="_blank">Delivering a package to the door of a house</a>, ' +
+    '<a href="https://mixkit.co/free-stock-video/large-wooden-boards-stacked-in-a-carpentry-39696/" rel="noopener" target="_blank">Large wooden boards stacked in a carpentry</a> and ' +
+    '<a href="https://mixkit.co/free-stock-video/detailed-tour-of-the-surface-of-a-wooden-board-34496/" rel="noopener" target="_blank">Detailed tour of the surface of a wooden board</a>, by a Mixkit contributor.</p>' +
     '<p class="credits">The Christmas scene in the strip at the top of the page was made in Blender with: <a href="https://sketchfab.com/3d-models/christmas-sleigh-52df21b7acba42b5b9ba97d2f228210a" rel="noopener" target="_blank">Christmas Sleigh</a> by Phil Gornall, ' +
     '<a href="https://sketchfab.com/3d-models/seated-santa-claus-89c5ba2f64a74798b66ce8790ed212f2" rel="noopener" target="_blank">Seated Santa Claus</a> by restore50, ' +
     '<a href="https://sketchfab.com/3d-models/realistic-animated-elk-3d-model-787834f9caa2474d9f1814b807c072d7" rel="noopener" target="_blank">Realistic Animated Elk 3D Model</a> by WildMesh 3D ' +
