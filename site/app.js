@@ -25,7 +25,7 @@
   // The letters are drawn twice: a soft shadow under them (raised thread) and fine cross-lines along each stroke (satin stitch).
   var RDA = '<path d="M32.25 63V43a15.75 15.75 0 0 1 31.5 0M55.75 43a15.75 15.75 0 0 0 31.5 0M71.5 27.25A15.75 15.75 0 0 1 87.25 43M87.25 3.25V63M131.75 43V63"/><circle cx="116" cy="43" r="15.75"/>';
   // Each stroke is laid as a base and then fine cross threads, stems last, so they sit on top like real embroidery.
-  var LOGO = '<svg class="lg" viewBox="0 0 100 64" aria-hidden="true" focusable="false"><rect width="100" height="64" rx="10" fill="#1d2f4e"/><g transform="translate(15.5 10.5) scale(.64) translate(-28 -3.25)" fill="none" stroke-width="9">' +
+  var LOGO = '<svg class="lg" viewBox="0 0 100 64" aria-hidden="true" focusable="false"><rect width="100" height="64" rx="10" fill="#14264a"/><g transform="translate(15.5 10.5) scale(.64) translate(-28 -3.25)" fill="none" stroke-width="9">' +
     '<g stroke="#0b1528" stroke-opacity=".6" stroke-width="9.8" transform="translate(.3 1.5)">' + RDA + '</g><path d="M32.25 63V43a15.75 15.75 0 0 1 31.5 0" stroke="#d9dee7"/><path d="M32.25 63V43a15.75 15.75 0 0 1 31.5 0" stroke="#fff" stroke-dasharray=".95 .5"/><path d="M55.75 43a15.75 15.75 0 0 0 31.5 0" stroke="#d9dee7"/><path d="M55.75 43a15.75 15.75 0 0 0 31.5 0" stroke="#fff" stroke-dasharray=".95 .5"/><path d="M71.5 27.25A15.75 15.75 0 0 1 87.25 43" stroke="#d9dee7"/><path d="M71.5 27.25A15.75 15.75 0 0 1 87.25 43" stroke="#fff" stroke-dasharray=".95 .5"/><circle cx="116" cy="43" r="15.75" stroke="#d9dee7"/><circle cx="116" cy="43" r="15.75" stroke="#fff" stroke-dasharray=".95 .5"/><path d="M87.25 3.25V63" stroke="#d9dee7"/><path d="M87.25 3.25V63" stroke="#fff" stroke-dasharray=".95 .5"/><path d="M131.75 43V63" stroke="#d9dee7"/><path d="M131.75 43V63" stroke="#fff" stroke-dasharray=".95 .5"/></g></svg>';
   var LOGO_LINE = '<svg class="lg" viewBox="28 3.25 108 59.75" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="8.5">' + RDA + '</g></svg>';
   var ARR = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -58,7 +58,9 @@
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (rows) { if (!rows.length) throw new Error('empty'); return rows[0]; });
   }
-  function fetchBundled() { return fetch(u('/data/catalogue.json')).then(function (r) { return r.json(); }).then(function (d) { return { data: d, updated_at: '' }; }); }
+  // The bundled copy is fetched once; the first draw and the Supabase fallback share the same request.
+  var bundled = null;
+  function fetchBundled() { return bundled || (bundled = fetch(u('/data/catalogue.json')).then(function (r) { return r.json(); }).then(function (d) { return { data: d, updated_at: '' }; })); }
 
   // ── page frame ───────────────────────────────────────────────────────────────
   var CHEV = '<svg class="chev" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -68,7 +70,7 @@
   // The code, only when it adds something to the name: "RDA 1L" for "Full Lite", but not "RDA CEDAR 1" for "Cedar 1"
   // or "RDA DURAL SEMI" for "Dural" (the range already says semi-solid).
   function codeTag(d) { var c = norm(d.code), n = norm(d.name); return c && n.indexOf(c) < 0 && c.indexOf(n) < 0 ? d.code : ''; }
-  function unit(g, n) { return n + ' ' + (g === 'doors' ? 'design' : g === 'timber' ? 'profile' : 'item') + (n === 1 ? '' : 's'); }
+  function unit(g, n) { return '<span class="num">' + n + '</span> ' + (g === 'doors' ? 'design' : g === 'timber' ? 'profile' : 'item') + (n === 1 ? '' : 's'); }
   function openGroup(active) { var ad = findDoor(active), open = ad ? ad.category : active, k = findCat(open); return [open, k ? grp(k) : active === 'timbers' ? 'timber' : 'doors', ad]; }
   // The product range: one calm list of ranges (the designs themselves are in the grid), each group folds open.
   // Each range has its own dot colour, close to how its doors look. Under the list, the quote list in a small navy panel.
@@ -112,7 +114,17 @@
   var LENS = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
   // band: an optional full-width head that sits above the sidebar and the page (range pages).
   // The browser bar takes the colour of the range you are in (navy elsewhere).
-  var THEME = { merbau: '#6b3a2a', redoak: '#9a6232', whiteoak: '#9c8259', walnut: '#5a4636', cedar: '#b5673c', stone: '#7d7268', grey: '#55595e', navy: '#1d2f4e', sage: '#5f6f52' };
+  var THEME = { merbau: '#8e2c17', redoak: '#f4631e', whiteoak: '#e3b56a', walnut: '#3a2a1f', cedar: '#f4631e', stone: '#655d50', grey: '#2f3237', navy: '#14264a', sage: '#2e6b4f', brass: '#b8862b' };
+  // Counts and sizes are set in the tall sign face: wrap the numbers of a piece of (already escaped) text.
+  function nums(h) { return String(h).replace(/\d[\d,.]*(?:[–-]\d+)?\+?/g, '<span class="num">$&</span>'); }
+  // Signwriter capitals are for short headings only: a heading whose main words run past about 40 characters is set
+  // in sentence case instead (class "lc"), and so are product names on the door page (they are names, not signs).
+  function caseFix() {
+    var hs = app.querySelectorAll('h1, h2, .jb-t b, .tc b'); for (var i = 0; i < hs.length; i++) {
+      var h = hs[i], t = ''; for (var c = h.firstChild; c; c = c.nextSibling) if (c.nodeType === 3 || (c.nodeType === 1 && c.tagName !== 'SPAN' && c.tagName !== 'SMALL')) t += c.textContent;
+      if (t.replace(/\s+/g, ' ').trim().length > 40) h.classList.add('lc');
+    }
+  }
   function theme(c) { var m = document.querySelector('meta[name="theme-color"]'); if (!m) { m = document.createElement('meta'); m.name = 'theme-color'; document.head.appendChild(m); } m.content = c; }
   function frame(title, body, crumb, active, side, band) {
     var s = S(); document.documentElement.classList.remove('sb-on');
@@ -124,19 +136,19 @@
       : (band ? band.replace('<!--crumbs-->', crumbs(crumb)) : '') + '<div class="wx pg cols' + (band ? ' pg-b' : '') + '"><div class="side">' + sidebar(active) + '</div><div class="rx-bd" data-range="0" aria-hidden="true"></div><main id="main">' + (band ? '' : crumbs(crumb)) + body + '</main></div>';
     var addr = esc(s.address || '').replace(', ', '<br>');
     document.documentElement.classList.remove('range-open', 'menu-open');
-    var oldXs = app.querySelector('.promo .xs');
+    var oldXs = app.querySelector('.promo .xs'); clearInterval(heroT); document.documentElement.classList.remove('hq-on', 'cs-on');
     app.innerHTML = '<a class="skip" href="#main">Skip to content</a>' +
       '<div class="util"><div class="wx util-in"><span class="util-t">' + esc(s.tagline) + '</span><span class="util-r"><a class="util-w" href="' + u('/where-to-buy/') + '">Where to buy</a><a class="util-w" href="' + u('/trade-account/') + '">Trade enquiries</a><a href="' + u('/contact/') + '">Contact</a><a class="util-p" href="tel:' + esc(tel(s.phone)) + '"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M6.6 3.5 9 3l1.6 4.2-2 1.4a11 11 0 0 0 5.8 5.8l1.4-2L20 14v2.4c0 1-.8 1.7-1.8 1.6C10.5 17.4 6 12.9 5 5.3 4.9 4.3 5.6 3.5 6.6 3.5z" fill="currentColor"/></svg>' + esc(s.phone) + '</a></span></div></div>' +
       '<header class="top"><div class="wx top-in"><a class="logo" href="' + u('/') + '" aria-label="Royal Doors Australia, home"><span class="logo-mk">' + LOGO + '</span><span class="logo-text">ROYAL DOORS <span>AUSTRALIA</span></span></a>' +
       '<nav class="mainnav" aria-label="Main">' + nav.map(function (n) { return '<a href="' + u(n[0]) + '"' + (here(n[0]) ? ' class="on" aria-current="page"' : '') + '>' + n[1] + '</a>'; }).join('') + '</nav>' +
       '<form class="search" action="' + u('/search/') + '" method="get" role="search"><input name="q" type="search" placeholder="Search doors" aria-label="Search doors, codes, timbers"><button aria-label="Search"><svg viewBox="0 0 24 24" width="18" height="18"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></form>' +
-      '<a class="qbtn" href="' + u('/quote/') + '">Quote list <span id="qcount">0</span></a><button type="button" class="m-srch" data-menu="1" aria-label="Search and menu">' + LENS + '</button></div></header>' +
+      hpills(s) + '<a class="qbtn" href="' + u('/quote/') + '">Quote list <span id="qcount">0</span></a><button type="button" class="m-srch" data-menu="1" aria-label="Search and menu">' + LENS + '</button></div></header>' +
       promoStrip(s) + main +
-      '<footer class="foot"><div class="wx foot-in">' +
-      '<div><h3>Contact</h3><p>Warehouse:<br>' + addr + '</p><p>Phone <a href="tel:' + esc(tel(s.phone)) + '">' + esc(s.phone) + '</a><br>Email <a href="mailto:' + esc(s.email) + '">' + esc(s.email) + '</a></p></div>' +
-      '<div><h3>Our doors</h3><p>' + cats('doors').map(function (k) { return '<a href="' + u('/doors/' + esc(k.id) + '/') + '">' + esc(k.name) + '</a>'; }).join('<br>') + '<br><a href="' + u('/hardware/') + '">Hardware</a><br><a href="' + u('/mouldings/') + '">Timber: architraves &amp; skirting</a><br><a href="' + u('/timbers/') + '">Timber species</a><br><a href="' + u('/gallery/') + '">Our work</a></p></div>' +
-      '<div><h3>Customer service</h3><p><a href="' + u('/about/') + '">About us</a><br><a href="' + u('/delivery/') + '">Delivery</a><br><a href="' + u('/trade-account/') + '">Trade enquiries</a><br><a href="' + u('/where-to-buy/') + '">Where to buy</a><br><a href="' + u('/terms/') + '">Terms &amp; warranty</a></p></div>' +
-      '</div><div class="wx foot-b"><span>© ' + esc(s.company) + ' ' + new Date().getFullYear() + '. All rights reserved.</span><span>' + esc(s.prices_note) + '</span></div></footer>' +
+      closing(s) + '<footer class="foot cf" data-bg="ink"><div class="wx cf-g"><nav class="cf-big" aria-label="The site">' + nav.map(function (n) { return '<a href="' + u(n[0]) + '">' + n[1] + '</a>'; }).join('') + '</nav>' +
+      '<div class="cf-sm"><div><h3>Warehouse</h3><p>' + addr + '</p><p><a href="tel:' + esc(tel(s.phone)) + '">' + esc(s.phone) + '</a><br><a href="mailto:' + esc(s.email) + '">' + esc(s.email) + '</a></p><p><a class="tl" href="' + esc(directions(s.company || '', s.address || '')) + '" target="_blank" rel="noopener">Get directions <i>' + ARR + '</i></a></p></div>' +
+      '<div><h3>Shop by range</h3><p>' + rgList().map(function (g) { return '<a href="' + esc(g.href) + '">' + esc(g.name) + '</a>'; }).join('<br>') + '</p></div>' +
+      '<div><h3>Customer service</h3><p><a href="' + u('/quote/') + '">Your quote list</a><br><a href="' + u('/delivery/') + '">Delivery</a><br><a href="' + u('/trade-account/') + '">Trade enquiries</a><br><a href="' + u('/where-to-buy/') + '">Where to buy</a><br><a href="' + u('/terms/') + '">Terms &amp; warranty</a><br><a href="' + u('/timbers/') + '">Timber species</a></p></div></div>' +
+      '<p class="cf-b"><span>© ' + esc(s.company) + ' ' + new Date().getFullYear() + '. ' + esc(s.tagline || '') + '.</span><span>' + esc(s.prices_note) + '</span></p></div></footer>' +
       // Phones: a bar under the thumb (call, menu, quote list) and the menu sheet it opens.
       '<nav class="tbar" aria-label="Quick links"><a class="tb" href="tel:' + esc(tel(s.phone)) + '">' + PHONE + 'Call</a><button type="button" class="tb" data-menu="1" aria-controls="msheet" aria-expanded="false">' + MENU + 'Menu</button><a class="tb tb-q" href="' + u('/quote/') + '">Quote list <span class="tb-n qn">0</span><span class="tb-tr" aria-hidden="true"><i></i><i></i><i></i><i></i></span></a></nav>' +
       '<div class="sbd" data-menu="0" aria-hidden="true"></div><div class="msheet" id="msheet" role="dialog" aria-modal="true" aria-label="Menu"><div class="range-hd"><p class="range-t">Menu</p><button type="button" class="range-x" data-menu="0" aria-label="Close the menu">' + XI + '</button></div>' +
@@ -144,7 +156,7 @@
       '<nav class="ms-n" aria-label="Menu">' + nav.map(function (n) { return '<a href="' + u(n[0]) + '"' + (here(n[0]) ? ' class="on"' : '') + '>' + n[1] + ARR + '</a>'; }).join('') + '</nav>' +
       '<p class="ms-s"><a href="' + u('/where-to-buy/') + '">Where to buy</a><a href="' + u('/trade-account/') + '">Trade enquiries</a><a href="' + u('/delivery/') + '">Delivery</a><a href="' + u('/terms/') + '">Terms &amp; warranty</a></p>' +
       '<p class="ms-c"><a href="tel:' + esc(tel(s.phone)) + '">' + esc(s.phone) + '</a><br><a href="mailto:' + esc(s.email) + '">' + esc(s.email) + '</a></p></div>';
-    xsMount(oldXs); count(); reveal(); films(); theme(THEME[(band || body).match(/\bt-([a-z]+)\b/) && withSide ? (band || body).match(/\bt-([a-z]+)\b/)[1] : ''] || '#1d2f4e');
+    xsMount(oldXs); caseFix(); count(); reveal(); films(); glides(); theme(THEME[(band || body).match(/\bt-([a-z]+)\b/) && withSide ? (band || body).match(/\bt-([a-z]+)\b/)[1] : ''] || '#141210');
     var l = document.querySelectorAll('.sc'); for (var i = 0; i < l.length; i++) scEdges(l[i]);
     var ims = app.querySelectorAll('img.pi'); for (i = 0; i < ims.length; i++) if (ims[i].complete) tone(ims[i]);
     // Bring the current range (or door) into view inside the sticky list and the chip row, without moving the page.
@@ -328,16 +340,8 @@
   var lifted = false;
   window.addEventListener('scroll', function () { var t = window.scrollY > 40; if (t !== lifted) { lifted = t; document.documentElement.classList.toggle('lifted', t); } }, { passive: true });
 
-  // Sections ease into place as they come into view (once). Off for "reduce motion" and old browsers: then everything simply shows.
-  var seen = window.IntersectionObserver && !REDUCE ? new IntersectionObserver(function (es) {
-    var k = 0; // cards that arrive together come in one after another
-    es.forEach(function (e) { if (e.isIntersecting) { if (e.target.getAttribute('data-rv') === 'c') e.target.classList.add('rd' + Math.min(k++, 7)); e.target.classList.add('in'); seen.unobserve(e.target); } });
-  }, { rootMargin: '0px 0px -8% 0px' }) : null;
-  function reveal() {
-    if (!seen) return;
-    document.documentElement.classList.add('rv-on');
-    var els = document.querySelectorAll('[data-rv]'); for (var i = 0; i < els.length; i++) seen.observe(els[i]);
-  }
+  // Nothing waits to appear while you scroll: every section is there as soon as it is on screen.
+  function reveal() {}
   // Rows that scroll sideways: the round arrow buttons, and greying out an arrow at the end of its row.
   function scEdges(sc) {
     var w = sc.closest('section'); if (!w) return;
@@ -359,26 +363,24 @@
   // when the greeting is switched off. Outside it the strip is the plain navy.
   function xsOn(s) { return s.season !== 'off' && xmasNow(); }
   // One loop, picked by width (the phone cut has no sleigh; it would be too small to read). Muted, looping, inline;
-  // only the still for "reduce motion" or Save-Data; paused while the tab is hidden or the strip is scrolled away.
+  // only the still for "reduce motion" or Save-Data; it stops only for its pause button or while the tab is hidden.
   // The video is carried over from page to page, so it does not reload or restart when you click around.
-  var xsUser = false, xsVis = true;
+  var xsUser = false;
   function xsKind() { return (window.innerWidth || 1024) < 700 ? 'phone' : 'tall'; }
   function xsHTML(k) {
     var V = u('/static/video/xmas/xmas-strip-' + k), w = k === 'phone' ? '780" height="132' : '2880" height="200';
     return CALM ? '<img class="xs-v" src="' + V + '.jpg" alt="" width="' + w + '" decoding="async">' :
       '<video class="xs-v" muted loop playsinline' + (xsUser ? ' preload="metadata"' : ' autoplay preload="auto"') + ' poster="' + V + '.jpg" width="' + w + '"><source src="' + V + '.webm" type="video/webm"><source src="' + V + '.mp4" type="video/mp4"></video>';
   }
-  function xsPlay(v) { if (!v || CALM) return; if (xsUser || document.hidden || !xsVis) { if (!v.paused) v.pause(); return; } v.muted = true; var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
-  var xsSeen = window.IntersectionObserver ? new IntersectionObserver(function (es) { es.forEach(function (e) { xsVis = e.isIntersecting; xsPlay(e.target.querySelector('video')); }); }) : null;
+  function xsPlay(v) { if (!v || CALM) return; if (xsUser || document.hidden) { if (!v.paused) v.pause(); return; } v.muted = true; var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
   function xsMount(old) {
     var box = app.querySelector('.promo .xs'); if (!box) return;
     var k = xsKind();
     if (old && old.getAttribute('data-k') === k) { box.parentNode.replaceChild(old, box); box = old; }
     else { box.setAttribute('data-k', k); box.innerHTML = xsHTML(k); }
-    if (xsSeen) { xsSeen.disconnect(); xsSeen.observe(box); }
     xsPlay(box.querySelector('video'));
   }
-  document.addEventListener('visibilitychange', function () { xsPlay(app && app.querySelector('.xs video')); });
+  document.addEventListener('visibilitychange', function () { xsPlay(app && app.querySelector('.xs video')); filmsWake(); });
   var xsT; window.addEventListener('resize', function () { clearTimeout(xsT); xsT = setTimeout(function () { var b = app && app.querySelector('.promo .xs'); if (b && b.getAttribute('data-k') !== xsKind()) { b.removeAttribute('data-k'); xsMount(null); } }, 200); });
   document.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('.xs-p'); if (!b) return;
@@ -394,31 +396,60 @@
     'pulls-300': 'grey', 'pulls-400': 'grey', 'pulls-600': 'grey', 'pulls-800': 'grey', 'pulls-1000': 'grey', 'pulls-1200': 'grey', 'pulls-1500': 'grey', 'pulls-1800': 'grey',
     'plate-pulls': 'brass', 'lever-sets': 'navy', hinges: 'stone', 'cavity-sliders': 'sage' };
   function toneOf(k) { return 't-' + (k && TONES[k.id] || (k && grp(k) === 'hardware' ? 'navy' : k && grp(k) === 'timber' ? 'sage' : 'stone')); }
-  // Mood footage (free stock, tagged as such): muted, inline, nothing loaded until it is on screen, and only the still
-  // when the visitor asks for less motion or to save data. Several clips play one after another; a button pauses.
+  // ── Footage ──
+  // Every clip slot on the site, in one place. To swap a clip, change its name here: static/video/<name>.webm and/or
+  // .mp4 with a <name>.jpg still, and for phones a 720×900 <name>-phone.mp4 with its <name>-phone.jpg still. A slot
+  // lists names to try in order and uses the first one the build found on disk, so a clip dropped into static/video
+  // takes over its slot by itself. 'heritage' is the black and white photo from Business details (heritage_photo),
+  // a slide only when there is one. No clip plays twice on one page.
+  var MEDIA = {
+    hero: [['hero-1', 'people/child-through-timber-doors'], 'heritage', ['hero-2', 'people/joiner-planing-bench']],
+    cedar5: ['loops/cedar5-swing'],   // Cedar 5 opening a few degrees (Blender); the render on its stage until then
+    madrid: ['loops/pull-handle'],    // the Blender pull-handle loop; the catalogue render on its stage until then
+    closing: ['closing', 'people/joiner-plough-plane-detail'],
+    about: ['people/workshop-panel-saw', 'people/joiner-planing-bench'],
+    how: ['people/joiner-planing-window']
+  };
+  // Free stock clips (Pexels, see the credits) carry a "Mood footage" tag; RDA's own footage carries none.
+  function isStock(n) { return /^people\//.test(n); }
+  var MF = {}; (CFG.media || []).forEach(function (f) { MF[f] = 1; });
+  function vHas(n) { return !!(MF[n + '.webm'] || MF[n + '.mp4']); }
+  function vPick(list) { for (var i = 0; i < list.length; i++) if (typeof list[i] === 'string' && vHas(list[i])) return list[i]; return ''; }
+  var WEBM = (function () { try { return !!document.createElement('video').canPlayType('video/webm; codecs="vp9"'); } catch (e) { return false; } })();
+  function vPhone(n) { return (window.innerWidth || 1024) < 700 && vHas(n + '-phone') ? n + '-phone' : n; }
+  // The file to play: the 720×900 cut on phones, WebM where the browser plays it, else MP4.
+  function vSrc(n) { var b = vPhone(n); return u('/static/video/' + b + (WEBM && MF[b + '.webm'] || !MF[b + '.mp4'] ? '.webm' : '.mp4')); }
+  // Clips play by themselves, muted, looping and inline, as soon as they can, and are never tied to scrolling.
+  // Only three things stop one: its pause button, the tab being hidden, and "reduce motion" or Save-Data (the still only).
+  // A clip's file starts loading a screen ahead of it; the opening clip loads at once.
   var CALM = REDUCE || !!(navigator.connection && navigator.connection.saveData);
   var PAUSE = '<svg class="i-pa" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8.5 5.5v13M15.5 5.5v13" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>';
   var PLAY = '<svg class="i-pl" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>';
   function filmBtn() { return CALM ? '' : '<button type="button" class="film-p" aria-label="Pause the footage">' + PAUSE + PLAY + '</button>'; }
-  function film(srcs, poster, cls, nobtn) {
-    var V = u('/static/video/');
-    return '<span class="film ' + (cls || '') + '"><video muted playsinline preload="none" poster="' + V + poster + '" data-srcs="' + srcs.map(function (x) { return V + x; }).join(' ') + '"' + (srcs.length === 1 ? ' loop' : '') + ' aria-hidden="true"></video>' +
-      '<span class="mood">Mood footage</span>' + (nobtn ? '' : filmBtn()) + '</span>';
+  // eager: load at once (the opening clip); 'held': load only when told to (later hero slides).
+  function film(n, cls, nobtn, eager) {
+    var pb = vPhone(n), pos = MF[pb + '.jpg'] ? pb : MF[n + '.jpg'] ? n : '';
+    // The still, too, waits until the clip is near (only the opening clip shows its still at once).
+    return '<span class="film ' + (cls || '') + '"><video muted loop playsinline' + (pos ? (eager === true ? ' poster="' : ' data-poster="') + u('/static/video/' + pos + '.jpg') + '"' : '') + ' data-v="' + esc(n) + '"' +
+      (eager === 'held' ? ' data-held="1"' : '') + (eager === true && !CALM ? ' autoplay preload="auto" src="' + vSrc(n) + '"' : ' preload="none"') + ' aria-hidden="true"></video>' +
+      (isStock(n) ? '<span class="mood">Mood footage</span>' : '') + (nobtn ? '' : filmBtn()) + '</span>';
   }
-  var filmSeen = window.IntersectionObserver && !CALM ? new IntersectionObserver(function (es) {
-    es.forEach(function (e) {
-      var v = e.target;
-      if (e.isIntersecting) { if (v._user) return; if (!v.getAttribute('src')) v.src = v.getAttribute('data-srcs').split(' ')[0]; v.muted = true; var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
-      else if (!v.paused) v.pause();
-    });
-  }, { threshold: 0.35 }) : null;
+  function vPoster(v) { var p = v.getAttribute('data-poster'); if (p) { v.setAttribute('poster', p); v.removeAttribute('data-poster'); } }
+  function vGo(v) {
+    vPoster(v);
+    if (CALM || v._user || document.hidden) return;
+    if (!v.getAttribute('src')) v.src = vSrc(v.getAttribute('data-v'));
+    v.muted = true; var pr = v.play(); if (pr && pr.catch) pr.catch(function () {});
+  }
+  var filmSeen = window.IntersectionObserver ? new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { filmSeen.unobserve(e.target); vGo(e.target); } });
+  }, { rootMargin: '100% 0px' }) : null;
   function films() {
-    if (!filmSeen) return;
-    Array.prototype.forEach.call(app.querySelectorAll('.film video'), function (v) {
-      var l = v.getAttribute('data-srcs').split(' '), at = 0;
-      if (l.length > 1) v.addEventListener('ended', function () { at = (at + 1) % l.length; v.src = l[at]; var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); });
-      filmSeen.observe(v);
-    });
+    Array.prototype.forEach.call(app.querySelectorAll('.film video:not([data-held])'), function (v) { if (v.getAttribute('src')) vGo(v); else if (filmSeen) filmSeen.observe(v); else vGo(v); });
+  }
+  function filmsWake() {
+    if (!app) return;
+    Array.prototype.forEach.call(app.querySelectorAll('.film video[src]'), function (v) { if (document.hidden) v.pause(); else vGo(v); });
   }
   document.addEventListener('click', function (e) {
     var t = e.target.closest && e.target.closest('.tk-p'); if (!t) return;
@@ -427,8 +458,8 @@
   document.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('.film-p'); if (!b) return;
     e.preventDefault(); e.stopPropagation();
-    var v = b.parentNode.querySelector('video'), stop = !v.paused || (!v._user && !v.getAttribute('src'));
-    if (stop) { v._user = 1; v.pause(); } else { v._user = 0; if (!v.getAttribute('src')) v.src = v.getAttribute('data-srcs').split(' ')[0]; var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
+    var v = b.parentNode.querySelector('video'), stop = !v._user;
+    if (stop) { v._user = 1; v.pause(); } else { v._user = 0; vGo(v); }
     b.classList.toggle('off', stop); b.setAttribute('aria-label', stop ? 'Play the footage' : 'Pause the footage');
   });
   function pic(p, alt, extra) { return '<span class="pf' + (extra ? ' ' + extra : '') + '"><img class="pi" src="' + esc(img(p)) + '" alt="' + esc(alt) + '" loading="lazy" width="400" height="520"></span>'; }
@@ -498,91 +529,273 @@
     if (!fins.length || !fn || fn === fins[0] || vphoto(d, fn, on)) return '';
     var b = fkey(fins[0]), k = fkey(fn); return LOOKS[b + '-' + k] ? 'lk-' + b + '-' + k : '';
   }
-  P.home = function () {
-    var s = S(), all = doors(), H = u('/static/img/home/'), RV = ' data-rv';
-    var paraList = String(s.about || '').split(/\n\s*\n/).map(function (x) { return x.trim(); }).filter(Boolean);
-    var arrows = function (id) { return '<div class="arw"><button class="sc-b" data-sc="' + id + '" data-dir="-1" aria-label="Scroll back" disabled>' + ARL + '</button><button class="sc-b" data-sc="' + id + '" data-dir="1" aria-label="Scroll on">' + ARR + '</button></div>'; };
-    var sh = function (t, m, id) { return '<div class="sh"' + RV + '><h2>' + esc(t) + ' <span>' + esc(m) + '</span></h2>' + (id ? arrows(id) : '') + '</div>'; };
-    var ic = function (p) { return '<svg viewBox="0 0 34 34" aria-hidden="true"><path d="' + p + '" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'; };
-
-    // 1. Opening photo. Bala's own banner photo and heading (admin, Business details) replace the standard ones.
-    var title = s.hero_title && s.hero_title !== 'Entrance Doors' ? esc(s.hero_title) : 'Timber doors,<br>made for your job.';
-    var ey = '<p class="ey">Girraween, Sydney' + (s.years_in_trade ? ' · ' + esc(s.years_in_trade) + ' years in the trade' : '') + '</p>';
-    // Bala's own banner photo (admin, Business details) gets the full-width photo opening; otherwise the door hero.
-    var hero = '';
-    if (s.hero_photo) hero = '<section class="hh"><div class="hh-img"><img src="' + esc(img(s.hero_photo)) + '" alt="" fetchpriority="high"></div><div class="wx hh-t">' + ey +
-      '<h1>' + title + '</h1><p class="hh-p">' + esc(s.hero_text) + '</p>' +
-      '<p class="pills"><a class="pill pw" href="' + u('/doors/') + '">Browse the range <i>' + ARR + '</i></a><a class="pill po" href="' + u('/contact/') + '">Visit the warehouse</a></p></div><div class="wx hh-q">' + qtile(s) + '</div></section>';
-    // The door hero: RDA's own Cedar 5 standing on the floor of a cedar-tint band, a 1.7 m figure beside it for
-    // scale, and the door swinging a few degrees on its hinge once; then "Shop by job" as flat colour blocks holding
-    // real RDA doors.
-    var c5 = findDoor('rda-ent-5cedar') || (doors('cedar')[0]) || all[0];
-    if (!s.hero_photo && c5) {
-      hero = '<section class="hd"><div class="wx hd-g"><div class="hd-l"><div class="hd-t">' + ey + '<h1>' + title + '</h1><p class="hh-p">' + esc(s.hero_text) + '</p></div>' +
-        '<p class="pills hd-b"><a class="pill pk" href="' + u('/doors/') + '">Browse the range <i>' + ARR + '</i></a><a class="pill pl" href="' + u('/contact/') + '">Visit the warehouse</a></p></div>' +
-        '<a class="hd-st" href="' + u('/door/' + c5.id + '/') + '" aria-label="' + esc(c5.name + ', ' + ((findCat(c5.category) || {}).name || '')) + '">' +
-        '<span class="hd-lt" aria-hidden="true"></span><span class="hd-sh" aria-hidden="true"></span><span class="hd-sl" aria-hidden="true"></span><img class="hd-door" src="' + H + 'cedar5-door.jpg" alt="" width="326" height="635">' +
-        '<span class="hd-dim" aria-hidden="true"><b>2040 mm</b></span>' +
-        FIG.replace('<svg ', '<svg class="hd-fig" ') +
-        '<span class="hd-fd" aria-hidden="true"><b>1.7 m</b></span><span class="hd-cap">' + esc(c5.name) + ' <small>shown to scale</small> <i>' + ARR + '</i></span></a>' +
-        '<div class="hh-q">' + qtile(s) + '<a class="hd-lb" href="' + u('/door/' + c5.id + '/') + '"><span class="hd-lb-e">Shown</span><b>' + esc(c5.name) + '</b><span>' +
-        [(c5.finishes || [])[0], c5.type].filter(Boolean).map(esc).join(' · ') + '</span><i>' + ARR + '</i></a></div></div><span class="hd-wl" aria-hidden="true"></span></section>';
+  // ── home ─────────────────────────────────────────────────────────────────────
+  // The ranges as a shopper looks for them: each group links to its range, or to the doors page filtered to it.
+  var RG = [['entrance', 'Entrance doors', ['premium', 'entrance', 'builder', 'feature', 'fibreglass']], ['cedar', 'Cedar doors', ['cedar']], ['glass', 'Glass & French doors', ['glass-lite', 'french']],
+    ['interior', 'Interior doors', ['interior', 'grooved', 'solid-core', 'semi-solid', 'moda', 'brand']], ['barn', 'Barn doors', ['barn']], ['laundry', 'Laundry & back doors', ['laundry']],
+    ['hardware', 'Hardware', null, '/hardware/'], ['timber', 'Timber & mouldings', null, '/mouldings/']];
+  function rgList() {
+    return RG.map(function (r) {
+      var ks = (r[2] ? r[2].map(findCat) : cats(r[0])).filter(Boolean), ds = [];
+      ks.forEach(function (k) { ds = ds.concat(doors(k.id)); }); if (!ds.length) return null;
+      return { id: r[0], name: r[1], ks: ks, ds: ds, n: ds.length, href: r[3] ? u(r[3]) : ks.length === 1 ? u('/doors/' + ks[0].id + '/') : u('/doors/?g=' + r[0]),
+        unit: r[0] === 'hardware' ? 'items' : r[0] === 'timber' ? 'profiles' : 'designs' };
+    }).filter(Boolean);
+  }
+  // A plain descriptor, built only from catalogue fields: "Pivot entrance door, western red cedar",
+  // "Pull handle, stainless steel, sold as a pair".
+  function suburb(a) { var m = String(a || '').match(/([A-Za-z' ]+)\s+NSW/); return m ? m[1].trim().split(/\s+/).slice(-2).join(' ') : 'Girraween'; }
+  function lc1(t) { t = String(t || '').trim(); return t.charAt(0).toUpperCase() + t.slice(1).toLowerCase(); }
+  function descr(d) {
+    var k = findCat(d.category), g = grp(k), det = {}, out = [];
+    (d.details || []).forEach(function (r) { if (r && r[0]) det[String(r[0]).toLowerCase()] = r[1]; });
+    if (g === 'doors') {
+      var r = RG.filter(function (x) { return x[2] && k && x[2].indexOf(k.id) > -1; })[0], noun = { entrance: 'entrance door', cedar: 'entrance door', glass: 'glass door', interior: 'internal door', barn: 'barn door', laundry: 'laundry door' }[r && r[0]] || 'door';
+      out.push(d.type && /barn|sidelight/i.test(d.type) ? lc1(d.type) : lc1((d.type ? d.type + ' ' : '') + noun));
+      if (det.timber) out.push(String(det.timber).toLowerCase());
+      if (d.glass && !/^(none|no)$/i.test(d.glass)) out.push(String(d.glass).toLowerCase() + ' glass');
+    } else {
+      out.push(lc1(String(k ? k.name : d.type || '').replace(/\b(under\s+)?\d+\s*mm\b/gi, '').replace(/\s+/g, ' ').trim().replace(/s$/, '')));
+      var f = (d.finishes || [])[0]; if (f) out.push(String(f).toLowerCase());
+      if (/^sold as$/i.test(d.options_label || '') && /^pair$/i.test((d.options || [])[0] || '')) out.push('sold as a pair');
     }
-
-    // 2. Every range, as a row of small door pictures with how many designs each has.
-    var usedH = {}, rows = cats('doors').map(function (k) { var ds = doors(k.id); return ds.length && [u('/doors/' + k.id + '/'), repDoor(ds, usedH).photo, k.name, ds.length + (ds.length === 1 ? ' design' : ' designs')]; }).filter(Boolean);
-    [['hardware', 'Handles, locks & hinges', '/hardware/', ' items'], ['timber', 'Architraves & mouldings', '/mouldings/', ' profiles']].forEach(function (g) {
-      var ks = cats(g[0]), n = 0, ph = ''; ks.forEach(function (k) { var ds = doors(k.id); n += ds.length; if (!ph && ds[0]) ph = ds[0].photo; });
-      if (n) rows.push([u(g[2]), ph, g[1], n + g[3]]);
+    return out.filter(Boolean).join(', ');
+  }
+  // The short name for a big sign: "Madrid 1800 mm pull handle" becomes "Madrid 1800".
+  function dname(d) { return String(d.name || '').replace(/\s*mm\s+pull handle$/i, '').replace(/\s+pull handle$/i, ''); }
+  // Sideways rows glide by themselves in a seamless loop (the set is drawn twice) and can be dragged or swiped by
+  // hand; they glide on again 3 seconds after you let go. They hold while the pointer or keyboard is on them, and a
+  // small button stops them. No arrows, no scrollbar, no progress bar. "Reduce motion": a plain wrapped grid.
+  function glideRow(items, cls, label, secs) {
+    var dup = items.map(function (h) { return h.replace(/^<a /, '<a data-dup aria-hidden="true" tabindex="-1" '); });
+    return '<div class="gl ' + (cls || '') + (REDUCE ? ' gl-w' : '') + '" data-s="' + (secs || 50) + '" role="region" aria-label="' + esc(label) + '"><div class="gl-sc"><div class="gl-t">' + items.join('') + (REDUCE ? '' : dup.join('')) + '</div></div>' +
+      (REDUCE ? '' : '<button type="button" class="gl-p" aria-label="Pause the moving row">' + PAUSE + PLAY + '</button>') + '</div>';
+  }
+  var GL = [], glRun = 0, glLast = 0;
+  function now() { return window.performance ? performance.now() : Date.now(); }
+  function glides() {
+    GL = GL.filter(function (g) { return g.box.isConnected; });
+    Array.prototype.forEach.call(app.querySelectorAll('.gl'), function (b) { if (!b._g) glideOn(b); });
+  }
+  function glMeasure(g) {
+    g.box.classList.remove('gl-off'); var d = g.t.querySelector('[data-dup]'); g.W = d ? d.offsetLeft - g.t.firstElementChild.offsetLeft : 0;
+    g.off = !g.W || g.W < g.sc.clientWidth + 40; g.box.classList.toggle('gl-off', g.off); if (g.off) { g.pos = 0; } g.set();
+  }
+  function glideOn(box) {
+    var sc = box.querySelector('.gl-sc'), t = box.querySelector('.gl-t');
+    var g = { box: box, sc: sc, t: t, pos: 0, W: 0, v: 0, hold: 0, user: 0, until: 0, drag: null, shown: null, dur: +box.getAttribute('data-s') || 50 };
+    g.set = function () {
+      if (g.W && !g.off) g.pos = ((g.pos % g.W) + g.W) % g.W; else g.pos = Math.max(0, Math.min(g.pos, t.scrollWidth - sc.clientWidth));
+      var x = Math.round(g.pos * 10) / 10; if (x !== g.shown) { g.shown = x; t.style.transform = 'translate3d(' + (-x) + 'px,0,0)'; }
+    };
+    box._g = g; if (REDUCE) return;
+    GL.push(g); glMeasure(g);
+    Array.prototype.forEach.call(t.querySelectorAll('img'), function (im) { if (!im.complete) im.addEventListener('load', function () { glMeasure(g); }, { once: true }); });
+    box.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') g.hold = 1; });
+    box.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') g.hold = 0; });
+    box.addEventListener('focusin', function () { g.hold = 1; });
+    box.addEventListener('focusout', function (e) { if (!box.contains(e.relatedTarget)) g.hold = 0; });
+    // Focus moving to a card off to the side scrolls the clipped row; hand that over to the glide.
+    sc.addEventListener('scroll', function () { if (sc.scrollLeft) { g.pos += sc.scrollLeft; sc.scrollLeft = 0; g.set(); } });
+    t.addEventListener('dragstart', function (e) { e.preventDefault(); });
+    t.addEventListener('pointerdown', function (e) { if (e.button) return; g.v = 0; g.drag = { x: e.clientX, y: e.clientY, p: g.pos, lx: e.clientX, lt: now(), moved: 0, id: e.pointerId }; g.until = Infinity; });
+    t.addEventListener('pointermove', function (e) {
+      var d = g.drag; if (!d || e.pointerId !== d.id) return;
+      var dx = e.clientX - d.x;
+      if (!d.moved) { if (Math.abs(dx) < 6 || Math.abs(dx) < Math.abs(e.clientY - d.y)) return; d.moved = 1; try { t.setPointerCapture(e.pointerId); } catch (er) {} box.classList.add('gl-drag'); }
+      var tn = now(); if (tn > d.lt) { g.v = -(e.clientX - d.lx) / (tn - d.lt); d.lx = e.clientX; d.lt = tn; }
+      g.pos = d.p - dx; g.set();
     });
-    var range = '<section class="wx hsec">' + sh('Find your door.', all.length + ' designs across every range.', 'sc-range') +
-      '<div class="sc" id="sc-range"' + RV + '>' + rows.map(function (r) { return '<a class="rg" href="' + esc(r[0]) + '"><span class="rg-i"><img class="pi" src="' + esc(img(r[1])) + '" alt="" loading="lazy" width="250" height="325"></span><b>' + esc(r[2]) + '</b><small>' + esc(r[3]) + '</small></a>'; }).join('') + '</div></section>';
-
-    // 3. Shop by the job you're doing: flat colour blocks, each with a real door from that range standing on a darker floor.
-    var jobs = jobBlocks();
-    var job = jobs.length ? '<section class="wx hsec">' + sh('Shop by job.', 'Start with the room you\u2019re working on.', 'sc-job') + '<div class="sc jbs" id="sc-job"' + RV + '>' + jobs.join('') + '</div></section>' : '';
-
-    // 4. The timbers: each on a flat card in its colour, with RDA's swatch as a crisp chip at its own size. Cedar has
-    // its own range, so its card holds a real cedar door.
-    var ndoors = 0; cats('doors').forEach(function (k) { ndoors += doors(k.id).length; });
-    var tl = (C.timbers || []).filter(function (t) { return t.photo; }), ck = findCat('cedar'), cds = ck ? doors(ck.id) : [];
-    var featured = tl.length ? '<section class="wx hsec">' + sh('In your timber.', tl.length + ' species, depending on the design.', 'sc-ft') + '<div class="sc" id="sc-ft"' + RV + '>' +
-      tl.map(function (t) { return '<a class="tc tc-' + esc(t.id) + '" href="' + u('/timbers/#' + t.id) + '"><b>' + esc(t.name) + '</b><span class="tc-p">' + esc(t.note) + '</span><span class="tc-sw"><img src="' + esc(img(t.photo)) + '" alt="' + esc(t.name) + ' swatch" loading="lazy" width="120" height="117"></span><i class="go">' + ARR + '</i></a>'; }).join('') +
-      (cds.length ? '<a class="tc tc-cedar" href="' + u('/doors/cedar/') + '"><b>Western red cedar</b><span class="tc-p">' + unit('doors', cds.length) + ' in the cedar range, clear oiled, stained or raw.</span>' + pic(cds[4] ? cds[4].photo : cds[0].photo, '', 'pf-job tc-d') + '<i class="go">' + ARR + '</i></a>' : '') +
-      '<a class="tc tcx" href="' + u('/doors/') + '"><span class="tc-ey">The full range</span><b>See all ' + ndoors + ' doors</b><span class="tc-p">Entrance, internal, barn, laundry and more.</span><i class="go">' + ARR + '</i></a></div></section>' : '';
-
-    // 5. How it works: one film tile (stock, tagged) beside three steps in words.
-    var tims = (C.timbers || []).map(function (t) { return t.name; });
-    var stp = [['/timbers/', 'Choose your timber', tims.length ? tims.slice(0, 3).join(', ') + ' and more, depending on the design.' : 'A choice of hardwoods, depending on the design.'],
-      ['/delivery/', 'Made to order', 'Every door is made for your job.' + (s.lead_time ? ' Lead time is ' + s.lead_time + ' from your purchase order.' : '')],
-      ['/contact/', 'Pick up in Girraween', 'Collect from our warehouse on Gilba Road, or talk to us about delivery.']];
-    var story = '<section class="story"><div class="wx"><div class="st-top"' + RV + '><h2>How it works. <span>Made to order, collected from Girraween.</span></h2><p>' +
-      (s.years_in_trade ? 'More than ' + esc(String(s.years_in_trade).replace(/\+$/, '')) + ' years in the timber door trade. ' : '') + esc(paraList[1] || paraList[0] || '') + '</p></div>' +
-      '<div class="st-g"><div class="st-film"' + RV + '>' + film(['craft-sander.mp4'], 'craft-sander.jpg', 'fb') + '</div><ol class="st-s"' + RV + '>' +
-      stp.map(function (c, i) { return '<li><a href="' + u(c[0]) + '"><i>' + (i + 1) + '</i><b>' + esc(c[1]) + '</b><span>' + esc(c[2]) + '</span></a></li>'; }).join('') + '</ol></div>' +
-      '<p class="st-more"' + RV + '><a class="pill pc" href="' + u('/about/') + '">About Royal Doors <i>' + ARR + '</i></a></p></div></section>';
-
-    // 6. A navy line of plain facts with the timber colours, drifting slowly (still when motion is reduced).
-    var tk = [];
-    var facts = ['Made to order', s.lead_time ? s.lead_time + ' lead time' : '', s.warranty_years ? s.warranty_years + '-year warranty' : '', all.length + ' listings: doors, hardware, mouldings', 'One list, one quote', 'Pick up in Girraween'].filter(Boolean);
-    (C.timbers || []).forEach(function (t, i) { tk.push('<span><i class="tk-d tm-' + esc(t.id) + '"></i>' + esc(t.name) + '</span>'); if (facts[i % facts.length]) tk.push('<span>' + esc(facts[i % facts.length]) + '</span>'); });
-    var easy = tk.length ? '<section class="tick" aria-label="Good to know"><div class="tk-r"><div class="tk-m">' + tk.join('') + '</div><div class="tk-m" aria-hidden="true">' + tk.join('') + '</div></div>' +
-      (REDUCE ? '' : '<button type="button" class="tk-p" aria-label="Pause the moving line">' + PAUSE + PLAY + '</button>') + '</section>' : '';
-
-    // 7. The ending: come and see the doors, beside the stitched badge.
-    var map = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent((s.company || '') + ', ' + (s.address || ''));
-    var end = '<section class="end"><div class="wx end-g"><div' + RV + '><h2>Come and see<br>the doors.</h2><p class="end-a">' + esc(s.address) + '<br><a href="tel:' + esc(tel(s.phone)) + '">' + esc(s.phone) + '</a> · <a href="mailto:' + esc(s.email) + '">' + esc(s.email) + '</a></p>' +
-      '<p class="pills"><a class="pill pw" href="' + esc(map) + '" target="_blank" rel="noopener">Get directions <i>' + ARR + '</i></a><a class="pill po" href="tel:' + esc(tel(s.phone)) + '">Call ' + esc(s.contact_name || 'us') + '</a></p></div>' +
-      '<div class="badge"' + RV + '><img src="' + u('/static/img/brand/logo-front.jpg') + '" alt="The Royal Doors Australia badge, stitched in white on navy" loading="lazy" width="1200" height="750"></div></div></section>';
-
-    frame('', hero + range + job + featured + story + easy + end, null, null, 'full');
-    // Once a visit the door swings open about 11 degrees, light spilling from behind it, and settles 3 degrees ajar.
-    var st = app.querySelector('.hd-st'), HSK = 'rda-hswing', hs = 1; try { hs = sessionStorage.getItem(HSK); sessionStorage.setItem(HSK, 1); } catch (e) {}
-    if (st) {
-      if (REDUCE || hs) st.classList.add('aj');
-      else setTimeout(function () { var dr = st.querySelector('.hd-door'); st.classList.add('sw'); dr.addEventListener('animationend', function () { st.classList.add('aj'); st.classList.remove('sw'); }, { once: true }); }, 1100);
+    function up(e) {
+      var d = g.drag; if (!d || e.pointerId !== d.id) return; g.drag = null; box.classList.remove('gl-drag');
+      if (d.moved) { g.noclick = 1; setTimeout(function () { g.noclick = 0; }, 0); g.v = Math.max(-3, Math.min(3, g.v)); } else g.v = 0;
+      g.until = now() + 3000;
     }
+    t.addEventListener('pointerup', up); t.addEventListener('pointercancel', up);
+    t.addEventListener('click', function (e) { if (g.noclick) { e.preventDefault(); e.stopPropagation(); g.noclick = 0; } }, true);
+    t.addEventListener('wheel', function (e) { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) { e.preventDefault(); g.v = 0; g.pos += e.deltaX; g.set(); g.until = now() + 3000; } }, { passive: false });
+    if (!glRun) { glRun = 1; glLast = 0; requestAnimationFrame(glLoop); }
+  }
+  function glLoop(ts) {
+    var dt = glLast ? Math.min(50, ts - glLast) : 0; glLast = ts;
+    GL = GL.filter(function (g) { return g.box.isConnected; });
+    if (!GL.length) { glRun = 0; return; }
+    GL.forEach(function (g) {
+      if (g.drag || g.off) return;
+      if (g.v) { g.pos += g.v * dt; g.v *= Math.pow(0.94, dt / 16); if (Math.abs(g.v) < 0.02) g.v = 0; g.set(); }
+      else if (!g.hold && !g.user && !document.hidden && ts > g.until) { g.pos += g.W / g.dur * dt / 1000; g.set(); }
+    });
+    requestAnimationFrame(glLoop);
+  }
+  window.addEventListener('resize', function () { GL.forEach(glMeasure); });
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.gl-p'); if (!b) return;
+    var g = b.parentNode._g; if (!g) return; g.user = !g.user;
+    b.classList.toggle('off', g.user); b.setAttribute('aria-label', g.user ? 'Play the moving row' : 'Pause the moving row');
+  });
+
+  // The warehouse, in a few lines: for the quote card's foot and the header's "Girraween" pill.
+  function whBody(s) {
+    return '<p>' + esc(s.address || '').replace(', ', '<br>') + '</p><p><a href="tel:' + esc(tel(s.phone)) + '">' + esc(s.phone) + '</a></p>' +
+      '<p><a class="pill pk" href="' + esc(directions(s.company || '', s.address || '')) + '" target="_blank" rel="noopener">Get directions <i>' + ARR + '</i></a></p>';
+  }
+  var BAR = '<svg class="bar" viewBox="0 0 40 28" aria-hidden="true"><path d="M2 14h34M24 3l12 11-12 11" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="square"/></svg>';
+  // Once the quote card has scrolled away, the header carries it as two pills (home page only).
+  function hpills(s) {
+    return '<span class="hpl"><a class="hp-q" href="' + u('/quote/') + '">Start a quote <i>' + ARR + '</i></a><details class="hp-w"><summary>' + esc(suburb(s.address)) + ' ' + CHEV + '</summary><div class="hp-wd">' + whBody(s) + '</div></details></span>';
+  }
+  // The close of every page: footage, and the rda letters cut out of a Paper plate so the film shows through them.
+  function closing(s) {
+    var n = vPick(MEDIA.closing);
+    return '<section class="cl" data-bg="ink">' + (n ? film(n, 'cl-v') : '') +
+      '<svg class="cl-pl" viewBox="0 0 420 290" role="img" aria-label="rda, the Royal Doors Australia mark"><defs><mask id="cl-ko" maskUnits="userSpaceOnUse" x="0" y="0" width="420" height="290"><rect width="420" height="290" fill="#fff"/>' +
+      '<g transform="translate(66 62) scale(2.62) translate(-28 -3.25)" fill="none" stroke="#000" stroke-width="8.5">' + RDA + '</g></mask></defs>' +
+      '<path class="cl-sh" d="M408 12h12v278H12v-12h396z"/><rect class="cl-pt" width="408" height="278" mask="url(#cl-ko)"/></svg></section>';
+  }
+  // Hero slides: footage where there is a clip, a still otherwise; Bala's banner photo first when he has set one.
+  function heroSlides(s) {
+    var sl = [];
+    if (s.hero_photo) sl.push({ im: img(s.hero_photo) });
+    MEDIA.hero.forEach(function (x) {
+      if (x === 'heritage') { if (s.heritage_photo) sl.push({ im: img(s.heritage_photo), bw: 1, cap: s.years_in_trade ? s.years_in_trade + ' years in the trade' : 'Our story', href: '/about/' }); return; }
+      var n = vPick(typeof x === 'string' ? [x] : x); if (n) sl.push({ v: n });
+    });
+    if (!sl.length) sl.push({ im: u('/static/img/home/cedar5-3d.jpg') });
+    return sl;
+  }
+  var heroT = 0, homeIO = [];
+  // In-situ scenes: each hotspot is data (whole per cent across and down the picture, drawn by the hx-N / hy-N classes). A Blender scene is tagged "Visualisation".
+  var SCENES = [{ img: '/static/img/home/cedar5-3d.jpg', w: 800, h: 1000, tag: 'Visualisation', alt: 'Cedar 5 pivot door, a 3D visualisation', spots: [{ door: 'rda-ent-5cedar', x: 40, y: 38 }, { range: 'cedar', x: 30, y: 70 }] }];
+  function sceneSpot(p, i) {
+    var d = p.door && findDoor(p.door), k = p.range && findCat(p.range), t, l, href;
+    if (d) { t = d.name; l = descr(d); href = u('/door/' + d.id + '/'); } else if (k && doors(k.id).length) { t = k.name; l = unit(grp(k), doors(k.id).length).replace(/<[^>]+>/g, ''); href = u('/doors/' + k.id + '/'); } else return '';
+    var cl = function (v) { return Math.max(0, Math.min(100, Math.round(+v || 0))); };
+    return '<span class="hs hx-' + cl(p.x) + ' hy-' + cl(p.y) + '"><button type="button" class="hs-d" aria-expanded="false" aria-controls="hs-' + i + '" aria-label="' + esc(t) + '"><i></i></button>' +
+      '<a class="hs-c' + (p.x > 55 ? ' hs-l' : '') + '" id="hs-' + i + '" href="' + href + '"><b>' + esc(t) + '</b><span>' + esc(l) + '</span><i>' + ARR + '</i></a></span>';
+  }
+  // The product row's filters: only facets the catalogue really has.
+  var HF = [['entrance', 'Entrance', function (d) { var k = findCat(d.category); return k && ['premium', 'entrance', 'builder', 'feature', 'fibreglass', 'cedar'].indexOf(k.id) > -1; }],
+    ['interior', 'Interior', function (d) { var k = findCat(d.category); return k && ['interior', 'grooved', 'solid-core', 'semi-solid', 'moda', 'brand'].indexOf(k.id) > -1; }],
+    ['glass', 'With glass', function (d) { return grp(findCat(d.category)) === 'doors' && d.glass && !/^(none|no)$/i.test(d.glass); }],
+    ['cedar', 'Cedar', function (d) { return d.category === 'cedar'; }], ['barn', 'Barn', function (d) { return d.category === 'barn'; }]];
+  var HROWS = {};
+  // Eight doors for a facet, taken in turn from each of its ranges so the row shows variety.
+  function facetDoors(test) {
+    var by = {}, order = [], out = [];
+    doors().forEach(function (d) { if (!d.photo || !test(d)) return; if (!by[d.category]) { by[d.category] = []; order.push(d.category); } by[d.category].push(d); });
+    for (var i = 0; out.length < 8 && i < 40; i++) order.forEach(function (c) { if (out.length < 8 && by[c][i]) out.push(by[c][i]); });
+    return out;
+  }
+  function hcard(d) { return card(d).replace(' data-rv="c"', '').replace('<span class="tag">New</span>', '').replace('class="card ', 'class="card hcd '); }
+  P.home = function () {
+    var s = S(), all = doors(), H = u('/static/img/home/');
+    // 1. The opening: full-width footage slides, the quote card, and the sign.
+    var sl = heroSlides(s), first = 1;
+    var slides = sl.map(function (x, i) {
+      var m = x.v ? film(x.v, 'ih-f', 1, first ? !(first = 0) : 'held') : '<img class="ih-i' + (x.bw ? ' ih-bw' : '') + '" src="' + esc(x.im) + '" alt=""' + (i ? ' loading="lazy"' : ' fetchpriority="high"') + '>';
+      return '<div class="ih-sl' + (i ? '' : ' on') + '" aria-hidden="' + (i ? 'true' : 'false') + '">' + m + (x.cap ? '<a class="ih-cap" href="' + u(x.href) + '"' + (i ? ' tabindex="-1"' : '') + '>' + esc(x.cap) + ' <i>' + ARR + '</i></a>' : '') + '</div>';
+    }).join('');
+    var title = s.hero_title && s.hero_title !== 'Entrance Doors' ? esc(s.hero_title) : 'Made for<br>your job.';
+    var qn = qget().reduce(function (a, x) { return a + (parseInt(x.qty, 10) || 1); }, 0);
+    var cta = '<div class="ih-c"><a class="ih-q" href="' + u('/quote/') + '"><span class="k">' + (qn ? 'Your quote list' : 'Quote list, not a cart') + '</span><b>' + (qn ? 'Review and send' : 'Start a quote') + BAR + '</b>' +
+      '<span class="d">' + (qn ? '<span class="num">' + qn + '</span> item' + (qn === 1 ? '' : 's') + ' on your list. Send it when you are ready; we reply with prices.' : 'Add doors as you browse. Send one list. We reply with prices.') + '</span></a>' +
+      '<details class="ih-w"><summary>Warehouse: ' + esc(suburb(s.address)) + ' ' + CHEV + '</summary><div class="ih-wd">' + whBody(s) + '</div></details></div>';
+    var hero = '<section class="ih" data-bg="paper" aria-label="Royal Doors Australia">' + '<div class="ih-s">' + slides + '</div><span class="ih-sh" aria-hidden="true"></span>' +
+      '<div class="ih-l"><p class="ih-k">Timber doors · ' + esc(suburb(s.address)) + ', Sydney</p><h1>' + BAR + title + '</h1></div>' + cta +
+      (sl.length > 1 || !CALM ? '<div class="ih-ctl">' + (sl.length > 1 ? '<span class="ih-ds">' + sl.map(function (x, i) { return '<button type="button" class="ih-dt' + (i ? '' : ' on') + '" aria-label="Show slide ' + (i + 1) + ' of ' + sl.length + '"' + (i ? '' : ' aria-current="true"') + '></button>'; }).join('') + '</span>' : '') +
+        (REDUCE && CALM ? '' : '<button type="button" class="ih-p" aria-label="Pause the slides and footage">' + PAUSE + PLAY + '</button>') + '</div>' : '') + '</section>';
+
+    // 2. Shop by range: a flat colour tile for each group, gliding sideways.
+    var used = {}, rg = rgList();
+    var tiles = rg.map(function (g) {
+      var d = g.ks[0] && grp(g.ks[0]) === 'doors' ? repDoor(g.ds, used) : (g.id === 'hardware' ? (doors('pulls-600')[0] || g.ds[0]) : g.ds[0]);
+      return '<a class="rgt rgt-' + g.id + '" href="' + esc(g.href) + '"><b>' + esc(g.name) + '</b><span class="rgt-n"><span class="num">' + g.n + '</span> ' + g.unit + '</span>' + pic(d && d.photo, '', 'pf-job rgt-i') + '<i class="rgt-go" aria-hidden="true">' + ARR + '</i></a>';
+    });
+    var range = '<section class="hz hz-r" data-bg="paper"><div class="wx hz-h"><h2>Shop by range. <span><span class="num">' + all.length + '</span> listings, doors to hardware.</span></h2></div>' + glideRow(tiles, 'gl-rg', 'Shop by range', 46) + '</section>';
+
+    // 3. Some of our doors: pill filters from real facets, the row cross-fading between them.
+    HROWS = {}; var pills = HF.filter(function (f) { var l = facetDoors(f[2]); if (l.length >= 3) HROWS[f[0]] = l.map(hcard); return HROWS[f[0]]; });
+    var some = pills.length ? '<section class="hz hz-p" data-bg="paper"><div class="wx hz-h"><h2>Some of our doors.</h2><div class="pt-r" role="group" aria-label="Show doors">' +
+      pills.map(function (f, i) { return '<button type="button" class="pt" data-f="' + f[0] + '" aria-pressed="' + (i ? 'false' : 'true') + '">' + f[1] + '</button>'; }).join('') + '</div></div>' +
+      '<div class="pt-w">' + glideRow(HROWS[pills[0][0]], 'gl-pd', 'Some of our doors', 56) + '</div><p class="wx hz-a"><a class="pill pc" href="' + u('/doors/') + '">See all the doors <i>' + ARR + '</i></a></p></section>' : '';
+
+    // 4. A slow sign on an orange band, then Shop by job on Kraft.
+    var mq = '<span>Made to order · </span><span>Made to order · </span><span>Made to order · </span>';
+    var jobs = jobBlocks(4);
+    var kraft = '<section class="kr" data-bg="kraft"><div class="mq" aria-hidden="true"><div class="mq-t">' + mq + mq + '</div></div>' +
+      (jobs.length ? '<div class="wx kr-b"><div class="kr-h"><h2>Shop by job.</h2><p>Start with the room you\u2019re working on. Every door is made to order in your choice of timber and size' + (s.lead_time ? ', ' + esc(s.lead_time) + ' from your purchase order.' : '.') + '</p></div><div class="kr-j">' + jobs.join('') + '</div></div>' : '') + '</section>';
+
+    // 5. Made to order, beside a scene with hotspots on the doors in it.
+    var sc0 = SCENES[0], spots = sc0.spots.map(sceneSpot).join('');
+    var scene = '<section class="sn" data-bg="kraft"><a class="sn-o" href="' + u('/doors/') + '"><h2>Made to<br>order.</h2><p>In your size, in your timber.' + (s.lead_time ? ' ' + esc(s.lead_time) + ' from your purchase order.' : '') + '</p><i class="sn-go" aria-label="See the doors">' + BAR + '</i></a>' +
+      '<div class="sn-s"><div class="sn-l"><img src="' + esc(img(sc0.img)) + '" alt="' + esc(sc0.alt) + '" loading="lazy" width="' + sc0.w + '" height="' + sc0.h + '">' + spots + '</div><span class="sn-tag">' + esc(sc0.tag) + '</span></div></section>';
+
+    // 6. Two products, each half colour and half moving picture: Cedar 5 on Navy, the Madrid 1800 pull on Red Oxide.
+    var c5 = findDoor('rda-ent-5cedar'), md = findDoor('rda-hw-madrid-pull-1800');
+    var panel = function (d, cls, slot, still, word) {
+      if (!d) return '';
+      var k = findCat(d.category), n = vPick(MEDIA[slot]);
+      var media = n ? film(n, 'sp-f') : still;
+      return '<section class="sp2 ' + cls + '" data-bg="oxide"><div class="sp2-t"><p class="k">' + nums(esc(k ? k.name : '')) + '</p><h2>' + nums(esc(dname(d))) + '</h2><p class="ds">' + esc(descr(d)) + '</p>' +
+        '<a class="op" href="' + u('/door/' + d.id + '/') + '">' + word + ' <i>' + ARR + '</i></a></div><div class="sp2-m' + (n ? '' : ' sp2-st') + '">' + media + '</div></section>';
+    };
+    var splits = panel(c5, 'sp2-navy', 'cedar5', '<img class="sp2-door" src="' + H + 'cedar5-door.jpg" alt="Cedar 5, front view" loading="lazy" width="326" height="635"><span class="sp2-fl" aria-hidden="true"></span>', 'See the door') +
+      panel(md, 'sp2-oxide sp2-rev', 'madrid', md ? '<img class="sp2-hw" src="' + esc(img(md.photo)) + '" alt="' + esc(md.name) + '" loading="lazy" width="500" height="650">' : '', 'See the handle');
+
+    frame('', hero + range + some + kraft + scene + splits, null, null, 'full');
+    homeMotion();
   };
+  // The home page's moving parts: slides, the header pills, the page colour as you scroll.
+  function homeMotion() {
+    homeIO.forEach(function (o) { o.disconnect(); }); homeIO = [];
+    var h = app.querySelector('.ih'), de = document.documentElement; if (!h) return;
+    var sl = h.querySelectorAll('.ih-sl'), dt = h.querySelectorAll('.ih-dt'), at = 0, el = 0;
+    // A later slide's clip loads only when it is about to show: 2.5 s before its turn, or when its dot is pressed.
+    var wake = function (i) { var v = sl[i] && sl[i].querySelector('video[data-held]'); if (v) { v.removeAttribute('data-held'); if (h._user) { v._user = 1; vPoster(v); } else vGo(v); } };
+    h._go = function (i) {
+      at = (i + sl.length) % sl.length; el = 0; wake(at);
+      for (var j = 0; j < sl.length; j++) {
+        var on = j === at; sl[j].classList.toggle('on', on); sl[j].setAttribute('aria-hidden', on ? 'false' : 'true');
+        var c = sl[j].querySelector('.ih-cap'); if (c) { if (on) c.removeAttribute('tabindex'); else c.setAttribute('tabindex', '-1'); }
+        if (dt[j]) { dt[j].classList.toggle('on', on); if (on) dt[j].setAttribute('aria-current', 'true'); else dt[j].removeAttribute('aria-current'); }
+      }
+    };
+    clearInterval(heroT);
+    if (sl.length > 1 && !REDUCE) heroT = setInterval(function () {
+      if (!h.isConnected) { clearInterval(heroT); return; }
+      if (h._user || document.hidden || h.matches(':focus-within')) return;
+      el += 500; if (el === 4500) wake((at + 1) % sl.length); if (el >= 7000) h._go(at + 1);
+    }, 500);
+    if (!window.IntersectionObserver) return;
+    var cta = h.querySelector('.ih-c');
+    var o1 = new IntersectionObserver(function (es) { es.forEach(function (e) { de.classList.toggle('hq-on', !e.isIntersecting && e.boundingClientRect.top < 0); }); });
+    o1.observe(cta); homeIO.push(o1);
+    if (!REDUCE) {
+      de.classList.add('cs-on'); var cur = '';
+      var o2 = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (!e.isIntersecting) return; var c = e.target.getAttribute('data-bg'); if (c === cur) return; if (cur) de.classList.remove('cs-' + cur); cur = c; de.classList.add('cs-' + c); });
+      }, { rootMargin: '-50% 0px -50% 0px' });
+      Array.prototype.forEach.call(app.querySelectorAll('[data-bg]'), function (x) { o2.observe(x); }); homeIO.push(o2);
+    }
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest && e.target.closest('.ih-dt, .ih-p, .pt, .hs-d'), h = app.querySelector('.ih');
+    if (!t) { var op = document.querySelectorAll('.hs.on, details.ih-w[open], details.hp-w[open]'); for (var i = 0; i < op.length; i++) if (!op[i].contains(e.target)) { if (op[i].tagName === 'DETAILS') op[i].open = false; else hsSet(op[i], 0); } return; }
+    if (t.classList.contains('ih-dt')) { var dts = h.querySelectorAll('.ih-dt'); h._go(Array.prototype.indexOf.call(dts, t)); return; }
+    if (t.classList.contains('ih-p')) {
+      h._user = !h._user; t.classList.toggle('off', h._user); t.setAttribute('aria-label', (h._user ? 'Play' : 'Pause') + ' the slides and footage');
+      Array.prototype.forEach.call(h.querySelectorAll('video:not([data-held])'), function (v) { v._user = h._user ? 1 : 0; if (h._user) v.pause(); else vGo(v); });
+      return;
+    }
+    if (t.classList.contains('hs-d')) { var hs = t.parentNode, was = hs.classList.contains('on'); Array.prototype.forEach.call(app.querySelectorAll('.hs.on'), function (x) { hsSet(x, 0); }); hsSet(hs, !was); return; }
+    // Pill filters: the row fades out, changes, and fades back in (at once for "reduce motion").
+    var f = t.getAttribute('data-f'), w = app.querySelector('.pt-w'); if (!HROWS[f] || !w || t.getAttribute('aria-pressed') === 'true') return;
+    Array.prototype.forEach.call(t.parentNode.children, function (b) { b.setAttribute('aria-pressed', b === t ? 'true' : 'false'); });
+    var swap = function () { w.innerHTML = glideRow(HROWS[f], 'gl-pd', 'Some of our doors', 56); glides(); var ims = w.querySelectorAll('img.pi'); for (var i = 0; i < ims.length; i++) if (ims[i].complete) tone(ims[i]); w.classList.remove('fo'); };
+    if (REDUCE) swap(); else { w.classList.add('fo'); setTimeout(swap, 200); }
+  });
+  function hsSet(hs, on) { hs.classList.toggle('on', !!on); var b = hs.querySelector('.hs-d'); if (b) b.setAttribute('aria-expanded', on ? 'true' : 'false'); }
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { var o = document.querySelector('.hs.on'); if (o) { hsSet(o, 0); o.querySelector('.hs-d').focus(); } } });
   // A range card: the first design's picture, the range name and how many designs it has.
   // The door that shows a range best: glass, a colour, or the busiest groove pattern, and never a design another
   // range on the same page already shows (the internal ranges share their groove designs).
@@ -604,9 +817,9 @@
     var c = CORE[id]; if (!c) return '';
     return '<span class="core core-' + c[1] + '"><svg viewBox="0 0 40 12" aria-hidden="true"><rect x=".75" y=".75" width="38.5" height="10.5" rx="1"/><path d="' + (c[1] === 'h' ? 'M8 1v10M16 1v10M24 1v10M32 1v10' : c[1] === 'm' ? 'M4 3h32v6H4z' : 'M2 2h36v8H2z') + '"/></svg>' + c[0] + '</span>';
   }
-  function rangeGrid(g) {
+  function rangeGrid(g, only) {
     var used = {};
-    return '<div class="grid cats">' + cats(g).map(function (k) { var ds = doors(k.id), rp = g === 'doors' ? repDoor(ds, used) : ds[0]; return '<a class="card cat ' + toneOf(k) + '" href="' + u('/doors/' + esc(k.id) + '/') + '" data-rv="c">' + pic(rp && rp.photo, '', g === 'doors' ? 'pf-door' : /^pulls-\d+$/.test(k.id) ? 'pf-pl pl-' + k.id.slice(6) : '') +
+    return '<div class="grid cats">' + cats(g).filter(function (k) { return !only || only.indexOf(k.id) > -1; }).map(function (k) { var ds = doors(k.id), rp = g === 'doors' ? repDoor(ds, used) : ds[0]; return '<a class="card cat ' + toneOf(k) + '" href="' + u('/doors/' + esc(k.id) + '/') + '" data-rv="c">' + pic(rp && rp.photo, '', g === 'doors' ? 'pf-door' : /^pulls-\d+$/.test(k.id) ? 'pf-pl pl-' + k.id.slice(6) : '') +
       '<span class="cd-t"><b>' + esc(k.name) + '</b><small>' + unit(g, ds.length) + '</small>' + (g === 'doors' ? coreTag(k.id) : '') + '</span><i class="cd-go" aria-hidden="true">' + ARR + '</i></a>'; }).join('') + '</div>';
   }
   // Hardware, grouped by what it is, each group on its own tone band. Pulls, plates and levers are drawn on the same
@@ -657,8 +870,10 @@
   function groupPage(g, title, lead) {
     var n = 0, ks = cats(g); ks.forEach(function (k) { n += doors(k.id).length; });
     var h = head('The range', esc(title), lead, '<p class="pg-n">' + ks.length + ' ranges <i></i> ' + unit(g, n) + '</p>');
-    if (g === 'hardware') h = '<div class="hw-h">' + h + '<div class="hw-f" data-rv>' + film(['hand-brass.mp4'], 'hand-brass.jpg') + '</div></div>';
-    frame(title, h + (g === 'hardware' ? hwGroups() : rangeGrid(g)) + otherGroups(g), [[title]], null, false);
+    // /doors/?g=entrance (from the home page's range tiles): only that group's ranges, with a way back to all of them.
+    var gq = g === 'doors' && new URLSearchParams(location.search).get('g'), rg = gq && RG.filter(function (r) { return r[0] === gq && r[2]; })[0];
+    if (rg) h = h.replace('</header>', '<p class="pg-f">Showing ' + esc(rg[1].toLowerCase()) + ' <a class="tl" href="' + u('/doors/') + '">Show every range <i>' + ARR + '</i></a></p></header>');
+    frame(title, h + (g === 'hardware' ? hwGroups() : rangeGrid(g, rg && rg[2])) + otherGroups(g), [[title]], null, false);
   }
   P.doors = function () { groupPage('doors', 'Doors', 'Entrance, internal and brand-name doors, made to order in your choice of finish and size. Choose a range to see the designs.'); };
   P.mouldings = function () { groupPage('timber', 'Timber', 'Architraves, skirting and mouldings. Standard profiles, and profiles made to order to match period and modern homes.'); };
@@ -671,11 +886,11 @@
     var types = uniq(ds.map(function (d) { return d.type || ''; })), glass = ds.filter(function (d) { return d.glass && !/^(none|no)$/i.test(d.glass); }).length;
     var fins = uniq([].concat.apply([], ds.map(function (d) { return Array.isArray(d.finishes) ? d.finishes : []; })));
     // The facts under the title, all read from the catalogue.
-    var facts = [unit(g, ds.length), types.length ? orList(types) : '', g === 'doors' ? (glass === ds.length ? 'All with glass' : glass ? 'With or without glass' : 'Solid, no glass') : '',
+    var facts = [unit(g, ds.length).replace(/<[^>]+>/g, ''), types.length ? orList(types) : '', g === 'doors' ? (glass === ds.length ? 'All with glass' : glass ? 'With or without glass' : 'Solid, no glass') : '',
       g !== 'doors' && fins.length > 1 ? fins.length + ' finishes' : '', g === 'doors' && s.lead_time ? s.lead_time + ' lead time' : ''].filter(Boolean);
     var pick = ds.length > 2 ? [ds[0], ds[Math.floor(ds.length / 2)], ds[ds.length - 1]] : ds;
     var band = '<section class="band ' + tn + ' band-' + g + (g === 'doors' && pick.length ? ' band-fl' : '') + '"><div class="wx band-in"><div class="band-t"><!--crumbs--><p class="pg-ey"><a href="' + u(gt[2]) + '">' + gt[1] + '</a></p><h1>' + esc(k.name) + '</h1>' +
-      (k.intro ? '<p class="pg-l">' + esc(k.intro) + '</p>' : '') + '<ul class="band-f">' + facts.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') + '</ul></div>' +
+      (k.intro ? '<p class="pg-l">' + esc(k.intro) + '</p>' : '') + '<ul class="band-f">' + facts.map(function (f) { return '<li>' + nums(esc(f)) + '</li>'; }).join('') + '</ul></div>' +
       (g === 'timber' ? '' : '<div class="band-d" aria-hidden="true">' + pick.map(function (d) { return pic(d.photo, '', 'pf-band'); }).join('') + '</div>') + '</div></section>';
     // Filters, only where the range really differs: by type, and by glass.
     var fl = [];
@@ -993,8 +1208,12 @@
   };
   // Who made the mood photos and footage: stock, not RDA's work. Shown on About and on Terms.
   var CREDITS = '<p class="credits">Photos and footage tagged “Mood photo” or “Mood footage” are free stock, used to set the scene: they show other people’s homes and workshops, not Royal Doors Australia’s work. ' +
-    'Footage from Pexels: <a href="https://www.pexels.com/video/a-person-using-a-grinding-machine-to-smoothen-the-wooden-surface-4957770/" rel="noopener" target="_blank">sanding an edge</a>, ' +
-    '<a href="https://www.pexels.com/video/close-up-shot-of-man-grinding-the-wood-5759882/" rel="noopener" target="_blank">sanding a panel</a>, <a href="https://www.pexels.com/video/a-person-opening-a-door-4376879/" rel="noopener" target="_blank">a hand on a brass knob</a> (Zhenxin).</p>' +
+    'Footage from Pexels (Pexels Licence), trimmed, looped, cropped and colour graded: ' +
+    '<a href="https://www.pexels.com/video/a-bow-walking-through-an-open-wooden-door-3326746/" rel="noopener" target="_blank">A Bow Walking Through An Open Wooden Door</a> by Taryn Elliott; ' +
+    '<a href="https://www.pexels.com/video/a-man-working-at-a-carpentry-workshop-7492602/" rel="noopener" target="_blank">A Man Working at a Carpentry Workshop</a> by cottonbro studio; ' +
+    '<a href="https://www.pexels.com/video/5972622/" rel="noopener" target="_blank">a joiner planing at a bench</a>, ' +
+    '<a href="https://www.pexels.com/video/5972641/" rel="noopener" target="_blank">a joiner planing by a window</a> and ' +
+    '<a href="https://www.pexels.com/video/5973233/" rel="noopener" target="_blank">a plough plane, close up</a>, by a Pexels contributor.</p>' +
     '<p class="credits">The Christmas scene in the strip at the top of the page was made in Blender with: <a href="https://sketchfab.com/3d-models/christmas-sleigh-52df21b7acba42b5b9ba97d2f228210a" rel="noopener" target="_blank">Christmas Sleigh</a> by Phil Gornall, ' +
     '<a href="https://sketchfab.com/3d-models/seated-santa-claus-89c5ba2f64a74798b66ce8790ed212f2" rel="noopener" target="_blank">Seated Santa Claus</a> by restore50, ' +
     '<a href="https://sketchfab.com/3d-models/realistic-animated-elk-3d-model-787834f9caa2474d9f1814b807c072d7" rel="noopener" target="_blank">Realistic Animated Elk 3D Model</a> by WildMesh 3D ' +
@@ -1011,7 +1230,7 @@
       s.lead_time ? (/\s*weeks$/.test(s.lead_time) ? [s.lead_time.replace(/\s*weeks$/, ''), 'weeks from purchase order'] : [s.lead_time, 'from purchase order']) : null,
       s.warranty_years ? [s.warranty_years + ' year' + (+s.warranty_years === 1 ? '' : 's'), 'warranty against manufacturing defects'] : null].filter(Boolean);
     var tims = (C.timbers || []);
-    var band = '<section class="abf">' + film(['craft-grinder.mp4'], 'craft-grinder.jpg', 'abf-v', 1) + '<div class="wx abf-t"><!--crumbs--><p class="pg-ey">About Royal Doors</p>' +
+    var band = '<section class="abf">' + (vPick(MEDIA.about) ? film(vPick(MEDIA.about), 'abf-v', 1, true) : '') + '<div class="wx abf-t"><!--crumbs--><p class="pg-ey">About Royal Doors</p>' +
       '<h1>Behind the door. <span>Timber doors from Girraween.</span></h1>' + (ps[0] ? '<p class="abf-p">' + esc(ps[0]) + '</p>' : '') +
       '<p class="pills"><a class="pill pw" href="' + u('/doors/') + '">Browse the range <i>' + ARR + '</i></a><a class="pill po" href="' + u('/contact/') + '">Visit the warehouse</a></p></div>' + filmBtn() +
       (facts.length ? '<div class="wx"><dl class="abf-n">' + facts.map(function (x) { return '<div><dt>' + esc(x[0]) + '</dt><dd>' + esc(x[1]) + '</dd></div>'; }).join('') + '</dl></div>' : '') + '</section>';
@@ -1021,7 +1240,8 @@
     var TRUCK = '<svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path d="M3 9h16v13H3zM19 13h6l4 5v4h-10M8 25.5a2.5 2.5 0 1 0 0-.1M24 25.5a2.5 2.5 0 1 0 0-.1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>';
     var SHED = '<svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path d="M4 28V13l12-8 12 8v15M10 28V17h12v11M10 21h12M10 25h12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>';
     var extra = { 3: '<span class="ab3-ic"><span>' + SHED + 'Pick up<small>Gilba Road, Girraween</small></span><span>' + TRUCK + 'Delivery<small>Ask us about your job</small></span></span>' };
-    var how = '<section class="ab3"><h2 class="pg-h2" data-rv>How a door gets to your job. <span>Three steps.</span></h2><ol class="ab3-l">' + stepsHow.map(function (x, i) {
+    var hw = vPick(MEDIA.how);
+    var how = '<section class="ab3"><h2 class="pg-h2" data-rv>How a door gets to your job. <span>Three steps.</span></h2>' + (hw ? '<div class="ab3-f">' + film(hw, 'ab3-v') + '</div>' : '') + '<ol class="ab3-l">' + stepsHow.map(function (x, i) {
       return '<li data-rv="c"><i>' + (i + 1) + '</i><b>' + esc(x[0]) + '</b><p>' + esc(x[1]) + '</p>' + (extra[x[2]] || '') + (x[2] === 1 && tims.length ? '<span class="ab3-sw">' + tims.slice(0, 6).filter(function (t) { return t.photo; }).map(function (t) { return '<img src="' + esc(img(t.photo)) + '" alt="' + esc(t.name) + '" title="' + esc(t.name) + '" width="44" height="44" loading="lazy">'; }).join('') + '</span>' : '') + '</li>';
     }).join('') + '</ol></section>';
     var more = ps.length > 2 ? '<section class="ab-more" data-rv><div class="prose">' + paras(ps.slice(2).join('\n\n')) + '</div></section>' : '';
@@ -1214,6 +1434,7 @@ frame('Contact us', head('Contact us', 'Come and see the doors.', 'Visit the war
 
   // ── quote list and forms ─────────────────────────────────────────────────────
   function qget() { try { return JSON.parse(localStorage.getItem(QKEY)) || []; } catch (e) { return []; } }
+
   function qset(l) { try { localStorage.setItem(QKEY, JSON.stringify(l)); } catch (e) {} count(); }
   // The number on the header's quote button; it gives a small pulse when something is added.
   // After an add, the quote list button takes the colour of the door's range for two seconds, once.
@@ -1292,7 +1513,7 @@ frame('Contact us', head('Contact us', 'Come and see the doors.', 'Visit the war
   if (cached) { C = cached.data; render(); }
   else fetchBundled().then(function (r) { if (!C) { C = r.data; render(); } }).catch(function () {});
   fetchLive().catch(function () { return fetchBundled(); }).then(function (r) {
-    if (C && JSON.stringify(C) === JSON.stringify(r.data)) return;
+    if (C && (C === r.data || JSON.stringify(C) === JSON.stringify(r.data))) return;
     C = r.data; try { localStorage.setItem(CACHE, JSON.stringify(r)); } catch (e) {}
     var y = window.scrollY; render(); window.scrollTo(0, y);
   }).catch(function () { if (!C) app.innerHTML = '<div class="wrap"><main id="main"><h1>Sorry</h1><p>The website could not load. Please refresh, or call us.</p></main></div>'; });

@@ -23,7 +23,7 @@ def shell(base, s, noindex, title, admin=False, sb=''):
     app_meta = (f'<link rel="manifest" href="{base}/admin/manifest.webmanifest"><meta name="theme-color" content="#2a2a2a">'
                 f'<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="RDA admin">' if admin else '') + \
                (f'<link rel="apple-touch-icon" href="{base}/static/img/apple-touch-icon.png">' if admin else
-                f'<link rel="apple-touch-icon" href="{base}/static/img/brand/apple-touch-icon.png"><meta name="theme-color" content="#1d2f4e">'
+                f'<link rel="apple-touch-icon" href="{base}/static/img/brand/apple-touch-icon.png"><meta name="theme-color" content="#141210">'
                 f'<meta property="og:type" content="website"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(s.get("hero_text"))}">'
                 f'<meta property="og:image" content="{base}/static/img/brand/logo-square-512.jpg"><meta property="og:image:width" content="512"><meta property="og:image:height" content="512">')
     body = ('<div id="admin"><main class="am"><p class="loading">Loading…</p></main></div>' if admin else
@@ -35,7 +35,7 @@ or email <a href="mailto:{E(s.get("email"))}">{E(s.get("email"))}</a>.</p></div>
     return f'''<!DOCTYPE html><html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">{robots}
 <meta http-equiv="Content-Security-Policy" content="{csp(sb)}"><meta name="referrer" content="strict-origin-when-cross-origin">{app_meta}
 <title>{E(title)}</title><meta name="description" content="{E(s.get("hero_text"))}">
-<link rel="stylesheet" href="{base}/static/css/{css}"><link rel="icon" href="{base}/static/img/favicon.svg" type="image/svg+xml"></head><body>
+{'' if admin else f'<link rel="preload" href="{base}/static/fonts/big-shoulders-display-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>'}<link rel="stylesheet" href="{base}/static/css/{css}"><link rel="icon" href="{base}/static/img/favicon.svg" type="image/svg+xml"></head><body>
 {body}
 {scripts}</body></html>'''
 
@@ -55,8 +55,12 @@ def build(out, base='', noindex=False):
         if os.path.exists(os.path.join(js, f)): os.remove(os.path.join(js, f))
     os.makedirs(os.path.join(out, 'data'))
     shutil.copy(os.path.join(ROOT, 'data', 'catalogue.json'), os.path.join(out, 'data', 'catalogue.json'))
+    # The footage on disk (static/video), so the pages only ask for clips that exist: drop a file in and its slot uses it.
+    vroot = os.path.join(ROOT, 'static', 'video')
+    media = sorted(os.path.relpath(os.path.join(d, f), vroot).replace(os.sep, '/') for d, _, fs in os.walk(vroot) for f in fs
+                   if f.endswith(('.mp4', '.webm', '.jpg')))
     with open(os.path.join(js, 'config.js'), 'w') as f:
-        f.write('window.RDA_CONFIG=' + json.dumps({'base': base, 'supabaseUrl': cfg.get('url', ''), 'supabaseKey': cfg.get('anon_key', ''), 'vapidPublic': cfg.get('vapid_public', '')}) + ';\n')
+        f.write('window.RDA_CONFIG=' + json.dumps({'base': base, 'supabaseUrl': cfg.get('url', ''), 'supabaseKey': cfg.get('anon_key', ''), 'vapidPublic': cfg.get('vapid_public', ''), 'media': media}) + ';\n')
     sb = cfg.get('url', '')
     page = shell(base, s, noindex, f'{s.get("short", "Royal Doors Australia")} | {s.get("tagline", "")}', sb=sb)
     # Every page is the same small file; the script draws the right page for the address.
