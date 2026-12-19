@@ -132,3 +132,7 @@ button.btnl{background:#fff;font:inherit;font-size:14px;cursor:pointer}
 .tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 10px}
 .tools select{padding:8px 10px;border:1px solid #ccc;border-radius:6px;font:inherit;max-width:100%}
 .tools .search{margin:0;flex:1;min-width:180px}
+
+/* the real rda logo (drawn as lines) */
+.alg{padding:6px 8px!important;font:inherit!important}.alg .lg{width:36px;height:20px;display:block;color:#fff}
+.qlogo .qlg{background:none!important;padding:0!important}.qlg .lg{width:64px;height:36px;display:block;color:#965635}

@@ -20,6 +20,22 @@
     return (C.doors || []).filter(function (d) { return !d.hidden && (cat == null || d.category === cat); })
       .sort(function (a, b) { return (a.order || 0) - (b.order || 0) || String(a.code).localeCompare(b.code); });
   }
+  // The Royal Doors "rda" logo, drawn as lines so it stays sharp at any size and takes the text colour.
+  var LOGO = '<svg class="lg" viewBox="28 3.25 108 59.75" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="8.5"><path d="M32.25 63V43a15.75 15.75 0 0 1 31.5 0M55.75 43a15.75 15.75 0 0 0 31.5 0M71.5 27.25A15.75 15.75 0 0 1 87.25 43M87.25 3.25V63M131.75 43V63"/><circle cx="116" cy="43" r="15.75"/></g></svg>';
+  var ARR = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var ARL = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var REDUCE = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // The strip under the header turns over by itself (only true, standing facts; no countdowns or "only 2 left").
+  function promos(s) {
+    return [
+      ['Made to order', 'Every door is made for your job' + (s.lead_time ? ', ' + s.lead_time + ' from your purchase order.' : '.'), '/delivery/', 'Delivery & lead times'],
+      ['Builders & resellers', 'Ask us about trade pricing and ordering.', '/trade-account/', 'Trade enquiries'],
+      ['One list, one quote', 'Add doors and hardware as you browse, then send us the list.', '/quote/', 'Your quote list'],
+      ['Visit the warehouse', s.address || '', '/contact/', 'Find us'],
+      s.warranty_years ? [s.warranty_years + '-year warranty', 'Against manufacturing defects.', '/terms/', 'Terms & warranty'] : null
+    ].filter(function (x) { return x && x[1]; });
+  }
+  var promoAt = 0;
   var GROUPS = [['doors', 'Doors', '/doors/'], ['hardware', 'Hardware', '/hardware/'], ['timber', 'Timber', '/mouldings/']];
   function grp(k) { return k && (k.group === 'hardware' || k.group === 'timber') ? k.group : 'doors'; }
   function gtop(g) { return GROUPS.filter(function (x) { return x[0] === g; })[0]; }
@@ -59,8 +75,8 @@
   function frame(title, body, crumb, active, side) {
     var s = S();
     document.title = title ? title + ' | ' + (s.short || 'Royal Doors Australia') : (s.short || 'Royal Doors Australia') + ' | ' + (s.tagline || '');
-    var nav = [['/', 'Home'], ['/doors/', 'Doors'], ['/hardware/', 'Hardware'], ['/mouldings/', 'Timber'], ['/gallery/', 'Our work'], ['/where-to-buy/', 'Where to buy'], ['/contact/', 'Contact us'], ['/about/', 'About us']];
-    var main = side === false ? '<div class="wrap"><main id="main">' + crumbs(crumb) + body + '</main></div>'
+    var nav = [['/doors/', 'Doors'], ['/hardware/', 'Hardware'], ['/mouldings/', 'Timber'], ['/gallery/', 'Our work'], ['/about/', 'About us'], ['/contact/', 'Contact us']];
+    var main = side === 'full' ? '<main id="main" class="home">' + body + '</main>' : side === false ? '<div class="wrap"><main id="main">' + crumbs(crumb) + body + '</main></div>'
       : '<div class="wrap cols"><div class="side">' + sidebar(active) + (festive(s) && window.RDA_XMAS ? window.RDA_XMAS('side', played()) : '') + '</div><main id="main">' + crumbs(crumb) + body + '</main></div>';
     var addr = esc(s.address || '').replace(', ', '<br>');
     var xmas = festive(s);
@@ -68,18 +84,63 @@
     snow(xmas);
     app.innerHTML = '<a class="skip" href="#main">Skip to content</a>' +
       (xmas ? '<div class="xmas-bar" role="note"><img src="' + u('/static/img/holly.svg') + '" alt="">' + esc(s.season_message || 'Merry Christmas and a happy New Year from all of us at Royal Doors Australia') + '<img src="' + u('/static/img/holly.svg') + '" alt=""></div>' : '') +
-      '<header class="top"><div class="wrap top-in"><a class="logo" href="' + u('/') + '" aria-label="Royal Doors Australia, home"><span class="logo-mark">rda</span><span class="logo-text">ROYAL DOORS<small>AUSTRALIA</small></span></a>' +
-      '<form class="search" action="' + u('/search/') + '" method="get" role="search"><input name="q" type="search" placeholder="Search doors, codes, timbers" aria-label="Search"><button aria-label="Search"><svg viewBox="0 0 24 24" width="18" height="18"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></form>' +
-      '<a class="qbtn" href="' + u('/quote/') + '"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M5 3h10l4 4v14H5z M15 3v4h4 M8 12h8 M8 16h8" fill="none" stroke="currentColor" stroke-width="2"/></svg> Quote list (<span id="qcount">0</span>)</a>' +
-      '<a class="phone" href="tel:' + esc(tel(s.phone)) + '">' + esc(s.phone) + '</a></div>' +
-      '<nav class="wrap mainnav" aria-label="Main">' + nav.map(function (n) { return '<a href="' + u(n[0]) + '">' + n[1] + '</a>'; }).join('') + '</nav></header>' + main +
+      '<div class="util"><div class="wx util-in"><span class="util-t">' + esc(s.tagline) + '</span><span class="util-r"><span class="util-a">' + esc(s.address) + '</span><a class="util-p" href="tel:' + esc(tel(s.phone)) + '"><span class="m-only">Call </span>' + esc(s.phone) + '</a><a class="util-w" href="' + u('/where-to-buy/') + '">Where to buy</a><a href="' + u('/trade-account/') + '">Trade enquiries</a></span></div></div>' +
+      '<header class="top"><div class="wx top-in"><a class="logo" href="' + u('/') + '" aria-label="Royal Doors Australia, home">' + LOGO + '<span class="logo-text">ROYAL DOORS <span>AUSTRALIA</span></span></a>' +
+      '<nav class="mainnav" aria-label="Main">' + nav.map(function (n) { return '<a href="' + u(n[0]) + '"' + (here(n[0]) ? ' class="on" aria-current="page"' : '') + '>' + n[1] + '</a>'; }).join('') + '</nav>' +
+      '<form class="search" action="' + u('/search/') + '" method="get" role="search"><input name="q" type="search" placeholder="Search doors" aria-label="Search doors, codes, timbers"><button aria-label="Search"><svg viewBox="0 0 24 24" width="18" height="18"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></form>' +
+      '<a class="qbtn" href="' + u('/quote/') + '">Quote list <span id="qcount">0</span></a></div></header>' +
+      promoStrip(s) + main +
       '<footer class="foot"><div class="wrap foot-in">' +
       '<div><h3>Contact</h3><p>Warehouse:<br>' + addr + '</p><p>Phone <a href="tel:' + esc(tel(s.phone)) + '">' + esc(s.phone) + '</a><br>Email <a href="mailto:' + esc(s.email) + '">' + esc(s.email) + '</a></p></div>' +
       '<div><h3>Our doors</h3><p>' + cats('doors').map(function (k) { return '<a href="' + u('/doors/' + esc(k.id) + '/') + '">' + esc(k.name) + '</a>'; }).join('<br>') + '<br><a href="' + u('/hardware/') + '">Hardware</a><br><a href="' + u('/mouldings/') + '">Timber: architraves &amp; skirting</a><br><a href="' + u('/timbers/') + '">Timber species</a><br><a href="' + u('/gallery/') + '">Our work</a></p></div>' +
       '<div><h3>Customer service</h3><p><a href="' + u('/about/') + '">About us</a><br><a href="' + u('/delivery/') + '">Delivery</a><br><a href="' + u('/trade-account/') + '">Trade enquiries</a><br><a href="' + u('/where-to-buy/') + '">Where to buy</a><br><a href="' + u('/terms/') + '">Terms &amp; warranty</a></p></div>' +
       '</div><div class="wrap foot-b"><span>© ' + esc(s.company) + ' ' + new Date().getFullYear() + '. All rights reserved.</span><span>' + esc(s.prices_note) + '</span></div></footer>';
-    count();
+    count(); reveal();
+    var l = document.querySelectorAll('.sc'); for (var i = 0; i < l.length; i++) scEdges(l[i]);
   }
+  function path() { var p = location.pathname; if (BASE && p.indexOf(BASE) === 0) p = p.slice(BASE.length); return p.replace(/index\.html$/, '').replace(/\/+$/, '') + '/'; }
+  function here(n) {
+    var p = path(), d = findDoor((p.match(/^\/door\/([a-z0-9-]+)\/$/) || [])[1]), k = findCat(d ? d.category : (p.match(/^\/doors\/([a-z0-9-]+)\/$/) || [])[1]);
+    if (k) return gtop(grp(k))[2] === n;
+    return p === n || (n === '/mouldings/' && p === '/timbers/');
+  }
+  function promoStrip(s) {
+    var m = promos(s); if (!m.length) return '';
+    promoAt = promoAt % m.length;
+    return '<div class="promo" role="region" aria-label="Good to know"><button class="promo-b promo-l" data-promo="-1" aria-label="Previous message">' + ARL + '</button><div class="promo-in" aria-live="polite">' +
+      m.map(function (x, i) { return '<p class="promo-m' + (i === promoAt ? ' on' : '') + '"' + (i === promoAt ? '' : ' aria-hidden="true"') + '><b>' + esc(x[0]) + '</b> <span>' + esc(x[1]) + '</span> <a href="' + u(x[2]) + '"' + (i === promoAt ? '' : ' tabindex="-1"') + '>' + esc(x[3]) + '</a></p>'; }).join('') +
+      '</div><button class="promo-b promo-r" data-promo="1" aria-label="Next message">' + ARR + '</button><span class="promo-p" aria-hidden="true">' + m.map(function (x, i) { return '<i' + (i === promoAt ? ' class="on"' : '') + '></i>'; }).join('') + '</span></div>';
+  }
+  function promoGo(step) {
+    var box = document.querySelector('.promo'); if (!box) return;
+    var ms = box.querySelectorAll('.promo-m'), ps = box.querySelectorAll('.promo-p i'); if (!ms.length) return;
+    promoAt = (promoAt + step + ms.length) % ms.length;
+    for (var i = 0; i < ms.length; i++) {
+      var on = i === promoAt; ms[i].classList.toggle('on', on); if (ps[i]) ps[i].classList.toggle('on', on);
+      if (on) ms[i].removeAttribute('aria-hidden'); else ms[i].setAttribute('aria-hidden', 'true');
+      var a = ms[i].querySelector('a'); if (a) { if (on) a.removeAttribute('tabindex'); else a.setAttribute('tabindex', '-1'); }
+    }
+  }
+  // Turns every 6 seconds; holds still while the pointer or keyboard is on it, while the tab is hidden, and for "reduce motion".
+  if (!REDUCE) setInterval(function () { var b = document.querySelector('.promo'); if (b && !document.hidden && !b.matches(':hover') && !b.contains(document.activeElement)) promoGo(1); }, 6000);
+
+  // Sections ease into place as they come into view (once). Off for "reduce motion" and old browsers: then everything simply shows.
+  var seen = window.IntersectionObserver && !REDUCE ? new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px -8% 0px' }) : null;
+  function reveal() {
+    if (!seen) return;
+    document.documentElement.classList.add('rv-on');
+    var els = document.querySelectorAll('[data-rv]'); for (var i = 0; i < els.length; i++) seen.observe(els[i]);
+  }
+  // Rows that scroll sideways: the round arrow buttons, and greying out an arrow at the end of its row.
+  function scEdges(sc) {
+    var w = sc.closest('section'); if (!w) return;
+    var b = w.querySelectorAll('[data-sc]'), end = sc.scrollWidth - sc.clientWidth - 4;
+    for (var i = 0; i < b.length; i++) b[i].disabled = b[i].getAttribute('data-dir') < 0 ? sc.scrollLeft <= 4 : sc.scrollLeft >= end;
+  }
+  document.addEventListener('scroll', function (e) { if (e.target.classList && e.target.classList.contains('sc')) scEdges(e.target); }, true);
+  window.addEventListener('resize', function () { var l = document.querySelectorAll('.sc'); for (var i = 0; i < l.length; i++) scEdges(l[i]); });
 
   // The Christmas scene (site/xmas.js) sits under the product range. The door opens once per visit;
   // pages opened later show it already open (the snow keeps falling).
@@ -124,32 +185,71 @@
   // ── pages ────────────────────────────────────────────────────────────────────
   var P = {};
   P.home = function () {
-    var s = S(), ds = doors();
-    var pop = ds.filter(function (d) { return d.popular; }).slice(0, 8); pop = pop.length > 4 ? pop.slice(0, pop.length - pop.length % 4) : pop; var nw = ds.filter(function (d) { return d.new; }).slice(0, 4);
-    var tims = C.timbers || [], work = (C.gallery || []).slice(0, 3);
-    var head = function (title, link, label) { return '<div class="sec-h"><h2>' + esc(title) + '</h2>' + (link ? '<a href="' + u(link) + '">' + esc(label) + ' ›</a>' : '') + '</div>'; };
-    var facts = [s.years_in_trade ? [s.years_in_trade + ' years', 'in the timber door trade'] : null, ['Made to order', 'in your size and timber'], [tims.length + ' timbers', 'from oak to merbau'], [s.lead_time || '', 'from order to delivery']]
-      .filter(function (f) { return f && f[0]; });
-    var step = function (n, icon, t, d) { return '<li><span class="step-i">' + icon + '</span><b><i>' + n + '</i>' + esc(t) + '</b><span>' + esc(d) + '</span></li>'; };
-    var ic = function (p) { return '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="' + p + '" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'; };
-    frame('', '<h1 class="sr">' + esc(s.short) + '</h1>' +
-      '<section class="hero2"><img src="' + esc(img(s.hero_photo || '/static/img/hero-entry.jpg')) + '" alt="" width="1200" height="675"><div class="hero2-txt">' +
-      '<p class="eyebrow">Royal Doors Australia · Girraween, Sydney</p><h2>' + esc(s.hero_title) + '</h2><p>' + esc(s.hero_text) + '</p>' +
-      '<p class="hero2-btns"><a class="btn" href="' + u('/doors/') + '">View our doors</a> <a class="btn ghost" href="' + u('/quote/') + '">Get a quote</a></p></div></section>' +
-      '<ul class="facts">' + facts.map(function (f) { return '<li><b>' + esc(f[0]) + '</b><span>' + esc(f[1]) + '</span></li>'; }).join('') + '</ul>' +
-      (festive(s) && window.RDA_XMAS ? window.RDA_XMAS('inline', played()) : '') +
-      '<section class="panel">' + head('Most popular doors', '/doors/', 'See all doors') + grid(pop) + '</section>' +
-      (tims.length ? '<section class="panel">' + head('Choose your timber', '/timbers/', 'About our timbers') + '<div class="swatches">' + tims.map(function (t) { return '<a href="' + u('/timbers/') + '"><img src="' + esc(img(t.photo)) + '" alt="" width="84" height="84" loading="lazy"><span>' + esc(t.name) + '</span></a>'; }).join('') + '</div></section>' : '') +
-      '<section class="panel steps-p">' + head('How ordering works') + '<ol class="steps">' +
-      step(1, ic('M4 20V6l8-3 8 3v14M9 20v-6h6v6'), 'Pick a door', 'Browse the range and add the doors you like to your quote list.') +
-      step(2, ic('M4 7h16M4 12h16M4 17h10'), 'Choose size and timber', 'Standard sizes or made to measure, in the timber you want.') +
-      step(3, ic('M4 5h16v12H8l-4 4z'), 'Send your quote list', 'We reply with prices and a delivery date.') +
-      step(4, ic('M3 17h13V7H3zM16 10h4l1 3v4h-5M7 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM18 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4z'), 'Made and delivered', (s.lead_time ? s.lead_time + ' from order. ' : '') + 'Pick up from Girraween or ask about delivery.') +
-      '</ol></section>' +
-      (nw.length ? '<section class="panel">' + head('New in the range', '/doors/', 'See all doors') + grid(nw) + '</section>' : '') +
-      (work.length ? '<section class="panel">' + head('Our work', '/gallery/', 'See more') + '<div class="gal">' + work.map(fig).join('') + '</div></section>' : '') +
-      '<section class="duo"><div class="duo-a"><h2>Trade enquiries</h2><p>Builders, resellers and joiners: ask about trade pricing and ordering.</p><a class="btn" href="' + u('/trade-account/') + '">Find out more</a></div>' +
-      '<div class="duo-b"><h2>About us</h2>' + paras(String(s.about || '').split(/\n\s*\n/)[0]) + '<p><a href="' + u('/about/') + '">More about Royal Doors Australia ›</a></p></div></section>');
+    var s = S(), all = doors(), H = u('/static/img/home/'), RV = ' data-rv';
+    var paraList = String(s.about || '').split(/\n\s*\n/).map(function (x) { return x.trim(); }).filter(Boolean);
+    var arrows = function (id) { return '<div class="arw"><button class="sc-b" data-sc="' + id + '" data-dir="-1" aria-label="Scroll back" disabled>' + ARL + '</button><button class="sc-b" data-sc="' + id + '" data-dir="1" aria-label="Scroll on">' + ARR + '</button></div>'; };
+    var sh = function (t, m, id) { return '<div class="sh"' + RV + '><h2>' + esc(t) + ' <span>' + esc(m) + '</span></h2>' + (id ? arrows(id) : '') + '</div>'; };
+    var ic = function (p) { return '<svg viewBox="0 0 34 34" aria-hidden="true"><path d="' + p + '" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'; };
+
+    // 1. Opening photo. Bala's own banner photo and heading (admin, Business details) replace the standard ones.
+    var title = s.hero_title && s.hero_title !== 'Entrance Doors' ? esc(s.hero_title) : 'Timber doors,<br>made for your job.';
+    var pic = s.hero_photo ? '<img src="' + esc(img(s.hero_photo)) + '" alt="" fetchpriority="high">'
+      : '<picture><source media="(max-width:700px)" srcset="' + H + 'hero-s.jpg"><img src="' + H + 'hero.jpg" alt="" width="2000" height="1334" fetchpriority="high"></picture>';
+    var hero = '<section class="hh"><div class="hh-img">' + pic + '</div><div class="wx hh-t"><p class="ey">Girraween, Sydney' + (s.years_in_trade ? ' · ' + esc(s.years_in_trade) + ' years in the trade' : '') + '</p>' +
+      '<h1>' + title + '</h1><p class="hh-p">' + esc(s.hero_text) + '</p>' +
+      '<p class="pills"><a class="pill pw" href="' + u('/doors/') + '">Browse the range <i>' + ARR + '</i></a><a class="pill po" href="' + u('/contact/') + '">Visit the warehouse</a></p></div></section>';
+
+    // 2. Every range, as a row of small door pictures with how many designs each has.
+    var rows = cats('doors').map(function (k) { var ds = doors(k.id); return ds.length && [u('/doors/' + k.id + '/'), ds[0].photo, k.name, ds.length + (ds.length === 1 ? ' design' : ' designs')]; }).filter(Boolean);
+    [['hardware', 'Handles, locks & hinges', '/hardware/', ' items'], ['timber', 'Architraves & mouldings', '/mouldings/', ' profiles']].forEach(function (g) {
+      var ks = cats(g[0]), n = 0, ph = ''; ks.forEach(function (k) { var ds = doors(k.id); n += ds.length; if (!ph && ds[0]) ph = ds[0].photo; });
+      if (n) rows.push([u(g[2]), ph, g[1], n + g[3]]);
+    });
+    var range = '<section class="wx hsec">' + sh('Find your door.', all.length + ' designs across every range.', 'sc-range') +
+      '<div class="sc" id="sc-range"' + RV + '>' + rows.map(function (r) { return '<a class="rg" href="' + esc(r[0]) + '"><span class="rg-i"><img src="' + esc(img(r[1])) + '" alt="" loading="lazy" width="250" height="325"></span><b>' + esc(r[2]) + '</b><small>' + esc(r[3]) + '</small></a>'; }).join('') + '</div></section>';
+
+    // 3. Shop by the job you're doing (photos of rooms; free-to-use stock, not RDA jobs).
+    var jobs = [['entrance', 'job-entry', 'Front entry'], ['grooved', 'job-hall', 'Hallways & bedrooms'], ['laundry', 'job-laundry', 'Laundry & back doors'], ['barn', 'job-barn', 'Sliding & barn'], ['french', 'job-patio', 'Patio & garden']]
+      .map(function (j) { var k = findCat(j[0]); return k && doors(k.id).length && '<a class="job" href="' + u('/doors/' + k.id + '/') + '"><img src="' + H + j[1] + '.jpg" alt="" loading="lazy" width="800" height="533"><em>' + esc(k.name) + '</em><span class="pill pw">' + esc(j[2]) + ' <i>' + ARR + '</i></span></a>'; }).filter(Boolean);
+    var job = jobs.length ? '<section class="wx hsec">' + sh('Shop by job.', 'Start with the room you\u2019re working on.', 'sc-job') + '<div class="sc" id="sc-job"' + RV + '>' + jobs.join('') + '</div></section>' : '';
+
+    // 4. A few doors worth a closer look, on soft colour cards.
+    var feat = [['rda-ent-5cedar', 'Cedar pivot door, made to your opening', H + 'cedar5-3d.jpg'], ['rda-moda-1', 'Shaker frame, one full-height panel'], ['rda-hpk', 'Hardwood slats, long stainless pull'], ['rda-fr-french-10-lite', 'Ten clear panes, two across and five down']]
+      .map(function (f) { var d = findDoor(f[0]); return d && [d, f[1], f[2]]; }).filter(Boolean);
+    if (feat.length < 2) feat = all.filter(function (d) { return d.popular; }).slice(0, 4).map(function (d) { return [d, '']; });
+    var ndoors = 0; cats('doors').forEach(function (k) { ndoors += doors(k.id).length; });
+    var featured = feat.length ? '<section class="wx hsec">' + sh('Featured.', 'A few doors worth a closer look.', 'sc-ft') + '<div class="sc" id="sc-ft"' + RV + '>' +
+      feat.map(function (f, i) { var d = f[0], k = findCat(d.category); return '<a class="ft ft' + i % 4 + '" href="' + u('/door/' + esc(d.id) + '/') + '"><span class="ft-ey">' + esc(k ? k.name : '') + '</span><b>' + esc(d.name) + '</b>' + (f[1] ? '<span class="ft-s">' + esc(f[1]) + '</span>' : '') +
+        '<img' + (f[2] ? ' class="ft-3d"' : '') + ' src="' + esc(f[2] || img(d.photo)) + '" alt="' + esc(d.code + ' ' + d.name) + '" loading="lazy" width="500" height="650"><i class="go">' + ARR + '</i></a>'; }).join('') +
+      '<a class="ft ftx" href="' + u('/doors/') + '"><span class="ft-ey">The full range</span><b>See all ' + ndoors + ' doors</b><span class="ft-s">Entrance, internal, barn, laundry and more.</span><i class="go">' + ARR + '</i></a></div></section>' : '';
+
+    var xm = festive(s) && window.RDA_XMAS ? '<div class="wx">' + window.RDA_XMAS('inline', played()) + '</div>' : '';
+
+    // 5. The story: who we are and how it works (stock photos set the mood; Bala's own photo belongs on About us).
+    var tims = (C.timbers || []).map(function (t) { return t.name; });
+    var story = '<section class="story"><div class="wx"><div class="st-top"' + RV + '><h2>Inside Royal Doors. <span>From a warehouse in Girraween.</span></h2><p>' +
+      (s.years_in_trade ? 'More than ' + esc(String(s.years_in_trade).replace(/\+$/, '')) + ' years in the timber door trade. ' : '') + esc(paraList[1] || paraList[0] || '') + '</p></div><div class="st-row"' + RV + '>' +
+      [['/timbers/', 'story-timber', 'Choose your timber', tims.length ? tims.slice(0, 3).join(', ') + ' and more, depending on the design.' : 'A choice of hardwoods, depending on the design.'],
+       ['/delivery/', 'story-made', 'Made to order', 'Every door is made for your job.' + (s.lead_time ? ' Lead time is ' + s.lead_time + ' from your purchase order.' : '')],
+       ['/contact/', 'story-yard', 'Pick up in Girraween', 'Collect from our warehouse on Gilba Road, or talk to us about delivery.']]
+        .map(function (c) { return '<a class="st" href="' + u(c[0]) + '"><span class="st-i"><img src="' + H + c[1] + '.jpg" alt="" loading="lazy" width="900" height="600"></span><b>' + esc(c[2]) + '</b><span class="st-p">' + esc(c[3]) + '</span></a>'; }).join('') +
+      '</div><p class="st-more"' + RV + '><a class="pill pc" href="' + u('/about/') + '">About Royal Doors <i>' + ARR + '</i></a></p></div></section>';
+
+    // 6. Buying from us is easy: four plain facts.
+    var easy = '<section class="wx"><div class="easy"' + RV + '>' +
+      [[ic('M7 9h20M7 17h20M7 25h13'), 'One list, one quote', 'Add doors and hardware as you browse. Send the list once and we reply with prices.'],
+       [ic('M5 15 17 6l12 9v14H5zM14 29v-9h6v9'), 'See it in Girraween', 'Unit ' + (s.address || '').replace(/,.*/, '') + '. Pick up from the warehouse, or ask about delivery.'],
+       s.lead_time ? [ic('M17 5a12 12 0 1 0 0 24 12 12 0 0 0 0-24zM17 10v7l5 3'), s.lead_time, 'Every door is made to order, from your purchase order.'] : null,
+       s.warranty_years ? [ic('M17 4 28 9v8c0 7-5 11-11 13C11 28 6 24 6 17V9z'), s.warranty_years + '-year warranty', 'Against manufacturing defects. Ask us for the full conditions.'] : null]
+        .filter(Boolean).map(function (e) { return '<div>' + e[0] + '<b>' + esc(e[1]) + '</b><p>' + esc(e[2]) + '</p></div>'; }).join('') + '</div></section>';
+
+    // 7. The ending: come and see the doors, through a doorway with the logo on the glass.
+    var map = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent((s.company || '') + ', ' + (s.address || ''));
+    var end = '<section class="end"><div class="wx end-g"><div' + RV + '><h2>Come and see<br>the doors.</h2><p class="end-a">' + esc(s.address) + '<br><a href="tel:' + esc(tel(s.phone)) + '">' + esc(s.phone) + '</a> · <a href="mailto:' + esc(s.email) + '">' + esc(s.email) + '</a></p>' +
+      '<p class="pills"><a class="pill pw" href="' + esc(map) + '" target="_blank" rel="noopener">Get directions <i>' + ARR + '</i></a><a class="pill po" href="tel:' + esc(tel(s.phone)) + '">Call ' + esc(s.contact_name || 'us') + '</a></p></div>' +
+      '<div class="arch"' + RV + '><img src="' + H + 'end.jpg" alt="" loading="lazy" width="1000" height="562">' + LOGO + '</div></div></section>';
+
+    frame('', hero + range + xm + job + featured + story + easy + end, null, null, 'full');
   };
   function rangeGrid(g) {
     return '<div class="grid cats">' + cats(g).map(function (k) { var ds = doors(k.id); return '<a class="cat" href="' + u('/doors/' + esc(k.id) + '/') + '"><span class="ph"><img src="' + esc(img(ds[0] && ds[0].photo)) + '" alt="" loading="lazy" width="250" height="325"></span><span class="cat-n">' + esc(k.name) + ' <small>' + ds.length + (g === 'doors' ? ' designs' : g === 'timber' ? ' profiles' : ' items') + '</small></span></a>'; }).join('') + '</div>';
@@ -306,10 +406,7 @@
 
   // ── router ───────────────────────────────────────────────────────────────────
   function route() {
-    var p = location.pathname;
-    if (BASE && p.indexOf(BASE) === 0) p = p.slice(BASE.length);
-    p = p.replace(/index\.html$/, '').replace(/\/+$/, '') + '/';
-    var m;
+    var p = path(), m;
     if (p === '/') return P.home();
     if (p === '/doors/') return P.doors();
     if (p === '/hardware/') return P.hardware();
@@ -323,6 +420,9 @@
   function render() { if (C) { route(); var a = location.hash && document.getElementById(location.hash.slice(1)); if (a) a.scrollIntoView(); } }
   // Links inside the site change the page without a reload, so pages added later (new doors) work on any host.
   document.addEventListener('click', function (e) {
+    var pb = e.target.closest && e.target.closest('[data-promo]'); if (pb) return promoGo(+pb.getAttribute('data-promo'));
+    var sb = e.target.closest && e.target.closest('[data-sc]');
+    if (sb) { var sc = document.getElementById(sb.getAttribute('data-sc')); if (sc) sc.scrollBy({ left: sb.getAttribute('data-dir') * Math.max(240, sc.clientWidth * 0.8), behavior: REDUCE ? 'auto' : 'smooth' }); return; }
     var a = e.target.closest && e.target.closest('a'); if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || a.target) return;
     var href = a.getAttribute('href') || '';
     if (href.indexOf(BASE + '/') !== 0 || /\.(jpg|jpeg|png|webp|svg|pdf)$/i.test(href) || href.indexOf('/admin') === BASE.length) return;
@@ -337,8 +437,9 @@
   // Draw at once from the last copy this browser saw, then check Supabase for anything newer.
   var cached = fromCache();
   if (cached) { C = cached.data; render(); }
+  else fetchBundled().then(function (r) { if (!C) { C = r.data; render(); } }).catch(function () {});
   fetchLive().catch(function () { return fetchBundled(); }).then(function (r) {
-    if (cached && JSON.stringify(cached.data) === JSON.stringify(r.data)) return;
+    if (C && JSON.stringify(C) === JSON.stringify(r.data)) return;
     C = r.data; try { localStorage.setItem(CACHE, JSON.stringify(r)); } catch (e) {}
     var y = window.scrollY; render(); window.scrollTo(0, y);
   }).catch(function () { if (!C) app.innerHTML = '<div class="wrap"><main id="main"><h1>Sorry</h1><p>The website could not load. Please refresh, or call us.</p></main></div>'; });

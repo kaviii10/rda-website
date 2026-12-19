@@ -2,6 +2,7 @@
    then tracks orders and quotes, edits the catalogue and uploads photos. Changes show on the website straight away. */
 (function () {
   'use strict';
+  var LOGO = '<svg class="lg" viewBox="28 3.25 108 59.75" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="8.5"><path d="M32.25 63V43a15.75 15.75 0 0 1 31.5 0M55.75 43a15.75 15.75 0 0 0 31.5 0M71.5 27.25A15.75 15.75 0 0 1 87.25 43M87.25 3.25V63M131.75 43V63"/><circle cx="116" cy="43" r="15.75"/></g></svg>';
   var CFG = window.RDA_CONFIG || {};
   var BASE = (CFG.base || '').replace(/\/$/, '');
   var root = document.getElementById('admin');
@@ -27,7 +28,7 @@
 
   function shell(body) {
     var nav = me ? '<nav class="anav"><a href="#orders">Orders</a><a href="#customers">Customers</a><a href="#numbers">Numbers</a><a href="#doors">Doors</a><a href="#work">Our work</a><a href="#settings">Business details</a><a href="#ranges">Ranges</a><a href="#timbers">Timbers</a><a href="#history">History</a><a href="#password">Password</a><a href="' + BASE + '/" target="_blank">View website ↗</a><button id="logout">Log out</button></nav>' : '';
-    root.innerHTML = '<header class="ah"><a href="#orders" class="alogo"><span>rda</span> Website admin</a>' + nav + '</header><main class="am">' + (flash ? '<p class="msg" role="status">' + esc(flash) + '</p>' : '') + body + '</main>';
+    root.innerHTML = '<header class="ah"><a href="#orders" class="alogo"><span class="alg">' + LOGO + '</span> Website admin</a>' + nav + '</header><main class="am">' + (flash ? '<p class="msg" role="status">' + esc(flash) + '</p>' : '') + body + '</main>';
     flash = '';
     var lo = $('#logout'); if (lo) lo.onclick = function () { sb.auth.signOut().then(function () { history.replaceState(null, '', location.pathname); start(); }); };
     window.scrollTo(0, 0);
@@ -457,7 +458,7 @@
         var t = qtot(q), until = new Date(q.date); until.setDate(until.getDate() + (+q.valid_days || 30));
         var biz = [s.address, s.phone && 'Phone ' + s.phone, s.email, s.abn && 'ABN ' + s.abn].filter(Boolean).map(esc).join('<br>');
         var to = [e.business, e.suburb, e.phone, e.email].filter(Boolean).map(esc).join('<br>');
-        return '<div class="qhead"><div><p class="qlogo"><span>rda</span> ' + esc(s.company || 'Royal Doors Australia') + '</p><p>' + biz + '</p></div><div class="qmeta"><h2>Quote</h2><p><b>' + esc(q.no) + '</b><br>Date ' + esc(day(q.date)) + '<br>Valid until ' + esc(day(until)) + '</p></div></div>' +
+        return '<div class="qhead"><div><p class="qlogo"><span class="qlg">' + LOGO + '</span> ' + esc(s.company || 'Royal Doors Australia') + '</p><p>' + biz + '</p></div><div class="qmeta"><h2>Quote</h2><p><b>' + esc(q.no) + '</b><br>Date ' + esc(day(q.date)) + '<br>Valid until ' + esc(day(until)) + '</p></div></div>' +
           '<p class="qto"><small>Quote for</small><br><b>' + esc(e.name) + '</b><br>' + to + '</p>' +
           '<table class="qt"><tr><th>Description</th><th>Qty</th><th>Unit price<br><small>ex GST</small></th><th>Amount</th></tr>' + q.lines.filter(function (l) { return l.desc || num(l.unit, 0, true); }).map(function (l) {
             return '<tr><td>' + esc(l.desc) + '</td><td>' + esc(num(l.qty, 9999)) + '</td><td>' + money(num(l.unit, 0, true)) + '</td><td>' + money(num(l.qty, 9999) * num(l.unit, 0, true)) + '</td></tr>';
