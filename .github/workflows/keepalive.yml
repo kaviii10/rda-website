@@ -1,0 +1,27 @@
+# Keeps the free Supabase project awake (free projects pause after a week with no activity)
+# by reading the public catalogue every 3 days. It also re-enables itself, because GitHub
+# switches off scheduled jobs in repositories that have had no commits for 60 days.
+name: Keep Supabase awake
+on:
+  schedule:
+    - cron: '23 19 */3 * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: write
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read the catalogue from Supabase
+        run: |
+          URL=$(python3 -c "import json;print(json.load(open('supabase/config.json'))['url'])")
+          KEY=$(python3 -c "import json;print(json.load(open('supabase/config.json'))['anon_key'])")
+          code=$(curl -s -o /dev/null -w '%{http_code}' "$URL/rest/v1/site?select=updated_at" -H "apikey: $KEY")
+          echo "Supabase answered $code"
+          test "$code" = 200
+      - name: Stay switched on
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/keepalive.yml/enable"

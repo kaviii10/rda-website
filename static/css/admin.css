@@ -63,3 +63,4 @@ code{background:#eee;padding:1px 5px;border-radius:3px}
 .enq ul{margin:8px 0}
 .loading{padding:60px 0;text-align:center;color:#888}
 button.btnl{background:#fff;font:inherit;font-size:14px;cursor:pointer}
+.rcode{font:700 26px/1.3 ui-monospace,Menlo,Consolas,monospace;letter-spacing:2px;text-align:center;background:#fdf8f5;border:2px dashed var(--cu);padding:16px 8px;margin:4px 0;word-break:break-all}

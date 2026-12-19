@@ -52,9 +52,12 @@
     document.title = title ? title + ' | ' + (s.short || 'Royal Doors Australia') : (s.short || 'Royal Doors Australia') + ' | ' + (s.tagline || '');
     var nav = [['/', 'Home'], ['/doors/', 'Doors'], ['/timbers/', 'Timbers'], ['/gallery/', 'Our work'], ['/where-to-buy/', 'Where to buy'], ['/contact/', 'Contact us'], ['/about/', 'About us']];
     var main = side === false ? '<div class="wrap"><main id="main">' + crumbs(crumb) + body + '</main></div>'
-      : '<div class="wrap cols">' + sidebar(active) + '<main id="main">' + crumbs(crumb) + body + '</main></div>';
+      : '<div class="wrap cols"><div class="side">' + sidebar(active) + (festive(s) && window.RDA_XMAS ? window.RDA_XMAS('side', played()) : '') + '</div><main id="main">' + crumbs(crumb) + body + '</main></div>';
     var addr = esc(s.address || '').replace(', ', '<br>');
+    var xmas = festive(s);
+    document.body.classList.toggle('xmas', xmas);
     app.innerHTML = '<a class="skip" href="#main">Skip to content</a>' +
+      (xmas ? '<div class="xmas-bar" role="note"><img src="' + u('/static/img/holly.svg') + '" alt="">' + esc(s.season_message || 'Merry Christmas and a happy New Year from all of us at Royal Doors Australia') + '<img src="' + u('/static/img/holly.svg') + '" alt=""></div>' : '') +
       '<header class="top"><div class="wrap top-in"><a class="logo" href="' + u('/') + '" aria-label="Royal Doors Australia, home"><span class="logo-mark">rda</span><span class="logo-text">ROYAL DOORS<small>AUSTRALIA</small></span></a>' +
       '<form class="search" action="' + u('/search/') + '" method="get" role="search"><input name="q" type="search" placeholder="Search doors, codes, timbers" aria-label="Search"><button aria-label="Search"><svg viewBox="0 0 24 24" width="18" height="18"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></form>' +
       '<a class="qbtn" href="' + u('/quote/') + '"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M5 3h10l4 4v14H5z M15 3v4h4 M8 12h8 M8 16h8" fill="none" stroke="currentColor" stroke-width="2"/></svg> Quote list (<span id="qcount">0</span>)</a>' +
@@ -68,6 +71,19 @@
     count();
   }
 
+  // The Christmas scene (site/xmas.js) sits under the product range. The door opens once per visit;
+  // pages opened later show it already open (the snow keeps falling).
+  var loadedAt = Date.now();
+  function played() {
+    try { if (sessionStorage.getItem('rda-xmas-played')) return true; } catch (e) {}
+    if (Date.now() - loadedAt > 6000) { try { sessionStorage.setItem('rda-xmas-played', '1'); } catch (e) {} return true; }
+    return false;
+  }
+  // Christmas theme: "auto" (default) shows it from 1 December to 6 January; "on" or "off" force it.
+  function festive(s) {
+    var m = s.season || 'auto', d = new Date();
+    return m === 'on' || (m === 'auto' && (d.getMonth() === 11 || (d.getMonth() === 0 && d.getDate() <= 6)));
+  }
   function card(d) {
     return '<a class="card" href="' + u('/door/' + esc(d.id) + '/') + '">' + (d.new ? '<span class="tag">New</span>' : '') +
       '<span class="ph"><img src="' + esc(img(d.photo)) + '" alt="' + esc(d.code + ' ' + d.name) + '" loading="lazy" width="250" height="325"></span><span class="nm"><b>' + esc(d.code) + '</b> ' + esc(d.name) + '</span></a>';
@@ -91,7 +107,7 @@
     var s = S(), ds = doors();
     var pop = ds.filter(function (d) { return d.popular; }).slice(0, 6), nw = ds.filter(function (d) { return d.new; }).slice(0, 6);
     frame('', '<h1 class="sr">' + esc(s.short) + '</h1><section class="hero"><div class="hero-txt"><h2>' + esc(s.hero_title) + '</h2><p>' + esc(s.hero_text) + '</p><a class="btn" href="' + u('/doors/') + '">View our doors</a></div><img src="' + esc(img(s.hero_photo || '/static/img/hero-entry.jpg')) + '" alt="" width="1200" height="675"></section>' +
-      '<section class="panel"><h2>Most popular doors</h2>' + grid(pop) + '</section>' + (nw.length ? '<section class="panel"><h2>New in the range</h2>' + grid(nw) + '</section>' : '') +
+      (festive(s) && window.RDA_XMAS ? window.RDA_XMAS('inline', played()) : '') + '<section class="panel"><h2>Most popular doors</h2>' + grid(pop) + '</section>' + (nw.length ? '<section class="panel"><h2>New in the range</h2>' + grid(nw) + '</section>' : '') +
       '<section class="duo"><div class="duo-a"><h2>Trade enquiries</h2><p>Builders, resellers and joiners: ask about trade pricing and ordering.</p><a class="btn" href="' + u('/trade-account/') + '">Find out more</a></div>' +
       '<div class="duo-b"><h2>About us</h2>' + paras(String(s.about || '').split(/\n\s*\n/)[0]) + '<p><a href="' + u('/about/') + '">More about Royal Doors Australia ›</a></p></div></section>');
   };

@@ -5,11 +5,12 @@
   var CFG = window.RDA_CONFIG || {};
   var BASE = (CFG.base || '').replace(/\/$/, '');
   var root = document.getElementById('admin');
+  if (window.top !== window.self) { root.innerHTML = ''; return; } // never run inside another site's frame
   if (!CFG.supabaseUrl || !CFG.supabaseKey || !window.supabase) {
     root.innerHTML = '<main class="am"><h1>Admin not connected</h1><p>Supabase is not set up for this website yet. See README, “Supabase”.</p></main>'; return;
   }
-  var sb = window.supabase.createClient(CFG.supabaseUrl, CFG.supabaseKey, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: 'implicit' } });
-  var C = null, updatedAt = null, me = null, flash = '', recovering = /type=recovery/.test(location.hash);
+  var sb = window.supabase.createClient(CFG.supabaseUrl, CFG.supabaseKey, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false } });
+  var C = null, updatedAt = null, me = null, flash = '', recovering = false;
 
   // ── helpers ──────────────────────────────────────────────────────────────────
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -77,32 +78,63 @@
   }
 
   // ── log in ───────────────────────────────────────────────────────────────────
-  function vLogin(err) {
-    shell('<form class="aform login" id="f"><h1>Log in</h1>' + (err ? '<p class="err">' + esc(err) + '</p>' : '') +
+  function vLogin(err, note) {
+    shell('<form class="aform login" id="f"><h1>Log in</h1>' + (err ? '<p class="err">' + esc(err) + '</p>' : '') + (note ? '<p class="msg">' + esc(note) + '</p>' : '') +
       '<label>Email<input type="email" name="email" required autocomplete="username"></label><label>Password<input type="password" name="pw" required autocomplete="current-password"></label>' +
-      '<div class="actions"><button class="primary">Log in</button></div><p><a href="#" id="forgot">First time, or forgot your password?</a></p></form>');
+      '<div class="actions"><button class="primary">Log in</button></div><p><a href="#" id="forgot">Forgot your password?</a></p></form>');
     $('#f').onsubmit = function (e) {
       e.preventDefault(); var b = this.querySelector('button'); busy(b, true);
       sb.auth.signInWithPassword({ email: val(this, 'email'), password: this.elements.pw.value }).then(function (r) {
-        busy(b, false); if (r.error) return vLogin('That email or password is not right.'); start();
+        busy(b, false); if (r.error) return vLogin(/too many|rate/i.test(r.error.message) ? 'Too many tries. Wait a few minutes, then try again.' : 'That email or password is not right.'); start();
       });
     };
     $('#forgot').onclick = function (e) { e.preventDefault(); vForgot(); };
   }
-  function vForgot(sent) {
-    shell('<form class="aform login" id="f"><h1>Set your password</h1>' + (sent ? '<p class="msg">If that email is an admin, a link is on its way. Open it on this phone or computer.</p>' : '<p>Type your email. We will send a link to choose a password.</p>') +
-      '<label>Email<input type="email" name="email" required autocomplete="username"></label><div class="actions"><button class="primary">Email me a link</button><a href="#" id="back">Back to log in</a></div></form>');
-    $('#f').onsubmit = function (e) {
-      e.preventDefault(); var b = this.querySelector('button'); busy(b, true);
-      sb.auth.resetPasswordForEmail(val(this, 'email'), { redirectTo: location.origin + location.pathname }).then(function (r) {
-        busy(b, false); if (r.error) return fail(r.error); vForgot(true);
-      });
+  // Reset with the recovery code Bala saved when he chose his password (no email needed).
+  function vForgot(err) {
+    shell('<form class="aform login" id="f"><h1>Forgot your password?</h1><p>Use the <b>recovery code</b> you saved when you chose your password (it looks like <code>ABCD-EFGH-JKLM-NPQR</code>).</p>' +
+      (err ? '<p class="err">' + esc(err) + '</p>' : '') +
+      '<label>Email<input type="email" name="email" required autocomplete="username"></label><label>Recovery code<input name="code" required autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX"></label>' +
+      '<label>New password <small>at least 8 characters</small><input type="password" name="pw" required minlength="8" autocomplete="new-password"></label><label>Type it again<input type="password" name="pw2" required autocomplete="new-password"></label>' +
+      '<div class="actions"><button class="primary">Set new password</button><a href="#" id="back">Back to log in</a></div>' +
+      '<p class="muted">Lost the code too? Ask the person who set up the website to reset it for you.</p></form>');
+    var f = $('#f');
+    f.onsubmit = function (e) {
+      e.preventDefault();
+      if (f.elements.pw.value !== f.elements.pw2.value) return alert('The two passwords are different.');
+      var b = f.querySelector('button'); busy(b, true);
+      fetch(CFG.supabaseUrl + '/functions/v1/reset-password', { method: 'POST', headers: { apikey: CFG.supabaseKey, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: val(f, 'email'), code: val(f, 'code'), password: f.elements.pw.value }) })
+        .then(function (r) { return r.json().catch(function () { return {}; }); })
+        .then(function (j) { busy(b, false); if (!j.ok) return vForgot(j.error || 'That did not work. Try again.'); vLogin('', 'Password changed. Log in with your new password. You will get a new recovery code.'); })
+        .catch(function () { busy(b, false); vForgot('No internet connection. Try again.'); });
     };
     $('#back').onclick = function (e) { e.preventDefault(); vLogin(); };
   }
+  // A new recovery code: 16 letters and digits (no look-alikes), shown once, only its hash is stored.
+  function vRecoveryCode(why) {
+    var abc = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', r = new Uint8Array(16), code = '';
+    crypto.getRandomValues(r);
+    for (var i = 0; i < 16; i++) code += abc[r[i] % 32] + (i % 4 === 3 && i < 15 ? '-' : '');
+    shell('<h1>Your recovery code</h1><p class="muted">Saving…</p>');
+    sb.rpc('set_recovery_code', { code: code }).then(function (res) {
+      if (res.error) return fail(res.error);
+      shell('<div class="aform login"><h1>Your recovery code</h1>' + (why ? '<p>' + esc(why) + '</p>' : '') +
+        '<p class="rcode" id="code">' + esc(code) + '</p>' +
+        '<p>If you ever forget your password, this code lets you choose a new one. <b>Take a screenshot or write it down now.</b> It is shown only once, and it works only once.</p>' +
+        '<div class="actions"><button class="btnl" id="copy" type="button">Copy code</button></div>' +
+        '<label class="chk"><input type="checkbox" id="ok"> I have saved my recovery code</label>' +
+        '<div class="actions"><button class="primary" id="go" disabled>Continue</button></div></div>');
+      $('#copy').onclick = function () { if (navigator.clipboard) navigator.clipboard.writeText(code).then(function () { $('#copy').textContent = 'Copied'; }); };
+      $('#ok').onchange = function () { $('#go').disabled = !this.checked; };
+      $('#go').onclick = function () { history.replaceState(null, '', location.pathname + '#doors'); route(); };
+    });
+  }
   function vPassword(first) {
     shell('<form class="aform login" id="f"><h1>' + (first ? 'Choose your password' : 'Change password') + '</h1><label>New password <small>at least 8 characters</small><input type="password" name="pw" required minlength="8" autocomplete="new-password"></label>' +
-      '<label>Type it again<input type="password" name="pw2" required autocomplete="new-password"></label><div class="actions"><button class="primary">Save password</button></div></form>');
+      '<label>Type it again<input type="password" name="pw2" required autocomplete="new-password"></label><div class="actions"><button class="primary">Save password</button></div></form>' +
+      (first ? '' : '<div class="aform login"><h2>Recovery code</h2><p>Lost your recovery code? Make a new one. The old one stops working.</p><div class="actions"><button class="btnl" id="newcode" type="button">Make a new recovery code</button></div></div>'));
+    var nc = $('#newcode'); if (nc) nc.onclick = function () { if (confirm('Make a new recovery code? The old one will stop working.')) vRecoveryCode(); };
     $('#f').onsubmit = function (e) {
       e.preventDefault(); var f = this;
       if (f.elements.pw.value !== f.elements.pw2.value) return alert('The two passwords are different.');
@@ -255,6 +287,8 @@
       '<div class="two">' + f('address', 'Address') + f('abn', 'ABN') + '</div><div class="two">' + f('hours', 'Opening hours', 'leave empty to hide') + f('lead_time', 'Lead time') + '</div>' +
       '<div class="two">' + f('warranty_years', 'Warranty (years)') + f('prices_note', 'Prices note', 'shown in the footer') + '</div>' +
       '<fieldset><legend>Home page</legend>' + f('hero_title', 'Banner heading') + t('hero_text', 'Banner text', 3) + '<img class="thumb" id="prev" src="' + esc(img(s.hero_photo || '/static/img/hero-entry.jpg')) + '" alt=""><label>Banner photo <small>a wide photo works best</small><input type="file" name="hero" accept="image/*"></label></fieldset>' +
+      '<fieldset><legend>Christmas theme</legend><label>Show it<select name="season">' + [['auto', 'Automatically, 1 December to 6 January'], ['on', 'Always on'], ['off', 'Off']].map(function (o) { return '<option value="' + o[0] + '"' + ((s.season || 'auto') === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></label>' +
+      f('season_message', 'Christmas message', 'shown in the bar at the top') + '</fieldset>' +
       '<fieldset><legend>Page text <small>leave a blank line between paragraphs</small></legend>' + t('about', 'About us', 8) + t('delivery', 'Delivery') + t('terms', 'Terms & warranty', 8) + t('trade', 'Trade enquiries', 3) + t('gallery_intro', 'Our work (intro)', 2) + '</fieldset>' +
       '<fieldset><legend>Resellers (Where to buy)</legend><label>One per line: name | address | phone<textarea name="resellers" rows="6">' + esc(res) + '</textarea></label></fieldset>' +
       '<div class="actions"><button class="primary">Save</button></div></form>');
@@ -264,7 +298,7 @@
       e.preventDefault(); var b = fm.querySelector('button'); busy(b, true);
       var file = fm.elements.hero.files[0];
       (file ? upload(file, 'site') : Promise.resolve(null)).then(function (heroUrl) {
-        var keys = ['company', 'short', 'phone', 'email', 'address', 'abn', 'hours', 'lead_time', 'warranty_years', 'prices_note', 'hero_title', 'hero_text', 'about', 'delivery', 'terms', 'trade', 'gallery_intro'];
+        var keys = ['company', 'short', 'phone', 'email', 'address', 'abn', 'hours', 'lead_time', 'warranty_years', 'prices_note', 'hero_title', 'hero_text', 'about', 'delivery', 'terms', 'trade', 'gallery_intro', 'season', 'season_message'];
         var vals = {}; keys.forEach(function (k) { vals[k] = val(fm, k).replace(/\r\n/g, '\n'); });
         var resellers = val(fm, 'resellers').split('\n').filter(function (l) { return l.trim(); }).map(function (l) { var p = l.split('|').map(function (x) { return x.trim(); }); return { name: p[0] || '', address: p[1] || '', phone: p[2] || '' }; });
         return save(function (data) { Object.keys(vals).forEach(function (k) { data.settings[k] = vals[k]; }); data.settings.resellers = resellers; if (heroUrl) data.settings.hero_photo = heroUrl; });
@@ -338,7 +372,6 @@
   // ── start ────────────────────────────────────────────────────────────────────
   function route() {
     var h = location.hash.replace(/^#/, ''), m;
-    if (/access_token|error_description/.test(h)) return; // a login link is being read
     if (recovering || h === 'password') return vPassword(recovering);
     if ((m = h.match(/^door\/([a-z0-9-]+)$/))) return vDoor(m[1]);
     var v = { work: vWork, enquiries: vEnquiries, settings: vSettings, ranges: vRanges, timbers: vTimbers, history: vHistory }[h];
@@ -353,13 +386,13 @@
         if (!a.data) { me = null; shell('<h1>Not an admin</h1><p>' + esc(sess.user.email) + ' is logged in but is not on the admin list.</p><p><button class="primary" id="out">Log out</button></p>'); $('#out').onclick = function () { sb.auth.signOut().then(start); }; return; }
         me = sess.user;
         if (me.user_metadata && me.user_metadata.must_change_password) { recovering = true; return load().then(function () { flash = 'Welcome. Please choose your own password first.'; vPassword(true); }); }
-        return load().then(route);
+        return load().then(function () { return sb.rpc('has_recovery_code'); }).then(function (rc) {
+          if (!rc.error && rc.data === false) return vRecoveryCode('Before you start: here is your recovery code.');
+          route();
+        });
       });
-    }).catch(function (e) { shell('<h1>Could not connect</h1><p>' + esc(e.message || e) + '</p><p><button class="primary" onclick="location.reload()">Try again</button></p>'); });
+    }).catch(function (e) { shell('<h1>Could not connect</h1><p>' + esc(e.message || e) + '</p><p><button class="primary" id="retry">Try again</button></p>'); $('#retry').onclick = function () { location.reload(); }; });
   }
-  sb.auth.onAuthStateChange(function (ev) {
-    if (ev === 'PASSWORD_RECOVERY') { recovering = true; history.replaceState(null, '', location.pathname); start(); }
-  });
   window.addEventListener('hashchange', function () { if (me) route(); });
   start();
 })();

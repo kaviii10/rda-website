@@ -40,7 +40,9 @@
     "phone": "0432 256 865"
    }
   ],
-  "gallery_intro": "Photos of real Royal Doors orders, finished and installed. We add new ones as orders go out."
+  "gallery_intro": "Photos of real Royal Doors orders, finished and installed. We add new ones as orders go out.",
+  "season": "auto",
+  "season_message": "Merry Christmas and a happy New Year from all of us at Royal Doors Australia"
  },
  "categories": [
   {

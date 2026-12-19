@@ -22,13 +22,25 @@ A simple door catalogue in the style Bala asked for: product range on the left, 
 | **History** | Every save keeps the version before it. Restore one to undo a mistake. |
 | **Password** | Change the admin password. |
 
-**First login:** Bala logs in with `royaldoorsaustralia@hotmail.com` and the temporary password he was given, and the admin makes him choose his own password straight away.
+**First login:** Bala logs in with `royaldoorsaustralia@hotmail.com` and the temporary password he was given. The admin makes him choose his own password, then shows a **recovery code** (like `ABCD-EFGH-JKLM-NPQR`) once. He keeps it (screenshot or paper).
+
+**Forgot password:** on the login page tap *Forgot your password?*, then type the email, the recovery code and a new password. The code works once; the admin then gives a new one. Five wrong codes lock resets for an hour. If the code is lost too, the site manager sets a new temporary password (Supabase admin API: `PUT /auth/v1/admin/users/<id>` with `{"password": "...", "user_metadata": {"must_change_password": true}}`). The admin's *Password* page can also make a new recovery code.
+
+**Add to Home Screen:** open the admin on the phone, then Share → *Add to Home Screen* (iPhone) or ⋮ → *Add to Home screen* (Android). It gets the rda icon and opens like an app.
+
+**Christmas theme:** from 1 December to 6 January the site shows a festive bar and a picture of a kid opening an RDA door (under the product range; on phones, on the home page). *Business details → Christmas theme* sets it to automatic, always on, or off, and changes the message.
 
 **Adding another admin** (for example a staff member): in Supabase, go to *Authentication → Users → Add user* (tick *Auto confirm*), then in the *SQL editor* run `insert into public.admins (email) values ('their@email');`.
 
-**Forgot password:** Supabase's free email only sends to members of the Supabase team, so the “forgot password” email will not reach Bala unless his email is added to the team in Supabase (*Organization → Team*) or an email service is set up under *Authentication → SMTP*. Until then, whoever manages the site sets a new temporary password with the Supabase admin API (`PUT /auth/v1/admin/users/<id>` with the secret key, plus `"user_metadata": {"must_change_password": true}` so the admin asks for a new one at login).
+**Free plan notes:** about 1 GB of photos (thousands of order photos) and 5 GB of downloads a month. Free projects pause after a week with no activity, so `.github/workflows/keepalive.yml` reads the catalogue every 3 days (and keeps itself switched on). If it ever pauses anyway, open the Supabase dashboard and press *Restore*; meanwhile visitors still see the last copy their browser saved. The project is in Ireland (eu-west-1): fine for this site; moving to Sydney would mean a new project.
 
-**Free plan notes:** about 1 GB of photos (thousands of order photos) and 5 GB of downloads a month. A free project that goes a week with no activity is paused; open the Supabase dashboard and press *Restore* if that happens. While paused, visitors still see the last copy their browser saved.
+## Security
+
+- Database rules (`supabase/setup.sql`): the public can only read the catalogue and send enquiries; admins (emails in `admins`) do everything else. Column rights stop the public seeing who saved last or setting fields like `done`.
+- Spam limit: 5 enquiries per sender per 10 minutes, 60 in total.
+- Sign-ups are off. Password reset uses a one-time recovery code (stored as a bcrypt hash) through the `reset-password` Edge Function (`supabase/functions/`), with lockout after 5 wrong tries.
+- Pages carry a Content Security Policy (only this site's own scripts; only Supabase is contacted), and the admin refuses to run inside another site's frame.
+- Supabase's security advisor reports no problems beyond expected notes. Leaked-password checking needs the paid plan.
 
 ## The offline version (no Supabase)
 
