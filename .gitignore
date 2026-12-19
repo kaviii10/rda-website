@@ -1,0 +1,10 @@
+# Bala's live data stays on the server, never in git
+data/admin.json
+data/enquiries.json
+data/backups/
+data/*.tmp
+uploads/*
+!uploads/.keep
+site-export/
+__pycache__/
+.DS_Store

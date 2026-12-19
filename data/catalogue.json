@@ -1,0 +1,466 @@
+{
+ "settings": {
+  "company": "Royal Doors Australia Pty Limited",
+  "short": "Royal Doors Australia",
+  "contact_name": "Bala",
+  "address": "6/114 Gilba Road, Girraween NSW 2145",
+  "phone": "+61 412 634 322",
+  "email": "royaldoorsaustralia@hotmail.com",
+  "hours": "",
+  "abn": "",
+  "tagline": "Timber doors, wholesale, from Girraween",
+  "hero_title": "Entrance Doors",
+  "hero_text": "Solid timber entrance and interior doors, made to order in a range of hardwoods and sizes. Supplied to builders, resellers and homeowners across Sydney.",
+  "about": "Royal Doors Australia is a timber door wholesaler based in Girraween, in Sydney's west. With more than 20 years in the trade, we supply premium entrance, entrance and interior doors in a choice of hardwoods and sizes to builders, resellers and homeowners.\n\nEvery door is made to order. Tell us the design, timber and size you need, and we will give you a quote and a delivery date.",
+  "delivery": "Talk to us about delivery or pick-up from our Girraween warehouse.\n\nAll doors are made to order. Lead time is 8–12 weeks from the purchase order.",
+  "terms": "Prices are quoted on request.\n\nAll doors are made to order. Lead time is 8–12 weeks from the purchase order.\n\nDoors carry a 1-year warranty against manufacturing defects. Ask us for the full warranty conditions, including sealing and care of timber doors.",
+  "trade": "Builders, resellers and joiners: send us your details below to ask about trade pricing and ordering, and we will be in touch.",
+  "warranty_years": "1",
+  "lead_time": "8–12 weeks",
+  "prices_note": "All prices exclude GST. Prices on request.",
+  "resellers": [
+   {
+    "name": "Natural Doors NSW",
+    "address": "1430 Canterbury Road, Punchbowl NSW 2196",
+    "phone": "(02) 9791 9962"
+   },
+   {
+    "name": "HR Doors & Building Supplies",
+    "address": "70–74 Violet Street, Revesby NSW 2212",
+    "phone": "0450 540 023"
+   },
+   {
+    "name": "Five Rivers Building Supplies",
+    "address": "28/38/62 Hume Hwy, Lansvale NSW 2166",
+    "phone": "0434 042 389"
+   },
+   {
+    "name": "Goraya Building Supplies NSW",
+    "address": "Denham Court NSW 2565",
+    "phone": "0432 256 865"
+   }
+  ],
+  "gallery_intro": "Photos of real Royal Doors orders, finished and installed. We add new ones as orders go out."
+ },
+ "categories": [
+  {
+   "id": "premium",
+   "name": "Premium Entrance Doors",
+   "intro": "Our prime collection: statement entrance doors in solid hardwood."
+  },
+  {
+   "id": "entrance",
+   "name": "Entrance Doors",
+   "intro": "Our classic collection of timber entrance doors, with or without glass."
+  },
+  {
+   "id": "interior",
+   "name": "Interior Doors",
+   "intro": "Timber doors for inside the home."
+  }
+ ],
+ "doors": [
+  {
+   "id": "rda-hpk",
+   "code": "RDA HPK",
+   "name": "Horizontal Slats",
+   "category": "premium",
+   "description": "Horizontal hardwood slats between solid stiles, with a long stainless pull handle. A statement entrance door.",
+   "sizes": [
+    "2040 × 820 × 40 mm",
+    "2040 × 920 × 40 mm",
+    "2040 × 1000 × 40 mm",
+    "2040 × 1200 × 40 mm",
+    "2340 × 920 × 40 mm",
+    "2340 × 1000 × 40 mm",
+    "2340 × 1200 × 40 mm"
+   ],
+   "timbers": [],
+   "glass": "Frosted",
+   "price": "",
+   "photo": "/static/img/doors/rda-hpk.jpg",
+   "photo_note": "",
+   "popular": true,
+   "new": false,
+   "hidden": false,
+   "order": 0
+  },
+  {
+   "id": "rda-1lg",
+   "code": "RDA 1LG",
+   "name": "Grooved, Slim Lite",
+   "category": "premium",
+   "description": "A flush timber face with horizontal grooves and a slim full-height frosted glass lite.",
+   "sizes": [
+    "2040 × 920 × 40 mm",
+    "2040 × 1000 × 40 mm",
+    "2040 × 1100 × 40 mm",
+    "2040 × 1200 × 40 mm",
+    "2340 × 920 × 40 mm",
+    "2340 × 1000 × 40 mm",
+    "2340 × 1100 × 40 mm",
+    "2340 × 1200 × 40 mm"
+   ],
+   "timbers": [],
+   "glass": "Frosted",
+   "price": "",
+   "photo": "/static/img/doors/rda-1lg.jpg",
+   "photo_note": "",
+   "popular": true,
+   "new": false,
+   "hidden": false,
+   "order": 1
+  },
+  {
+   "id": "rda-vw",
+   "code": "RDA VW",
+   "name": "Slanted Lites",
+   "category": "premium",
+   "description": "A wide entrance door with five narrow glass lites set at a slant.",
+   "sizes": [],
+   "timbers": [],
+   "glass": "Frosted",
+   "price": "",
+   "photo": "/static/img/doors/rda-vw.jpg",
+   "photo_note": "",
+   "popular": false,
+   "new": true,
+   "hidden": false,
+   "order": 2
+  },
+  {
+   "id": "rda-1l",
+   "code": "RDA 1L",
+   "name": "Full Lite",
+   "category": "entrance",
+   "description": "A timber frame around one full-length frosted glass lite. Lets light into the hallway while keeping privacy.",
+   "sizes": [
+    "2040 × 620 × 35 mm",
+    "2040 × 720 × 35 mm",
+    "2040 × 770 × 35 mm",
+    "2040 × 820 × 35 mm",
+    "2040 × 820 × 40 mm",
+    "2340 × 720 × 35 mm",
+    "2340 × 770 × 35 mm",
+    "2340 × 820 × 35 mm"
+   ],
+   "timbers": [],
+   "glass": "Frosted",
+   "price": "",
+   "photo": "/static/img/doors/rda-1l.jpg",
+   "photo_note": "",
+   "popular": true,
+   "new": false,
+   "hidden": false,
+   "order": 3
+  },
+  {
+   "id": "rda-3v",
+   "code": "RDA 3V",
+   "name": "Three Vertical",
+   "category": "entrance",
+   "description": "Three narrow vertical frosted lites in a solid timber door.",
+   "sizes": [
+    "2040 × 820 × 40 mm",
+    "2040 × 920 × 40 mm",
+    "2040 × 1000 × 40 mm",
+    "2040 × 1200 × 40 mm",
+    "2340 × 920 × 40 mm",
+    "2340 × 1000 × 40 mm",
+    "2340 × 1200 × 40 mm"
+   ],
+   "timbers": [],
+   "glass": "Frosted",
+   "price": "",
+   "photo": "/static/img/doors/rda-3v.jpg",
+   "photo_note": "",
+   "popular": true,
+   "new": false,
+   "hidden": false,
+   "order": 4
+  },
+  {
+   "id": "rda-5v",
+   "code": "RDA 5V",
+   "name": "Five Vertical",
+   "category": "entrance",
+   "description": "Five narrow vertical frosted lites on a wide door.",
+   "sizes": [
+    "2040 × 1000 × 40 mm",
+    "2040 × 1200 × 40 mm",
+    "2340 × 1000 × 40 mm",
+    "2340 × 1100 × 40 mm",
+    "2340 × 1200 × 40 mm"
+   ],
+   "timbers": [],
+   "glass": "Frosted",
+   "price": "",
+   "photo": "/static/img/doors/rda-5v.jpg",
+   "photo_note": "",
+   "popular": false,
+   "new": false,
+   "hidden": false,
+   "order": 5
+  },
+  {
+   "id": "rda-4bh",
+   "code": "RDA 4BH",
+   "name": "Four Broad Horizontal",
+   "category": "entrance",
+   "description": "Four broad horizontal frosted lites.",
+   "sizes": [
+    "2040 × 820 × 40 mm",
+    "2040 × 920 × 40 mm",
+    "2040 × 1200 × 40 mm",
+    "2340 × 820 × 40 mm",
+    "2340 × 920 × 40 mm",
+    "2340 × 1200 × 40 mm"
+   ],
+   "timbers": [],
+   "glass": "Frosted",
+   "price": "",
+   "photo": "/static/img/doors/rda-4bh.jpg",
+   "photo_note": "",
+   "popular": true,
+   "new": false,
+   "hidden": false,
+   "order": 6
+  },
+  {
+   "id": "rda-6h",
+   "code": "RDA 6H",
+   "name": "Six Horizontal",
+   "category": "entrance",
+   "description": "Six evenly spaced horizontal frosted lites.",
+   "sizes": [
+    "2040 × 820 × 40 mm",
+    "2040 × 920 × 40 mm",
+    "2040 × 1000 × 40 mm",
+    "2040 × 1200 × 40 mm",
+    "2340 × 820 × 40 mm",
+    "2340 × 920 × 40 mm",
+    "2340 × 1000 × 40 mm",
+    "2340 × 1100 × 40 mm",
+    "2340 × 1200 × 40 mm"
+   ],
+   "timbers": [],
+   "glass": "Frosted",
+   "price": "",
+   "photo": "/static/img/doors/rda-6h.jpg",
+   "photo_note": "",
+   "popular": true,
+   "new": false,
+   "hidden": false,
+   "order": 7
+  },
+  {
+   "id": "rda-7h",
+   "code": "RDA 7H",
+   "name": "Seven Slot",
+   "category": "entrance",
+   "description": "Seven slim clear glass slots in a mostly solid door.",
+   "sizes": [
+    "2040 × 820 × 40 mm",
+    "2040 × 920 × 40 mm",
+    "2040 × 1000 × 40 mm",
+    "2040 × 1200 × 40 mm",
+    "2340 × 820 × 40 mm",
+    "2340 × 920 × 40 mm",
+    "2340 × 1000 × 40 mm",
+    "2340 × 1100 × 40 mm",
+    "2340 × 1200 × 40 mm"
+   ],
+   "timbers": [],
+   "glass": "Frosted",
+   "price": "",
+   "photo": "/static/img/doors/rda-7h.jpg",
+   "photo_note": "",
+   "popular": false,
+   "new": true,
+   "hidden": false,
+   "order": 8
+  },
+  {
+   "id": "rda-4w",
+   "code": "RDA 4W",
+   "name": "Four Wave",
+   "category": "entrance",
+   "description": "Four wave-shaped openings. Shown in a light timber.",
+   "sizes": [
+    "2040 × 820 × 40 mm",
+    "2040 × 920 × 40 mm",
+    "2040 × 1000 × 40 mm",
+    "2040 × 1200 × 40 mm",
+    "2340 × 920 × 40 mm",
+    "2340 × 1000 × 40 mm",
+    "2340 × 1200 × 40 mm"
+   ],
+   "timbers": [],
+   "glass": "Frosted",
+   "price": "",
+   "photo": "/static/img/doors/rda-4w.jpg",
+   "photo_note": "",
+   "popular": false,
+   "new": true,
+   "hidden": false,
+   "order": 9
+  },
+  {
+   "id": "rda-jst1",
+   "code": "RDA JST1",
+   "name": "Narrow Lite",
+   "category": "entrance",
+   "description": "One narrow full-height frosted lite.",
+   "sizes": [],
+   "timbers": [],
+   "glass": "Frosted",
+   "price": "",
+   "photo": "/static/img/doors/rda-jst1.jpg",
+   "photo_note": "",
+   "popular": false,
+   "new": false,
+   "hidden": false,
+   "order": 10
+  },
+  {
+   "id": "rda-sda1",
+   "code": "RDA SDA1",
+   "name": "Offset Lite",
+   "category": "entrance",
+   "description": "One full-height frosted lite set to one side.",
+   "sizes": [],
+   "timbers": [],
+   "glass": "Frosted",
+   "price": "",
+   "photo": "/static/img/doors/rda-sda1.jpg",
+   "photo_note": "Illustration",
+   "popular": false,
+   "new": true,
+   "hidden": false,
+   "order": 11
+  },
+  {
+   "id": "rda-4p",
+   "code": "RDA 4P",
+   "name": "Four Panel",
+   "category": "interior",
+   "description": "A classic four-panel interior door.",
+   "sizes": [],
+   "timbers": [],
+   "glass": "",
+   "price": "",
+   "photo": "/static/img/doors/rda-4p.jpg",
+   "photo_note": "Illustration",
+   "popular": false,
+   "new": false,
+   "hidden": false,
+   "order": 12
+  }
+ ],
+ "timbers": [
+  {
+   "id": "merbau",
+   "name": "Merbau",
+   "note": "Dense, reddish-brown hardwood. A favourite for entrance doors.",
+   "photo": "/static/img/timbers/merbau.jpg"
+  },
+  {
+   "id": "red-oak",
+   "name": "Red Oak",
+   "note": "Reddish tone with an open grain.",
+   "photo": "/static/img/timbers/red-oak.jpg"
+  },
+  {
+   "id": "white-oak",
+   "name": "White Oak",
+   "note": "Pale, honey-coloured and hard-wearing.",
+   "photo": "/static/img/timbers/white-oak.jpg"
+  },
+  {
+   "id": "walnut",
+   "name": "Walnut",
+   "note": "Dark brown with a fine, even grain.",
+   "photo": "/static/img/timbers/walnut.jpg"
+  },
+  {
+   "id": "knotty-alder",
+   "name": "Knotty Alder",
+   "note": "Light and soft-textured, with knots and a gently wavy grain.",
+   "photo": "/static/img/timbers/knotty-alder.jpg"
+  },
+  {
+   "id": "okume",
+   "name": "Okume",
+   "note": "Light, stable and pinkish-brown.",
+   "photo": "/static/img/timbers/okume.jpg"
+  },
+  {
+   "id": "eucalyptus",
+   "name": "Eucalyptus",
+   "note": "A hard, strong timber with a reddish tone.",
+   "photo": "/static/img/timbers/eucalyptus.jpg"
+  },
+  {
+   "id": "nyatoh",
+   "name": "Nyatoh",
+   "note": "A fine-grained hardwood with a warm pinkish-brown colour.",
+   "photo": "/static/img/timbers/nyatoh.jpg"
+  },
+  {
+   "id": "red-meranti",
+   "name": "Red Meranti",
+   "note": "A reddish hardwood that takes stain and finish well.",
+   "photo": "/static/img/timbers/red-meranti.jpg"
+  },
+  {
+   "id": "white-meranti",
+   "name": "White Meranti",
+   "note": "A lighter meranti with a straight, even grain.",
+   "photo": "/static/img/timbers/white-meranti.jpg"
+  }
+ ],
+ "gallery": [
+  {
+   "photo": "/static/img/gallery/g1.jpg",
+   "caption": "Doors wrapped and ready for delivery, Girraween",
+   "door": "",
+   "date": "",
+   "render": true
+  },
+  {
+   "photo": "/static/img/gallery/g2.jpg",
+   "caption": "Showroom display: entrance doors",
+   "door": "",
+   "date": "",
+   "render": true
+  },
+  {
+   "photo": "/static/img/gallery/g3.jpg",
+   "caption": "In the workshop: slats laid up for an HPK door",
+   "door": "rda-hpk",
+   "date": "",
+   "render": true
+  },
+  {
+   "photo": "/static/img/gallery/g4.jpg",
+   "caption": "Merbau slats, close up",
+   "door": "",
+   "date": "",
+   "render": true
+  },
+  {
+   "photo": "/static/img/gallery/g5.jpg",
+   "caption": "An HPK entrance at night",
+   "door": "rda-hpk",
+   "date": "",
+   "render": true
+  },
+  {
+   "photo": "/static/img/gallery/g6.jpg",
+   "caption": "RDA HPK on a brick porch",
+   "door": "rda-hpk",
+   "date": "",
+   "render": true
+  }
+ ]
+}
