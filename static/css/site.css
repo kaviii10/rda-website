@@ -1562,3 +1562,68 @@ html:not(.rv-on) .tl-b i{transform:none}
 .pf.pf-kc,.card:hover .pf.pf-kc{background-color:#ede6dc}.pf-kc::after{display:none}
 .og .pf.pf-kc{background-color:#e7dfd3}
 .pf-kc img{filter:drop-shadow(0 8px 10px rgba(40,28,18,.2))}
+
+/* Round 7: the chosen finish on the door. A stain over the natural picture where it looks true, labelled a guide. */
+.pst-i{transition:opacity .22s linear,height .5s var(--ease),margin .5s var(--ease),filter .45s var(--ease)}
+.pst.lk-cedar-dark .pst-i{filter:sepia(.35) saturate(1.25) brightness(.6) contrast(1.12) hue-rotate(-6deg)}
+.pst.lk-cedar-raw .pst-i{filter:saturate(.55) sepia(.32) brightness(1.13) contrast(.93)}
+.pst.lk-oak-white .pst-i{filter:grayscale(1) brightness(1.6) contrast(.62) sepia(.06)}
+.pst-fn{position:absolute;left:16px;top:14px;z-index:3;margin:0;padding:6px 11px;border-radius:99px;background:rgba(255,252,247,.82);font-size:12px;font-weight:500;color:#5b4a3c;max-width:calc(100% - 32px)}
+.pst-fn[hidden]{display:none}
+/* Round 7: while the phone add bar rides above the thumb bar, the page ends clear of both */
+@media (max-width:900px){.sb-on body{padding-bottom:calc(146px + env(safe-area-inset-bottom))}}
+/* Round 7: contact. The pin sits whole in its disc; phone and email sit under the map card, so both columns end together. */
+.mapc .mapc-p svg{width:20px;height:27px;margin:0}
+.ctc-r .ct{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;margin:18px 0 0;padding:0 4px}
+.ctc-r .ct>div{padding:18px 0}
+.ctc-r .ct dd{font-size:18px;overflow-wrap:anywhere}
+.ctc .nv{margin-top:40px}
+@media (max-width:560px){.ctc-r .ct{grid-template-columns:1fr}}
+/* Round 7: hardware bands. One picture style per band; short pulls get a close-up beside the one-scale drawing. */
+.hg-h p{margin-left:auto}
+.hg-a{font-size:14px;font-weight:600}
+.pf-zi{position:absolute;right:4%;bottom:6%;z-index:2;width:34%;aspect-ratio:1;border-radius:50%;overflow:hidden;background:#fff;box-shadow:0 0 0 1px rgba(90,60,35,.16),0 10px 22px -10px rgba(60,40,20,.35)}
+.pf .pf-zi img,.pf-pl .pf-zi img{position:static;display:block;width:100%;height:100%;object-fit:contain;opacity:1;transform:scale(1.2);mix-blend-mode:normal}
+.pf-zi::after{content:'';position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 0 3px rgba(255,255,255,.9)}
+@media (max-width:900px){.hg-h p{margin-left:0;flex-basis:100%;order:3}.hg-h .hg-a{margin-left:auto}}
+/* Round 7: hardware and moulding items on the same toned stage as a door: the picture smaller, on the wall, above the floor */
+.hpi{height:auto;aspect-ratio:10/13;max-height:720px}
+.hwv.v1 .hpi{display:none}
+.pd .hpi .pf.pst-hw{position:absolute;left:20%;top:8%;width:60%;aspect-ratio:10/13;transform:none;background:none;background-image:none;isolation:auto;border-radius:0;overflow:visible}
+.hpi .pst-hw::after{display:none}
+.hpi .pst-hw.pf-kc img{filter:drop-shadow(0 14px 16px rgba(40,28,18,.22))}
+.pd-hw{grid-template-columns:minmax(0,.92fr) minmax(0,1fr)}
+.pd-sx{margin:30px 0 0;border-top:1px solid var(--hair)}
+.pd-sx>div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;padding:12px 0;border-bottom:1px solid var(--hair);font-size:14px}
+.pd-sx dt{color:var(--mu2)}.pd-sx dd{margin:0;color:var(--ink);line-height:1.5}.pd-sx dd a{color:var(--ink)}
+@media (max-width:900px){.pd-hw{grid-template-columns:minmax(0,1fr)}.pd-sx>div{grid-template-columns:104px minmax(0,1fr)}}
+/* Round 7: doors index. Each range shown by its most telling door; the internal cores drawn as a cross-section. */
+.core{display:inline-flex;align-items:center;gap:8px;margin-top:8px;padding:4px 10px 4px 8px;border-radius:99px;background:rgba(255,252,247,.7);font-size:12.5px;font-weight:500;color:#5b4a3c}
+.core svg{width:30px;height:9px;flex:none}
+.core rect{fill:#f7f1e8;stroke:#8a7562;stroke-width:1.2}
+.core path{fill:none;stroke:#8a7562;stroke-width:1.2}
+.core-m path,.core-s path{fill:#c9b49c;stroke:none}
+/* Round 7: ?v=2 hero. One visible swing with light from behind the door, then it rests ajar; a calm right half. */
+.hd-st{--dh:420px}
+.hd-st .hd-door{transition:transform .7s var(--ease)}
+.hd-st.aj .hd-door{transform:perspective(1300px) rotateY(3deg)}
+.hd-st.aj:hover .hd-door,.hd-st.aj:focus-visible .hd-door{transform:perspective(1300px) rotateY(7deg)}
+.hd-st.sw .hd-door{animation:hd-sw 3.6s var(--ease) both}
+@keyframes hd-sw{0%{transform:perspective(1300px) rotateY(0)}36%{transform:perspective(1300px) rotateY(11.5deg)}60%{transform:perspective(1300px) rotateY(11deg)}100%{transform:perspective(1300px) rotateY(3deg)}}
+.hd-sl{position:absolute;bottom:0;left:calc(var(--dh) * .5134 - 10px);width:14px;height:var(--dh);background:linear-gradient(90deg,rgba(255,206,140,0),rgba(255,214,150,.95) 55%,rgba(255,236,200,.7));filter:blur(2.5px);opacity:0;pointer-events:none}
+.hd-st.sw .hd-sl,.hd-st.sw .hd-lt{animation:hd-lt 3.6s var(--ease) both}
+.hd-st.aj .hd-sl{opacity:.45}.hd-st.aj .hd-lt{opacity:.38}
+@keyframes hd-lt{0%{opacity:0}36%{opacity:.95}60%{opacity:.85}100%{opacity:.4}}
+.hd-lb{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 12px;margin-top:12px;padding:14px 18px;border-radius:16px;background:rgba(255,250,244,.72);box-shadow:0 0 0 1px rgba(120,70,40,.12);color:var(--ink);text-decoration:none;transition:background .3s}
+.hd-lb:hover{background:#fffaf4;color:var(--ink)}
+.hd-lb-e{grid-column:1;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#b5673c}
+.hd-lb b{grid-column:1;font-size:16px;font-weight:600}
+.hd-lb span:not(.hd-lb-e){grid-column:1;font-size:13px;color:#6f5a48}
+.hd-lb i{grid-column:2;grid-row:1/4;display:inline-grid;transition:transform .35s var(--ease)}.hd-lb:hover i{transform:translateX(3px)}
+.hd-wl{position:absolute;right:8%;top:8%;width:400px;height:330px;z-index:0;pointer-events:none;opacity:.75;filter:blur(6px);mix-blend-mode:soft-light;transform:skewX(-14deg);background:linear-gradient(rgba(255,247,232,.95),rgba(255,247,232,.95)) 0 0/48% 47% no-repeat,linear-gradient(rgba(255,247,232,.95),rgba(255,247,232,.95)) 100% 0/48% 47% no-repeat,linear-gradient(rgba(255,247,232,.95),rgba(255,247,232,.95)) 0 100%/48% 47% no-repeat,linear-gradient(rgba(255,247,232,.95),rgba(255,247,232,.95)) 100% 100%/48% 47% no-repeat;-webkit-mask-image:linear-gradient(180deg,#000,#000 55%,transparent);mask-image:linear-gradient(180deg,#000,#000 55%,transparent);animation:hd-wl 46s ease-in-out infinite alternate}
+@keyframes hd-wl{from{translate:-26px 0}to{translate:26px 6px}}
+.hd-g{z-index:1}
+@media (max-width:1180px){.hd-st{--dh:370px}.hd-wl{width:320px;height:260px}}
+@media (max-width:900px){.hd-st{--dh:280px}.hd-wl{display:none}}
+@media (prefers-reduced-motion:reduce){.hd-st.sw .hd-door,.hd-st.sw .hd-sl,.hd-st.sw .hd-lt{animation:none}.hd-wl{animation:none}.hd-st .hd-door{transition:none}}
+@media (max-width:900px){.hg-h p{display:block;line-height:1.5}.hg-h p i{display:inline-block;vertical-align:middle;margin:0 8px 2px}}

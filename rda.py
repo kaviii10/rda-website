@@ -245,7 +245,7 @@ def p_thanks(c, kind):
     return page(c, 'Thank you', f'<h1>Thank you</h1><p>We have your {E(kind.lower())} and will be in touch soon.</p><p><a class="btn" href="/doors/">Back to the doors</a></p>', [('Thank you', '')])
 
 
-def p_404(c): return page(c, 'Page not found', '<h1>Page not found</h1><p>That page has moved or does not exist. <a href="/doors/">See all doors ›</a></p>')
+def p_404(c): return page(c, 'Page not found', '<h1>Page not found</h1><p>We can’t find that page. <a href="/doors/">See all doors ›</a></p>')
 
 
 def public_routes(c):

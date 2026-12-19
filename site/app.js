@@ -115,7 +115,7 @@
   var THEME = { merbau: '#6b3a2a', redoak: '#9a6232', whiteoak: '#9c8259', walnut: '#5a4636', cedar: '#b5673c', stone: '#7d7268', grey: '#55595e', navy: '#1d2f4e', sage: '#5f6f52' };
   function theme(c) { var m = document.querySelector('meta[name="theme-color"]'); if (!m) { m = document.createElement('meta'); m.name = 'theme-color'; document.head.appendChild(m); } m.content = c; }
   function frame(title, body, crumb, active, side, band) {
-    var s = S();
+    var s = S(); document.documentElement.classList.remove('sb-on');
     document.title = title ? title + ' | ' + (s.short || 'Royal Doors Australia') : (s.short || 'Royal Doors Australia') + ' | ' + (s.tagline || '');
     var nav = [['/doors/', 'Doors'], ['/hardware/', 'Hardware'], ['/mouldings/', 'Timber'], ['/gallery/', 'Our work'], ['/about/', 'About us'], ['/contact/', 'Contact us']];
     var withSide = side !== 'full' && side !== false;
@@ -164,7 +164,7 @@
       x.drawImage(im, 0, 0, 6, 6, 0, 0, 1, 1); x.drawImage(im, im.naturalWidth - 6, 0, 6, 6, 1, 0, 1, 1);
       var p = x.getImageData(0, 0, 2, 1).data, lo = Math.min(p[0], p[1], p[2], p[4], p[5], p[6]), hi = Math.max(p[0], p[1], p[2], p[4], p[5], p[6]);
       // A studio backdrop a shade off white (246) is lifted to white before it is multiplied, so it leaves no light or dark box.
-      if (lo > 244) { if ((fr.classList.contains('pf-job') || pale(im, lo)) && cutOut(im)) { fr.classList.add('pf-p'); return; } fr.classList.add('pf-w'); if (lo < 252) fr.classList.add('pf-lift'); } else if (hi < 40) { if (fr.closest('.pr,.og') && cutDark(im)) { fr.classList.add('pf-kc'); return; } fr.classList.add('pf-k'); }
+      if (lo > 244) { if ((fr.classList.contains('pf-job') || pale(im, lo)) && cutOut(im)) { fr.classList.add('pf-p'); return; } fr.classList.add('pf-w'); if (lo < 252) fr.classList.add('pf-lift'); } else if (hi < 40) { if ((fr.closest('.pr,.og,.hpi') || /\/mouldings\//.test(im.currentSrc || im.src)) && cutDark(im)) { fr.classList.add('pf-kc'); return; } fr.classList.add('pf-k'); }
     } catch (e) {}
     im.classList.add('t');
   }
@@ -467,15 +467,16 @@
       hero = '<section class="hd"><div class="wx hd-g"><div class="hd-l"><div class="hd-t">' + ey + '<h1>' + title + '</h1><p class="hh-p">' + esc(s.hero_text) + '</p></div>' +
         '<p class="pills hd-b"><a class="pill pk" href="' + u('/doors/') + '">Browse the range <i>' + ARR + '</i></a><a class="pill pl" href="' + u('/contact/') + '">Visit the warehouse</a></p></div>' +
         '<a class="hd-st" href="' + u('/door/' + c5.id + '/') + '" aria-label="' + esc(c5.name + ', ' + ((findCat(c5.category) || {}).name || '')) + '">' +
-        '<span class="hd-lt" aria-hidden="true"></span><span class="hd-sh" aria-hidden="true"></span><img class="hd-door" src="' + H + 'cedar5-door.jpg" alt="" width="326" height="635">' +
+        '<span class="hd-lt" aria-hidden="true"></span><span class="hd-sh" aria-hidden="true"></span><span class="hd-sl" aria-hidden="true"></span><img class="hd-door" src="' + H + 'cedar5-door.jpg" alt="" width="326" height="635">' +
         '<span class="hd-dim" aria-hidden="true"><b>2040 mm</b></span>' +
         FIG.replace('<svg ', '<svg class="hd-fig" ') +
         '<span class="hd-fd" aria-hidden="true"><b>1.7 m</b></span><span class="hd-cap">' + esc(c5.name) + ' <small>shown to scale</small> <i>' + ARR + '</i></span></a>' +
-        '<div class="hh-q">' + qtile(s) + '</div></div></section>';
+        '<div class="hh-q">' + qtile(s) + '<a class="hd-lb" href="' + u('/door/' + c5.id + '/') + '"><span class="hd-lb-e">Shown</span><b>' + esc(c5.name) + '</b><span>' +
+        [(c5.finishes || [])[0], c5.type].filter(Boolean).map(esc).join(' · ') + '</span><i>' + ARR + '</i></a></div></div><span class="hd-wl" aria-hidden="true"></span></section>';
     }
 
     // 2. Every range, as a row of small door pictures with how many designs each has.
-    var rows = cats('doors').map(function (k) { var ds = doors(k.id); return ds.length && [u('/doors/' + k.id + '/'), ds[0].photo, k.name, ds.length + (ds.length === 1 ? ' design' : ' designs')]; }).filter(Boolean);
+    var usedH = {}, rows = cats('doors').map(function (k) { var ds = doors(k.id); return ds.length && [u('/doors/' + k.id + '/'), repDoor(ds, usedH).photo, k.name, ds.length + (ds.length === 1 ? ' design' : ' designs')]; }).filter(Boolean);
     [['hardware', 'Handles, locks & hinges', '/hardware/', ' items'], ['timber', 'Architraves & mouldings', '/mouldings/', ' profiles']].forEach(function (g) {
       var ks = cats(g[0]), n = 0, ph = ''; ks.forEach(function (k) { var ds = doors(k.id); n += ds.length; if (!ph && ds[0]) ph = ds[0].photo; });
       if (n) rows.push([u(g[2]), ph, g[1], n + g[3]]);
@@ -528,12 +529,38 @@
       '<div class="badge"' + RV + '><img src="' + u('/static/img/brand/logo-front.jpg') + '" alt="The Royal Doors Australia badge, stitched in white on navy" loading="lazy" width="1200" height="750"></div></div></section>';
 
     frame('', hero + range + job + featured + story + easy + end, null, null, 'full');
-    var st = app.querySelector('.hd-st'); if (st && !REDUCE) setTimeout(function () { st.classList.add('sw'); }, 1200);
+    // Once a visit the door swings open about 11 degrees, light spilling from behind it, and settles 3 degrees ajar.
+    var st = app.querySelector('.hd-st'), HSK = 'rda-hswing', hs = 1; try { hs = sessionStorage.getItem(HSK); sessionStorage.setItem(HSK, 1); } catch (e) {}
+    if (st) {
+      if (REDUCE || hs) st.classList.add('aj');
+      else setTimeout(function () { var dr = st.querySelector('.hd-door'); st.classList.add('sw'); dr.addEventListener('animationend', function () { st.classList.add('aj'); st.classList.remove('sw'); }, { once: true }); }, 1100);
+    }
   };
   // A range card: the first design's picture, the range name and how many designs it has.
+  // The door that shows a range best: glass, a colour, or the busiest groove pattern, and never a design another
+  // range on the same page already shows (the internal ranges share their groove designs).
+  function repDoor(ds, used) {
+    var best = ds[0], bs = -1e9;
+    ds.forEach(function (x, i) {
+      if (!x.photo) return;
+      var f = (Array.isArray(x.finishes) ? x.finishes : [])[0] || '', t = String(x.description || ''), key = String(x.id).split('-').slice(2).join('-') || x.id;
+      var sc = (x.glass && !/^none$/i.test(x.glass) ? 3 : 0) + (f ? (/white|primed|paint/i.test(f) ? 0 : 2) : (/primed/i.test(t) ? 0 : 1)) +
+        Math.min(2.5, (t.match(/cross|grid|band|four|pairs?|fields?|frame|panel/gi) || []).length * .5) - (used[x.photo] || used[key] ? 10 : 0) - i * .001;
+      if (sc > bs) { bs = sc; best = x; }
+    });
+    if (best) { used[best.photo] = 1; used[String(best.id).split('-').slice(2).join('-')] = 1; }
+    return best;
+  }
+  // How the three internal cores differ, drawn as a door's cross-section.
+  var CORE = { grooved: ['Hollow core', 'h'], 'semi-solid': ['Semi-solid core', 'm'], 'solid-core': ['Solid core', 's'], laundry: ['Solid core, external grade', 's'] };
+  function coreTag(id) {
+    var c = CORE[id]; if (!c) return '';
+    return '<span class="core core-' + c[1] + '"><svg viewBox="0 0 40 12" aria-hidden="true"><rect x=".75" y=".75" width="38.5" height="10.5" rx="1"/><path d="' + (c[1] === 'h' ? 'M8 1v10M16 1v10M24 1v10M32 1v10' : c[1] === 'm' ? 'M4 3h32v6H4z' : 'M2 2h36v8H2z') + '"/></svg>' + c[0] + '</span>';
+  }
   function rangeGrid(g) {
-    return '<div class="grid cats">' + cats(g).map(function (k) { var ds = doors(k.id); return '<a class="card cat ' + toneOf(k) + '" href="' + u('/doors/' + esc(k.id) + '/') + '" data-rv="c">' + pic(ds[0] && ds[0].photo, '', g === 'doors' ? 'pf-door' : /^pulls-\d+$/.test(k.id) ? 'pf-pl pl-' + k.id.slice(6) : '') +
-      '<span class="cd-t"><b>' + esc(k.name) + '</b><small>' + unit(g, ds.length) + '</small></span><i class="cd-go" aria-hidden="true">' + ARR + '</i></a>'; }).join('') + '</div>';
+    var used = {};
+    return '<div class="grid cats">' + cats(g).map(function (k) { var ds = doors(k.id), rp = g === 'doors' ? repDoor(ds, used) : ds[0]; return '<a class="card cat ' + toneOf(k) + '" href="' + u('/doors/' + esc(k.id) + '/') + '" data-rv="c">' + pic(rp && rp.photo, '', g === 'doors' ? 'pf-door' : /^pulls-\d+$/.test(k.id) ? 'pf-pl pl-' + k.id.slice(6) : '') +
+      '<span class="cd-t"><b>' + esc(k.name) + '</b><small>' + unit(g, ds.length) + '</small>' + (g === 'doors' ? coreTag(k.id) : '') + '</span><i class="cd-go" aria-hidden="true">' + ARR + '</i></a>'; }).join('') + '</div>';
   }
   // Hardware, grouped by what it is, each group on its own tone band. Pulls, plates and levers are drawn on the same
   // door face (2040 mm tall) and centred on one hand-height line, so their sizes compare at a glance.
@@ -546,6 +573,9 @@
   function hwTile(k, ds, cls) {
     var face = /^pulls-\d+$/.test(k.id) ? 'pf-pl pl-' + k.id.slice(6) : k.id === 'plate-pulls' ? 'pf-pl pl-plate' : k.id === 'lever-sets' ? 'pf-pl pl-lever' : '';
     var media = k.id === 'cavity-sliders' ? '<span class="pf pf-draw">' + cavity('') + '</span>' : pic(ds[0] && ds[0].photo, '', face);
+    // Short pulls stay at the band's one scale, with a close-up beside them so they read at tile size.
+    var len = +(k.id.match(/^pulls-(\d+)$/) || [])[1];
+    if (len && len <= 600 && ds[0]) media = media.replace(/<\/span>$/, '<span class="pf-zi" aria-hidden="true"><img src="' + esc(img(ds[0].photo)) + '" alt="" loading="lazy" width="400" height="520"></span></span>');
     return '<a class="card cat ' + toneOf(k) + (cls || '') + '" href="' + u('/doors/' + esc(k.id) + '/') + '" data-rv="c">' + media +
       '<span class="cd-t"><b>' + esc(k.name) + '</b><small>' + unit('hardware', ds.length) + '</small></span><i class="cd-go" aria-hidden="true">' + ARR + '</i></a>';
   }
@@ -554,14 +584,18 @@
     return '<div class="hgs">' + HWG.map(function (gp) {
       var mine = ks.filter(function (k) { return gp[2].test(k.id) && doors(k.id).length; }); if (!mine.length) return '';
       var n = 0; mine.forEach(function (k) { n += doors(k.id).length; });
-      var tiles = mine.map(function (k) { return hwTile(k, doors(k.id)); });
-      // A group with one range: the range, then three of its items (the drawn sliders stay drawn, not flat renders).
-      if (mine.length === 1) tiles = tiles.concat(doors(mine[0].id).slice(1, 4).concat(mine[0].id === 'cavity-sliders' ? doors(mine[0].id).slice(0, 1) : []).slice(0, 3).map(function (x) {
-        var c2 = card(x).replace(' data-rv="c"', ''); if (mine[0].id !== 'cavity-sliders') return c2;
-        return c2.replace(/<span class="pf[^"]*"><img[^>]*><\/span>/, '<span class="pf pf-draw">' + cavity(/shadow/.test(x.id) ? 'sl' : /architrave/.test(x.name) ? 'ar' : '') + '</span>');
-      }));
-      var note = gp[0] === 'pulls' ? mine.length + ' lengths, drawn on one door face at one scale' : gp[0] === 'plates' || gp[0] === 'levers' ? 'Drawn on the same door face, at hand height' : '';
-      return '<section class="hg ' + toneOf(mine[0]) + '" id="hw-' + gp[0] + '" data-rv><div class="hg-h"><h2>' + gp[1] + '</h2><p>' + unit('hardware', n) + (note ? ' <i></i> ' + note : '') + '</p></div><div class="grid cats hg-g">' + tiles.join('') + '</div></section>';
+      var tiles = mine.map(function (k) { return hwTile(k, doors(k.id)); }), all1 = '';
+      // A group with one range: four of its items, all the same kind of picture, and a link to the whole range
+      // (the drawn sliders stay drawn, not flat renders). Each item page shows it on a door.
+      if (mine.length === 1) {
+        tiles = doors(mine[0].id).slice(0, 4).map(function (x) {
+          var c2 = card(x).replace(' data-rv="c"', ''); if (mine[0].id !== 'cavity-sliders') return c2;
+          return c2.replace(/<span class="pf[^"]*"><img[^>]*><\/span>/, '<span class="pf pf-draw">' + cavity(/shadow/.test(x.id) ? 'sl' : /architrave/.test(x.name) ? 'ar' : '') + '</span>');
+        });
+        all1 = '<a class="tl hg-a" href="' + u('/doors/' + esc(mine[0].id) + '/') + '">See all ' + n + ' <i>' + ARR + '</i></a>';
+      }
+      var note = gp[0] === 'pulls' ? mine.length + ' lengths, drawn on one door face at one scale' : '';
+      return '<section class="hg ' + toneOf(mine[0]) + '" id="hw-' + gp[0] + '" data-rv><div class="hg-h"><h2>' + gp[1] + '</h2><p>' + unit('hardware', n) + (note ? ' <i></i> ' + note : '') + '</p>' + all1 + '</div><div class="grid cats hg-g">' + tiles.join('') + '</div></section>';
     }).join('') + '</div>';
   }
   // The other two groups, as two quiet tiles at the foot of a group page.
@@ -671,12 +705,12 @@
     var hk = /^pulls-\d+$/.test(k.id) ? 'pull' : k.id === 'plate-pulls' ? 'plate' : k.id === 'lever-sets' ? 'lever' : '';
     var onDoor = hw && g === 'hardware' && hk ? '<div class="pst hst hk-' + hk + '" id="hst"><span class="pst-f" aria-hidden="true"></span><div class="hst-o"><span class="hst-dr"><span class="hst-ln" aria-hidden="true"><b>Hand height</b></span><img class="hst-i" alt="' + esc(d.name + ' on a door') + '"></span></div>' +
       '<p class="pst-nt">' + (hk === 'lever' ? 'On a 2040 mm door at hand height. The lever’s size is not given, so it is not to scale.' : 'Drawn to scale on a 2040 mm door, centred at hand height.') + '</p></div>' : '';
-    var media = hw ? '<div class="pd-media"><div class="hwv" id="hwv"><div class="pf pf-lg pst-hw"><img class="pi" id="mainpic" src="' + esc(img(d.photo)) + '" alt="' + esc(d.name + ', ' + d.code) + '" width="800" height="1040" fetchpriority="high"></div>' + onDoor + '</div>' +
+    var media = hw ? '<div class="pd-media"><div class="hwv" id="hwv"><div class="pst hpi"><span class="pst-f" aria-hidden="true"></span><div class="pf pst-hw"><img class="pi" id="mainpic" src="' + esc(img(d.photo)) + '" alt="' + esc(d.name + ', ' + d.code) + '" width="800" height="1040" fetchpriority="high"></div></div>' + onDoor + '</div>' +
       (onDoor ? '<div class="pst-tg" role="group" aria-label="How to show it"><button type="button" data-hv="0" aria-pressed="true">Picture</button><button type="button" data-hv="1" aria-pressed="false">On a door</button></div>' : '')
       : '<div class="pd-media"><div class="pst ms-0' + (hasH ? '' : ' nh') + '" id="pst"><span class="pst-f" aria-hidden="true"></span><span class="pst-sw" aria-hidden="true"></span>' +
         '<div class="pst-o"><span class="pst-d"><span class="pst-fr" aria-hidden="true"></span><img class="pst-i" id="mainpic" alt="' + esc(d.name + ', ' + d.code) + '" width="300" height="650"><span class="pst-lt" aria-hidden="true"></span></span>' +
         '<span class="pst-dim" aria-hidden="true"><b>2040 mm</b></span>' + FIG.replace('<svg ', '<svg class="pst-fig" ') + '<span class="pst-fd" aria-hidden="true"><b>1.7 m</b></span></div>' +
-        '<p class="pst-nt">Drawn at 2040 mm high, for scale</p></div>' +
+        '<p class="pst-nt">Drawn at 2040 mm high, for scale</p><p class="pst-fn" hidden></p></div>' +
         '<div class="pst-tg" role="group" aria-label="How to show the door">' + STAGES.map(function (x, i) { return '<button type="button" data-ms="' + i + '" aria-pressed="' + (i ? 'false' : 'true') + '">' + x + '</button>'; }).join('') + '</div>';
     // On a phone: the rest of the range as a strip under the stage, with where this door sits in it. The chosen finish carries over.
     if (!hw && all.length > 1) media += '<nav class="rs" aria-label="' + esc(k.name) + '"><p class="rs-h"><b>' + (at + 1) + ' of ' + all.length + '</b> in ' + esc(k.name) + '</p><div class="rs-sc" id="rs-sc">' +
@@ -698,8 +732,9 @@
       '<button class="add" type="submit"><span class="add-a">' + PLUS + 'Add to quote list</span><span class="add-b" aria-hidden="true">' + CHECK + 'Added to your list</span></button></div>' +
       '<p class="added sr" role="status"></p></form>' +
       '<div class="pd-call">' + callBtn + '<a class="pill pl" href="' + u('/contact/') + '?about=' + encodeURIComponent(d.name + ' (' + d.code + ')') + '">Ask about this ' + noun + '</a></div>' +
-      '<div class="pd-d">' + paras(d.description) + '</div></div></div></div>' +
-      '<section class="pd-spec" data-rv><h2 class="pg-h2">Specifications.</h2><dl>' + rows.map(function (r) { return '<div><dt>' + r[0] + '</dt><dd>' + r[1] + '</dd></div>'; }).join('') + '</dl></section>' +
+      '<div class="pd-d">' + paras(d.description) + '</div>' +
+      (hw ? '<dl class="pd-sx" aria-label="Specifications">' + rows.map(function (r) { return '<div><dt>' + r[0] + '</dt><dd>' + r[1] + '</dd></div>'; }).join('') + '</dl>' : '') + '</div></div></div>' +
+      (hw ? '' : '<section class="pd-spec" data-rv><h2 class="pg-h2">Specifications.</h2><dl>' + rows.map(function (r) { return '<div><dt>' + r[0] + '</dt><dd>' + r[1] + '</dd></div>'; }).join('') + '</dl></section>') +
       (work.length ? '<section class="pg-sec"><h2 class="pg-h2">Our work. <span>' + esc(d.name) + ', made and fitted.</span></h2><div class="gal">' + work.map(fig).join('') + '</div></section>' : '') +
       pairs + more +
       '<div class="pd-sb" aria-hidden="true"><span class="pd-sb-n"><b>' + esc(d.name) + '</b><small></small></span><button class="add" type="submit" form="addq" tabindex="-1">' + PLUS + 'Add to quote list</button></div><div class="pd-sp"></div>' +
@@ -742,7 +777,7 @@
       if (hw) {
         var im = app.querySelector('#mainpic'); if (!im || im.getAttribute('src') === src) return;
         im.classList.add('fade');
-        setTimeout(function () { var done = function () { im.removeEventListener('load', done); im.removeEventListener('error', done); im.parentNode.classList.remove('pf-w', 'pf-k', 'pf-p'); im.classList.remove('t'); tone(im); im.classList.remove('fade'); }; im.addEventListener('load', done); im.addEventListener('error', done); im.src = src; }, REDUCE ? 0 : 180);
+        setTimeout(function () { var done = function () { im.removeEventListener('load', done); im.removeEventListener('error', done); im.parentNode.classList.remove('pf-w', 'pf-k', 'pf-p', 'pf-kc', 'pf-lift'); im.classList.remove('t'); tone(im); im.classList.remove('fade'); }; im.addEventListener('load', done); im.addEventListener('error', done); im.src = src; }, REDUCE ? 0 : 180);
       } else if (src !== setPic.cur) { setPic.cur = src; stage(src); }
       Array.prototype.forEach.call(app.querySelectorAll('[data-pic]'), function (x) { x.classList.toggle('on', x.getAttribute('data-pic') === src); });
     }
@@ -761,7 +796,22 @@
       var rk = rs.querySelector('.on'); if (rk) rs.scrollLeft = Math.max(0, rk.offsetLeft - (rs.clientWidth - rk.offsetWidth) / 2);
       rs.addEventListener('click', function (e) { if (e.target.closest('a') && val('timber')) try { sessionStorage.setItem(CK, val('timber')); } catch (x) {} });
     }
-    swap(); tint(); height();
+    // The finish on the door itself. Where the catalogue has no picture in that finish, a stain is drawn over the
+    // natural picture for the few pairs where that looks true (cedar stained or raw, oak primed) and labelled a guide;
+    // otherwise the stage says which finish the picture shows.
+    var fnEl = st && st.querySelector('.pst-fn'), base = fkey(fins[0] || ''), LOOK = { 'cedar-dark': 1, 'cedar-raw': 1, 'oak-white': 1 };
+    function look() {
+      if (!st) return;
+      var fn = val('timber'), key = fkey(fn), own = vpic(), cls = '', note = '';
+      if (fins.length && fn && fn !== fins[0] && !(own && own !== d.photo) && key !== base) {
+        if (LOOK[base + '-' + key]) { cls = 'lk-' + base + '-' + key; note = fn + ': colour shown as a guide'; }
+        else note = 'Pictured: ' + fins[0];
+      } else if (!fins.length && fn && tims.length > 1 && !/not sure/i.test(fn) && fn !== (tims[0] || {}).name) note = 'Pictured in one timber. Yours is made in ' + fn.toLowerCase();
+      st.className = st.className.replace(/\s*lk-[a-z]+-[a-z]+/g, '') + (cls ? ' ' + cls : '');
+      fnEl.textContent = note; fnEl.hidden = !note;
+    }
+    f.addEventListener('change', function (e) { if (e.target.name === 'timber' || e.target.name === 'option') look(); });
+    swap(); tint(); height(); look();
     // Picture / On a door, for hardware: the item cut out tight and drawn at its length on a door face.
     var hv = app.querySelector('#hwv'), hst = app.querySelector('#hst');
     function onDoorPic() {
@@ -819,7 +869,7 @@
     var sbar = app.querySelector('.pd-sb'), buy = f.querySelector('.pd-buy');
     sbar.querySelector('small').textContent = [val('timber')].filter(Boolean).join('');
     f.addEventListener('change', function () { sbar.querySelector('small').textContent = val('timber'); });
-    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { sbar.classList.toggle('on', !es[0].isIntersecting && es[0].boundingClientRect.top < 0); }, { threshold: 0 }).observe(buy);
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { var on = !es[0].isIntersecting && es[0].boundingClientRect.top < 0 && document.body.contains(sbar); sbar.classList.toggle('on', on); document.documentElement.classList.toggle('sb-on', on); }, { threshold: 0 }).observe(buy);
   };
   // The path to a price, shown where a price would be: the current step is marked, nothing counts down.
   function steps(cur, hw) {
@@ -925,11 +975,11 @@
     var info = [['Phone', '<a href="tel:' + esc(tel(s.phone)) + '">' + esc(s.phone) + '</a>' + (s.contact_name ? '<br><span class="muted">Ask for ' + esc(s.contact_name) + '</span>' : '')], ['Email', '<a href="mailto:' + esc(s.email) + '">' + esc(s.email) + '</a>']];
     if (s.hours) info.push(['Hours', esc(s.hours)]);
 frame('Contact us', head('Contact us', 'Come and see the doors.', 'Visit the warehouse in Girraween, call, or send us a message.') +
-      '<div class="two-col ctc"><div>' + nextUp(s) +
-      '<dl class="ct" data-rv>' + info.map(function (x) { return '<div><dt>' + x[0] + '</dt><dd>' + x[1] + '</dd></div>'; }).join('') + '</dl>' + visit(s, 'The warehouse') + '</div>' +
+      '<div class="two-col ctc"><div>' + nextUp(s) + visit(s, 'The warehouse') + '</div>' +
       '<div class="ctc-r"><div class="fcard" data-rv><h2>Send us a message</h2>' + form('Contact') + '</div>' +
       '<a class="mapc" data-rv href="' + esc(directions(s.company || '', s.address || '')) + '" target="_blank" rel="noopener"><span class="mapc-p" aria-hidden="true"><svg viewBox="0 0 24 32" width="24" height="32"><path d="M12 1C6 1 1.5 5.4 1.5 11.2 1.5 19 12 31 12 31s10.5-12 10.5-19.8C22.5 5.4 18 1 12 1z"/><circle cx="12" cy="11.5" r="4" /></svg></span>' +
-      '<span class="mapc-t"><b>' + esc((s.address || '').replace(/,.*/, '')) + '</b><span>' + esc((s.address || '').replace(/^[^,]*,\s*/, '')) + '</span></span><span class="tl">Open in maps <i>' + ARR + '</i></span></a></div></div>', [['Contact us']], null, false);
+      '<span class="mapc-t"><b>' + esc((s.address || '').replace(/,.*/, '')) + '</b><span>' + esc((s.address || '').replace(/^[^,]*,\s*/, '')) + '</span></span><span class="tl">Open in maps <i>' + ARR + '</i></span></a>' +
+      '<dl class="ct" data-rv>' + info.map(function (x) { return '<div><dt>' + x[0] + '</dt><dd>' + x[1] + '</dd></div>'; }).join('') + '</dl></div></div>', [['Contact us']], null, false);
     wireForm();
     var ab = new URLSearchParams(location.search).get('about'), ta = app.querySelector('.fcard textarea');
     if (ab && ta && !ta.value) ta.value = 'About ' + ab.slice(0, 120) + ': ';
