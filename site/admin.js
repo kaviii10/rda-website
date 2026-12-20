@@ -20,6 +20,12 @@
   // ── helpers ──────────────────────────────────────────────────────────────────
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function img(p) { return !p ? BASE + '/static/img/no-photo.svg' : /^https?:/.test(p) ? p : BASE + p; }
+  // A clip or photo saved in the settings is shown only if it is a path on this site or an https file in our own storage.
+  var SBO = (function () { try { return new URL(CFG.supabaseUrl).origin; } catch (e) { return ''; } })();
+  function safeSrc(p) {
+    p = String(p || '').trim(); if (/^\/(?!\/)/.test(p) && !/[\s"'<>\\]/.test(p)) return BASE + p;
+    try { var x = new URL(p); return x.protocol === 'https:' && SBO && x.origin === SBO ? x.href : ''; } catch (e) { return ''; }
+  }
   function slug(s) { return String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'item'; }
   function $(sel) { return root.querySelector(sel); }
   function $$(sel) { return Array.prototype.slice.call(root.querySelectorAll(sel)); }
@@ -27,7 +33,8 @@
   function checked(f, n) { return !!(f.elements[n] && f.elements[n].checked); }
   function ck(b) { return b ? ' checked' : ''; }
   function goTo(h) { if (location.hash === h) route(); else location.hash = h; } // hashchange draws the page once
-  function fail(e) { alert('That did not work: ' + (e && (e.message || e.error_description) || e) + '\n\nCheck the internet connection and try again.'); }
+  function fail(e) { alert(e && e.plain ? e.message : 'That did not work: ' + (e && (e.message || e.error_description) || e) + '\n\nCheck the internet connection and try again.'); }
+  function plain(m) { var e = new Error(m); e.plain = 1; return e; } // a problem with what was chosen, not with the connection
   function busy(btn, on) { if (btn) { btn.disabled = on; if (on) { btn.dataset.t = btn.textContent; btn.textContent = 'Saving…'; } else if (btn.dataset.t) btn.textContent = btn.dataset.t; } }
 
   function shell(body) {
@@ -78,6 +85,30 @@
       return sb.storage.from('photos').upload(path, blob, { contentType: 'image/jpeg', cacheControl: '31536000' }).then(function (r) {
         if (r.error) throw r.error;
         return sb.storage.from('photos').getPublicUrl(path).data.publicUrl;
+      });
+    });
+  }
+
+  // Bala's own short clips (home opening, closing film): checked here, then stored as they are in the "clips" bucket.
+  var CLIP_MAX = 25 * 1024 * 1024, CLIP_SECS = 30;
+  function clipCheck(file) {
+    var ok = /^video\/(mp4|quicktime)$/.test(file.type) || /\.(mp4|mov)$/i.test(file.name);
+    if (!ok) return Promise.reject(plain('That file is not an MP4 or MOV video.'));
+    if (file.size > CLIP_MAX) return Promise.reject(plain('That clip is ' + Math.round(file.size / 1048576) + ' MB. The most is 25 MB: trim it to about 15 seconds.'));
+    return new Promise(function (ok2, no) {
+      var v = document.createElement('video'), url = URL.createObjectURL(file); v.preload = 'metadata'; v.muted = true;
+      v.onloadedmetadata = function () { var d = v.duration; URL.revokeObjectURL(url); if (d && isFinite(d) && d > CLIP_SECS) no(plain('That clip is ' + Math.round(d) + ' seconds long. Keep it to about 15 seconds.')); else ok2(file); };
+      v.onerror = function () { URL.revokeObjectURL(url); ok2(file); }; // some phones' MOV files cannot be read here; the size check still applies
+      v.src = url;
+    });
+  }
+  function uploadClip(file, slot) {
+    return clipCheck(file).then(function () {
+      var mov = /quicktime/.test(file.type) || /\.mov$/i.test(file.name);
+      var path = slot + '/' + Date.now() + '-' + Math.random().toString(36).slice(2, 7) + (mov ? '.mov' : '.mp4');
+      return sb.storage.from('clips').upload(path, file, { contentType: mov ? 'video/quicktime' : 'video/mp4', cacheControl: '31536000' }).then(function (r) {
+        if (r.error) throw r.error;
+        return sb.storage.from('clips').getPublicUrl(path).data.publicUrl;
       });
     });
   }
@@ -545,6 +576,26 @@
       .catch(function () { b.textContent = 'No connection. Try again.'; b.disabled = false; });
   }
 
+  // Any door or hardware item, grouped by range, for a select.
+  function itemOpts(sel, multi) {
+    var on = function (id) { return multi ? sel.indexOf(id) > -1 : sel === id; };
+    return C.categories.map(function (k) {
+      var ds = C.doors.filter(function (d) { return d.category === k.id && !d.hidden; }); if (!ds.length) return '';
+      return '<optgroup label="' + esc(k.name) + '">' + ds.map(function (d) { return '<option value="' + esc(d.id) + '"' + (on(d.id) ? ' selected' : '') + '>' + esc(d.name) + (d.code ? ' (' + esc(d.code) + ')' : '') + '</option>'; }).join('') + '</optgroup>';
+    }).join('');
+  }
+  function itemSelect(name, label, cur) { return '<label>' + esc(label) + '<select name="' + name + '">' + itemOpts(String(cur || ''), false) + '</select></label>'; }
+  function picksBox(cur) {
+    var l = Array.isArray(cur) ? cur.map(String) : [], pick = l.length > 0;
+    return '<div class="radios"><label class="chk"><input type="radio" name="home_mode" value="auto"' + ck(!pick) + '> Automatic: a mix from every range</label><label class="chk"><input type="radio" name="home_mode" value="pick"' + ck(pick) + '> Let me choose (up to 12)</label></div>' +
+      '<div id="hpick"' + (pick ? '' : ' hidden') + '><label>Doors to show <small>on a computer hold Ctrl (or ⌘) to pick more than one</small><select name="home_doors" multiple size="10">' + itemOpts(l, true) + '</select></label><p class="help" id="hpn">' + l.length + ' of 12 picked</p></div>';
+  }
+  function clipBox(s, k, label) {
+    var cur = safeSrc(s[k]);
+    return '<div class="clip"><p class="clip-h">' + esc(label) + '</p>' + (cur ? '<video class="thumb" src="' + esc(cur) + '" muted playsinline controls preload="metadata"></video><label class="chk"><input type="checkbox" name="' + k + '_off"> Go back to the stock footage</label>' : '<p class="help">Now: stock footage.</p>') +
+      '<label>' + (cur ? 'Replace it' : 'Upload a clip') + '<input type="file" name="' + k + '_f" accept="video/mp4,video/quicktime,.mp4,.mov"></label></div>';
+  }
+
   // ── business details ─────────────────────────────────────────────────────────
   function vSettings() {
     var s = C.settings;
@@ -554,7 +605,14 @@
     shell('<h1>Business details</h1><form class="aform" id="f"><div class="two">' + f('company', 'Company name') + f('short', 'Short name') + '</div><div class="two">' + f('phone', 'Phone') + f('email', 'Email') + '</div>' +
       '<div class="two">' + f('address', 'Address') + f('abn', 'ABN') + '</div><div class="two">' + f('hours', 'Opening hours', 'leave empty to hide') + f('lead_time', 'Lead time') + '</div>' +
       '<div class="two">' + f('years_in_trade', 'Years in the trade', 'e.g. 20+ (shown on the home page)') + '</div>' + '<div class="two">' + f('warranty_years', 'Warranty (years)') + f('prices_note', 'Prices note', 'shown in the footer') + '</div>' +
-      '<fieldset><legend>Home page</legend>' + f('hero_title', 'Banner heading') + t('hero_text', 'Banner text', 3) + '<img class="thumb" id="prev" src="' + esc(img(s.hero_photo || '/static/img/hero-entry.jpg')) + '" alt=""><label>Banner photo <small>a wide photo works best</small><input type="file" name="hero" accept="image/*"></label></fieldset>' +
+      '<fieldset><legend>Our story photo</legend><p class="help">An old photo of you or the warehouse; shown in black and white on the home page.</p>' +
+        (safeSrc(s.heritage_photo) ? '<img class="thumb bw" id="hprev" src="' + esc(safeSrc(s.heritage_photo)) + '" alt="">' : '<img class="thumb bw" id="hprev" alt="" hidden>') +
+        '<label>Take or choose a photo<input type="file" name="heritage" accept="image/*"></label>' + (s.heritage_photo ? '<label class="chk"><input type="checkbox" name="heritage_off"> Take this photo off the home page</label>' : '') + '</fieldset>' +
+      '<fieldset><legend>Home page</legend>' + f('hero_title', 'Banner heading') + t('hero_text', 'Banner text', 3) + '<img class="thumb" id="prev" src="' + esc(img(s.hero_photo || '/static/img/hero-entry.jpg')) + '" alt=""><label>Banner photo <small>a wide photo works best</small><input type="file" name="hero" accept="image/*"></label>' +
+        '<h2>The two big colour panels</h2><div class="two">' + itemSelect('feature_1', 'First panel (Navy)', s.feature_1 || 'rda-ent-5cedar') + itemSelect('feature_2', 'Second panel (Red Oxide)', s.feature_2 || 'rda-hw-madrid-pull-1800') + '</div>' +
+        '<h2>Some of our doors</h2>' + picksBox(s.home_doors) +
+        '<h2>Your own clips</h2><p class="help">A short video from your phone (MP4 or MOV, up to 25 MB, about 15 seconds). It takes the place of the stock footage and is labelled “Our footage”.</p>' +
+        clipBox(s, 'clip_hero', 'Home page opening') + clipBox(s, 'clip_closing', 'Closing film, at the bottom of every page') + '</fieldset>' +
       '<fieldset><legend>Quotes</legend><div class="two">' + f('quote_valid_days', 'Quotes valid for (days)', 'e.g. 30') + '</div>' + t('quote_terms', 'Notes and terms on every new quote', 4) + '</fieldset>' +
       '<fieldset><legend>Christmas theme</legend><label>Show it<select name="season">' + [['auto', 'Automatically, 1 December to 6 January'], ['on', 'Always on'], ['off', 'Off']].map(function (o) { return '<option value="' + o[0] + '"' + ((s.season || 'auto') === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></label>' +
       f('season_message', 'Christmas message', 'shown in the bar at the top') + '</fieldset>' +
@@ -563,14 +621,31 @@
       '<div class="actions"><button class="primary">Save</button></div></form>');
     var fm = $('#f');
     fm.elements.hero.onchange = function () { if (this.files[0]) $('#prev').src = URL.createObjectURL(this.files[0]); };
+    fm.elements.heritage.onchange = function () { if (this.files[0]) { var h = $('#hprev'); h.src = URL.createObjectURL(this.files[0]); h.hidden = false; } };
+    $$('input[name=home_mode]').forEach(function (r) { r.onchange = function () { $('#hpick').hidden = val(fm, 'home_mode') !== 'pick'; }; });
+    var hp = fm.elements.home_doors; hp.onchange = function () { var n = $$('select[name=home_doors] option:checked').length; $('#hpn').textContent = n + ' of 12 picked' + (n > 12 ? ': take some off' : ''); };
     fm.onsubmit = function (e) {
       e.preventDefault(); var b = fm.querySelector('button'); busy(b, true);
-      var file = fm.elements.hero.files[0];
-      (file ? upload(file, 'site') : Promise.resolve(null)).then(function (heroUrl) {
+      var file = fm.elements.hero.files[0], hfile = fm.elements.heritage.files[0], ch = fm.elements.clip_hero_f.files[0], cc = fm.elements.clip_closing_f.files[0];
+      var picked = $$('select[name=home_doors] option:checked').map(function (o) { return o.value; });
+      if (val(fm, 'home_mode') === 'pick' && picked.length > 12) { busy(b, false); return fail(plain('Pick up to 12 doors for “Some of our doors”.')); }
+      var known = function (id) { return C.doors.some(function (d) { return d.id === id; }); };
+      var ex = {};
+      Promise.all([hfile ? upload(hfile, 'site') : null, ch ? uploadClip(ch, 'hero') : null, cc ? uploadClip(cc, 'closing') : null]).then(function (u2) {
+        ex.heritage = u2[0]; ex.clip_hero = u2[1]; ex.clip_closing = u2[2];
+        return file ? upload(file, 'site') : null;
+      }).then(function (heroUrl) {
         var keys = ['company', 'short', 'phone', 'email', 'address', 'abn', 'hours', 'lead_time', 'warranty_years', 'prices_note', 'hero_title', 'hero_text', 'about', 'delivery', 'terms', 'trade', 'gallery_intro', 'season', 'season_message', 'years_in_trade', 'quote_valid_days', 'quote_terms'];
         var vals = {}; keys.forEach(function (k) { vals[k] = val(fm, k).replace(/\r\n/g, '\n'); });
         var resellers = val(fm, 'resellers').split('\n').filter(function (l) { return l.trim(); }).map(function (l) { var p = l.split('|').map(function (x) { return x.trim(); }); return { name: p[0] || '', address: p[1] || '', phone: p[2] || '' }; });
-        return save(function (data) { Object.keys(vals).forEach(function (k) { data.settings[k] = vals[k]; }); data.settings.resellers = resellers; if (heroUrl) data.settings.hero_photo = heroUrl; });
+        return save(function (data) {
+          var st = data.settings;
+          Object.keys(vals).forEach(function (k) { st[k] = vals[k]; }); st.resellers = resellers; if (heroUrl) st.hero_photo = heroUrl;
+          if (ex.heritage) st.heritage_photo = ex.heritage; else if (checked(fm, 'heritage_off')) st.heritage_photo = '';
+          ['feature_1', 'feature_2'].forEach(function (k) { var v = val(fm, k); st[k] = known(v) ? v : ''; });
+          st.home_doors = val(fm, 'home_mode') === 'pick' ? picked.filter(known).slice(0, 12) : [];
+          ['clip_hero', 'clip_closing'].forEach(function (k) { if (ex[k]) st[k] = ex[k]; else if (checked(fm, k + '_off')) st[k] = ''; });
+        });
       }).then(route).catch(function (e2) { busy(b, false); fail(e2); });
     };
   }
