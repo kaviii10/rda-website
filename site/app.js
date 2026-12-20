@@ -252,15 +252,35 @@
     var cw = hi - lo + 1, ch = base - top + 1, c2 = document.createElement('canvas'); c2.width = cw; c2.height = ch; c2.getContext('2d').drawImage(c, lo, top, cw, ch, 0, 0, cw, ch);
     c2._crop = crop; return c2;
   }
-  function cutOut(im) {
-    var c; try { c = cutCanvas(im, 0, !!im.closest('.pf-door,.pf-band,.jb,.tc')); } catch (e) { return false; }
+  // Each cut-out is made once and shared: the copies in a gliding row, a page drawn again and a finish picked again all
+  // reuse it. At most CUTMAX are kept; past that, the oldest ones no longer on the page are released.
+  var CUTS = {}, CUTQ = [], CUTMAX = 60;
+  function cutShare(key, make, done) {
+    var hit = CUTS[key];
+    if (hit) { if (hit.wait) hit.wait.push(done); else done(hit.url); return true; }
+    var c; try { c = make(); } catch (e) { return false; }
+    if (!c) { CUTS[key] = { url: '' }; done(''); return true; } // nothing to cut: show it as it is
     if (!c.toBlob) return false;
-    c.toBlob(function (b) { if (!b) { im.classList.add('t'); return; } if (im._blob) URL.revokeObjectURL(im._blob); im._blob = URL.createObjectURL(b); im._cut = 1; im.src = im._blob; }, 'image/png');
+    hit = CUTS[key] = { url: '', wait: [done] };
+    c.toBlob(function (b) {
+      var w = hit.wait; hit.wait = null;
+      if (b) { hit.url = URL.createObjectURL(b); CUTQ.push(key); } else delete CUTS[key];
+      for (var i = 0; CUTQ.length > CUTMAX && i < CUTQ.length;) {
+        var k = CUTQ[i], o = CUTS[k] && CUTS[k].url;
+        if (o && k !== key && !document.querySelector('img[src="' + o + '"]')) { URL.revokeObjectURL(o); delete CUTS[k]; CUTQ.splice(i, 1); } else i++;
+      }
+      w.forEach(function (f) { f(b ? hit.url : ''); });
+    }, 'image/png');
     return true;
+  }
+  function cutShow(im) { return function (url) { if (!url) { im.classList.add('t'); return; } im._cut = 1; im.src = url; }; }
+  function cutOut(im) {
+    var door = !!im.closest('.pf-door,.pf-band,.jb,.tc');
+    return cutShare((im.currentSrc || im.src) + '|o' + (door ? 1 : 0), function () { return cutCanvas(im, 0, door); }, cutShow(im));
   }
   // A profile shot on a black studio backdrop: the black becomes see-through, so the moulding sits on the page's own tone.
   function cutDark(im) {
-    try {
+    return cutShare((im.currentSrc || im.src) + '|k', function () {
       var w = im.naturalWidth, h = im.naturalHeight, sc = Math.min(1, 700 / Math.max(w, h)); w = Math.round(w * sc); h = Math.round(h * sc);
       var c = document.createElement('canvas'); c.width = w; c.height = h; var x = c.getContext('2d'); x.drawImage(im, 0, 0, w, h);
       var d = x.getImageData(0, 0, w, h), p = d.data, n = w * h, v = new Uint8Array(n), seen = new Uint8Array(n), st = new Int32Array(n), sp = 0, i, k, q, bg = 0, a;
@@ -279,17 +299,18 @@
         }
       }
       x.putImageData(d, 0, 0);
-      if (!c.toBlob) return false;
-      c.toBlob(function (b) { if (!b) { im.classList.add('t'); return; } if (im._blob) URL.revokeObjectURL(im._blob); im._blob = URL.createObjectURL(b); im._cut = 1; im.src = im._blob; }, 'image/png');
-      return true;
-    } catch (e) { return false; }
+      return c;
+    }, cutShow(im));
   }
   // Load a door picture and hand back a see-through copy trimmed to the door (or null, to show it as it is).
   function cutTo(src, cb, mode) {
+    var key = src + '|t' + (mode || 1), done = function (u2) { cb(u2 || null); };
+    if (CUTS[key]) return cutShare(key, null, done);
     var i = new Image(); if (/^https?:/.test(src) && src.indexOf(location.origin) !== 0) i.crossOrigin = 'anonymous';
-    i.onload = function () { var c; try { c = cutCanvas(i, mode || 1); } catch (e) { return cb(null); } if (!c._crop || !c.toBlob) return cb(null); c.toBlob(function (b) { cb(b ? URL.createObjectURL(b) : null); }, 'image/png'); };
+    i.onload = function () { if (!cutShare(key, function () { var c = cutCanvas(i, mode || 1); return c._crop ? c : null; }, done)) cb(null); };
     i.onerror = function () { cb(null); }; i.src = src;
   }
+  function cutReady(src, mode) { var h = CUTS[src + '|t' + (mode || 1)]; return !!h && !h.wait; }
   document.addEventListener('load', function (e) { if (e.target.classList && e.target.classList.contains('pi')) tone(e.target); }, true);
   document.addEventListener('error', function (e) { if (e.target.classList && e.target.classList.contains('pi')) e.target.classList.add('t'); }, true);
   // The phone sheet with the whole product range.
@@ -321,7 +342,7 @@
     promoAt = promoAt % m.length;
     var xs = xsOn(s);
     return '<div class="promo' + (m[0][4] && promoAt === 0 ? ' is-xm' : '') + (xs ? ' xs-on' : '') + '" role="region" aria-label="Good to know">' + (xs ? '<span class="xs" aria-hidden="true"></span>' : '') + '<button class="promo-b promo-l" data-promo="-1" aria-label="Previous message">' + ARL + '</button><div class="promo-in" aria-live="polite">' +
-      m.map(function (x, i) { var on = i === promoAt; return '<p class="promo-m' + (on ? ' on' : '') + (x[4] ? ' pm-xm' : '') + '"' + (on ? '' : ' aria-hidden="true"') + '><b>' + esc(x[0]) + '</b><span class="pm-t"><span class="pm-x">' + esc(x[1]) + '</span>' +
+      m.map(function (x, i) { var on = i === promoAt; return '<p class="promo-m' + (on ? ' on' : '') + (x[4] ? ' pm-xm' : '') + '"' + (on ? '' : ' aria-hidden="true"') + '><b' + (x[4] ? ' data-t="' + esc(x[0]) + '"' : '') + '>' + esc(x[0]) + '</b><span class="pm-t"><span class="pm-x">' + esc(x[1]) + '</span>' +
         (x[2] ? ' <a href="' + u(x[2]) + '"' + (on ? '' : ' tabindex="-1"') + '>' + esc(x[3]) + '</a>' : '') + '</span></p>'; }).join('') +
       '</div><button class="promo-b promo-r" data-promo="1" aria-label="Next message">' + ARR + '</button>' + (xs && !CALM ? '<div class="promo-k">' : '') + '<span class="promo-p" aria-hidden="true">' + m.map(function (x, i) { return '<i' + (i === promoAt ? ' class="on"' : '') + '><b></b></i>'; }).join('') + '</span>' +
       (xs && !CALM ? '<button type="button" class="xs-p' + (xsUser ? ' off' : '') + '" aria-label="' + (xsUser ? 'Play' : 'Pause') + ' the ' + (seasonNow() === 'ny' ? 'New Year' : 'Christmas') + ' scene">' + PAUSE + PLAY + '</button></div>' : '') + '</div>';
@@ -346,8 +367,13 @@
   // or keyboard is on the strip (CSS pauses the bar), and there is no timer at all for "reduce motion".
   document.addEventListener('animationend', function (e) { if (e.animationName === 'pm-fill' && e.target.closest('.promo-p i.on')) promoGo(1); });
   // The header lifts with a soft shadow once the page scrolls under it.
+  // A small marker 40 px down the page is watched instead of reading the scroll position on every scroll event, which
+  // would make the browser work out the page's styles again in the middle of each frame.
   var lifted = false;
-  window.addEventListener('scroll', function () { var t = window.scrollY > 40; if (t !== lifted) { lifted = t; document.documentElement.classList.toggle('lifted', t); } }, { passive: true });
+  if (window.IntersectionObserver) {
+    var liftM = document.createElement('div'); liftM.className = 'lift-m'; liftM.setAttribute('aria-hidden', 'true'); document.body.appendChild(liftM);
+    new IntersectionObserver(function (es) { var t = !es[0].isIntersecting && es[0].boundingClientRect.top < 0; if (t !== lifted) { lifted = t; document.documentElement.classList.toggle('lifted', t); } }).observe(liftM);
+  } else window.addEventListener('scroll', function () { var t = window.scrollY > 40; if (t !== lifted) { lifted = t; document.documentElement.classList.toggle('lifted', t); } }, { passive: true });
 
   // Nothing waits to appear while you scroll: every section is there as soon as it is on screen.
   function reveal() {}
@@ -362,11 +388,13 @@
 
   // Seasons, Sydney time. "auto" (default): Christmas from 1 to 31 December, New Year from 1 to 7 January.
   // "on" keeps the greeting up all year (Christmas, or New Year in early January); "off" hides both.
+  var SYDF = null;
   function sydDate() {
-    var mo, dy, yr, d = new Date();
-    try { new Intl.DateTimeFormat('en-AU', { timeZone: 'Australia/Sydney', year: 'numeric', month: 'numeric', day: 'numeric' }).formatToParts(d).forEach(function (x) { if (x.type === 'month') mo = +x.value; if (x.type === 'day') dy = +x.value; if (x.type === 'year') yr = +x.value; }); } catch (e) {}
+    var d = new Date(); if (sydDate.c && d - sydDate.t < 60000) return sydDate.c;
+    var mo, dy, yr;
+    try { (SYDF || (SYDF = new Intl.DateTimeFormat('en-AU', { timeZone: 'Australia/Sydney', year: 'numeric', month: 'numeric', day: 'numeric' }))).formatToParts(d).forEach(function (x) { if (x.type === 'month') mo = +x.value; if (x.type === 'day') dy = +x.value; if (x.type === 'year') yr = +x.value; }); } catch (e) {}
     if (!mo) { mo = d.getMonth() + 1; dy = d.getDate(); yr = d.getFullYear(); }
-    return { m: mo, d: dy, y: yr };
+    sydDate.t = d; return (sydDate.c = { m: mo, d: dy, y: yr });
   }
   function seasonNow() { var t = sydDate(); return t.m === 12 ? 'xmas' : t.m === 1 && t.d <= 7 ? 'ny' : ''; }
   function xmasNow() { return seasonNow() === 'xmas'; }
@@ -443,14 +471,16 @@
   var CALM = REDUCE || !!(navigator.connection && navigator.connection.saveData);
   var PAUSE = '<svg class="i-pa" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8.5 5.5v13M15.5 5.5v13" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>';
   var PLAY = '<svg class="i-pl" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>';
-  function filmBtn() { return CALM ? '' : '<button type="button" class="film-p" aria-label="Pause the footage">' + PAUSE + PLAY + '</button>'; }
+  // Each pause button names its clip, so two on one page are told apart.
+  var FILMN = { 'ib-v': 'the band footage', 'cl-v': 'the closing film' };
+  function filmBtn(cls) { var n = FILMN[cls] || 'the footage'; return CALM ? '' : '<button type="button" class="film-p" data-n="' + n + '" aria-label="Pause ' + n + '">' + PAUSE + PLAY + '</button>'; }
   // eager: load at once (the opening clip); 'held': load only when told to (later hero slides).
   function film(n, cls, nobtn, eager) {
     var pb = vPhone(n), pos = isOwn(n) ? '' : MF[pb + '.jpg'] ? pb : MF[n + '.jpg'] ? n : '';
     // The still, too, waits until the clip is near (only the opening clip shows its still at once).
     return '<span class="film ' + (cls || '') + '"><video muted loop playsinline' + (pos ? (eager === true ? ' poster="' : ' data-poster="') + u('/static/video/' + pos + '.jpg') + '"' : '') + ' data-v="' + esc(n) + '"' +
       (eager === 'held' ? ' data-held="1"' : '') + (eager === true && !CALM ? ' autoplay preload="auto" src="' + vSrc(n) + '"' : ' preload="none"') + ' aria-hidden="true"></video>' +
-      (isStock(n) ? '<span class="mood">Mood footage</span>' : isOwn(n) ? '<span class="mood mood-own">Our footage</span>' : '') + (nobtn ? '' : filmBtn()) + '</span>';
+      (isStock(n) ? '<span class="mood">Mood footage</span>' : isOwn(n) ? '<span class="mood mood-own">Our footage</span>' : '') + (nobtn ? '' : filmBtn(cls)) + '</span>';
   }
   function vPoster(v) { var p = v.getAttribute('data-poster'); if (p) { v.setAttribute('poster', p); v.removeAttribute('data-poster'); } }
   function vGo(v) {
@@ -467,18 +497,18 @@
   }
   function filmsWake() {
     if (!app) return;
-    Array.prototype.forEach.call(app.querySelectorAll('.film video[src]'), function (v) { if (document.hidden) v.pause(); else vGo(v); });
+    Array.prototype.forEach.call(app.querySelectorAll('.film video[src]'), function (v) { if (document.hidden) v.pause(); else if (!v.closest('.ih-sl:not(.on)')) vGo(v); });
   }
   document.addEventListener('click', function (e) {
-    var t = e.target.closest && e.target.closest('.tk-p'); if (!t) return;
-    var on = t.parentNode.classList.toggle('tk-off'); t.classList.toggle('off', on); t.setAttribute('aria-label', on ? 'Play the moving line' : 'Pause the moving line');
+    var t = e.target.closest && e.target.closest('.tk-p, .mq-p'); if (!t) return;
+    var n = t.getAttribute('data-n') || 'the moving line', on = t.parentNode.classList.toggle('tk-off'); t.classList.toggle('off', on); t.setAttribute('aria-label', (on ? 'Play ' : 'Pause ') + n);
   });
   document.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('.film-p'); if (!b) return;
     e.preventDefault(); e.stopPropagation();
     var v = b.parentNode.querySelector('video'), stop = !v._user;
     if (stop) { v._user = 1; v.pause(); } else { v._user = 0; vGo(v); }
-    b.classList.toggle('off', stop); b.setAttribute('aria-label', stop ? 'Play the footage' : 'Pause the footage');
+    b.classList.toggle('off', stop); b.setAttribute('aria-label', (stop ? 'Play ' : 'Pause ') + (b.getAttribute('data-n') || 'the footage'));
   });
   function pic(p, alt, extra) { return '<span class="pf' + (extra ? ' ' + extra : '') + '"><img class="pi" src="' + esc(img(p)) + '" alt="' + esc(alt) + '" loading="lazy" width="400" height="520"></span>'; }
   // A door card: the picture on its backdrop, the name under it, the code small beside it when it says something new.
@@ -590,6 +620,9 @@
       (REDUCE ? '' : '<button type="button" class="gl-p" aria-label="Pause the moving row">' + PAUSE + PLAY + '</button>') + '</div>';
   }
   var GL = [], glRun = 0, glLast = 0;
+  var glSeen = window.IntersectionObserver ? new IntersectionObserver(function (es) {
+    es.forEach(function (e) { var g = e.target._g; if (!g) return; g.vis = e.isIntersecting ? 1 : 0; if (g.vis) g.set(); if (!e.target.isConnected) glSeen.unobserve(e.target); });
+  }, { rootMargin: '80px 0px' }) : null;
   function now() { return window.performance ? performance.now() : Date.now(); }
   function glides() {
     GL = GL.filter(function (g) { return g.box.isConnected; });
@@ -601,17 +634,25 @@
   }
   function glideOn(box) {
     var sc = box.querySelector('.gl-sc'), t = box.querySelector('.gl-t');
-    var g = { box: box, sc: sc, t: t, pos: 0, W: 0, v: 0, hold: 0, user: 0, until: 0, drag: null, shown: null, dur: +box.getAttribute('data-s') || 50 };
+    var g = { box: box, sc: sc, t: t, pos: 0, W: 0, v: 0, hold: 0, user: 0, until: 0, drag: null, shown: null, vis: 1, dur: +box.getAttribute('data-s') || 50 };
+    // A row off the screen keeps gliding (its place moves on), but is only drawn there once it is back in view.
     g.set = function () {
       if (g.W && !g.off) g.pos = ((g.pos % g.W) + g.W) % g.W; else g.pos = Math.max(0, Math.min(g.pos, t.scrollWidth - sc.clientWidth));
+      if (!g.vis) return;
       var x = Math.round(g.pos * 10) / 10; if (x !== g.shown) { g.shown = x; t.style.transform = 'translate3d(' + (-x) + 'px,0,0)'; }
     };
     box._g = g; if (REDUCE) return;
-    GL.push(g); glMeasure(g);
+    GL.push(g); glMeasure(g); if (glSeen) glSeen.observe(box);
     Array.prototype.forEach.call(t.querySelectorAll('img'), function (im) { if (!im.complete) im.addEventListener('load', function () { glMeasure(g); }, { once: true }); });
     box.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') g.hold = 1; });
     box.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') g.hold = 0; });
-    box.addEventListener('focusin', function () { g.hold = 1; });
+    // A card that takes the keyboard focus is brought into view (a transformed row cannot be scrolled back to it).
+    box.addEventListener('focusin', function (e) {
+      g.hold = 1; if (g.off || !t.contains(e.target)) return;
+      var r = e.target.getBoundingClientRect(), b = sc.getBoundingClientRect();
+      // (aimed at the card itself, not its copy: the place stays inside the first set, so the loop does not wrap it)
+      if (r.left < b.left || r.right > b.right) { g.v = 0; g.vis = 1; g.pos = Math.max(0, r.left - t.getBoundingClientRect().left - Math.max(0, Math.min(40, (b.width - r.width) / 2))); g.set(); }
+    });
     box.addEventListener('focusout', function (e) { if (!box.contains(e.relatedTarget)) g.hold = 0; });
     // Focus moving to a card off to the side scrolls the clipped row; hand that over to the glide.
     sc.addEventListener('scroll', function () { if (sc.scrollLeft) { g.pos += sc.scrollLeft; sc.scrollLeft = 0; g.set(); } });
@@ -688,7 +729,7 @@
     var d = p.door && findDoor(p.door), k = p.range && findCat(p.range), t, l, href;
     if (d) { t = d.name; l = descr(d); href = u('/door/' + d.id + '/'); } else if (k && doors(k.id).length) { t = k.name; l = unit(grp(k), doors(k.id).length).replace(/<[^>]+>/g, ''); href = u('/doors/' + k.id + '/'); } else return '';
     var cl = function (v) { return Math.max(0, Math.min(100, Math.round(+v || 0))); };
-    return '<span class="hs hx-' + cl(p.x) + ' hy-' + cl(p.y) + '"><button type="button" class="hs-d" aria-expanded="false" aria-controls="hs-' + i + '" aria-label="' + esc(t) + '"><i></i></button>' +
+    return '<span class="hs hx-' + cl(p.x) + ' hy-' + cl(p.y) + (p.y > 55 ? ' hs-u' : '') + '"><button type="button" class="hs-d" aria-expanded="false" aria-controls="hs-' + i + '" aria-label="' + esc(t) + '"><i></i></button>' +
       '<a class="hs-c' + (p.x > 55 ? ' hs-l' : '') + '" id="hs-' + i + '" href="' + href + '"><b>' + esc(t) + '</b><span>' + esc(l) + '</span><i>' + ARR + '</i></a></span>';
   }
   // The product row's filters: only facets the catalogue really has.
@@ -800,7 +841,7 @@
     // 4. A slow sign on an orange band, then Shop by job on Kraft.
     var mq = '<span>Made to order · </span><span>Made to order · </span><span>Made to order · </span>';
     var jobs = jobBlocks(4);
-    var kraft = '<section class="kr" data-bg="kraft"><div class="mq" aria-hidden="true"><div class="mq-t">' + mq + mq + '</div></div>' +
+    var kraft = '<section class="kr" data-bg="kraft"><div class="mq"><div class="mq-t" aria-hidden="true">' + mq + mq + '</div>' + (REDUCE ? '' : '<button type="button" class="mq-p" data-n="the moving sign" aria-label="Pause the moving sign">' + PAUSE + PLAY + '</button>') + '</div>' +
       (jobs.length ? '<div class="wx kr-b"><div class="kr-h"><h2>Shop by job.</h2><p>Start with the room you\u2019re working on. Every door is made to order in your choice of timber and size' + (s.lead_time ? ', ' + esc(s.lead_time) + ' from your purchase order.' : '.') + '</p></div><div class="kr-j">' + jobs.join('') + '</div></div>' : '') + '</section>';
 
     // 5. Why builders order from us: a gliding row of true facts, each with a hand-drawn mark.
@@ -814,7 +855,7 @@
     if (SCENES.length > 1) scene = '<section class="hz sx" data-bg="kraft"><div class="wx hz-h"><h2>See them in place. <span>Tap a dot for the door.</span></h2></div>' + glideRow(SCENES.map(sceneCard), 'gl-sx', 'See them in place', 70) + '</section>';
     else {
       var sc0 = SCENES[0], spots = sc0.spots.map(sceneSpot).join('');
-      scene = '<section class="sn" data-bg="kraft"><a class="sn-o" href="' + u('/doors/') + '"><h2>See them<br>in place.</h2><p>Tap a dot for the door. Every one is made in your size, in your timber.</p><i class="sn-go" aria-label="See the doors">' + BAR + '</i></a>' +
+      scene = '<section class="sn" data-bg="kraft"><a class="sn-o" href="' + u('/doors/') + '"><h2>See them<br>in place.</h2><p>Tap a dot for the door. Every one is made in your size, in your timber.</p><i class="sn-go" aria-hidden="true">' + BAR + '</i></a>' +
         '<div class="sn-s"><div class="sn-l"><img src="' + esc(img(sc0.img)) + '" alt="' + esc(sc0.alt) + '" loading="lazy" width="' + sc0.w + '" height="' + sc0.h + '">' + spots + '</div><span class="sn-tag">' + esc(sc0.tag) + '</span></div></section>';
     }
 
@@ -854,6 +895,8 @@
       at = (i + sl.length) % sl.length; el = 0; wake(at);
       for (var j = 0; j < sl.length; j++) {
         var on = j === at; sl[j].classList.toggle('on', on); sl[j].setAttribute('aria-hidden', on ? 'false' : 'true');
+        var sv = sl[j].querySelector('video[src]'); // a slide's clip stops 0.9 s after it has faded out, and goes on when it is back
+        if (sv) { if (on) vGo(sv); else setTimeout(function (v, k) { return function () { if (k !== at) v.pause(); }; }(sv, j), 900); }
         var c = sl[j].querySelector('.ih-cap'); if (c) { if (on) c.removeAttribute('tabindex'); else c.setAttribute('tabindex', '-1'); }
         if (dt[j]) { dt[j].classList.toggle('on', on); if (on) dt[j].setAttribute('aria-current', 'true'); else dt[j].removeAttribute('aria-current'); }
       }
@@ -888,7 +931,7 @@
     if (t.classList.contains('ih-dt')) { var dts = h.querySelectorAll('.ih-dt'); h._go(Array.prototype.indexOf.call(dts, t)); return; }
     if (t.classList.contains('ih-p')) {
       h._user = !h._user; t.classList.toggle('off', h._user); t.setAttribute('aria-label', (h._user ? 'Play' : 'Pause') + ' the slides and footage');
-      Array.prototype.forEach.call(h.querySelectorAll('video:not([data-held])'), function (v) { v._user = h._user ? 1 : 0; if (h._user) v.pause(); else vGo(v); });
+      Array.prototype.forEach.call(h.querySelectorAll('video:not([data-held])'), function (v) { v._user = h._user ? 1 : 0; if (h._user) v.pause(); else if (!v.closest('.ih-sl:not(.on)')) vGo(v); });
       return;
     }
     if (t.classList.contains('hs-d')) { var hs = t.parentNode, was = hs.classList.contains('on'); Array.prototype.forEach.call(app.querySelectorAll('.hs.on'), function (x) { hsSet(x, 0); }); hsSet(hs, !was); return; }
@@ -901,8 +944,21 @@
   function hsSet(hs, on) {
     hs.classList.toggle('on', !!on); var b = hs.querySelector('.hs-d'); if (b) b.setAttribute('aria-expanded', on ? 'true' : 'false');
     var g = hs.closest('.gl'); if (g && g._g) g._g.until = on ? Infinity : now() + 3000; // a scene in a gliding row holds still while its card is open
+    // An open card is nudged to stay inside the picture on narrow screens (and off its own dot when it has to move sideways).
+    var c = hs.querySelector('.hs-c'), s = hs.closest('.sn-s') || hs.closest('.sn-l'); if (!c || !s || !b) return;
+    c.style.translate = ''; if (!on) return;
+    var a = c.getBoundingClientRect(), r = s.getBoundingClientRect(), d = b.getBoundingClientRect(), m = 12;
+    var dx = Math.max(r.left + m - a.left, Math.min(0, r.right - m - a.right)), dy = 0;
+    if (dx && a.left + dx < d.right && a.right + dx > d.left) dy = hs.classList.contains('hs-u') ? d.top - 6 - a.bottom : d.bottom + 6 - a.top;
+    dy = Math.max(r.top + m - a.top, Math.min(dy, r.bottom - m - a.bottom));
+    if (dx || dy) c.style.translate = Math.round(dx) + 'px ' + Math.round(dy) + 'px';
   }
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { var o = document.querySelector('.hs.on'); if (o) { hsSet(o, 0); o.querySelector('.hs-d').focus(); } } });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    var o = document.querySelector('.hs.on'); if (o) { hsSet(o, 0); o.querySelector('.hs-d').focus(); }
+    var ad = document.getElementById('ads'); if (ad && ad._close) ad._close();
+    var w = document.querySelector('details.ih-w[open], details.hp-w[open]'); if (w) { w.open = false; w.querySelector('summary').focus(); }
+  });
   // A range card: the first design's picture, the range name and how many designs it has.
   // The door that shows a range best: glass, a colour, or the busiest groove pattern, and never a design another
   // range on the same page already shows (the internal ranges share their groove designs).
@@ -927,7 +983,7 @@
   function rangeGrid(g, only) {
     var used = {};
     return '<div class="grid cats">' + cats(g).filter(function (k) { return !only || only.indexOf(k.id) > -1; }).map(function (k) { var ds = doors(k.id), rp = g === 'doors' ? repDoor(ds, used) : ds[0]; return '<a class="card cat ' + toneOf(k) + '" href="' + u('/doors/' + esc(k.id) + '/') + '" data-rv="c" data-k="' + esc(k.id) + '">' + pic(rp && rp.photo, '', g === 'doors' ? 'pf-door' : /^pulls-\d+$/.test(k.id) ? 'pf-pl pl-' + k.id.slice(6) : '') +
-      '<span class="cd-t"><b>' + esc(k.name) + '</b><small>' + unit(g, ds.length) + '</small>' + (g === 'doors' ? coreTag(k.id) : '') + '</span><i class="cd-go" aria-hidden="true">' + ARR + '</i></a>'; }).join('') + '</div>';
+      '<span class="cd-t"><b>' + esc(k.name) + '</b><small>' + unit(g, ds.length) + '</small>' + (g === 'doors' ? coreTag(k.id) : '') + '</span><i class="cd-go" aria-hidden="true">' + ARR + '</i></a>'; }).map(function (x, i) { return i < 2 ? x.replace(' loading="lazy"', i ? '' : ' fetchpriority="high"') : x; }).join('') + '</div>'; // the first row loads at once
   }
   // Hardware, grouped by what it is, each group on its own tone band. Pulls, plates and levers are drawn on the same
   // door face (2040 mm tall) and centred on one hand-height line, so their sizes compare at a glance.
@@ -1197,18 +1253,20 @@
       st.classList.toggle('nh', !hv); st.classList.toggle('dh-2340', hv === 2340);
       st.querySelector('.pst-dim b').textContent = (hv || 2040) + ' mm';
     }
-    // Show a picture on the stage, cut out and cross-faded (220 ms) over the one before.
-    var blob = '';
+    // Show a picture on the stage, cut out and cross-faded (220 ms) over the one before. The first picture shows as it
+    // is straight away and the cut-out fades in over it when it is ready. Cut-outs are shared (cutTo), never released here.
     function stage(src) {
       if (!st) return;
       var t = stage.n = (stage.n || 0) + 1;
+      if (!stImg.getAttribute('src') && !cutReady(src)) {
+        st.classList.add('raw'); stImg.addEventListener('load', function first() { stImg.removeEventListener('load', first); if (stImg.getAttribute('src') === src) st.classList.add('on'); }); stImg.src = src;
+      }
       cutTo(src, function (u2) {
-        if (t !== stage.n) { if (u2) URL.revokeObjectURL(u2); return; }
+        if (t !== stage.n || (!u2 && stImg.getAttribute('src') === src)) return;
         var old = stImg.getAttribute('src'), gh = null;
-        if (old) { gh = stImg.cloneNode(false); gh.removeAttribute('id'); gh.className = 'pst-i pst-gh'; stImg.parentNode.insertBefore(gh, stImg); }
+        if (old) { gh = stImg.cloneNode(false); gh.removeAttribute('id'); gh.className = 'pst-i pst-gh' + (st.classList.contains('raw') ? ' pst-gr' : ''); stImg.parentNode.insertBefore(gh, stImg); }
         stImg.classList.add('in0'); st.classList.toggle('raw', !u2);
-        var shown = function () { stImg.removeEventListener('load', shown); void stImg.offsetWidth; stImg.classList.remove('in0'); st.classList.add('on'); if (gh) { gh.classList.add('out'); setTimeout(function () { gh.remove(); if (prev) URL.revokeObjectURL(prev); }, REDUCE ? 0 : 260); } };
-        var prev = blob; blob = u2 || '';
+        var shown = function () { stImg.removeEventListener('load', shown); void stImg.offsetWidth; stImg.classList.remove('in0'); st.classList.add('on'); if (gh) { gh.classList.add('out'); setTimeout(function () { gh.remove(); }, REDUCE ? 0 : 260); } };
         stImg.addEventListener('load', shown); stImg.src = u2 || src;
       });
     }
@@ -1300,7 +1358,7 @@
     var ads = app.querySelector('#ads'), adsB = null;
     function closeAds() { if (ads.hidden) return; ads.classList.remove('on'); document.documentElement.classList.remove('ads-on'); setTimeout(function () { ads.hidden = true; }, REDUCE ? 0 : 260); if (adsB) adsB.focus({ preventScroll: true }); }
     ads.addEventListener('click', function (e) { if (e.target.closest('[data-keep]')) closeAds(); });
-    document.addEventListener('keydown', function esc2(e) { if (!document.body.contains(ads)) return document.removeEventListener('keydown', esc2); if (e.key === 'Escape') closeAds(); });
+    ads._close = closeAds; // Escape: the one module-level handler below finds it on the page, so nothing holds an old page
     var tm;
     f.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -1777,11 +1835,26 @@ frame('Contact us', head('Contact us', 'Come and see the doors.', 'Visit the war
 
   // Draw at once from the last copy this browser saw, then check Supabase for anything newer.
   var cached = fromCache();
-  if (cached) { C = cached.data; render(); }
+  // (the page asks for the bundled copy early; a repeat visit takes that request up without reading it, so nothing is left waiting)
+  if (cached) { C = cached.data; render(); if (window.fetch) fetch(u('/data/catalogue.json')).catch(function () {}); }
   else fetchBundled().then(function (r) { if (!C) { C = r.data; render(); } }).catch(function () {});
+  // Supabase hands the catalogue back with its keys in another order, so the copies are compared by value, not as text:
+  // an unchanged catalogue is not drawn a second time.
+  function same(a, b) {
+    if (a === b) return true;
+    if (!a || !b || typeof a !== 'object' || typeof b !== 'object' || Array.isArray(a) !== Array.isArray(b)) return false;
+    var ka = Object.keys(a); if (ka.length !== Object.keys(b).length) return false;
+    for (var i = 0; i < ka.length; i++) if (!Object.prototype.hasOwnProperty.call(b, ka[i]) || !same(a[ka[i]], b[ka[i]])) return false;
+    return true;
+  }
   fetchLive().catch(function () { return fetchBundled(); }).then(function (r) {
-    if (C && (C === r.data || JSON.stringify(C) === JSON.stringify(r.data))) return;
+    var keep = !cached && r.updated_at;
+    if (C && (C === r.data || same(C, r.data))) { if (keep) try { localStorage.setItem(CACHE, JSON.stringify(r)); } catch (e) {} return; }
     C = r.data; try { localStorage.setItem(CACHE, JSON.stringify(r)); } catch (e) {}
+    // A newer catalogue redraws the page: what was typed in a search box, and where the cursor was, carry over.
+    var qs = Array.prototype.map.call(document.querySelectorAll('form.search input[name="q"]'), function (x) { return x.value; }),
+      fi = Array.prototype.indexOf.call(document.querySelectorAll('form.search input[name="q"]'), document.activeElement);
     var y = window.scrollY; render(); window.scrollTo(0, y);
+    Array.prototype.forEach.call(document.querySelectorAll('form.search input[name="q"]'), function (x, i) { if (qs[i] && !x.value) x.value = qs[i]; if (i === fi) x.focus({ preventScroll: true }); });
   }).catch(function () { if (!C) app.innerHTML = '<div class="wrap"><main id="main"><h1>Sorry</h1><p>The website could not load. Please refresh, or call us.</p></main></div>'; });
 })();

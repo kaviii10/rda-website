@@ -32,10 +32,12 @@ def shell(base, s, noindex, title, admin=False, sb=''):
 or email <a href="mailto:{E(s.get("email"))}">{E(s.get("email"))}</a>.</p></div></noscript>''')
     scripts = (f'<script src="{base}/static/js/config.js"></script>' +
                (f'<script src="{base}/static/js/vendor/supabase.js"></script><script src="{base}/static/js/admin.js"></script>' if admin else f'<script src="{base}/static/js/app.js"></script>'))
+    # A first visit fetches the bundled catalogue while app.js downloads, and the Supabase connection opens early.
+    hints = f'<link rel="preload" href="{base}/data/catalogue.json" as="fetch" crossorigin>' + (f'<link rel="preconnect" href="{sb}" crossorigin>' if sb else '')
     return f'''<!DOCTYPE html><html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">{robots}
 <meta http-equiv="Content-Security-Policy" content="{csp(sb)}"><meta name="referrer" content="strict-origin-when-cross-origin">{app_meta}
 <title>{E(title)}</title><meta name="description" content="{E(s.get("hero_text"))}">
-{'' if admin else f'<link rel="preload" href="{base}/static/fonts/big-shoulders-display-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>'}<link rel="stylesheet" href="{base}/static/css/{css}"><link rel="icon" href="{base}/static/img/favicon.svg" type="image/svg+xml"></head><body>
+{'' if admin else f'<link rel="preload" href="{base}/static/fonts/big-shoulders-display-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>' + hints}<link rel="stylesheet" href="{base}/static/css/{css}"><link rel="icon" href="{base}/static/img/favicon.svg" type="image/svg+xml"></head><body>
 {body}
 {scripts}</body></html>'''
 
