@@ -2655,3 +2655,36 @@ h1 .num,h2 .num,.sh .num,.pg-h2 .num{font-size:inherit;letter-spacing:inherit}
 @media (max-width:1120px){.util-x{display:none}.util-y{display:inline}}
 @media (max-width:960px){.util-l{display:none}}
 @media (max-width:900px){.util-in{min-height:42px}.util-p{font-size:19px}}
+
+/* The top of the page as one piece: the kraft of the top bar carries down as a frame, and the seasonal strip and
+   the opening footage sit in it as lit panels: a warm light round their edges, as if a lamp were on behind a door,
+   brightest where the two meet, an ink shadow under each, and a lit line under the header. */
+.top{box-shadow:0 2px 0 #f4631e,0 3px 0 #ffd79a,0 5px 18px rgba(255,140,50,.4)}
+.pw{background:var(--kraft);padding:18px 22px 0}
+.pw .promo{box-shadow:0 0 0 1.5px #ffd79a,0 0 18px 3px rgba(255,150,60,.55),0 0 44px 8px rgba(255,120,40,.22),7px 7px 0 1.5px var(--ink)}
+.ihw{background:var(--kraft);padding:20px 22px 30px}
+.ihw .ih{box-shadow:0 0 0 1.5px #ffd79a,0 0 18px 3px rgba(255,150,60,.55),0 0 44px 8px rgba(255,120,40,.22),7px 7px 0 1.5px var(--ink)}
+.lt{position:absolute;left:7%;right:7%;height:2px;z-index:6;pointer-events:none;background:linear-gradient(90deg,transparent,#fff1d0 22%,#ffc070 50%,#fff1d0 78%,transparent);box-shadow:0 0 14px 5px rgba(255,170,80,.7)}
+.lt-b{bottom:0}.lt-t{top:0}
+@media (max-width:700px){.pw{padding:14px 12px 0}.ihw{padding:16px 12px 22px}}
+@media (prefers-reduced-motion:no-preference){.lt{animation:lt-in 1.6s var(--ease) both}}
+@keyframes lt-in{from{opacity:0;transform:scaleX(.2)}to{opacity:1;transform:none}}
+/* Inner page title: a lit paper panel hung in the kraft frame on brass hinges */
+.ihw,.phw{position:relative}
+.phw{background:var(--kraft);padding:20px 22px 30px}
+.phx{position:relative;background:var(--paper);padding:34px 40px 40px;box-shadow:0 0 0 1.5px #ffd79a,0 0 18px 3px rgba(255,150,60,.55),0 0 44px 8px rgba(255,120,40,.22),7px 7px 0 1.5px var(--ink)}
+.phx .crumbs{margin:0 0 26px}
+.phx .pg-h{margin:0}
+.phx h1{text-shadow:4px 4px 0 var(--orange)}
+.phw+.pg-a{padding-top:56px}.phw+.pg-b{padding-top:40px}
+.hgx{position:absolute;left:7px;width:30px;height:66px;z-index:8;pointer-events:none;border-radius:3px;
+ background:linear-gradient(90deg,#6e4f22 0,#c99a4a 18%,#f3dc9c 38%,#fff3cc 46%,#d6aa5a 62%,#8a6428 100%);
+ box-shadow:3px 3px 0 rgba(20,18,16,.6),0 0 12px 2px rgba(255,190,90,.45),inset 0 1px 0 rgba(255,255,255,.6)}
+.hgx::before{content:'';position:absolute;left:14px;top:0;bottom:0;width:2px;background:rgba(70,45,10,.55)}
+.hgx::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at 7px 14px,#5a3f16 2.2px,transparent 2.8px),radial-gradient(circle at 7px 52px,#5a3f16 2.2px,transparent 2.8px),radial-gradient(circle at 23px 14px,#5a3f16 2.2px,transparent 2.8px),radial-gradient(circle at 23px 52px,#5a3f16 2.2px,transparent 2.8px)}
+.hgx1{top:56px}.hgx2{bottom:64px}
+@media (max-width:700px){.phw{padding:14px 12px 22px}.phx{padding:24px 20px 28px}
+ .hgx{left:2px;width:18px;height:56px}.hgx::before{left:8px}
+ .hgx::after{background:radial-gradient(circle at 4px 12px,#5a3f16 1.8px,transparent 2.4px),radial-gradient(circle at 4px 44px,#5a3f16 1.8px,transparent 2.4px),radial-gradient(circle at 13px 12px,#5a3f16 1.8px,transparent 2.4px),radial-gradient(circle at 13px 44px,#5a3f16 1.8px,transparent 2.4px)}
+ .hgx1{top:40px}.hgx2{bottom:44px}.phw+.pg-a,.phw+.pg-b{padding-top:28px}}
+@media print{.hgx,.lt{display:none}}

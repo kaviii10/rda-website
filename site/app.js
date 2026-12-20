@@ -157,6 +157,7 @@
   function head(ey, title, lead, aside) {
     return '<header class="pg-h" data-rv>' + (ey ? '<p class="pg-ey">' + ey + '</p>' : '') + '<h1>' + title + '</h1>' + (lead ? '<p class="pg-l">' + lead + '</p>' : '') + (aside || '') + '</header>';
   }
+  var HINGES = '<i class="hgx hgx1" aria-hidden="true"></i><i class="hgx hgx2" aria-hidden="true"></i>';
   var PHONE = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6.6 3.5 9 3l1.6 4.2-2 1.4a11 11 0 0 0 5.8 5.8l1.4-2L20 14v2.4c0 1-.8 1.7-1.8 1.6C10.5 17.4 6 12.9 5 5.3 4.9 4.3 5.6 3.5 6.6 3.5z" fill="currentColor"/></svg>';
   var LENS = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
   // band: an optional full-width head that sits above the sidebar and the page (range pages).
@@ -179,6 +180,12 @@
     var nav = [['/doors/', 'Doors'], ['/hardware/', 'Hardware'], ['/mouldings/', 'Timber'], ['/gallery/', 'Our work'], ['/about/', 'About us'], ['/contact/', 'Contact us']];
     var withSide = side !== 'full' && side !== false;
     body = body.replace('<!--chips-->', withSide ? chips(active) : '');
+    // An inner page's title sits in its own lit panel in the kraft frame, under the seasonal strip.
+    if (!band && side !== 'full' && body.indexOf('<header class="pg-h"') === 0) {
+      var he = body.indexOf('</header>') + 9;
+      band = '<div class="phw"><div class="phx"><i class="lt lt-t" aria-hidden="true"></i>' + crumbs(crumb) + body.slice(0, he) + '</div>' + HINGES + '</div>';
+      body = body.slice(he);
+    }
     var main = side === 'full' ? '<main id="main" class="home">' + body + '</main>' : !withSide ? (band ? '<main id="main">' + band.replace('<!--crumbs-->', crumbs(crumb)) + '<div class="wx pg pg-a">' + body + '</div></main>' : '<div class="wx pg"><main id="main">' + crumbs(crumb) + body + '</main></div>')
       : (band ? band.replace('<!--crumbs-->', crumbs(crumb)) : '') + '<div class="wx pg cols' + (band ? ' pg-b' : '') + '"><div class="side">' + sidebar(active) + '</div><div class="rx-bd" data-range="0" aria-hidden="true"></div><main id="main">' + (band ? '' : crumbs(crumb)) + body + '</main></div>';
     var addr = esc(s.address || '').replace(', ', '<br>');
@@ -190,7 +197,7 @@
       '<nav class="mainnav" aria-label="Main">' + nav.map(function (n) { return '<a href="' + u(n[0]) + '"' + (here(n[0]) ? ' class="on" aria-current="page"' : '') + '>' + n[1] + '</a>'; }).join('') + '</nav>' +
       '<form class="search" action="' + u('/search/') + '" method="get" role="search"><input name="q" type="search" placeholder="Search doors" aria-label="Search doors, codes, timbers"><button aria-label="Search"><svg viewBox="0 0 24 24" width="18" height="18"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></form>' +
       hpills(s) + '<a class="svh" href="' + u('/saved/') + '" aria-label="Saved">' + HEART + '<span class="svn">0</span></a><a class="qbtn" href="' + u('/quote/') + '">Quote list <span id="qcount">0</span></a><button type="button" class="m-srch" data-menu="1" aria-label="Search and menu">' + LENS + '</button></div></header>' +
-      promoStrip(s) + main +
+      (function (p) { return p ? '<div class="pw">' + p + '</div>' : ''; })(promoStrip(s)) + main +
       closing(s) + '<footer class="foot cf" data-bg="ink"><div class="wx cf-g"><div class="cf-ld"><h2>Trade account?</h2><p>Builders, resellers and joiners: ask us about trade pricing and ordering.</p>' +
       '<p class="cf-bt"><a class="pill cf-t" href="' + u('/trade-account/') + '">Trade enquiries <i>' + ARR + '</i></a><a class="pill cf-o" href="' + u('/where-to-buy/') + '">Where to buy</a></p></div>' +
       '<div class="cf-sm"><div><h3>The site</h3><p>' + nav.map(function (n) { return '<a href="' + u(n[0]) + '">' + n[1] + '</a>'; }).join('<br>') + '</p></div>' +
@@ -384,7 +391,7 @@
     return '<div class="promo' + (m[0][4] && promoAt === 0 ? ' is-xm' : '') + (xs ? ' xs-on' : '') + '" role="region" aria-label="Good to know">' + (xs ? '<span class="xs" aria-hidden="true"></span>' : '') + '<button class="promo-b promo-l" data-promo="-1" aria-label="Previous message">' + ARL + '</button><div class="promo-in" aria-live="polite">' +
       m.map(function (x, i) { var on = i === promoAt; return '<p class="promo-m' + (on ? ' on' : '') + (x[4] ? ' pm-xm' : '') + '"' + (on ? '' : ' aria-hidden="true"') + '><b' + (x[4] ? ' data-t="' + esc(x[0]) + '"' : '') + '>' + esc(x[0]) + '</b><span class="pm-t"><span class="pm-x">' + esc(x[1]) + '</span>' +
         (x[2] ? ' <a href="' + u(x[2]) + '"' + (on ? '' : ' tabindex="-1"') + '>' + esc(x[3]) + '</a>' : '') + '</span></p>'; }).join('') +
-      '</div><button class="promo-b promo-r" data-promo="1" aria-label="Next message">' + ARR + '</button>' + (xs && !CALM ? '<div class="promo-k">' : '') + '<span class="promo-p" aria-hidden="true">' + m.map(function (x, i) { return '<i' + (i === promoAt ? ' class="on"' : '') + '><b></b></i>'; }).join('') + '</span>' +
+      '</div><button class="promo-b promo-r" data-promo="1" aria-label="Next message">' + ARR + '</button>' + (xs && !CALM ? '<div class="promo-k">' : '') + '<i class="lt lt-b" aria-hidden="true"></i><span class="promo-p" aria-hidden="true">' + m.map(function (x, i) { return '<i' + (i === promoAt ? ' class="on"' : '') + '><b></b></i>'; }).join('') + '</span>' +
       (xs && !CALM ? '<button type="button" class="xs-p' + (xsUser ? ' off' : '') + '" aria-label="' + (xsUser ? 'Play' : 'Pause') + ' the ' + (seasonNow() === 'ny' ? 'New Year' : 'Christmas') + ' scene">' + PAUSE + PLAY + '</button></div>' : '') + '</div>';
   }
   // Slides to the next message (or back): the old one leaves one way, the new one comes in from the other side.
@@ -929,10 +936,10 @@
     var cta = '<div class="ih-c"><a class="ih-q" href="' + u('/quote/') + '"><span class="k">' + (qn ? 'Your quote list' : 'Quote list, not a cart') + '</span><b>' + (qn ? 'Review and send' : 'Start a quote') + BAR + '</b>' +
       '<span class="d">' + (qn ? '<span class="num">' + qn + '</span> item' + (qn === 1 ? '' : 's') + ' on your list. Send it when you are ready; we reply with prices.' : 'Add doors as you browse. Send one list. We reply with prices.') + '</span></a>' +
       '<details class="ih-w"><summary>Warehouse: ' + esc(suburb(s.address)) + ' ' + CHEV + '</summary><div class="ih-wd">' + whBody(s) + '</div></details></div>';
-    var hero = '<section class="ih" data-bg="paper" aria-label="Royal Doors Australia">' + '<div class="ih-s">' + slides + '</div><span class="ih-sh" aria-hidden="true"></span>' +
+    var hero = '<div class="ihw"><section class="ih" data-bg="paper" aria-label="Royal Doors Australia">' + '<i class="lt lt-t" aria-hidden="true"></i><div class="ih-s">' + slides + '</div><span class="ih-sh" aria-hidden="true"></span>' +
       '<div class="ih-l"><p class="ih-k">' + (hc.k ? esc(hc.k) : 'Timber doors · ' + esc(suburb(s.address)) + ', Sydney') + '</p><h1>' + BAR + title + '</h1></div>' + cta +
       (sl.length > 1 || !CALM ? '<div class="ih-ctl">' + (sl.length > 1 ? '<span class="ih-ds">' + sl.map(function (x, i) { return '<button type="button" class="ih-dt' + (i ? '' : ' on') + '" aria-label="Show slide ' + (i + 1) + ' of ' + sl.length + '"' + (i ? '' : ' aria-current="true"') + '></button>'; }).join('') + '</span>' : '') +
-        (REDUCE && CALM ? '' : '<button type="button" class="ih-p" aria-label="Pause the slides and footage">' + PAUSE + PLAY + '</button>') + '</div>' : '') + '</section>';
+        (REDUCE && CALM ? '' : '<button type="button" class="ih-p" aria-label="Pause the slides and footage">' + PAUSE + PLAY + '</button>') + '</div>' : '') + '</section>' + HINGES + '</div>';
 
     // 2. Shop by range: a flat colour tile for each group, gliding sideways.
     var used = {}, rg = rgList(), rc = hcopy(s, 'range');
