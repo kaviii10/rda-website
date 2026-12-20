@@ -484,7 +484,7 @@
   // takes over its slot by itself. 'heritage' is the black and white photo from Business details (heritage_photo),
   // a slide only when there is one. No clip plays twice on one page.
   var MEDIA = {
-    hero: [['hero-1', 'people/child-through-timber-doors'], 'heritage', ['hero-2', 'people/timber-door-delivery'], ['hero-3', 'people/joiner-planing-bench']],
+    hero: [['hero-1', 'people/timber-warehouse-stacks'], 'heritage', ['hero-2', 'people/forklift-timber-packs'], ['hero-3', 'people/joiner-planing-bench']],
     cedar5: ['loops/cedar5-swing'],   // Cedar 5 opening a few degrees (Blender); the render on its stage until then
     madrid: ['loops/pull-handle'],    // the Blender pull-handle loop; the catalogue render on its stage until then
     closing: ['closing', 'people/joiner-plough-plane-detail'],
@@ -832,13 +832,13 @@
   function whyCards(s) {
     var P0 = function (n) { return MF[n + '-phone.jpg'] ? u('/static/video/' + n + '-phone.jpg') : ''; };
     var ts = (C.timbers || []).length;
-    var dv = !!P0('people/timber-door-delivery'), gr = !!P0('people/timber-grain-macro');
+    var gr = !!P0('people/timber-grain-macro');
     // [id, tag, title, page, page label, picture, mark, alt, label on a still that is not stock]
-    var l = [['made', 'Made to order', 'Made to your size and timber', '/delivery/', 'Delivery & lead times', dv ? P0('people/timber-door-delivery') : P0('people/joiner-planing-bench'), dv ? 'lever' : 'bench', dv ? 'A timber entrance door with a lever handle' : 'A joiner planing timber at a bench'],
+    var l = [['made', 'Made to order', 'Made to your size and timber', '/delivery/', 'Delivery & lead times', P0('people/joiner-planing-bench'), 'bench', 'A joiner planing timber at a bench'],
       s.warranty_years ? ['warranty', 'Warranty', s.warranty_years + '-year warranty', '/terms/', 'Terms & warranty', u('/static/img/home/cedar5-door.jpg'), 'tick', 'Cedar 5 door, front view', 'Visualisation'] : null,
       ['trade', 'Trade', 'Trade enquiries welcome', '/trade-account/', 'Trade', P0('people/workshop-panel-saw'), 'saw', 'A joiner cutting a timber panel in a workshop'],
       ts ? ['timber', 'Timber', ts + ' timbers', '/timbers/', 'Timber species', gr ? P0('people/timber-grain-macro') : P0('people/joiner-plough-plane-detail'), gr ? 'grain' : 'shav', gr ? 'Timber grain, close up' : 'Timber shavings under a plough plane'] : null,
-      ['where', 'Buy direct', 'Where to buy', '/where-to-buy/', 'Girraween, and resellers', P0('people/child-through-timber-doors'), 'door', 'A child walking through open timber doors']];
+      ['where', 'Buy direct', 'Where to buy', '/where-to-buy/', 'Girraween, and resellers', P0('people/timber-warehouse-stacks'), 'door', 'Stacks of timber door blanks in a warehouse']];
     var cf = {}; (Array.isArray(s.why) ? s.why : []).forEach(function (c) { if (c && typeof c.id === 'string') cf[c.id] = c; });
     return l.filter(Boolean).map(function (x) {
       var c = cf[x[0]] || {}; if (c.on === false) return '';
@@ -1572,13 +1572,11 @@
   // Who made the mood photos and footage: stock, not RDA's work. Shown on About and on Terms.
   var CREDITS = '<p class="credits">Photos and footage tagged “Mood photo” or “Mood footage” are free stock, used to set the scene: they show other people’s homes and workshops, not Royal Doors Australia’s work. ' +
     'Footage from Pexels (Pexels Licence), trimmed, looped, cropped and colour graded: ' +
-    '<a href="https://www.pexels.com/video/a-bow-walking-through-an-open-wooden-door-3326746/" rel="noopener" target="_blank">A Bow Walking Through An Open Wooden Door</a> by Taryn Elliott; ' +
     '<a href="https://www.pexels.com/video/a-man-working-at-a-carpentry-workshop-7492602/" rel="noopener" target="_blank">A Man Working at a Carpentry Workshop</a> by cottonbro studio; ' +
     '<a href="https://www.pexels.com/video/5972622/" rel="noopener" target="_blank">a joiner planing at a bench</a>, ' +
     '<a href="https://www.pexels.com/video/5972641/" rel="noopener" target="_blank">a joiner planing by a window</a> and ' +
     '<a href="https://www.pexels.com/video/5973233/" rel="noopener" target="_blank">a plough plane, close up</a>, by a Pexels contributor. ' +
     'Footage from Mixkit (Mixkit Stock Video Free License), trimmed, looped, cropped and colour graded: ' +
-    '<a href="https://mixkit.co/free-stock-video/delivering-a-package-to-the-door-of-a-house-31155/" rel="noopener" target="_blank">Delivering a package to the door of a house</a>, ' +
     '<a href="https://mixkit.co/free-stock-video/large-wooden-boards-stacked-in-a-carpentry-39696/" rel="noopener" target="_blank">Large wooden boards stacked in a carpentry</a> and ' +
     '<a href="https://mixkit.co/free-stock-video/detailed-tour-of-the-surface-of-a-wooden-board-34496/" rel="noopener" target="_blank">Detailed tour of the surface of a wooden board</a>, by a Mixkit contributor. ' +
     'Footage from Coverr (Coverr License), trimmed, looped, cropped and colour graded: ' +
