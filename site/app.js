@@ -12,7 +12,7 @@
   // ── helpers ──────────────────────────────────────────────────────────────────
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function u(p) { return BASE + p; } // site link
-  function img(p) { return !p ? u('/static/img/no-photo.svg') : /^https?:/.test(p) ? p : u(p); }
+  function img(p) { p = String(p || ''); return /^https:\/\//i.test(p) ? p : /^\/(?!\/)/.test(p) ? u(p) : u('/static/img/no-photo.svg'); }
   function tel(s) { return String(s || '').replace(/[^0-9+]/g, ''); }
   function paras(t) { return String(t || '').split(/\n\s*\n/).filter(function (p) { return p.trim(); }).map(function (p) { return '<p>' + esc(p).replace(/\n/g, '<br>') + '</p>'; }).join(''); }
   function S() { return C.settings || {}; }
@@ -104,7 +104,7 @@
   }
   function crumbs(items) {
     if (!items) return '';
-    return '<nav class="crumbs" aria-label="Breadcrumb">' + ['<a href="' + u('/') + '">Home</a>'].concat(items.map(function (x) { return x[1] ? '<a href="' + u(x[1]) + '">' + esc(x[0]) + '</a>' : '<span aria-current="page">' + esc(x[0]) + '</span>'; })).join('<i aria-hidden="true"></i>') + '</nav>';
+    return '<nav class="crumbs" aria-label="Breadcrumb">' + ['<a href="' + u('/') + '">Home</a>'].concat(items.map(function (x) { return x[1] ? '<a href="' + esc(u(x[1])) + '">' + esc(x[0]) + '</a>' : '<span aria-current="page">' + esc(x[0]) + '</span>'; })).join('<i aria-hidden="true"></i>') + '</nav>';
   }
   // The head of every inner page, in the home page's voice: a small label, a large title, a calm line under it.
   function head(ey, title, lead, aside) {
@@ -499,7 +499,7 @@
   function form(kind, extra, button) {
     return '<form class="form" data-kind="' + esc(kind) + '"><div class="two"><label>Your name<input name="name" required autocomplete="name" maxlength="200"></label><label>Phone<input name="phone" required autocomplete="tel" maxlength="60"></label></div>' +
       '<div class="two"><label>Email<input name="email" type="email" autocomplete="email" maxlength="200"></label><label>Suburb<input name="suburb" autocomplete="address-level2" maxlength="200"></label></div>' + (extra || '') +
-      '<label>Message<textarea name="message" rows="5" maxlength="4000"></textarea></label><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">' +
+      '<label>Message<textarea name="message" rows="5" maxlength="3000"></textarea></label><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">' +
       '<p class="err" role="alert" hidden></p><button class="pill pk">' + esc(button || 'Send') + ' <i>' + ARR + '</i></button></form>';
   }
   function link(href, text) { return '<a class="tl" href="' + u(href) + '">' + esc(text) + ' <i>' + ARR + '</i></a>'; }
@@ -1397,8 +1397,8 @@ frame('Contact us', head('Contact us', 'Come and see the doors.', 'Visit the war
       steps(1).replace('class="steps"', 'class="steps steps-l"') + '</div><div class="qt" id="qt"><div id="qlist"></div><div class="qt-f"><div class="qsum" id="qsum" aria-live="polite"></div><div class="fcard" data-rv><h2>Send the list</h2>' + form('Quote request', '', 'Send quote request') + '</div></div></div>', [['Quote list']], null, false);
     var box = document.getElementById('qlist'), qt = document.getElementById('qt'), qh = document.getElementById('qh');
     var chip = function (f, i, label, val, opts) {
-      if (opts.length > 1) return '<label class="qc"><span>' + label + '</span><select data-f="' + f + '" data-i="' + i + '">' + (opts.indexOf(val) < 0 && val ? '<option selected>' + esc(val) + '</option>' : '') + opts.map(function (o) { return '<option' + (o === val ? ' selected' : '') + '>' + esc(o) + '</option>'; }).join('') + '</select></label>';
-      if (f === 'size') return '<label class="qc"><span>' + label + '</span><input data-f="size" data-i="' + i + '" value="' + esc(val || '') + '" placeholder="Height × width, mm" maxlength="120"></label>';
+      if (opts.length > 1) return '<label class="qc"><span>' + esc(label) + '</span><select data-f="' + f + '" data-i="' + i + '">' + (opts.indexOf(val) < 0 && val ? '<option selected>' + esc(val) + '</option>' : '') + opts.map(function (o) { return '<option' + (o === val ? ' selected' : '') + '>' + esc(o) + '</option>'; }).join('') + '</select></label>';
+      if (f === 'size') return '<label class="qc"><span>' + esc(label) + '</span><input data-f="size" data-i="' + i + '" value="' + esc(val || '') + '" placeholder="Height × width, mm" maxlength="120"></label>';
       return val ? '<span class="qc qc-s"><span>' + label + '</span><b>' + esc(val) + '</b></span>' : '';
     };
     function summary(l) {
@@ -1510,7 +1510,7 @@ frame('Contact us', head('Contact us', 'Come and see the doors.', 'Visit the war
     '<path d="M26.6 19.5C26.4 25 24.4 27.6 19.6 29 13.8 30.6 11.2 33.8 10.8 39.2L9.2 67C8.8 79 9.4 91.5 10.3 101.6 10.7 106.6 15.1 106.4 15.1 101.8L15.6 71.5C15.9 61.5 16.5 52.5 17.7 46.5L18.4 63C18.8 75.6 18 87.5 17.9 98L19.1 148C19.5 166 20.5 181.5 21 192.6 21.2 196.4 17.6 197.4 15.6 198.3 14.4 199.4 15.2 200 17.2 200H26.4C27.6 200 28 199 28 197.6L28.7 150C28.9 133 29.5 118.5 30.3 110.4 31.2 118.5 32 132.5 32.5 149.5L35 195.8C35.2 198.4 36 199.6 37.6 199.6H47.4C49.2 199.6 49.3 197.8 47.6 196.9 45.4 195.6 44 194.4 43.8 191.4 43.2 179 42.6 163.5 42 147.6L42.4 98C42.2 87.5 41.4 75.6 41.8 63L42.4 46.5C43.6 52.5 44.3 61.5 44.6 71.5L45.1 101.8C45.1 106.4 49.5 106.6 49.9 101.6 50.8 91.5 51.4 79 51 67L49.4 39.2C49 33.8 46.4 30.6 40.6 29 35.8 27.6 33.8 25 33.6 19.5Z"/></g></svg>';
   var BADGE = '<span class="badge-l"><img src="' + u('/static/img/brand/logo-front-720.jpg') + '" alt="The Royal Doors Australia badge, stitched in white on navy" width="720" height="450"></span>';
   P.thanks = function () {
-    var k = new URLSearchParams(location.search).get('k') || 'enquiry';
+    var k = new URLSearchParams(location.search).get('k') || 'enquiry'; if (['contact', 'enquiry', 'quote request', 'trade enquiry'].indexOf(k.toLowerCase()) < 0) k = 'enquiry';
     frame('Thank you', '<div class="done-pg">' + BADGE +
       '<h1>Thank you.</h1><p class="pg-l">We have your ' + esc(k.toLowerCase()) + ' and will be in touch soon.</p>' + nextUp(S(), 'nx-t') + '<p class="nx-ph">Rather talk? Call ' + esc(S().contact_name || 'us') + ' on <a href="tel:' + esc(tel(S().phone)) + '">' + esc(S().phone) + '</a></p><p class="pills"><a class="pill pk" href="' + u('/doors/') + '">Back to the doors <i>' + ARR + '</i></a><a class="pill pl" href="' + u('/') + '">Home</a></p></div>', null, null, false);
   };

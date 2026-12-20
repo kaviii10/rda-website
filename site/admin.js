@@ -19,7 +19,7 @@
 
   // ── helpers ──────────────────────────────────────────────────────────────────
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-  function img(p) { return !p ? BASE + '/static/img/no-photo.svg' : /^https?:/.test(p) ? p : BASE + p; }
+  function img(p) { p = String(p || ''); return /^https:\/\//i.test(p) ? p : /^\/(?!\/)/.test(p) ? BASE + p : BASE + '/static/img/no-photo.svg'; }
   function slug(s) { return String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'item'; }
   function $(sel) { return root.querySelector(sel); }
   function $$(sel) { return Array.prototype.slice.call(root.querySelectorAll(sel)); }
@@ -431,7 +431,7 @@
         weeks.push([(i === 0 ? 'This week' : a.toLocaleDateString('en-AU', { day: 'numeric', month: 'short' })), es.filter(function (e) { var t = new Date(e.created_at); return t >= a && t < b; }).length]); }
       var doors = Object.create(null), subs = Object.create(null);
       es.forEach(function (e) {
-        (Array.isArray(e.items) ? e.items : []).forEach(function (x) { var k = String(x.code || '').trim(); if (k) doors[k] = (doors[k] || 0) + (Math.floor(num(x.qty, 999)) || 1); });
+        (Array.isArray(e.items) ? e.items : []).forEach(function (x) { x = x && typeof x === 'object' ? x : {}; var k = String(x.code || '').trim(); if (k) doors[k] = (doors[k] || 0) + (Math.floor(num(x.qty, 999)) || 1); });
         var s = String(e.suburb || '').trim(); if (s) { s = s.replace(/\b\w/g, function (c) { return c.toUpperCase(); }); subs[s] = (subs[s] || 0) + 1; }
       });
       var top = function (o, n) { return Object.keys(o).map(function (k) { return [k, o[k]]; }).sort(function (a, b) { return b[1] - a[1]; }).slice(0, n); };
@@ -452,7 +452,7 @@
       var e = r.data; if (!e) { flash = 'That order was not found.'; return goTo('#orders'); }
       var s = C.settings || {};
       var q = e.quote || { no: 'Q-' + String(e.id).padStart(5, '0'), date: today(), valid_days: parseInt(s.quote_valid_days, 10) || 30, delivery: '', notes: s.quote_terms || '',
-        lines: (Array.isArray(e.items) && e.items.length ? e.items : [{}]).map(function (x) { return { desc: x.code ? [x.code + ' ' + (x.name || ''), x.option, x.size, x.timber].filter(Boolean).join(', ') : '', qty: x.qty || 1, unit: x.code ? priceOf(x.code) : '' }; }) };
+        lines: (Array.isArray(e.items) && e.items.length ? e.items : [{}]).map(function (x) { x = x && typeof x === 'object' ? x : {}; return { desc: x.code ? [x.code + ' ' + (x.name || ''), x.option, x.size, x.timber].filter(Boolean).join(', ') : '', qty: x.qty || 1, unit: x.code ? priceOf(x.code) : '' }; }) };
       function read() {
         var f = $('#qf');
         q.lines = $$('[data-l]').map(function (row) { return { desc: row.querySelector('[name=desc]').value.slice(0, 300), qty: row.querySelector('[name=qty]').value, unit: row.querySelector('[name=unit]').value }; }).slice(0, 60);
