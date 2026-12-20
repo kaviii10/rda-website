@@ -38,7 +38,7 @@
   function busy(btn, on) { if (btn) { btn.disabled = on; if (on) { btn.dataset.t = btn.textContent; btn.textContent = 'Saving…'; } else if (btn.dataset.t) btn.textContent = btn.dataset.t; } }
 
   function shell(body) {
-    var nav = me ? '<nav class="anav" id="anav"><a href="#today">Today</a><a href="#orders">Orders</a><a href="#new">New order</a><a href="#money">Money</a><a href="#customers">Customers</a><a href="#numbers">Numbers</a><a href="#doors">Doors</a><a href="#home">Home page</a><a href="#notices">Notices</a><a href="#work">Our work</a><a href="#settings">Business details</a><a href="#ranges">Ranges</a><a href="#timbers">Timbers</a><a href="#history">History</a><a href="#easier">Easier to read</a><a href="#password">Password &amp; code app</a><a href="' + BASE + '/" target="_blank">View website ↗</a><button id="logout">Log out</button></nav>' : '';
+    var nav = me ? '<nav class="anav" id="anav"><a href="#today">Today</a><a href="#orders">Orders</a><a href="#new">New order</a><a href="#money">Money</a><a href="#customers">Customers</a><a href="#numbers">Numbers</a><a href="#doors">Doors</a><a href="#home">Home page</a><a href="#notices">Notices</a><a href="#work">Our work</a><a href="#settings">Business details</a><a href="#ranges">Ranges</a><a href="#timbers">Timbers</a><a href="#history">History</a><a href="#setup">Set up this phone</a><a href="#easier">Easier to read</a><a href="#password">Password &amp; code app</a><a href="' + BASE + '/" target="_blank">View website ↗</a><button id="logout">Log out</button></nav>' : '';
     var bar = me ? '<nav class="abar" aria-label="Quick menu"><a href="#today"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/></svg>Today</a><a href="#orders"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l2-8h12l2 8v6H4zM4 13h5l1 2h4l1-2h5"/></svg>Orders</a><a href="#new" class="ab-new"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>New</a><a href="#money"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v10H3zM12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5M6 10v4M18 10v4"/></svg>Money</a><button type="button" id="amore" aria-expanded="false" aria-controls="anav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>More</button></nav>' : '';
     root.innerHTML = '<header class="ah"><a href="#today" class="alogo"><span class="alg">' + LOGO + '</span> Website admin</a>' + nav + '</header>' + bar + '<main class="am">' + (flash ? '<p class="msg" role="status">' + esc(flash) + '</p>' : '') + body + '</main>';
     if (body.indexOf('<p class="loading">') < 0) flash = ''; // a "Loading…" screen keeps the message for the page that follows
@@ -165,8 +165,9 @@
     $('#back').onclick = function (e) { e.preventDefault(); sb.auth.signOut().then(function () { vLogin(); }); };
   }
   // The authenticator app section on the Password page: set it up (scan, type a code) or turn it off.
-  function appBox() {
+  function appBox(after, go) {
     var box = $('#mfa'); if (!box) return;
+    var done = after || function () { vPassword(); };
     sb.auth.mfa.listFactors().then(function (r) {
       if (r.error) throw r.error;
       var all = (r.data && r.data.all) || [], on = all.filter(function (x) { return x.factor_type === 'totp' && x.status === 'verified'; })[0];
@@ -176,7 +177,7 @@
         $('#mfaoff').onclick = function () {
           if (!confirm('Turn the code app off? Then your password alone will open the admin.')) return;
           var b = this; busy(b, true);
-          sb.auth.mfa.unenroll({ factorId: on.id }).then(function (x) { busy(b, false); if (x.error) return fail(x.error); flash = 'The code app is off.'; vPassword(); });
+          sb.auth.mfa.unenroll({ factorId: on.id }).then(function (x) { busy(b, false); if (x.error) return fail(x.error); flash = 'The code app is off.'; done(); });
         };
         return;
       }
@@ -197,16 +198,17 @@
             '<form id="mfaf"><ol class="steps" start="3"><li>Type the 6-digit code the app now shows.</li></ol><label>6-digit code<input name="code" required inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6"></label>' +
             '<div class="actions"><button class="primary">Turn it on</button><button class="btnl" type="button" id="mfacancel">Cancel</button></div></form>';
           var im = $('#qrimg'); if (im) im.src = qr;
-          $('#mfacancel').onclick = function () { sb.auth.mfa.unenroll({ factorId: d.id }).then(function () { appBox(); }); };
+          $('#mfacancel').onclick = function () { sb.auth.mfa.unenroll({ factorId: d.id }).then(function () { if (go) vSetup(); else appBox(after); }); };
           $('#mfaf').onsubmit = function (e) {
             e.preventDefault(); var bb = this.querySelector('button'); busy(bb, true);
             cav(d.id, this.elements.code.value.replace(/\D/g, '')).then(function (v) {
               busy(bb, false); if (v.error) return alert('That code is not right. The code changes every 30 seconds: type the one showing now.');
-              flash = 'The code app is on. From now on, log in with your password and then the code.'; vPassword();
+              flash = 'The code app is on. From now on, log in with your password and then the code.'; done();
             });
           };
         });
       };
+      if (go) $('#mfaon').click();
     }).catch(function () { box.innerHTML = '<h2>Code app</h2><p class="muted">Could not check the code app. Check the internet connection and open this page again.</p>'; });
   }
   // Reset with the recovery code Bala saved when he chose his password (no email needed).
@@ -246,7 +248,7 @@
         '<div class="actions"><button class="primary" id="go" disabled>Continue</button></div></div>');
       $('#copy').onclick = function () { if (navigator.clipboard) navigator.clipboard.writeText(code).then(function () { $('#copy').textContent = 'Copied'; }); };
       $('#ok').onchange = function () { $('#go').disabled = !this.checked; };
-      $('#go').onclick = function () { history.replaceState(null, '', location.pathname + '#today'); route(); };
+      $('#go').onclick = function () { history.replaceState(null, '', location.pathname + (why ? '#setup' : '#today')); route(); };
     });
   }
   function vPassword(first) {
@@ -1772,13 +1774,16 @@
       sb.from('enquiries').select('id, bay').eq('status', 'ready').limit(500),
       sb.from('change_requests').select('id, enquiry_id').is('done_at', null).limit(500),
       sb.from('invoices').select('id, due_date, asked_at').is('paid_on', null).lte('due_date', t).limit(2000),
-      sb.from('customers').select('id').not('user_id', 'is', null).eq('linked', false).limit(500)
+      sb.from('customers').select('id').not('user_id', 'is', null).eq('linked', false).limit(500),
+      setupLeft().catch(function () { return 0; })
     ]).then(function (rs) {
       if (location.hash !== at) return;
       var ready = got(rs[0]) || [], chs = got(rs[1]) || [], ask = (got(rs[2]) || []).filter(function (v) { return !v.asked_at || Date.now() - new Date(v.asked_at).getTime() > 3 * 864e5; }), na = got(rs[3]) || [], bd = backupDue();
       var chOrders = chs.map(function (c) { return c.enquiry_id; }).filter(function (x, i, a) { return a.indexOf(x) === i; });
       var tile = function (href, n, label, hot) { return '<a class="xt' + (hot ? ' hot' : '') + '" href="' + href + '"><b>' + n + '</b><span>' + esc(label) + '</span></a>'; };
+      var left = rs[4] || 0;
       box.innerHTML = '<div class="xts"><a class="xt xt-new" href="#new"><b>+</b><span>New order</span></a>' +
+        (left ? tile('#setup', left, left === 1 ? 'Set-up step left' : 'Set-up steps left', true) : '') +
         tile('#orders/ready', ready.length, 'To load') +
         (chOrders.length ? tile(chOrders.length === 1 ? '#order/' + chOrders[0] : '#tx-ch', chs.length, chs.length === 1 ? 'Change request' : 'Change requests', true) : '') +
         (ask.length ? tile('#money', ask.length, 'Did they pay?', true) : '') +
@@ -1787,6 +1792,47 @@
         (chOrders.length > 1 ? '<p class="xt-l" id="tx-ch">Changes asked on: ' + chOrders.map(function (id) { return '<a class="act" href="#order/' + id + '">#' + id + '</a>'; }).join(' ') + '</p>' : '');
       $$('.xt[href="#tx-ch"]').forEach(function (a) { a.onclick = function (ev) { ev.preventDefault(); var l = $('#tx-ch'); if (l) l.scrollIntoView({ block: 'center' }); }; });
     }).catch(function () { box.innerHTML = ''; });
+  }
+
+  // ── set up: the first-time checklist (and for each new phone or computer) ──
+  function isApp() { return !!(navigator.standalone || (window.matchMedia && matchMedia('(display-mode: standalone)').matches)); }
+  function setupGet() { try { var s = JSON.parse(localStorage.getItem('rda-admin-setup') || '{}'); return s && typeof s === 'object' ? s : {}; } catch (e) { return {}; } }
+  function setupSet(k, v) { var s = setupGet(); s[k] = v; try { localStorage.setItem('rda-admin-setup', JSON.stringify(s)); } catch (e) { /* private mode */ } }
+  function alertsOn() { return !!(window.Notification && Notification.permission === 'granted'); }
+  // How many set-up steps are left on this phone or computer: home screen, alerts, code app, text size, business details.
+  function setupLeft() {
+    var s = setupGet();
+    return sb.auth.mfa.listFactors().then(function (r) { return !!(r.data && r.data.totp && r.data.totp.length); }, function () { return true; }).then(function (app) {
+      return [isApp() || s.home, alertsOn() || s.noalerts, app, s.text, s.details].filter(function (x) { return !x; }).length;
+    });
+  }
+  function homeHow() {
+    var ua = navigator.userAgent;
+    if (/iPhone|iPad|iPod/.test(ua)) return '<ol class="steps"><li>This page must be open in <b>Safari</b>.</li><li>Tap the <b>Share</b> button (the square with an arrow pointing up).</li><li>Scroll down and tap <b>Add to Home Screen</b>, then <b>Add</b>.</li><li>Close Safari and open <b>RDA admin</b> from the new icon. You stay logged in.</li></ol>';
+    if (/Android/.test(ua)) return '<ol class="steps"><li>This page must be open in <b>Chrome</b>.</li><li>Tap <b>⋮</b> at the top right.</li><li>Tap <b>Add to Home screen</b> (or <b>Install app</b>), then <b>Add</b>.</li><li>Open <b>RDA admin</b> from the new icon.</li></ol>';
+    return '<p>On a computer, bookmark this page: press <b>' + (/Mac/.test(ua) ? '⌘ + D' : 'Ctrl + D') + '</b>.</p>';
+  }
+  function vSetup() {
+    var s = setupGet(), app = isApp();
+    var step = function (n, done, title, body) { return '<section class="card2 su' + (done ? ' su-ok' : '') + '"><h2><i>' + (done ? '✓' : n) + '</i> ' + title + (done ? ' <span class="pill p-paid">Done</span>' : '') + '</h2>' + body + '</section>'; };
+    shell('<h1>Set up</h1><p class="help lead">A few minutes, once on each phone or computer you use. Skip anything and come back later from <b>More → Set up this phone</b>.</p><div id="su"><p class="muted">Checking…</p></div>');
+    Promise.all([sb.rpc('has_recovery_code'), sb.auth.mfa.listFactors()]).then(function (r) {
+      var rc = r[0].data !== false, fac = !!(r[1].data && r[1].data.totp && r[1].data.totp.length), box = $('#su'); if (!box) return;
+      var ez = ezGet();
+      box.innerHTML =
+        step(1, true, 'Your password', '<p>Yours now. Change it any time under <b>Password &amp; code app</b>.</p>') +
+        step(2, rc, 'Recovery code', rc ? '<p>Keep it written down, away from your phone. It gets you back in if you forget the password or lose your phone.</p>' : '<p>You do not have one yet.</p><div class="actions"><a class="btnl" href="#password">Make a recovery code</a></div>') +
+        step(3, app || s.home, 'Put the admin on your home screen', app ? '<p>You are using it from the home screen icon.</p>' : homeHow() + (s.home ? '' : '<div class="actions"><button type="button" class="btnl" data-su="home">I have done that</button></div>')) +
+        step(4, alertsOn() || s.noalerts, 'Phone alerts', '<p>Your phone tells you when a new order or change request comes in.</p><p class="alerts" id="alerts"></p>' + (alertsOn() || s.noalerts ? '' : '<div class="actions"><button type="button" class="btnl" data-su="noalerts">Not on this device</button></div>')) +
+        step(5, fac, 'The code app', fac ? '<p>On. Each log in asks for your password and then the code from your phone.</p>' : '<p>The strongest lock on the admin: a code from your phone as well as your password. Takes two minutes.</p><div id="mfa"><div class="actions"><button type="button" class="primary" id="su-mfa">Set up the code app</button></div></div>') +
+        step(6, s.text, 'Text size', '<p>Pick what is easiest to read on this ' + esc(device()) + '.</p><div class="chips">' + EZ.map(function (x) { var on = (ez.size || '') === x[0]; return '<button type="button" class="chip' + (on ? ' on' : '') + '" data-ez="' + x[0] + '" aria-pressed="' + on + '">' + esc(x[1]) + '</button>'; }).join('') + '</div>' + (s.text ? '' : '<div class="actions"><button type="button" class="btnl" data-su="text">This is good</button></div>')) +
+        step(7, s.details, 'Check your business details', '<p>The phone, email, address, lead time and warranty the website shows.</p><div class="actions"><a class="btnl" href="#settings">Open business details</a>' + (s.details ? '' : '<button type="button" class="btnl" data-su="details">They are right</button>') + '</div>') +
+        '<div class="actions su-end"><a class="primary" href="#today">Go to Today</a></div>';
+      alertsBox();
+      var m = $('#su-mfa'); if (m) m.onclick = function () { $('#mfa').innerHTML = ''; appBox(function () { vSetup(); }, true); };
+      $$('[data-su]').forEach(function (b) { b.onclick = function () { setupSet(b.dataset.su, true); vSetup(); }; });
+      $$('#su [data-ez]').forEach(function (b) { b.onclick = function () { ezSet('size', b.dataset.ez); setupSet('text', true); vSetup(); }; });
+    }).catch(function () { var box = $('#su'); if (box) box.innerHTML = '<p>Could not load. Check the internet connection and open this page again.</p>'; });
   }
 
   // ── easier to read: bigger text and strong contrast, saved on this device ──
@@ -1824,7 +1870,7 @@
     if ((m = h.match(/^cust\/([0-9a-f-]{36})$/))) return vCust(m[1]);
     if ((m = h.match(/^new\/([0-9a-f-]{36})$/))) return vNew(m[1]);
     if ((m = h.match(/^money\/(\d{4}-\d{2})$/))) return vMoney(m[1]);
-    var v = { today: vToday, orders: vOrders, enquiries: vOrders, customers: vCustomers, numbers: vNumbers, doors: vDoors, home: vHome, notices: vNotices, work: vWork, settings: vSettings, ranges: vRanges, timbers: vTimbers, history: vHistory, new: function () { vNew(); }, money: function () { vMoney(); }, easier: vEasier }[h];
+    var v = { today: vToday, orders: vOrders, enquiries: vOrders, customers: vCustomers, numbers: vNumbers, doors: vDoors, home: vHome, notices: vNotices, work: vWork, setup: vSetup, settings: vSettings, ranges: vRanges, timbers: vTimbers, history: vHistory, new: function () { vNew(); }, money: function () { vMoney(); }, easier: vEasier }[h];
     (v || vToday)();
   }
   function start() {

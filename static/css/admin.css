@@ -411,3 +411,11 @@ html.ezc a{text-decoration-thickness:2px}
 .qr { margin: 10px 0; }
 .qr img { width: 200px; height: 200px; background: #fff; padding: 8px; border: 1px solid #d9cbb8; border-radius: 8px; }
 code.sec { display: inline-block; font-size: 15px; letter-spacing: 1px; word-break: normal; overflow-wrap: normal; user-select: all; }
+
+/* set-up checklist */
+.su h2 { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.su h2 i { font-style: normal; display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #141210; color: #fff; font-size: 17px; flex: 0 0 auto; }
+.su-ok h2 i { background: #2e6b4f; }
+.su-ok { opacity: .82; }
+.su .alerts:empty { display: none; }
+.su-end { margin: 18px 0 40px; }
