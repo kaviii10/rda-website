@@ -38,11 +38,19 @@
   function busy(btn, on) { if (btn) { btn.disabled = on; if (on) { btn.dataset.t = btn.textContent; btn.textContent = 'Saving…'; } else if (btn.dataset.t) btn.textContent = btn.dataset.t; } }
 
   function shell(body) {
-    var nav = me ? '<nav class="anav"><a href="#today">Today</a><a href="#orders">Orders</a><a href="#customers">Customers</a><a href="#numbers">Numbers</a><a href="#doors">Doors</a><a href="#home">Home page</a><a href="#notices">Notices</a><a href="#work">Our work</a><a href="#settings">Business details</a><a href="#ranges">Ranges</a><a href="#timbers">Timbers</a><a href="#history">History</a><a href="#password">Password</a><a href="' + BASE + '/" target="_blank">View website ↗</a><button id="logout">Log out</button></nav>' : '';
-    root.innerHTML = '<header class="ah"><a href="#today" class="alogo"><span class="alg">' + LOGO + '</span> Website admin</a>' + nav + '</header><main class="am">' + (flash ? '<p class="msg" role="status">' + esc(flash) + '</p>' : '') + body + '</main>';
+    var nav = me ? '<nav class="anav" id="anav"><a href="#today">Today</a><a href="#orders">Orders</a><a href="#customers">Customers</a><a href="#numbers">Numbers</a><a href="#doors">Doors</a><a href="#home">Home page</a><a href="#notices">Notices</a><a href="#work">Our work</a><a href="#settings">Business details</a><a href="#ranges">Ranges</a><a href="#timbers">Timbers</a><a href="#history">History</a><a href="#password">Password</a><a href="' + BASE + '/" target="_blank">View website ↗</a><button id="logout">Log out</button></nav>' : '';
+    var bar = me ? '<nav class="abar" aria-label="Quick menu"><a href="#today"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/></svg>Today</a><a href="#orders"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l2-8h12l2 8v6H4zM4 13h5l1 2h4l1-2h5"/></svg>Orders</a><a href="#doors"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V3h12v18M3 21h18M14 12h1"/></svg>Doors</a><button type="button" id="amore" aria-expanded="false" aria-controls="anav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>More</button></nav>' : '';
+    root.innerHTML = '<header class="ah"><a href="#today" class="alogo"><span class="alg">' + LOGO + '</span> Website admin</a>' + nav + '</header>' + bar + '<main class="am">' + (flash ? '<p class="msg" role="status">' + esc(flash) + '</p>' : '') + body + '</main>';
     flash = '';
     var here = '#' + (location.hash.replace(/^#/, '').split('/')[0] || 'today').replace(/^(order|quote)$/, 'orders').replace(/^door$/, 'doors');
-    $$('.anav a[href^="#"]').forEach(function (a) { if (a.getAttribute('href') === here) a.setAttribute('aria-current', 'page'); });
+    $$('.anav a[href^="#"], .abar a').forEach(function (a) { if (a.getAttribute('href') === here) a.setAttribute('aria-current', 'page'); });
+    var mo = $('#amore'), ah = $('.ah');
+    if (mo) {
+      if (['#today', '#orders', '#doors'].indexOf(here) < 0) mo.setAttribute('aria-current', 'page');
+      var setOpen = function (o) { ah.classList.toggle('open', o); mo.setAttribute('aria-expanded', String(o)); };
+      mo.onclick = function () { setOpen(!ah.classList.contains('open')); };
+      $$('.anav a').forEach(function (a) { a.addEventListener('click', function () { setOpen(false); }); });
+    }
     var lo = $('#logout'); if (lo) lo.onclick = function () { sb.auth.signOut().then(function () { history.replaceState(null, '', location.pathname); start(); }); };
     window.scrollTo(0, 0);
   }
@@ -203,7 +211,7 @@
         var flags = [nw && '<span class="flag f-new">New' + (d.new_until ? ' until ' + esc(day(d.new_until)) : '') + '</span>', d.hidden && '<span class="flag f-hid">Hidden</span>', d.popular && '<span class="flag">Popular</span>',
           { in_stock: 'In stock', made_to_order: 'Made to order', unavailable: 'Unavailable' }[d.stock] && '<span class="flag">' + esc({ in_stock: 'In stock', made_to_order: 'Made to order', unavailable: 'Unavailable' }[d.stock]) + '</span>'].filter(Boolean).join('');
         return '<div class="dr' + (d.hidden ? ' hid' : '') + '" data-id="' + esc(d.id) + '"><img src="' + esc(img(d.photo)) + '" alt="" class="mini" loading="lazy"><div class="dr-t"><a href="#door/' + esc(d.id) + '"><b>' + esc(d.code) + '</b></a> ' + esc(d.name) +
-          '<small>' + esc(kn[d.category] || d.category) + ' · ' + (d.sizes || []).length + ' sizes · ' + (d.price ? esc(d.price) : 'Price on request') + '</small>' + (flags ? '<span class="flags">' + flags + '</span>' : '') + '</div>' +
+          '<small>' + esc(kn[d.category] || d.category) + ' · ' + ((d.sizes || []).length ? (d.sizes.length === 1 ? '1 size' : d.sizes.length + ' sizes') + ' · ' : '') + (d.price ? esc(d.price) : 'Price on request') + '</small>' + (flags ? '<span class="flags">' + flags + '</span>' : '') + '</div>' +
           '<div class="dr-a">' + (canMove ? '<button type="button" class="btnl" data-act="up" aria-label="Move ' + esc(d.code) + ' up"' + (i ? '' : ' disabled') + '>↑</button><button type="button" class="btnl" data-act="dn" aria-label="Move ' + esc(d.code) + ' down"' + (i < ds.length - 1 ? '' : ' disabled') + '>↓</button>' : '') +
           '<button type="button" class="btnl" data-act="hide" aria-pressed="' + !!d.hidden + '">' + (d.hidden ? 'Show' : 'Hide') + '</button><button type="button" class="btnl" data-act="new" aria-pressed="' + !!d.new + '">' + (d.new ? 'Not new' : 'Mark new') + '</button>' +
           '<button type="button" class="btnl" data-act="dup">Duplicate</button><a class="btnl" href="#door/' + esc(d.id) + '">Edit</a><a class="btnl" href="' + BASE + '/door/' + esc(d.id) + '/" target="_blank">View ↗</a></div></div>';
@@ -519,7 +527,7 @@
           '<tr class="sum"><td colspan="3">Subtotal (ex GST)</td><td>' + money(t.sub) + '</td></tr><tr class="sum"><td colspan="3">GST 10%</td><td>' + money(t.gst) + '</td></tr><tr class="sum tot"><td colspan="3">Total (inc GST)</td><td>' + money(t.total) + '</td></tr></table>' +
           (q.notes ? '<div class="qnotes">' + esc(q.notes).replace(/\n/g, '<br>') + '</div>' : '') + '<p class="qfoot">All prices in Australian dollars.</p>';
       }
-      function lineRow(l, i) { return '<tr data-l="' + i + '"><td><input name="desc" maxlength="300" value="' + esc(l.desc) + '" placeholder="e.g. RDA HPK, 2040 × 820, Merbau"></td><td><input name="qty" inputmode="decimal" value="' + esc(l.qty) + '"></td><td><input name="unit" inputmode="decimal" value="' + esc(l.unit) + '" placeholder="0.00"></td><td><button type="button" class="btnl" data-rm="' + i + '" aria-label="Remove line">✕</button></td></tr>'; }
+      function lineRow(l, i) { return '<tr data-l="' + i + '"><td><input name="desc" aria-label="Description" maxlength="300" value="' + esc(l.desc) + '" placeholder="e.g. RDA HPK, 2040 × 820, Merbau"></td><td><input name="qty" aria-label="Quantity" inputmode="decimal" value="' + esc(l.qty) + '"></td><td><input name="unit" aria-label="Unit price ex GST" inputmode="decimal" value="' + esc(l.unit) + '" placeholder="0.00"></td><td><button type="button" class="btnl" data-rm="' + i + '" aria-label="Remove line">✕</button></td></tr>'; }
       function draw() {
         shell('<div class="bar noprint"><h1>Quote ' + esc(q.no) + ' <small>for ' + esc(e.name) + '</small></h1><a class="btnl" href="#order/' + e.id + '">Back to the order</a></div>' +
           '<form class="aform noprint" id="qf"><table class="qlines"><tr><th>Description</th><th>Qty</th><th>Unit price ex GST ($) <small>minus for a discount</small></th><th></th></tr>' + q.lines.map(lineRow).join('') + '</table>' +
@@ -850,7 +858,7 @@
       '<fieldset><legend>Sections, top to bottom</legend><p class="help">Switch a section off to hide it. Use Up and Down to move it. The closing film and the footer always end the page.</p><div id="secs">' +
         homeOrder(s).map(function (o) {
           var x = secName[o.id];
-          return '<div class="sec' + (o.on ? '' : ' off') + '" data-id="' + o.id + '"><div class="sec-h"><b class="sec-n">' + esc(x[1]) + '</b><label class="chk sw"><input type="checkbox" name="on_' + o.id + '"' + ck(o.on) + '> Show</label>' + mv(x[1]) + '</div>' +
+          return '<div class="sec' + (o.on ? '' : ' off') + '" data-id="' + o.id + '"><div class="sec-h"><b class="sec-n">' + esc(x[1]) + '</b><label class="chk sw"><input type="checkbox" name="on_' + o.id + '"' + ck(o.on) + '> Show</label>' + mv(x[1]) + (x[2] >= 0 || extra[o.id] ? '<button type="button" class="btnl sm sec-x" aria-expanded="false">Edit</button>' : '') + '</div>' +
             '<div class="sec-b">' + (x[2] >= 0 ? words(o.id, x[2] === 1) : '') + (extra[o.id] ? extra[o.id]() : '') + '</div></div>';
         }).join('') + '</div></fieldset>' +
       '<fieldset><legend>Closing film <small>at the bottom of every page</small></legend>' + mediaBox(s, 'closing', 'Closing film', true, 'the stock footage') + '</fieldset>' +
@@ -861,6 +869,11 @@
       s0: pickerOn('pk-spot0', (s.scene_spots || [])[0], 1, 'Not chosen: Cedar 5.'), s1: pickerOn('pk-spot1', (s.scene_spots || [])[1], 1, 'Not chosen: the Cedar range.') };
     $$('input[name=home_mode]').forEach(function (r) { r.onchange = function () { $('#hpick').hidden = val(fm, 'home_mode') !== 'pick'; }; });
     fm.elements.hero.onchange = function () { if (this.files[0]) { var p = $('#prev'); p.src = URL.createObjectURL(this.files[0]); p.hidden = false; } };
+    // Each section folds shut until he taps Edit; a box the form needs filled opens its section by itself.
+    var secOpen = function (r, o) { r.classList.toggle('shut', !o); var b = r.querySelector('.sec-x'); if (b) { b.setAttribute('aria-expanded', String(o)); b.textContent = o ? 'Done' : 'Edit'; } };
+    $$('#secs .sec').forEach(function (r) { if (r.querySelector('.sec-x')) secOpen(r, false); });
+    $$('.sec-x').forEach(function (b) { b.onclick = function () { var r = b.closest('.sec'); secOpen(r, r.classList.contains('shut')); }; });
+    $('#f').addEventListener('invalid', function (e) { var r = e.target.closest && e.target.closest('.sec.shut'); if (r) secOpen(r, true); }, true);
     $$('.sec input[name^=on_]').forEach(function (c) { c.onchange = function () { c.closest('.sec').classList.toggle('off', !c.checked); }; });
     // Up and Down move the row at once (no animation) and keep the button under the finger focused.
     fm.addEventListener('click', function (e) {

@@ -819,6 +819,9 @@
       'M239 193C240 193 244 190 246 191C248 191 250 193 252 195C253 197 253 200 253 202C252 205 250 207 248 208C246 209 243 209 241 208C239 208 236 206 235 204C234 202 234 198 235 196C236 194 240 192 241 191'],
     lever: ['M212 334C216 333 228 328 236 327C245 326 254 326 263 327C271 327 280 329 287 330C295 332 303 334 310 336C318 339 327 341 333 345C339 348 345 353 347 358C350 363 350 369 349 374C348 379 345 384 340 389C336 393 330 397 324 400C318 404 312 406 305 409C298 412 291 415 283 417C275 419 265 421 256 421C247 421 237 419 229 418C220 416 211 413 204 410C198 406 195 401 191 396C188 391 185 387 183 382C181 377 181 373 180 368C180 363 178 357 180 352C182 347 188 342 194 337C200 333 208 329 217 327C225 325 236 324 245 324C254 323 268 326 272 326'],
     grain: ['M76 208C81 205 96 196 108 192C120 188 133 184 146 181C159 179 173 179 187 177C200 176 214 172 228 172C243 172 258 173 272 175C287 178 302 181 313 186C324 191 333 199 340 205C346 212 351 220 354 227C357 235 358 242 357 249C357 257 353 264 349 271C346 278 344 286 338 292C331 299 322 305 312 311C301 316 289 322 276 326C263 330 248 334 233 334C218 335 201 333 187 331C172 329 159 325 146 322C133 318 120 314 109 309C99 304 89 298 81 292C73 286 66 279 59 272C53 264 44 256 43 248C41 240 46 232 51 224C56 216 65 209 75 202C84 196 98 191 110 187C122 182 142 177 149 175'],
+    pin: ['M201 402C193 388 178 367 168 349C160 335 154 322 155 308C156 292 166 279 179 272C192 265 209 264 222 270C236 276 246 290 247 305C248 321 240 336 231 351C222 366 210 385 203 398C202 401 199 404 197 407',
+      'M201 296C208 295 214 300 215 307C216 314 211 320 204 321C197 322 190 318 189 311C188 304 193 297 201 296C203 296 206 297 208 299',
+      'M168 414C178 418 192 420 205 420C218 420 230 418 238 414'],
     tick: ['M268 300C271 303 278 311 284 318C290 324 296 340 302 338C308 336 314 317 321 304C328 292 338 276 344 264C351 252 360 240 362 235']
   };
   function mark(k) {
@@ -838,7 +841,7 @@
       s.warranty_years ? ['warranty', 'Warranty', s.warranty_years + '-year warranty', '/terms/', 'Terms & warranty', u('/static/img/home/cedar5-door.jpg'), 'tick', 'Cedar 5 door, front view', 'Visualisation'] : null,
       ['trade', 'Trade', 'Trade enquiries welcome', '/trade-account/', 'Trade', P0('people/workshop-panel-saw'), 'saw', 'A joiner cutting a timber panel in a workshop'],
       ts ? ['timber', 'Timber', ts + ' timbers', '/timbers/', 'Timber species', gr ? P0('people/timber-grain-macro') : P0('people/joiner-plough-plane-detail'), gr ? 'grain' : 'shav', gr ? 'Timber grain, close up' : 'Timber shavings under a plough plane'] : null,
-      ['where', 'Buy direct', 'Where to buy', '/where-to-buy/', 'Girraween, and resellers', P0('people/timber-warehouse-stacks'), 'door', 'Stacks of timber door blanks in a warehouse']];
+      ['where', 'Buy direct', 'Where to buy', '/where-to-buy/', 'Girraween, and resellers', P0('people/timber-warehouse-stacks'), 'pin', 'Stacks of timber door blanks in a warehouse']];
     var cf = {}; (Array.isArray(s.why) ? s.why : []).forEach(function (c) { if (c && typeof c.id === 'string') cf[c.id] = c; });
     return l.filter(Boolean).map(function (x) {
       var c = cf[x[0]] || {}; if (c.on === false) return '';
