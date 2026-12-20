@@ -73,6 +73,17 @@ Deno.serve(async (req) => {
 
   // New enquiry, called by the database.
   if (!same(req.headers.get("x-notify-key") ?? "", env("NOTIFY_KEY"))) return reply(401, { ok: false });
+  // A builder asked for a change on an order (called by the database).
+  const ch = Number((body as { change?: unknown }).change);
+  if (Number.isInteger(ch) && ch > 0) {
+    const { data: r } = await admin.from("change_requests").select("id, enquiry_id, created_at").eq("id", ch).maybeSingle();
+    if (!r || Date.now() - new Date(r.created_at).getTime() > 15 * 60 * 1000) return reply(200, { ok: true, sent: 0 });
+    const { data: e } = await admin.from("enquiries").select("id, name").eq("id", r.enquiry_id).maybeSingle();
+    const msg = { title: "Change request", body: `${clip(e?.name, 60)} wants a change to order #${r.enquiry_id}`, id: r.enquiry_id };
+    const { data: subs } = await admin.rpc("alert_targets");
+    const [sent, mailed] = await Promise.all([send(subs ?? [], msg), email(msg.title, `${msg.body}\n\nOpen it:\n${env("ADMIN_URL")}#order/${r.enquiry_id}`)]);
+    return reply(200, { ok: true, sent, mailed });
+  }
   const id = Number(body.id);
   if (!Number.isInteger(id) || id <= 0) return reply(400, { ok: false });
   const { data: e } = await admin.from("enquiries").select("id, kind, name, suburb, items, created_at").eq("id", id).maybeSingle();
