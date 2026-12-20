@@ -52,9 +52,9 @@ or email <a href="mailto:{E(s.get("email"))}">{E(s.get("email"))}</a>.</p></div>
 # and a link preview read first. Nothing here is invented: it all comes from data/catalogue.json.
 NOINDEX_ROUTES = {'quote', 'search', 'thanks', 'saved', 'account'}
 STATIC = {
-    'doors': ('Doors', 'Solid timber entrance and interior doors, made to order. Browse every range, then send us a quote list.'),
-    'hardware': ('Hardware', 'Door hardware: pull handles, lever sets, hinges and cavity slider kits to finish your doors.'),
-    'mouldings': ('Timber', 'Timber mouldings and profiles: architraves, skirting and more, supplied from our Girraween warehouse.'),
+    'doors': ('Timber doors', 'Solid timber entrance and interior doors, made to order. Browse every range, then send us a quote list.'),
+    'hardware': ('Door hardware', 'Door hardware: pull handles, lever sets, hinges and cavity slider kits to finish your doors.'),
+    'mouldings': ('Timber mouldings', 'Timber mouldings and profiles: architraves, skirting and more, supplied from our Girraween warehouse.'),
     'timbers': ('Timber species', 'The timbers our doors are made in. Colours vary from board to board and with the finish, so ask to see a sample.'),
     'gallery': ('Our work', None),
     'about': ('About us', None),
@@ -131,7 +131,7 @@ def page_seo(base, origin, s, cat, route):
         if not d: return title, desc, '', '', False
         k = cats.get(d.get('category')) or {}
         c = code_tag(d)
-        title = d['name'] + (f' ({c})' if c else '') + ' | ' + short
+        title = d['name'] + (f' ({c})' if c else '') + (' · ' + k['name'] if k.get('name') else '') + ' | ' + short
         sz = [x for x in d.get('sizes') or [] if x]
         bits = [d.get('description', '')]
         if sz: bits.append(('Size ' if len(sz) == 1 else 'Sizes from ') + sz[0].replace(' × 40 mm', ' mm') + '.')

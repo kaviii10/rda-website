@@ -83,6 +83,8 @@ Big phone photos are made smaller automatically. Every save keeps a backup copy 
 
 Each push to `main` rebuilds the public pages onto the `gh-pages` branch, which GitHub serves at **https://kaviii10.github.io/rda-website/** (see `.github/workflows/pages.yml`). That copy has no admin: the quote and contact forms open an email instead. It is marked *noindex* so Google does not list it next to royaldoors.com.au. Remove `--noindex` from the workflow when it becomes the real site.
 
+**Search engines.** Every address is built with its own title, description, canonical address and link preview, plus structured data (the business on the home and contact pages, each door as a product with breadcrumbs, each range as a list) and `sitemap.xml`. All of it comes from `data/catalogue.json`. `--origin` gives the full web address for those links. On launch day on royaldoors.com.au: build with `--base "" --origin https://royaldoors.com.au` and no `--noindex` (this also writes `robots.txt`), add the `CNAME`, then submit the sitemap in Google Search Console.
+
 ## Putting it online (so the admin works from the phone)
 
 While the website runs on one computer, only that computer can use it. To update doors from the phone at a job, the website must run on a web host. Two easy options:

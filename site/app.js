@@ -20,6 +20,8 @@
     try { var x = new URL(p); return x.protocol === 'https:' && SBO && x.origin === SBO ? x.href : ''; } catch (e) { return ''; }
   }
   function tel(s) { return String(s || '').replace(/[^0-9+]/g, ''); }
+  // WhatsApp needs the number in international form with no plus: 0412 … or +61 412 … becomes 61412…. Only mobiles.
+  function wa(s, text) { var n = tel(s && s.phone).replace(/^\+/, '').replace(/^0/, '61'); return /^614\d{8}$/.test(n) ? 'https://wa.me/' + n + (text ? '?text=' + encodeURIComponent(text) : '') : ''; }
   function paras(t) { return String(t || '').split(/\n\s*\n/).filter(function (p) { return p.trim(); }).map(function (p) { return '<p>' + esc(p).replace(/\n/g, '<br>') + '</p>'; }).join(''); }
   function S() { return C.settings || {}; }
   // A line Bala typed in the admin: plain text, trimmed to its limit (it is escaped where it is shown).
@@ -177,7 +179,9 @@
   function theme(c) { var m = document.querySelector('meta[name="theme-color"]'); if (!m) { m = document.createElement('meta'); m.name = 'theme-color'; document.head.appendChild(m); } m.content = c; }
   function frame(title, body, crumb, active, side, band) {
     var s = S(); document.documentElement.classList.remove('sb-on');
-    document.title = title ? title + ' | ' + (s.short || 'Royal Doors Australia') : (s.short || 'Royal Doors Australia') + ' | ' + (s.tagline || '');
+    // The tab and search title say what the page is ("Timber mouldings", not just "Timber"); the page heading stays short.
+    var dt = { Doors: 'Timber doors', Hardware: 'Door hardware', Timber: 'Timber mouldings' }[title] || title;
+    document.title = dt ? dt + ' | ' + (s.short || 'Royal Doors Australia') : (s.short || 'Royal Doors Australia') + ' | ' + (s.tagline || '');
     var nav = [['/doors/', 'Doors'], ['/hardware/', 'Hardware'], ['/mouldings/', 'Timber'], ['/gallery/', 'Our work'], ['/about/', 'About us'], ['/contact/', 'Contact us']];
     var withSide = side !== 'full' && side !== false;
     body = body.replace('<!--chips-->', withSide ? chips(active) : '');
@@ -204,7 +208,7 @@
       '<div class="cf-sm"><div><h3>The site</h3><p>' + nav.map(function (n) { return '<a href="' + u(n[0]) + '">' + n[1] + '</a>'; }).join('<br>') + '</p></div>' +
       '<div><h3>Shop by range</h3><p>' + rgList().map(function (g) { return '<a href="' + esc(g.href) + '">' + esc(g.name) + '</a>'; }).join('<br>') + '</p></div>' +
       '<div><h3>Customer service</h3><p><a href="' + u('/quote/') + '">Your quote list</a><br><a href="' + u('/delivery/') + '">Delivery</a><br><a href="' + u('/trade-account/') + '">Trade enquiries</a><br><a href="' + u('/where-to-buy/') + '">Where to buy</a><br><a href="' + u('/terms/') + '">Terms &amp; warranty</a><br><a href="' + u('/timbers/') + '">Timber species</a></p></div>' +
-      '<div class="cf-wh"><h3>Warehouse</h3><p>' + addr + '</p><p><a href="tel:' + esc(tel(s.phone)) + '">' + esc(s.phone) + '</a><br><a href="mailto:' + esc(s.email) + '">' + esc(s.email) + '</a></p><p><a class="tl" href="' + esc(directions(s.company || '', s.address || '')) + '" target="_blank" rel="noopener">Get directions <i>' + ARR + '</i></a></p></div></div>' +
+      '<div class="cf-wh"><h3>Warehouse</h3><p>' + addr + '</p><p><a href="tel:' + esc(tel(s.phone)) + '">' + esc(s.phone) + '</a><br>' + (wa(s) ? '<a href="' + esc(wa(s)) + '" target="_blank" rel="noopener">WhatsApp us</a><br>' : '') + '<a href="mailto:' + esc(s.email) + '">' + esc(s.email) + '</a></p><p><a class="tl" href="' + esc(directions(s.company || '', s.address || '')) + '" target="_blank" rel="noopener">Get directions <i>' + ARR + '</i></a></p></div></div>' +
       '<p class="cf-b"><span>' + esc(s.company) + ' © ' + new Date().getFullYear() + '</span><a href="' + u('/terms/') + '">Terms &amp; warranty</a><span class="cf-pn">' + esc(s.prices_note) + '</span></p></div></footer>' +
       // Phones: a bar under the thumb (call, menu, quote list) and the menu sheet it opens.
       '<nav class="tbar" aria-label="Quick links"><a class="tb" href="tel:' + esc(tel(s.phone)) + '">' + PHONE + 'Call</a><button type="button" class="tb" data-menu="1" aria-controls="msheet" aria-expanded="false">' + MENU + 'Menu</button><a class="tb tb-q" href="' + u('/quote/') + '">Quote list <span class="tb-n qn">0</span><span class="tb-tr" aria-hidden="true"><i></i><i></i><i></i><i></i></span></a></nav>' +
@@ -656,6 +660,8 @@
   function form(kind, extra, button) {
     return '<form class="form" data-kind="' + esc(kind) + '"><div class="two"><label>Your name<input name="name" required autocomplete="name" maxlength="200"></label><label>Phone<input name="phone" required autocomplete="tel" maxlength="60"></label></div>' +
       '<div class="two"><label>Email<input name="email" type="email" autocomplete="email" maxlength="200"></label><label>Suburb<input name="suburb" autocomplete="address-level2" maxlength="200"></label></div>' + (extra || '') +
+      '<label>How did you hear about us? (optional)<select name="heard"><option value="">Choose one</option>' +
+      ['Google search', 'Google Maps', 'A builder or a friend', 'Saw the warehouse or a delivery', 'Facebook or Instagram', 'I have ordered before', 'Other'].map(function (x) { return '<option>' + x + '</option>'; }).join('') + '</select></label>' +
       '<label>Message<textarea name="message" rows="5" maxlength="3000"></textarea></label><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">' +
       '<p class="err" role="alert" hidden></p><button class="pill pk">' + esc(button || 'Send') + ' <i>' + ARR + '</i></button></form>';
   }
@@ -972,12 +978,13 @@
       return '<div class="ih-sl' + (i ? '' : ' on') + '" aria-hidden="' + (i ? 'true' : 'false') + '">' + m + (x.cap ? '<a class="ih-cap" href="' + u(x.href) + '"' + (i ? ' tabindex="-1"' : '') + '>' + esc(x.cap) + ' <i>' + ARR + '</i></a>' : '') + '</div>';
     }).join('');
     var hc = hcopy(s, 'hero'), title = hc.h ? esc(hc.h) : s.hero_title && s.hero_title !== 'Entrance Doors' ? esc(s.hero_title) : 'Made for<br>your job.';
+    var ihk = hc.k ? esc(hc.k) : 'Timber doors · ' + esc(suburb(s.address)) + ', Sydney';
     var qn = qget().reduce(function (a, x) { return a + (parseInt(x.qty, 10) || 1); }, 0);
     var cta = '<div class="ih-c"><a class="ih-q" href="' + u('/quote/') + '"><span class="k">' + (qn ? 'Your quote list' : 'Quote list, not a cart') + '</span><b>' + (qn ? 'Review and send' : 'Start a quote') + BAR + '</b>' +
       '<span class="d">' + (qn ? '<span class="num">' + qn + '</span> item' + (qn === 1 ? '' : 's') + ' on your list. Send it when you are ready; we reply with prices.' : 'Add doors as you browse. Send one list. We reply with prices.') + '</span></a>' +
       '<details class="ih-w"><summary>Warehouse: ' + esc(suburb(s.address)) + ' ' + CHEV + '</summary><div class="ih-wd">' + whBody(s) + '</div></details></div>';
     var hero = '<div class="ihw"><section class="ih" data-bg="paper" aria-label="Royal Doors Australia">' + '<i class="lt lt-t" aria-hidden="true"></i><div class="ih-s">' + slides + '</div><span class="ih-sh" aria-hidden="true"></span>' +
-      '<div class="ih-l"><p class="ih-k">' + (hc.k ? esc(hc.k) : 'Timber doors · ' + esc(suburb(s.address)) + ', Sydney') + '</p><h1>' + BAR + title + '</h1></div>' + cta +
+      '<div class="ih-l"><p class="ih-k" aria-hidden="true">' + ihk + '</p><h1><span class="sr">' + ihk + ': </span>' + BAR + title + '</h1></div>' + cta +
       (sl.length > 1 || !CALM ? '<div class="ih-ctl">' + (sl.length > 1 ? '<span class="ih-ds">' + sl.map(function (x, i) { return '<button type="button" class="ih-dt' + (i ? '' : ' on') + '" aria-label="Show slide ' + (i + 1) + ' of ' + sl.length + '"' + (i ? '' : ' aria-current="true"') + '></button>'; }).join('') + '</span>' : '') +
         (REDUCE && CALM ? '' : '<button type="button" class="ih-p" aria-label="Pause the slides and footage">' + PAUSE + PLAY + '</button>') + '</div>' : '') + '</section>' + HINGES + '</div>';
 
@@ -1414,7 +1421,7 @@
       '<div class="pd-buy"><div class="qty"><button type="button" data-q="-1" aria-label="One fewer">' + MINUS + '</button><input name="qty" type="number" min="1" max="999" value="1" inputmode="numeric" aria-label="Quantity"><button type="button" data-q="1" aria-label="One more">' + PLUS + '</button></div>' +
       '<button class="add" type="submit"><span class="add-a">' + PLUS + 'Add to quote list</span><span class="add-b" aria-hidden="true">' + CHECK + 'Added to your list</span></button></div>' +
       '<p class="added sr" role="status"></p></form>' +
-      '<div class="pd-call">' + callBtn + '<a class="pill pl" href="' + u('/contact/') + '?about=' + encodeURIComponent(d.name + ' (' + d.code + ')') + '">Ask about this ' + noun + '</a></div>' +
+      '<div class="pd-call">' + callBtn + (wa(s) ? '<a class="pill pl" href="' + esc(wa(s, 'Hi ' + (s.contact_name || '') + ', about the ' + d.name + (d.code ? ' (' + d.code + ')' : '') + ': ')) + '" target="_blank" rel="noopener">WhatsApp</a>' : '') + '<a class="pill pl" href="' + u('/contact/') + '?about=' + encodeURIComponent(d.name + ' (' + d.code + ')') + '">Ask about this ' + noun + '</a></div>' +
       htg(d, hw) + '<div class="pd-d">' + paras(d.description) + '</div>' +
       (hw ? '<dl class="pd-sx" aria-label="Specifications">' + rows.map(function (r) { return '<div><dt>' + r[0] + '</dt><dd>' + r[1] + '</dd></div>'; }).join('') + '</dl>' : '') + '</div></div></div>' +
       (hw ? '' : '<section class="pd-spec" data-rv><h2 class="pg-h2">Specifications.</h2><dl>' + rows.map(function (r) { return '<div><dt>' + r[0] + '</dt><dd>' + r[1] + '</dd></div>'; }).join('') + '</dl></section>') +
@@ -1426,6 +1433,8 @@
       '<button type="button" class="ads-x" data-keep aria-label="Close">' + '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>' +
       '<div class="ads-a"><button type="button" class="pill pl" data-keep>Keep browsing</button><a class="pill pk" href="' + u('/quote/') + '"><span>Review list (<span class="ads-n">0</span>)</span></a></div></div></div>',
       [[gtop(g)[1], gtop(g)[2]], [k.name, '/doors/' + k.id + '/'], [d.name]], d.id);
+    // In search results a name like "Titan" doesn't say door, so the title names the range too.
+    document.title = d.name + (c ? ' (' + d.code + ')' : '') + ' · ' + k.name + ' | ' + (s.short || 'Royal Doors Australia');
     var f = app.querySelector('form.addq'), vp = d.variant_photos && typeof d.variant_photos === 'object' ? d.variant_photos : {}, cur = d.photo, el = f.elements;
     var val = function (n) { var x = el[n]; if (!x) return ''; if (x.length && !x.tagName) { for (var i = 0; i < x.length; i++) if (x[i].checked) return x[i].value; return ''; } return x.value; };
     var pd = app.querySelector('.pd'), st = app.querySelector('#pst'), stImg = st && st.querySelector('.pst-i');
@@ -1649,8 +1658,30 @@
       (function (f) { return f ? '<div class="dv-f">' + f + '</div>' : ''; })(slotFilm(s, 'delivery', MEDIA.delivery, 'dv-v')) +
       '<ol class="dtl" data-rv>' + st.map(function (x, i) { return '<li><i>' + (i + 1) + '</i><b>' + esc(x[0]) + '</b><span>' + esc(x[1]) + '</span></li>'; }).join('') + '</ol>' +
       '<div class="doc"><div class="prose" data-rv>' + (ps.length > 1 ? '<ul class="pts pts-l">' + ps.slice(1).map(function (x) { return '<li>' + esc(x).replace(/\n/g, '<br>') + '</li>'; }).join('') + '</ul>' : '') +
-      '<p class="pills">' + link('/terms/', 'Terms and warranty') + link('/quote/', 'Your quote list') + '</p></div>' + reach() + '</div>' + visit(s, 'The warehouse'), [['Delivery']], null, false);
+      '<p class="pills">' + link('/terms/', 'Terms and warranty') + link('/quote/', 'Your quote list') + '</p></div>' + reach() + '</div>' + faq(s) + visit(s, 'The warehouse'), [['Delivery']], null, false);
   };
+  // Before you order: the questions builders ask, answered only from the settings and the catalogue (nothing made up).
+  function faq(s) {
+    var hs = {}, wmin = 0, wmax = 0;
+    (C.doors || []).forEach(function (d) {
+      if (d.hidden || grp(findCat(d.category)) !== 'doors') return;
+      (d.sizes || []).forEach(function (z) { var m = String(z).match(/^\s*(\d{4})\s*[×x]\s*(\d{3,4})/); if (!m) return; hs[m[1]] = 1; var w = +m[2]; if (!wmin || w < wmin) wmin = w; if (w > wmax) wmax = w; });
+    });
+    var hl = Object.keys(hs).sort(), lt = s.lead_time, tn = (C.timbers || []).length;
+    var q = [
+      lt ? ['How long does a door take?', 'Every door is made to order: ' + esc(lt) + ' from your purchase order. Builders, put the doors on your schedule early, at frame stage if you can.'] : null,
+      ['How do I get a price?', 'Add doors and hardware to your <a href="' + u('/quote/') + '">quote list</a> as you browse, then send it. We reply with prices and a delivery date.' + (s.prices_note ? ' ' + esc(s.prices_note) : '')],
+      hl.length ? ['What sizes do the doors come in?', 'Heights of ' + hl.join(' and ') + ' mm' + (wmin ? ', widths from ' + wmin + ' to ' + wmax + ' mm' : '') + '. Each door page lists its own sizes. Need something else? Ask us.'] : null,
+      ['Can I pick up, or do you deliver?', 'Pick up from our warehouse at ' + esc(s.address || 'Girraween') + ', or talk to us about delivery.'],
+      tn ? ['Which timbers can I choose?', 'Our doors are made in ' + tn + ' timbers. <a href="' + u('/timbers/') + '">See them all</a>, or come in and see samples.'] : null,
+      s.warranty_years ? ['Is there a warranty?', s.warranty_years + '-year warranty against manufacturing defects. <a href="' + u('/terms/') + '">Terms and warranty</a>.'] : null,
+      ['I am a builder. Can I get a trade account?', 'Yes. Send us a <a href="' + u('/trade-account/') + '">trade enquiry</a> with your business name and ABN.'],
+      wa(s) ? ['Can I message you instead of calling?', 'Yes, <a href="' + esc(wa(s)) + '" target="_blank" rel="noopener">WhatsApp us</a> on ' + esc(s.phone) + '.'] : null
+    ].filter(Boolean);
+    return '<section class="faq" data-rv><h2 class="pg-h2">Before you order.</h2>' + q.map(function (x) {
+      return '<details class="rx-g faq-q"><summary><span>' + x[0] + '</span>' + CHEV + '</summary><div class="rx-b"><p>' + x[1] + '</p></div></details>';
+    }).join('') + '</section>';
+  }
   // What happens to people's details: only what the site really does.
   var PRIVACY = '<p>Royal Doors Australia uses your details only to price, make, deliver and bill your orders. We do not sell them, and we do not use them for advertising.</p>' +
     '<p><b>What we keep.</b> When you send a quote list: your name, phone, email, business, suburb, message and the items. With a trade account, also: the email you sign in with, your job sites, your orders and change requests, and the invoices and delivery dockets for them. ' +
@@ -1726,6 +1757,7 @@
   P.contact = function () {
     var s = S();
     var info = [['Phone', '<a href="tel:' + esc(tel(s.phone)) + '">' + esc(s.phone) + '</a>' + (s.contact_name ? '<br><span class="muted">Ask for ' + esc(s.contact_name) + '</span>' : '')], ['Email', '<a href="mailto:' + esc(s.email) + '">' + esc(s.email) + '</a>']];
+    if (wa(s)) info.splice(1, 0, ['WhatsApp', '<a href="' + esc(wa(s)) + '" target="_blank" rel="noopener">Message us on WhatsApp</a>']);
     if (s.hours) info.push(['Hours', esc(s.hours)]);
 frame('Contact us', head('Contact us', 'Come and see the doors.', 'Visit the warehouse in Girraween, call, or send us a message.') +
       '<div class="two-col ctc"><div>' + nextUp(s) + visit(s, 'The warehouse') + '</div>' +
@@ -1987,7 +2019,7 @@ frame('Contact us', head('Contact us', 'Come and see the doors.', 'Visit the war
       if (f.website.value) return;
       var kind = f.getAttribute('data-kind'), isQuote = kind === 'Quote request';
       var v = function (n) { return f[n] ? f[n].value.trim() : ''; };
-      var row = { kind: kind, name: v('name'), phone: v('phone'), email: v('email') || null, suburb: v('suburb') || null, business: v('business') || null, abn: v('abn') || null, message: v('message') || null,
+      var row = { kind: kind, name: v('name'), phone: v('phone'), email: v('email') || null, suburb: v('suburb') || null, business: v('business') || null, abn: v('abn') || null, message: ((v('heard') ? 'Heard about us: ' + v('heard') + '\n\n' : '') + v('message')).slice(0, 3000) || null,
         items: isQuote ? qget().map(function (x) { return { code: x.code, name: x.name, option: x.option || undefined, size: x.size, timber: x.timber, qty: x.qty }; }) : [] };
       var btn = f.querySelector('button'), err = f.querySelector('.err'); btn.disabled = true; err.hidden = true;
       var done = function () { if (isQuote) qset([]); go('/thanks/?k=' + encodeURIComponent(kind)); };
