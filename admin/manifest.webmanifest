@@ -1,0 +1,21 @@
+{
+ "name": "RDA website admin",
+ "short_name": "RDA admin",
+ "start_url": "/rda-website/admin/",
+ "scope": "/rda-website/admin/",
+ "display": "standalone",
+ "background_color": "#f6f1e6",
+ "theme_color": "#141210",
+ "icons": [
+  {
+   "src": "/rda-website/static/img/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/rda-website/static/img/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}
