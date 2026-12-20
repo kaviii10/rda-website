@@ -2761,3 +2761,4 @@ h1 .num,h2 .num,.sh .num,.pg-h2 .num{font-size:inherit;letter-spacing:inherit}
 .qacc{background:var(--paper);border-left:6px solid var(--orange);padding:10px 12px;font-size:15px;margin:0 0 16px}
 .util .acc-l{font-weight:700}
 @media (max-width:700px){.acard{padding:18px;box-shadow:4px 4px 0 var(--kraft)}.aords{grid-template-columns:1fr}.aord-t{font-size:23px}.asites li{flex-direction:column}.asb{flex-direction:row;align-items:flex-start}}
+.aclaim .pg-h2{margin-bottom:8px}

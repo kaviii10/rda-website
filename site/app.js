@@ -2082,7 +2082,16 @@ frame('Contact us', head('Contact us', 'Come and see the doors.', 'Visit the war
         (open.length ? '<section class="asec"><h2 class="pg-h2">On the way. <span>' + open.length + ' open</span></h2><div class="aords">' + open.map(function (o) { return card(o, true); }).join('') + '</div></section>'
           : '<div class="acard"><p class="lead-s">No open orders. Build a quote list and send it from here, or tell Bala on WhatsApp: he can add it to your account.</p><p class="pills"><a class="pill pk" href="' + u('/doors/') + '">Browse doors</a></p></div>') +
         (past.length ? '<section class="asec"><h2 class="pg-h2">Past orders.</h2><div class="aords past">' + past.map(function (o) { return card(o, false); }).join('') + '</div></section>' : '') +
-        (me.linked || os.length ? '' : '<p class="afine">Ordered from us before? Ask Bala to add your past orders to this account.</p>'));
+        (me.linked ? '' : '<form class="acard aform aclaim" id="acl"><h2 class="pg-h2">Ordered from us before?</h2><p class="afine">Ask Bala for an invite code. He sends it to the number he has for you. Type it here and your past orders, invoices and job sites join this account.</p>' +
+          '<label>Invite code<input name="code" required maxlength="20" autocomplete="one-time-code" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX"></label><p class="aerr" hidden role="alert"></p><button class="pill pk">Add my past orders</button></form>'));
+      var cf = document.getElementById('acl');
+      if (cf) cf.onsubmit = function (e) {
+        e.preventDefault(); var b = cf.querySelector('button'), er = cf.querySelector('.aerr'); b.disabled = true; er.hidden = true;
+        rpc('acct_claim', { p_code: cf.code.value }).then(function (ok) {
+          if (ok) return go('/account/');
+          b.disabled = false; er.textContent = 'That code did not work. Check it, or ask Bala for a new one. (5 tries a day.)'; er.hidden = false;
+        }).catch(function (x) { b.disabled = false; er.textContent = errText(x); er.hidden = false; });
+      };
     }).catch(function (e) { aFrame('Your orders', aTabs('') + '<p class="aerr">' + esc(errText(e)) + '</p>'); });
   }
   function openDoc(path, btn) {
@@ -2130,7 +2139,7 @@ frame('Contact us', head('Contact us', 'Come and see the doors.', 'Visit the war
     var ads = me.addresses || [];
     aFrame('Me & job sites', aTabs('me') + '<div class="ame"><section class="acard"><h2 class="pg-h2">Your details.</h2><p class="afine">Signed in as ' + esc(me.email || '') + (me.terms_days ? ' · payment terms ' + me.terms_days + ' days' : '') + '</p>' + profileForm(me, false) + '</section>' +
       '<section class="acard"><h2 class="pg-h2">Job sites.</h2><ul class="asites">' + ads.map(function (a) {
-        return '<li><span><b>' + esc(a.label || 'Job site') + '</b>' + (a.is_default ? ' <em class="atag">Default</em>' : '') + '<br>' + esc(a.line) + '</span><span class="asb">' + (a.is_default ? '' : '<button type="button" class="alink" data-def="' + a.id + '">Make default</button>') + '<button type="button" class="alink" data-del="' + a.id + '">Remove</button></span></li>';
+        return '<li><span><b>' + esc(a.label || 'Job site') + '</b>' + (a.is_default ? ' <em class="atag">Default</em>' : '') + '<br>' + esc(a.line) + '</span><span class="asb">' + '<button type="button" class="alink" data-ed="' + a.id + '">Edit</button>' + (a.is_default ? '' : '<button type="button" class="alink" data-def="' + a.id + '">Make default</button>') + '<button type="button" class="alink" data-del="' + a.id + '">Remove</button></span></li>';
       }).join('') + '</ul><form class="aform" id="asf"><label>Name <small>e.g. Blacktown site</small><input name="label" maxlength="60"></label><label>Address<input name="line" required maxlength="300" autocomplete="street-address" placeholder="Street, suburb"></label><p class="aerr" hidden role="alert"></p><button class="pill pk">Add job site</button></form></section>' +
       '<section class="acard"><p class="pills"><button type="button" class="pill pl" id="aso">Sign out</button><button type="button" class="alink adel" id="adl">Delete my account</button></p><p class="afine">Deleting removes your login and job sites. Royal Doors keeps a record of past orders and invoices for the business, as the law requires.</p></section></div>', [['Your account', '/account/'], ['Me']]);
     wireProfile(function () { render(); }); wireOut();
@@ -2138,7 +2147,10 @@ frame('Contact us', head('Contact us', 'Come and see the doors.', 'Visit the war
     app.querySelectorAll('[data-def]').forEach(function (b) { var a = ads.filter(function (x) { return String(x.id) === b.getAttribute('data-def'); })[0]; b.onclick = function () { addr({ id: a.id, label: a.label, line: a.line, is_default: true }, b); }; });
     app.querySelectorAll('[data-del]').forEach(function (b) { b.onclick = function () { if (confirm('Remove this job site?')) addr({ id: b.getAttribute('data-del'), delete: 'true' }, b); }; });
     var sf = document.getElementById('asf');
-    sf.onsubmit = function (e) { e.preventDefault(); addr({ label: sf.label.value, line: sf.line.value }, sf.querySelector('button')); };
+    app.querySelectorAll('[data-ed]').forEach(function (b) { var a = ads.filter(function (x) { return String(x.id) === b.getAttribute('data-ed'); })[0]; b.onclick = function () {
+      sf.dataset.id = a.id; sf.label.value = a.label || ''; sf.line.value = a.line || ''; sf.querySelector('button').textContent = 'Save job site'; sf.line.focus(); sf.scrollIntoView({ block: 'center' });
+    }; });
+    sf.onsubmit = function (e) { e.preventDefault(); var id = sf.dataset.id, a = id && ads.filter(function (x) { return String(x.id) === id; })[0]; addr({ id: id || '', label: sf.label.value, line: sf.line.value, is_default: !!(a && a.is_default) }, sf.querySelector('button')); };
     document.getElementById('adl').onclick = function () {
       if (!confirm('Delete your account? You will be signed out and your job sites removed.')) return;
       rpc('acct_delete').then(function () { return auth().then(function (c) { return c.auth.signOut(); }); }).then(function () { acctLinks(); go('/account/'); }).catch(function (x) { alert(errText(x)); });

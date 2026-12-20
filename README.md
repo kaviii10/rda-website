@@ -38,7 +38,7 @@ A simple door catalogue in the style Bala asked for: product range on the left, 
 
 **Email alerts to Outlook (optional, free):** make a free account at resend.com **using Bala's own email address**, create an API key, and save it as the function secret `RESEND_API_KEY`, plus `ALERT_EMAIL` = that same address. Each new enquiry then also arrives as an email in his Outlook inbox. (Emailing customers directly from the website needs a verified domain such as royaldoors.com.au; until then quotes go out as a PDF from his own email.)
 
-**Adding another admin** (for example a staff member): in Supabase, go to *Authentication → Users → Add user* (tick *Auto confirm*), then in the *SQL editor* run `insert into public.admins (email) values ('their@email');`.
+**Adding another admin** (for example a staff member): in Supabase, go to *Authentication → Users → Add user* (tick *Auto confirm*), then in the *SQL editor* run `insert into public.admins (email, user_id) select email, id from auth.users where email = 'their@email';`. Admin rights belong to that exact login and only work when it signs in with its password (never through Google or an email code). Deleting the user removes them from the admins too.
 
 **Free plan notes:** about 1 GB of photos (thousands of order photos) and 5 GB of downloads a month. Free projects pause after a week with no activity, so `.github/workflows/keepalive.yml` reads the catalogue every 3 days (and keeps itself switched on). If it ever pauses anyway, open the Supabase dashboard and press *Restore*; meanwhile visitors still see the last copy their browser saved. The project is in Ireland (eu-west-1): fine for this site; moving to Sydney would mean a new project.
 
