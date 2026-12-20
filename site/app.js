@@ -1594,8 +1594,9 @@
     var lab = function (x, i) { var t = /warrant/i.test(x) ? 'Warranty' : /lead time|made to order/i.test(x) ? 'Lead time' : /price/i.test(x) ? 'Prices' : /deliver|pick/i.test(x) ? 'Delivery' : 'Note ' + (i + 1); if (used[t]) t += ' ' + (i + 1); used[t] = 1; return t; };
     var sec = ps.map(function (x, i) { var t = lab(x, i); return { id: 't-' + t.toLowerCase().replace(/[^a-z0-9]+/g, '-'), t: t, x: x }; });
     frame('Terms & warranty', head('Customer service', 'Terms &amp; warranty', '') +
-      '<div class="tms"><nav class="tms-n" aria-label="On this page"><p class="pg-ey">On this page</p><ol>' + sec.map(function (x) { return '<li><a href="#' + x.id + '">' + esc(x.t) + '</a></li>'; }).join('') + '<li><a href="#t-credits">Photo credits</a></li></ol></nav>' +
+      '<div class="tms"><nav class="tms-n" aria-label="On this page"><p class="pg-ey">On this page</p><ol>' + sec.map(function (x) { return '<li><a href="#' + x.id + '">' + esc(x.t) + '</a></li>'; }).join('') + '<li><a href="#privacy">Privacy</a></li><li><a href="#t-credits">Photo credits</a></li></ol></nav>' +
       '<div class="tms-b">' + sec.map(function (x) { return '<section class="tms-s" id="' + x.id + '"><h2>' + esc(x.t) + '</h2><p>' + esc(x.x).replace(/\n/g, '<br>') + '</p></section>'; }).join('') +
+      '<section class="tms-s" id="privacy"><h2>Privacy</h2>' + PRIVACY + '</section>' +
       '<section class="tms-s" id="t-credits"><h2>Photo credits</h2>' + CREDITS + '</section><p class="pills">' + link('/delivery/', 'Delivery and lead times') + '</p></div>' + reach() + '</div>', [['Terms & warranty']], null, false);
   };
   // Delivery: the three things that happen after you order, on one line, then the warehouse. Only what the settings say.
@@ -1610,6 +1611,13 @@
       '<div class="doc"><div class="prose" data-rv>' + (ps.length > 1 ? '<ul class="pts pts-l">' + ps.slice(1).map(function (x) { return '<li>' + esc(x).replace(/\n/g, '<br>') + '</li>'; }).join('') + '</ul>' : '') +
       '<p class="pills">' + link('/terms/', 'Terms and warranty') + link('/quote/', 'Your quote list') + '</p></div>' + reach() + '</div>' + visit(s, 'The warehouse'), [['Delivery']], null, false);
   };
+  // What happens to people's details: only what the site really does.
+  var PRIVACY = '<p>Royal Doors Australia uses your details only to price, make, deliver and bill your orders. We do not sell them, and we do not use them for advertising.</p>' +
+    '<p><b>What we keep.</b> When you send a quote list: your name, phone, email, business, suburb, message and the items. With a trade account, also: the email you sign in with, your job sites, your orders and change requests, and the invoices and delivery dockets for them. ' +
+    'If you sign in with Google, we receive only your name and email address from Google, never your password.</p>' +
+    '<p><b>Who sees it.</b> Only Royal Doors Australia. When you are signed in, you see only your own orders and papers.</p>' +
+    '<p><b>Where it is kept.</b> In our database with Supabase, on servers in Ireland (EU), sent over encrypted connections. Your quote list and saved doors stay in your own browser until you send them. This website does not use advertising or tracking cookies.</p>' +
+    '<p><b>Deleting your account.</b> Tap <b>Delete my account</b> on your account page. That removes your sign-in and your job sites. Orders, invoices and dockets are business records, so we keep them. To see or correct what we hold about you, call or email us.</p>';
   // Who made the mood photos and footage: stock, not RDA's work. Shown on About and on Terms.
   var CREDITS = '<p class="credits">Photos and footage tagged “Mood photo” or “Mood footage” are free stock, used to set the scene: they show other people’s homes and workshops, not Royal Doors Australia’s work. ' +
     'Footage from Pexels (Pexels Licence), trimmed, looped, cropped and colour graded: ' +

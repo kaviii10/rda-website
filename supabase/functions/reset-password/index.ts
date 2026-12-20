@@ -1,6 +1,6 @@
 // Royal Doors Australia: reset an admin password with the recovery code (no email needed).
 // POST { email, code, password }. The code is checked in the database (bcrypt, 5 wrong tries per email
-// per hour), the new password is saved, then the code is used up and the admin makes a new one.
+// per hour), the new password is saved, the code app (if any) is turned off, then the code is used up and the admin makes a new one.
 import { createClient } from 'npm:@supabase/supabase-js@2';
 
 
@@ -21,7 +21,7 @@ Deno.serve(async (req) => {
   const code = String(body.code ?? '').slice(0, 64);
   const password = String(body.password ?? '');
   if (!email || code.replace(/[^A-Za-z0-9]/g, '').length < 16) return reply({ error: 'Type your email and the 16-character recovery code.' }, 400);
-  if (password.length < 8 || password.length > 72) return reply({ error: 'The new password needs 8 to 72 characters.' }, 400);
+  if (password.length < 12 || password.length > 72) return reply({ error: 'The new password needs 12 to 72 characters.' }, 400);
 
   const sb = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, { auth: { persistSession: false, autoRefreshToken: false } });
   const check = (consume: boolean) => sb.rpc('check_recovery_code', { p_email: email, p_code: code, p_consume: consume });
@@ -34,6 +34,10 @@ Deno.serve(async (req) => {
 
   const upd = await sb.auth.admin.updateUserById(first.data as string, { password, user_metadata: { must_change_password: false } });
   if (upd.error) return reply({ error: 'Could not save that password: ' + upd.error.message }, 400);
+
+  // A lost phone is the usual reason for a reset, so the code app is turned off too; the admin sets it up again.
+  const fs = await sb.auth.admin.mfa.listFactors({ userId: first.data as string });
+  for (const f of fs.data?.factors ?? []) await sb.auth.admin.mfa.deleteFactor({ id: f.id, userId: first.data as string });
 
   await check(true); // use the code up; the admin page asks for a new one at the next login
   return reply({ ok: true });

@@ -30,6 +30,8 @@ A simple door catalogue in the style Bala asked for: product range on the left, 
 
 **Forgot password:** on the login page tap *Forgot your password?*, then type the email, the recovery code and a new password. The code works once; the admin then gives a new one. Five wrong codes lock resets for an hour. If the code is lost too, the site manager sets a new temporary password (Supabase admin API: `PUT /auth/v1/admin/users/<id>` with `{"password": "...", "user_metadata": {"must_change_password": true}}`). The admin's *Password* page can also make a new recovery code.
 
+**Code app (optional, recommended):** on *Password & code app*, Bala can turn on an authenticator app (Google or Microsoft Authenticator). Then every login asks for the password and the 6-digit code, and the database treats the session as admin only after the code (`supabase/migrations/2026-12-22-authenticator.sql`). Resetting the password with the recovery code also turns the code app off, so a lost phone never locks him out. Passwords need at least 12 characters.
+
 **Add to Home Screen:** open the admin on the phone, then Share → *Add to Home Screen* (iPhone) or ⋮ → *Add to Home screen* (Android). It gets the rda icon and opens like an app.
 
 **Christmas theme:** from 1 December to 6 January the site shows a festive bar and a picture of a kid opening an RDA door (under the product range; on phones, on the home page). *Business details → Christmas theme* sets it to automatic, always on, or off, and changes the message.

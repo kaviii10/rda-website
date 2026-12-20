@@ -404,3 +404,10 @@ html.ezc .card2,html.ezc .enq,html.ezc .tile,html.ezc .or,html.ezc .cu,html.ezc 
 html.ezc a{text-decoration-thickness:2px}
 @media print{.xts,#ox form,.ivd{display:none}}
 .pick-c .pk-w{display:block;color:var(--oxide);font-weight:600}
+
+/* code app (authenticator) set-up */
+.steps { margin: 8px 0 8px 20px; padding: 0; }
+.steps li { margin: 4px 0; }
+.qr { margin: 10px 0; }
+.qr img { width: 200px; height: 200px; background: #fff; padding: 8px; border: 1px solid #d9cbb8; border-radius: 8px; }
+code.sec { display: inline-block; font-size: 15px; letter-spacing: 1px; word-break: normal; overflow-wrap: normal; user-select: all; }

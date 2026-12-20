@@ -38,7 +38,7 @@
   function busy(btn, on) { if (btn) { btn.disabled = on; if (on) { btn.dataset.t = btn.textContent; btn.textContent = 'Saving…'; } else if (btn.dataset.t) btn.textContent = btn.dataset.t; } }
 
   function shell(body) {
-    var nav = me ? '<nav class="anav" id="anav"><a href="#today">Today</a><a href="#orders">Orders</a><a href="#new">New order</a><a href="#money">Money</a><a href="#customers">Customers</a><a href="#numbers">Numbers</a><a href="#doors">Doors</a><a href="#home">Home page</a><a href="#notices">Notices</a><a href="#work">Our work</a><a href="#settings">Business details</a><a href="#ranges">Ranges</a><a href="#timbers">Timbers</a><a href="#history">History</a><a href="#easier">Easier to read</a><a href="#password">Password</a><a href="' + BASE + '/" target="_blank">View website ↗</a><button id="logout">Log out</button></nav>' : '';
+    var nav = me ? '<nav class="anav" id="anav"><a href="#today">Today</a><a href="#orders">Orders</a><a href="#new">New order</a><a href="#money">Money</a><a href="#customers">Customers</a><a href="#numbers">Numbers</a><a href="#doors">Doors</a><a href="#home">Home page</a><a href="#notices">Notices</a><a href="#work">Our work</a><a href="#settings">Business details</a><a href="#ranges">Ranges</a><a href="#timbers">Timbers</a><a href="#history">History</a><a href="#easier">Easier to read</a><a href="#password">Password &amp; code app</a><a href="' + BASE + '/" target="_blank">View website ↗</a><button id="logout">Log out</button></nav>' : '';
     var bar = me ? '<nav class="abar" aria-label="Quick menu"><a href="#today"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/></svg>Today</a><a href="#orders"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l2-8h12l2 8v6H4zM4 13h5l1 2h4l1-2h5"/></svg>Orders</a><a href="#new" class="ab-new"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>New</a><a href="#money"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v10H3zM12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5M6 10v4M18 10v4"/></svg>Money</a><button type="button" id="amore" aria-expanded="false" aria-controls="anav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>More</button></nav>' : '';
     root.innerHTML = '<header class="ah"><a href="#today" class="alogo"><span class="alg">' + LOGO + '</span> Website admin</a>' + nav + '</header>' + bar + '<main class="am">' + (flash ? '<p class="msg" role="status">' + esc(flash) + '</p>' : '') + body + '</main>';
     if (body.indexOf('<p class="loading">') < 0) flash = ''; // a "Loading…" screen keeps the message for the page that follows
@@ -139,12 +139,82 @@
     };
     $('#forgot').onclick = function (e) { e.preventDefault(); vForgot(); };
   }
+  // After the password: the 6-digit code from the authenticator app, once the app is set up.
+  // Supabase wants the code asked for and checked from the same internet address; a phone can switch mid-way, so try again.
+  function cav(id, code, n) {
+    return sb.auth.mfa.challengeAndVerify({ factorId: id, code: code }).then(function (r) {
+      return r.error && /ip.?address/i.test(r.error.message + ' ' + (r.error.code || '')) && (n || 0) < 2 ? cav(id, code, (n || 0) + 1) : r;
+    });
+  }
+  function vCode(err) {
+    shell('<form class="aform login" id="f"><h1>Your code</h1><p>Open the authenticator app on your phone and type the 6-digit code for <b>Royal Doors admin</b>.</p>' + (err ? '<p class="err">' + esc(err) + '</p>' : '') +
+      '<label>6-digit code<input name="code" required inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" autofocus></label>' +
+      '<div class="actions"><button class="primary">Log in</button><a href="#" id="back">Log out</a></div>' +
+      '<p class="muted">Lost your phone? Log out, tap <b>Forgot your password?</b> and use your recovery code. That also turns the code app off, so you can set it up again on a new phone.</p></form>');
+    var f = $('#f'); f.elements.code.focus();
+    f.onsubmit = function (e) {
+      e.preventDefault(); var b = f.querySelector('button'), code = f.elements.code.value.replace(/\D/g, ''); busy(b, true);
+      sb.auth.mfa.listFactors().then(function (r) {
+        var t = r.data && r.data.totp && r.data.totp[0]; if (r.error || !t) throw r.error || new Error('no app');
+        return cav(t.id, code);
+      }).then(function (r) {
+        busy(b, false); if (r.error) return vCode(/rate|many/i.test(r.error.message) ? 'Too many tries. Wait a few minutes, then try again.' : 'That code is not right. The code changes every 30 seconds: type the one showing now.');
+        start();
+      }).catch(function () { busy(b, false); vCode('That did not work. Check the internet connection and try again.'); });
+    };
+    $('#back').onclick = function (e) { e.preventDefault(); sb.auth.signOut().then(function () { vLogin(); }); };
+  }
+  // The authenticator app section on the Password page: set it up (scan, type a code) or turn it off.
+  function appBox() {
+    var box = $('#mfa'); if (!box) return;
+    sb.auth.mfa.listFactors().then(function (r) {
+      if (r.error) throw r.error;
+      var all = (r.data && r.data.all) || [], on = all.filter(function (x) { return x.factor_type === 'totp' && x.status === 'verified'; })[0];
+      if (on) {
+        box.innerHTML = '<h2>Code app <span class="pill p-paid">On</span></h2><p>Each log in asks for your password and then the 6-digit code from the app on your phone. Someone who learns your password still cannot get in without your phone.</p>' +
+          '<div class="actions"><button class="btnl" id="mfaoff" type="button">Turn the code app off</button></div>';
+        $('#mfaoff').onclick = function () {
+          if (!confirm('Turn the code app off? Then your password alone will open the admin.')) return;
+          var b = this; busy(b, true);
+          sb.auth.mfa.unenroll({ factorId: on.id }).then(function (x) { busy(b, false); if (x.error) return fail(x.error); flash = 'The code app is off.'; vPassword(); });
+        };
+        return;
+      }
+      box.innerHTML = '<h2>Code app <span class="pill">Off</span></h2><p>For extra safety, each log in can also ask for a 6-digit code from an app on your phone, like Google Authenticator or Microsoft Authenticator (both free). Then someone who learns your password still cannot get in without your phone.</p>' +
+        '<div class="actions"><button class="btnl" id="mfaon" type="button">Set up the code app</button></div>';
+      $('#mfaon').onclick = function () {
+        var b = this; busy(b, true);
+        // Clear any half-finished set-up first, then start a new one.
+        Promise.all(all.filter(function (x) { return x.status !== 'verified'; }).map(function (x) { return sb.auth.mfa.unenroll({ factorId: x.id }); })).then(function () {
+          return sb.auth.mfa.enroll({ factorType: 'totp', friendlyName: 'Royal Doors admin ' + Date.now(), issuer: 'Royal Doors admin' });
+        }).then(function (x) {
+          busy(b, false); if (x.error) return fail(x.error);
+          var d = x.data, qr = d && d.totp && String(d.totp.qr_code || ''), sec = d && d.totp && String(d.totp.secret || '');
+          box.innerHTML = '<h2>Set up the code app</h2><ol class="steps"><li>Install <b>Google Authenticator</b> or <b>Microsoft Authenticator</b> from the App Store or Google Play.</li>' +
+            '<li>In the app, tap <b>+</b> and scan this square.</li></ol>' +
+            (/^data:image\/svg\+xml/.test(qr) ? '<p class="qr"><img id="qrimg" alt="Square code to scan with the authenticator app" width="200" height="200"></p>' : '') +
+            '<p class="muted">Cannot scan? In the app choose <b>Enter a setup key</b> and type: <code class="sec">' + esc(sec.replace(/(.{4})/g, '$1 ').trim()) + '</code></p>' +
+            '<form id="mfaf"><ol class="steps" start="3"><li>Type the 6-digit code the app now shows.</li></ol><label>6-digit code<input name="code" required inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6"></label>' +
+            '<div class="actions"><button class="primary">Turn it on</button><button class="btnl" type="button" id="mfacancel">Cancel</button></div></form>';
+          var im = $('#qrimg'); if (im) im.src = qr;
+          $('#mfacancel').onclick = function () { sb.auth.mfa.unenroll({ factorId: d.id }).then(function () { appBox(); }); };
+          $('#mfaf').onsubmit = function (e) {
+            e.preventDefault(); var bb = this.querySelector('button'); busy(bb, true);
+            cav(d.id, this.elements.code.value.replace(/\D/g, '')).then(function (v) {
+              busy(bb, false); if (v.error) return alert('That code is not right. The code changes every 30 seconds: type the one showing now.');
+              flash = 'The code app is on. From now on, log in with your password and then the code.'; vPassword();
+            });
+          };
+        });
+      };
+    }).catch(function () { box.innerHTML = '<h2>Code app</h2><p class="muted">Could not check the code app. Check the internet connection and open this page again.</p>'; });
+  }
   // Reset with the recovery code Bala saved when he chose his password (no email needed).
   function vForgot(err) {
     shell('<form class="aform login" id="f"><h1>Forgot your password?</h1><p>Use the <b>recovery code</b> you saved when you chose your password (it looks like <code>ABCD-EFGH-JKLM-NPQR</code>).</p>' +
       (err ? '<p class="err">' + esc(err) + '</p>' : '') +
       '<label>Email<input type="email" name="email" required autocomplete="username"></label><label>Recovery code<input name="code" required autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX"></label>' +
-      '<label>New password <small>at least 8 characters</small><input type="password" name="pw" required minlength="8" autocomplete="new-password"></label><label>Type it again<input type="password" name="pw2" required autocomplete="new-password"></label>' +
+      '<label>New password <small>at least 12 characters</small><input type="password" name="pw" required minlength="12" autocomplete="new-password"></label><label>Type it again<input type="password" name="pw2" required autocomplete="new-password"></label>' +
       '<div class="actions"><button class="primary">Set new password</button><a href="#" id="back">Back to log in</a></div>' +
       '<p class="muted">Lost the code too? Ask the person who set up the website to reset it for you.</p></form>');
     var f = $('#f');
@@ -155,7 +225,7 @@
       fetch(CFG.supabaseUrl + '/functions/v1/reset-password', { method: 'POST', headers: { apikey: CFG.supabaseKey, 'Content-Type': 'application/json' },
         body: JSON.stringify({ email: val(f, 'email'), code: val(f, 'code'), password: f.elements.pw.value }) })
         .then(function (r) { return r.json().catch(function () { return {}; }); })
-        .then(function (j) { busy(b, false); if (!j.ok) return vForgot(j.error || 'That did not work. Try again.'); vLogin('', 'Password changed. Log in with your new password. You will get a new recovery code.'); })
+        .then(function (j) { busy(b, false); if (!j.ok) return vForgot(j.error || 'That did not work. Try again.'); vLogin('', 'Password changed. Log in with your new password. You will get a new recovery code. If you had the code app on, it is now off: set it up again under Password & code app.'); })
         .catch(function () { busy(b, false); vForgot('No internet connection. Try again.'); });
     };
     $('#back').onclick = function (e) { e.preventDefault(); vLogin(); };
@@ -180,9 +250,10 @@
     });
   }
   function vPassword(first) {
-    shell('<form class="aform login" id="f"><h1>' + (first ? 'Choose your password' : 'Change password') + '</h1><label>New password <small>at least 8 characters</small><input type="password" name="pw" required minlength="8" autocomplete="new-password"></label>' +
+    shell('<form class="aform login" id="f"><h1>' + (first ? 'Choose your password' : 'Change password') + '</h1><label>New password <small>at least 12 characters</small><input type="password" name="pw" required minlength="12" autocomplete="new-password"></label>' +
       '<label>Type it again<input type="password" name="pw2" required autocomplete="new-password"></label><div class="actions"><button class="primary">Save password</button></div></form>' +
-      (first ? '' : '<div class="aform login"><h2>Recovery code</h2><p>Lost your recovery code? Make a new one. The old one stops working.</p><div class="actions"><button class="btnl" id="newcode" type="button">Make a new recovery code</button></div></div>'));
+      (first ? '' : '<div class="aform login" id="mfa"><h2>Code app</h2><p class="muted">Checking…</p></div><div class="aform login"><h2>Recovery code</h2><p>Lost your recovery code? Make a new one. The old one stops working.</p><div class="actions"><button class="btnl" id="newcode" type="button">Make a new recovery code</button></div></div>'));
+    if (!first) appBox();
     var nc = $('#newcode'); if (nc) nc.onclick = function () { if (confirm('Make a new recovery code? The old one will stop working.')) vRecoveryCode(); };
     $('#f').onsubmit = function (e) {
       e.preventDefault(); var f = this;
@@ -1643,7 +1714,7 @@
           var code = String(r.data || '');
           if (w) { w.opener = null; w.location.href = 'https://wa.me/' + wa + '?text=' + encodeURIComponent(inviteText(c, code)); }
           $('#invo').innerHTML = '<div class="card2 inv-c"><h2>Invite code</h2><p class="bay-now">' + esc(code) + '</p><p class="help">' + (wa ? 'WhatsApp opened with the message to ' + esc(c.phone) + '. Press send there.' : 'No mobile saved: read the code out to them on the phone.') +
-            ' It works once, for 14 days. Making a new code stops the old one.</p></div>';
+            ' It works once, for 7 days. Making a new code stops the old one.</p></div>';
         }, function (x) { busy(ib, false); if (w) w.close(); fail(x); });
       };
       $$('[data-terms]').forEach(function (b) { b.onclick = function () { b.disabled = true; sb.from('customers').update({ terms_days: +b.dataset.terms }).eq('id', c.id).then(function (r) { if (r.error) { b.disabled = false; return fail(r.error); } flash = 'Pays ' + termName(+b.dataset.terms).toLowerCase() + '.'; again(); }); }; });
@@ -1760,7 +1831,11 @@
     return sb.auth.getSession().then(function (r) {
       var sess = r.data.session;
       if (!sess) { me = null; return vLogin(); }
-      return sb.rpc('is_admin').then(function (a) {
+      return sb.auth.mfa.getAuthenticatorAssuranceLevel().then(function (l) {
+        if (l.data && l.data.nextLevel === 'aal2' && l.data.currentLevel !== 'aal2') { me = null; return 'code'; }
+        return sb.rpc('is_admin');
+      }).then(function (a) {
+        if (a === 'code') return vCode();
         if (a.error) throw a.error;
         if (!a.data) { me = null; shell('<h1>Not an admin</h1><p>' + esc(sess.user.email) + ' is signed in, but not as the admin. The admin signs in here with the admin email and its password only.</p><p><button class="primary" id="out">Log out</button></p>'); $('#out').onclick = function () { sb.auth.signOut().then(start); }; return; }
         me = sess.user;
