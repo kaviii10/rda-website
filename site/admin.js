@@ -614,8 +614,8 @@
         '<h2>Your own clips</h2><p class="help">A short video from your phone (MP4 or MOV, up to 25 MB, about 15 seconds). It takes the place of the stock footage and is labelled “Our footage”.</p>' +
         clipBox(s, 'clip_hero', 'Home page opening') + clipBox(s, 'clip_closing', 'Closing film, at the bottom of every page') + '</fieldset>' +
       '<fieldset><legend>Quotes</legend><div class="two">' + f('quote_valid_days', 'Quotes valid for (days)', 'e.g. 30') + '</div>' + t('quote_terms', 'Notes and terms on every new quote', 4) + '</fieldset>' +
-      '<fieldset><legend>Christmas theme</legend><label>Show it<select name="season">' + [['auto', 'Automatically, 1 December to 6 January'], ['on', 'Always on'], ['off', 'Off']].map(function (o) { return '<option value="' + o[0] + '"' + ((s.season || 'auto') === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></label>' +
-      f('season_message', 'Christmas message', 'shown in the bar at the top') + '</fieldset>' +
+      '<fieldset><legend>Christmas and New Year</legend><label>Show it<select name="season">' + [['auto', 'Automatically: Christmas 1 to 31 December, New Year 1 to 7 January'], ['on', 'Always on'], ['off', 'Off']].map(function (o) { return '<option value="' + o[0] + '"' + ((s.season || 'auto') === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></label>' +
+      f('season_message', 'Christmas message', 'shown in the bar at the top in December') + f('newyear_message', 'New Year message', 'shown 1 to 7 January; leave empty for "All the best for the new year"') + '</fieldset>' +
       '<fieldset><legend>Page text <small>leave a blank line between paragraphs</small></legend>' + t('about', 'About us', 8) + t('delivery', 'Delivery') + t('terms', 'Terms & warranty', 8) + t('trade', 'Trade enquiries', 3) + t('gallery_intro', 'Our work (intro)', 2) + '</fieldset>' +
       '<fieldset><legend>Resellers (Where to buy)</legend><label>One per line: name | address | phone<textarea name="resellers" rows="6">' + esc(res) + '</textarea></label></fieldset>' +
       '<div class="actions"><button class="primary">Save</button></div></form>');
@@ -635,7 +635,7 @@
         ex.heritage = u2[0]; ex.clip_hero = u2[1]; ex.clip_closing = u2[2];
         return file ? upload(file, 'site') : null;
       }).then(function (heroUrl) {
-        var keys = ['company', 'short', 'phone', 'email', 'address', 'abn', 'hours', 'lead_time', 'warranty_years', 'prices_note', 'hero_title', 'hero_text', 'about', 'delivery', 'terms', 'trade', 'gallery_intro', 'season', 'season_message', 'years_in_trade', 'quote_valid_days', 'quote_terms'];
+        var keys = ['company', 'short', 'phone', 'email', 'address', 'abn', 'hours', 'lead_time', 'warranty_years', 'prices_note', 'hero_title', 'hero_text', 'about', 'delivery', 'terms', 'trade', 'gallery_intro', 'season', 'season_message', 'newyear_message', 'years_in_trade', 'quote_valid_days', 'quote_terms'];
         var vals = {}; keys.forEach(function (k) { vals[k] = val(fm, k).replace(/\r\n/g, '\n'); });
         var resellers = val(fm, 'resellers').split('\n').filter(function (l) { return l.trim(); }).map(function (l) { var p = l.split('|').map(function (x) { return x.trim(); }); return { name: p[0] || '', address: p[1] || '', phone: p[2] || '' }; });
         return save(function (data) {

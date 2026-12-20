@@ -40,7 +40,8 @@
   // The strip under the header turns over by itself (only true, standing facts; no countdowns or "only 2 left").
   function promos(s) {
     return [
-      festive(s) ? ['Merry Christmas', String(s.season_message || 'And a happy New Year from all of us at Royal Doors Australia.').replace(/^Merry Christmas,? (and )?/i, function (m, a) { return a ? 'And ' : ''; }), '', '', 'xm'] : null,
+      festive(s) === 'xmas' ? ['Merry Christmas', String(s.season_message || 'And a happy New Year from all of us at Royal Doors Australia.').replace(/^Merry Christmas,? (and )?/i, function (m, a) { return a ? 'And ' : ''; }), '', '', 'xm'] :
+      festive(s) === 'ny' ? ['Happy New Year', String(s.newyear_message || 'All the best for ' + sydDate().y + ' from all of us at Royal Doors Australia.').replace(/^Happy New Year,? /i, ''), '', '', 'xm'] : null,
       /^\/door\//.test(path()) ? null : ['Made to order', 'Every door is made for your job' + (s.lead_time ? ', ' + s.lead_time + ' from your purchase order.' : '.'), '/delivery/', 'Delivery & lead times'], // a door page says it once, in its specifications
       ['Builders & resellers', 'Ask us about trade pricing and ordering.', '/trade-account/', 'Trade enquiries'],
       ['One list, one quote', 'Add doors and hardware as you browse, then send us the list.', '/quote/', 'Your quote list'],
@@ -323,7 +324,7 @@
       m.map(function (x, i) { var on = i === promoAt; return '<p class="promo-m' + (on ? ' on' : '') + (x[4] ? ' pm-xm' : '') + '"' + (on ? '' : ' aria-hidden="true"') + '><b>' + esc(x[0]) + '</b><span class="pm-t"><span class="pm-x">' + esc(x[1]) + '</span>' +
         (x[2] ? ' <a href="' + u(x[2]) + '"' + (on ? '' : ' tabindex="-1"') + '>' + esc(x[3]) + '</a>' : '') + '</span></p>'; }).join('') +
       '</div><button class="promo-b promo-r" data-promo="1" aria-label="Next message">' + ARR + '</button>' + (xs && !CALM ? '<div class="promo-k">' : '') + '<span class="promo-p" aria-hidden="true">' + m.map(function (x, i) { return '<i' + (i === promoAt ? ' class="on"' : '') + '><b></b></i>'; }).join('') + '</span>' +
-      (xs && !CALM ? '<button type="button" class="xs-p' + (xsUser ? ' off' : '') + '" aria-label="' + (xsUser ? 'Play' : 'Pause') + ' the Christmas scene">' + PAUSE + PLAY + '</button></div>' : '') + '</div>';
+      (xs && !CALM ? '<button type="button" class="xs-p' + (xsUser ? ' off' : '') + '" aria-label="' + (xsUser ? 'Play' : 'Pause') + ' the ' + (seasonNow() === 'ny' ? 'New Year' : 'Christmas') + ' scene">' + PAUSE + PLAY + '</button></div>' : '') + '</div>';
   }
   // Slides to the next message (or back): the old one leaves one way, the new one comes in from the other side.
   function promoGo(step) {
@@ -359,24 +360,28 @@
   document.addEventListener('scroll', function (e) { if (e.target.classList && e.target.classList.contains('sc')) scEdges(e.target); }, true);
   window.addEventListener('resize', function () { var l = document.querySelectorAll('.sc'); for (var i = 0; i < l.length; i++) scEdges(l[i]); });
 
-  // Christmas: "auto" (default) shows the greeting in the strip from 1 December to 6 January, Sydney time; "on" or "off" force it.
-  function xmasNow() {
-    var mo, dy, d = new Date();
-    try { new Intl.DateTimeFormat('en-AU', { timeZone: 'Australia/Sydney', month: 'numeric', day: 'numeric' }).formatToParts(d).forEach(function (x) { if (x.type === 'month') mo = +x.value; if (x.type === 'day') dy = +x.value; }); } catch (e) {}
-    if (!mo) { mo = d.getMonth() + 1; dy = d.getDate(); }
-    return mo === 12 || (mo === 1 && dy <= 6);
+  // Seasons, Sydney time. "auto" (default): Christmas from 1 to 31 December, New Year from 1 to 7 January.
+  // "on" keeps the greeting up all year (Christmas, or New Year in early January); "off" hides both.
+  function sydDate() {
+    var mo, dy, yr, d = new Date();
+    try { new Intl.DateTimeFormat('en-AU', { timeZone: 'Australia/Sydney', year: 'numeric', month: 'numeric', day: 'numeric' }).formatToParts(d).forEach(function (x) { if (x.type === 'month') mo = +x.value; if (x.type === 'day') dy = +x.value; if (x.type === 'year') yr = +x.value; }); } catch (e) {}
+    if (!mo) { mo = d.getMonth() + 1; dy = d.getDate(); yr = d.getFullYear(); }
+    return { m: mo, d: dy, y: yr };
   }
-  function festive(s) { var m = s.season || 'auto'; return m === 'on' || (m === 'auto' && xmasNow()); }
-  // The Christmas scene behind the strip (made in Blender, see the credits): only inside the season itself, and never
-  // when the greeting is switched off. Outside it the strip is the plain navy.
-  function xsOn(s) { return s.season !== 'off' && xmasNow(); }
+  function seasonNow() { var t = sydDate(); return t.m === 12 ? 'xmas' : t.m === 1 && t.d <= 7 ? 'ny' : ''; }
+  function xmasNow() { return seasonNow() === 'xmas'; }
+  function festive(s) { var m = s.season || 'auto'; return m === 'off' ? '' : seasonNow() || (m === 'on' ? 'xmas' : ''); }
+  // The scene behind the strip (made in Blender, see the credits): only inside its season, never when the greeting
+  // is switched off, and only if its loop is on the site. Outside it the strip is the plain navy.
+  function xsDir() { return seasonNow() === 'ny' ? 'newyear/ny-strip-' : 'xmas/xmas-strip-'; }
+  function xsOn(s) { return s.season !== 'off' && !!seasonNow() && !!MF[xsDir() + 'tall.mp4']; }
   // One loop, picked by width (the phone cut has no sleigh; it would be too small to read). Muted, looping, inline;
   // only the still for "reduce motion" or Save-Data; it stops only for its pause button or while the tab is hidden.
   // The video is carried over from page to page, so it does not reload or restart when you click around.
   var xsUser = false;
   function xsKind() { return (window.innerWidth || 1024) < 700 ? 'phone' : 'tall'; }
   function xsHTML(k) {
-    var V = u('/static/video/xmas/xmas-strip-' + k), w = k === 'phone' ? '780" height="132' : '2880" height="200';
+    var V = u('/static/video/' + xsDir() + k), w = k === 'phone' ? '780" height="132' : '2880" height="200';
     return CALM ? '<img class="xs-v" src="' + V + '.jpg" alt="" width="' + w + '" decoding="async">' :
       '<video class="xs-v" muted loop playsinline' + (xsUser ? ' preload="metadata"' : ' autoplay preload="auto"') + ' poster="' + V + '.jpg" width="' + w + '"><source src="' + V + '.webm" type="video/webm"><source src="' + V + '.mp4" type="video/mp4"></video>';
   }
@@ -393,7 +398,7 @@
   document.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('.xs-p'); if (!b) return;
     var v = app.querySelector('.xs video'); xsUser = !xsUser;
-    b.classList.toggle('off', xsUser); b.setAttribute('aria-label', (xsUser ? 'Play' : 'Pause') + ' the Christmas scene');
+    b.classList.toggle('off', xsUser); b.setAttribute('aria-label', (xsUser ? 'Play' : 'Pause') + ' the ' + (seasonNow() === 'ny' ? 'New Year' : 'Christmas') + ' scene');
     xsPlay(v);
   });
   var STOCK = { in_stock: 'In stock', made_to_order: 'Made to order', unavailable: 'Currently unavailable' };
