@@ -22,6 +22,44 @@
   function tel(s) { return String(s || '').replace(/[^0-9+]/g, ''); }
   function paras(t) { return String(t || '').split(/\n\s*\n/).filter(function (p) { return p.trim(); }).map(function (p) { return '<p>' + esc(p).replace(/\n/g, '<br>') + '</p>'; }).join(''); }
   function S() { return C.settings || {}; }
+  // A line Bala typed in the admin: plain text, trimmed to its limit (it is escaped where it is shown).
+  function txt(v, max) { return typeof v === 'string' ? v.replace(/\s+/g, ' ').trim().slice(0, max) : ''; }
+  // Days are Sydney days, written YYYY-MM-DD.
+  function isDay(v) { return typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v); }
+  function sydToday() { var t = sydDate(); return t.y + '-' + (t.m < 10 ? '0' : '') + t.m + '-' + (t.d < 10 ? '0' : '') + t.d; }
+  function addDays(day, n) { var d = new Date(day + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); }
+  function dayName(day) { return new Date(day + 'T12:00:00Z').toLocaleDateString('en-AU', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }); }
+  // The pages a link set in the admin may point to: these, a range, or a door.
+  var PAGES = { '/': 'Home', '/doors/': 'Doors', '/hardware/': 'Hardware', '/mouldings/': 'Timber & mouldings', '/timbers/': 'Timber species', '/gallery/': 'Our work', '/about/': 'About us',
+    '/delivery/': 'Delivery & lead times', '/terms/': 'Terms & warranty', '/contact/': 'Contact us', '/trade-account/': 'Trade enquiries', '/where-to-buy/': 'Where to buy', '/quote/': 'Your quote list' };
+  function pageLink(p) {
+    p = typeof p === 'string' ? p : ''; if (PAGES[p]) return [p, PAGES[p]];
+    var m = p.match(/^\/doors\/([a-z0-9-]+)\/$/), k = m && findCat(m[1]); if (k) return [p, k.name];
+    m = p.match(/^\/door\/([a-z0-9-]+)\/$/); var d = m && findDoor(m[1]); return d ? [p, d.name] : null;
+  }
+  // A door is "New" while Bala leaves the tag on, up to its end date if he set one.
+  function isNew(d) { return !!d.new && (!isDay(d.new_until) || sydToday() <= d.new_until); }
+  // Closed for the holidays (Notices in the admin): said from 14 days before until the last closed day.
+  function closure(s) {
+    var c = s.closure; if (!c || !isDay(c.from) || !isDay(c.to) || c.to < c.from) return null;
+    var t = sydToday(); if (t > c.to || t < addDays(c.from, -14)) return null;
+    return { now: t >= c.from, from: c.from, to: c.to, back: addDays(c.to, 1), note: txt(c.note, 160) };
+  }
+  function closedLine(c) { return c.now ? 'We\u2019re closed until ' + dayName(c.to) + ', back on ' + dayName(c.back) + '.' : 'We\u2019re closed from ' + dayName(c.from) + ' to ' + dayName(c.to) + '.'; }
+  function closedNote(s) {
+    var c = closure(s); if (!c) return '';
+    return '<p class="cz" role="note"><b>' + esc(closedLine(c)) + '</b>' + (c.note ? ' ' + esc(c.note) : '') + ' Messages and quote lists still reach us; we will reply from ' + esc(dayName(c.back)) + '.</p>';
+  }
+  // Announcements (Notices in the admin): up to five, each only between its dates.
+  function notices(s) {
+    var t = sydToday();
+    return (Array.isArray(s.announcements) ? s.announcements : []).slice(0, 5).filter(function (a) { return a && isDay(a.from) && isDay(a.to) && a.from <= t && t <= a.to && (txt(a.title, 40) || txt(a.line, 120)); })
+      .map(function (a) { var l = pageLink(a.link); return [txt(a.title, 40), txt(a.line, 120) || txt(a.title, 40), l ? l[0] : '', l ? l[1] : '']; });
+  }
+  // Settings shown before they are saved: the admin's "Preview" puts them here for an hour, for this browser only.
+  var PV = null;
+  try { if (/[?&]preview=1(&|$)/.test(location.search)) { var pv0 = JSON.parse(localStorage.getItem('rda-preview') || 'null'); if (pv0 && pv0.t > Date.now() - 36e5 && pv0.s && typeof pv0.s === 'object') PV = pv0.s; } } catch (e) {}
+  function withPV(d) { if (!PV || !d || typeof d !== 'object') return d; var x = {}, k; for (k in d) x[k] = d[k]; x.settings = {}; for (k in (d.settings || {})) x.settings[k] = d.settings[k]; for (k in PV) x.settings[k] = PV[k]; return x; }
   function doors(cat) {
     return (C.doors || []).filter(function (d) { return !d.hidden && (cat == null || d.category === cat); })
       .sort(function (a, b) { return (a.order || 0) - (b.order || 0) || String(a.code).localeCompare(b.code); });
@@ -39,15 +77,17 @@
   var REDUCE = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   // The strip under the header turns over by itself (only true, standing facts; no countdowns or "only 2 left").
   function promos(s) {
-    return [
+    var cz = closure(s);
+    var sd = function (d) { return new Date(d + 'T12:00:00Z').toLocaleDateString('en-AU', { day: 'numeric', month: 'short', timeZone: 'UTC' }); }; // phones show only the title, so it carries the dates
+    return [cz ? [cz.now ? 'Closed until ' + sd(cz.to) : 'Closed ' + sd(cz.from) + '\u2013' + sd(cz.to), closedLine(cz).replace(/\.$/, '') + (cz.note ? '. ' + cz.note : '.'), '/contact/', 'Contact us'] : null].concat([
       festive(s) === 'xmas' ? ['Merry Christmas', String(s.season_message || 'And a happy New Year from all of us at Royal Doors Australia.').replace(/^Merry Christmas,? (and )?/i, function (m, a) { return a ? 'And ' : ''; }), '', '', 'xm'] :
-      festive(s) === 'ny' ? ['Happy New Year', String(s.newyear_message || 'All the best for ' + sydDate().y + ' from all of us at Royal Doors Australia.').replace(/^Happy New Year,? /i, ''), '', '', 'xm'] : null,
+      festive(s) === 'ny' ? ['Happy New Year', String(s.newyear_message || 'All the best for ' + sydDate().y + ' from all of us at Royal Doors Australia.').replace(/^Happy New Year,? /i, ''), '', '', 'xm'] : null], notices(s), [
       /^\/door\//.test(path()) ? null : ['Made to order', 'Every door is made for your job' + (s.lead_time ? ', ' + s.lead_time + ' from your purchase order.' : '.'), '/delivery/', 'Delivery & lead times'], // a door page says it once, in its specifications
       ['Builders & resellers', 'Ask us about trade pricing and ordering.', '/trade-account/', 'Trade enquiries'],
       ['One list, one quote', 'Add doors and hardware as you browse, then send us the list.', '/quote/', 'Your quote list'],
       ['Visit the warehouse', s.address || '', '/contact/', 'Find us'],
       s.warranty_years ? [s.warranty_years + '-year warranty', 'Against manufacturing defects.', '/terms/', 'Terms & warranty'] : null
-    ].filter(function (x) { return x && x[1]; });
+    ]).filter(function (x) { return x && x[1]; });
   }
   var promoAt = 0;
   var GROUPS = [['doors', 'Doors', '/doors/'], ['hardware', 'Hardware', '/hardware/'], ['timber', 'Timber', '/mouldings/']];
@@ -144,7 +184,7 @@
     var addr = esc(s.address || '').replace(', ', '<br>');
     document.documentElement.classList.remove('range-open', 'menu-open');
     var oldXs = app.querySelector('.promo .xs'); clearInterval(heroT); document.documentElement.classList.remove('hq-on', 'cs-on');
-    app.innerHTML = '<a class="skip" href="#main">Skip to content</a>' +
+    app.innerHTML = '<a class="skip" href="#main">Skip to content</a>' + (PV ? '<p class="pvb" role="status"><b>Preview</b> These changes are not on the website yet. Press Save in the admin to put them live.</p>' : '') +
       '<div class="util"><div class="wx util-in"><span class="util-t">' + esc(s.tagline) + '</span><span class="util-r"><a class="util-w" href="' + u('/where-to-buy/') + '">Where to buy</a><a class="util-w" href="' + u('/trade-account/') + '">Trade enquiries</a><a href="' + u('/contact/') + '">Contact</a><a class="util-p" href="tel:' + esc(tel(s.phone)) + '"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M6.6 3.5 9 3l1.6 4.2-2 1.4a11 11 0 0 0 5.8 5.8l1.4-2L20 14v2.4c0 1-.8 1.7-1.8 1.6C10.5 17.4 6 12.9 5 5.3 4.9 4.3 5.6 3.5 6.6 3.5z" fill="currentColor"/></svg>' + esc(s.phone) + '</a></span></div></div>' +
       '<header class="top"><div class="wx top-in"><a class="logo" href="' + u('/') + '" aria-label="Royal Doors Australia, home"><span class="logo-mk">' + LOGO + '</span><span class="logo-text">ROYAL DOORS <span>AUSTRALIA</span></span></a>' +
       '<nav class="mainnav" aria-label="Main">' + nav.map(function (n) { return '<a href="' + u(n[0]) + '"' + (here(n[0]) ? ' class="on" aria-current="page"' : '') + '>' + n[1] + '</a>'; }).join('') + '</nav>' +
@@ -430,6 +470,21 @@
   // Bala's own clip, uploaded in the admin, takes over its slot: named "own:<url>", labelled "Our footage".
   function isOwn(n) { return /^own:/.test(n); }
   function ownClip(url) { var m = mediaUrl(url); return m ? 'own:' + m : ''; }
+  // Bala's own photo or clip for a slot (Home page in the admin): { v: 'own:<url>' } for a clip, { im: <url> } for a
+  // photo, or null for the default. The first opening clip and the closing film were set the older way, too.
+  function own(s, k) {
+    var sl = s.slots && typeof s.slots === 'object' ? s.slots : {};
+    var raw = typeof sl[k] === 'string' ? sl[k] : k === 'hero_1' ? s.clip_hero : k === 'closing' ? s.clip_closing : '';
+    var m = mediaUrl(raw); if (!m) return null;
+    return /\.(mp4|mov)$/i.test(m.split(/[?#]/)[0]) || /\/clips\//.test(m) ? { v: 'own:' + m } : { im: m };
+  }
+  // A footage slot: his photo (labelled "Our photo"), his clip ("Our footage"), else the stock clip.
+  function slotFilm(s, k, list, cls, nobtn, eager) {
+    var o = own(s, k);
+    if (o && o.im) return '<span class="film fm-p ' + (cls || '') + '"><img class="fm-i" src="' + esc(o.im) + '" alt=""' + (eager === true ? '' : ' loading="lazy"') + '><span class="mood mood-own">Our photo</span></span>';
+    var n = o ? o.v : vPick(list);
+    return n ? film(n, cls, nobtn, eager) : '';
+  }
   var MF = {}; (CFG.media || []).forEach(function (f) { MF[f] = 1; });
   function vHas(n) { return !!(MF[n + '.webm'] || MF[n + '.mp4']); }
   function vPick(list) { for (var i = 0; i < list.length; i++) if (typeof list[i] === 'string' && vHas(list[i])) return list[i]; return ''; }
@@ -487,7 +542,7 @@
     var c = codeTag(d), k = findCat(d.category), fins = (Array.isArray(d.finishes) ? d.finishes : []).filter(Boolean);
     var meta = [d.type, fins.length > 1 ? fins.length + ' finishes' : fins[0]].filter(Boolean).map(esc).join(' · ');
     var dots = fins.slice(0, 4).map(function (f) { return swatch(f).replace('class="dot ', 'class="dot dot-s '); }).join('');
-    return '<a class="card ' + toneOf(k) + '" href="' + u('/door/' + esc(d.id) + '/') + '" data-rv="c" data-type="' + esc(d.type || '') + '" data-glass="' + (d.glass && !/^(none|no)$/i.test(d.glass) ? 1 : 0) + '">' + pic(d.photo, d.name + (c ? ', ' + c : ''), grp(k) === 'doors' ? 'pf-door' : '') + (d.new ? '<span class="tag">New</span>' : '') +
+    return '<a class="card ' + toneOf(k) + '" href="' + u('/door/' + esc(d.id) + '/') + '" data-rv="c" data-type="' + esc(d.type || '') + '" data-glass="' + (d.glass && !/^(none|no)$/i.test(d.glass) ? 1 : 0) + '">' + pic(d.photo, d.name + (c ? ', ' + c : ''), grp(k) === 'doors' ? 'pf-door' : '') + (isNew(d) ? '<span class="tag">New</span>' : '') +
       '<span class="cd-t"><b>' + esc(d.name) + '</b>' + (c ? '<small>' + esc(c) + '</small>' : '') + '</span>' + (meta ? '<span class="cd-m">' + (dots ? '<span class="cd-d">' + dots + '</span>' : '') + meta + '</span>' : '') +
       (STOCK[d.stock] ? '<span class="cd-s">' + STOCK[d.stock] + '</span>' : '') + '<i class="cd-go" aria-hidden="true">' + ARR + '</i></a>';
   }
@@ -664,23 +719,30 @@
   }
   // The close of every page: footage, and the rda letters cut out of a Paper plate so the film shows through them.
   function closing(s) {
-    var n = ownClip(s.clip_closing) || vPick(MEDIA.closing);
-    return '<section class="cl" data-bg="ink">' + (n ? film(n, 'cl-v') : '') +
+    return '<section class="cl" data-bg="ink">' + slotFilm(s, 'closing', MEDIA.closing, 'cl-v') +
       '<svg class="cl-pl" viewBox="0 0 420 290" role="img" aria-label="rda, the Royal Doors Australia mark"><defs><mask id="cl-ko" maskUnits="userSpaceOnUse" x="0" y="0" width="420" height="290"><rect width="420" height="290" fill="#fff"/>' +
       '<g transform="translate(66 62) scale(2.62) translate(-28 -3.25)" fill="none" stroke="#000" stroke-width="8.5">' + RDA + '</g></mask></defs>' +
       '<path class="cl-sh" d="M408 12h12v278H12v-12h396z"/><rect class="cl-pt" width="408" height="278" mask="url(#cl-ko)"/></svg></section>';
   }
   // Hero slides: footage where there is a clip, a still otherwise; Bala's banner photo first when he has set one.
+  // The order is his (Home page in the admin): his banner photo, the three footage slots and the story photo.
+  var HERO_KEYS = ['photo', 'h1', 'story', 'h2', 'h3'];
   function heroSlides(s) {
-    var sl = [], own = ownClip(s.clip_hero), hp = mediaUrl(s.hero_photo), hh = mediaUrl(s.heritage_photo);
-    if (hp) sl.push({ im: hp });
+    var by = {}, hp = mediaUrl(s.hero_photo), hh = mediaUrl(s.heritage_photo), fi = 0;
+    if (hp) by.photo = { im: hp };
+    if (hh) by.story = { im: hh, bw: 1, cap: s.years_in_trade ? s.years_in_trade + ' years in the trade' : 'Our story', href: '/about/' };
     MEDIA.hero.forEach(function (x) {
-      if (x === 'heritage') { if (hh) sl.push({ im: hh, bw: 1, cap: s.years_in_trade ? s.years_in_trade + ' years in the trade' : 'Our story', href: '/about/' }); return; }
-      var n = own || vPick(typeof x === 'string' ? [x] : x); own = ''; if (n) sl.push({ v: n }); // his own clip takes the first footage slot
+      if (x === 'heritage') return; fi++;
+      var o = own(s, 'hero_' + fi), n = o ? o.v : vPick(typeof x === 'string' ? [x] : x);
+      if (o && o.im) by['h' + fi] = { im: o.im, mine: 1 }; else if (n) by['h' + fi] = { v: n };
     });
+    var order = (Array.isArray(s.hero_order) ? s.hero_order : []).filter(function (k, i, a) { return HERO_KEYS.indexOf(k) > -1 && a.indexOf(k) === i; });
+    HERO_KEYS.forEach(function (k) { if (order.indexOf(k) < 0) order.push(k); });
+    var sl = order.map(function (k) { return by[k]; }).filter(Boolean);
     if (!sl.length) sl.push({ im: u('/static/img/home/cedar5-3d.jpg') });
     return sl;
   }
+  function heroMs(s) { var n = parseInt(s.hero_secs, 10); return (n >= 5 && n <= 12 ? n : 7) * 1000; }
   var heroT = 0, homeIO = [];
   // In-situ scenes: each hotspot is data (whole per cent across and down the picture, drawn by the hx-N / hy-N classes). A Blender scene is tagged "Visualisation".
   var SCENES = [{ img: '/static/img/home/cedar5-3d.jpg', w: 800, h: 1000, tag: 'Visualisation', alt: 'Cedar 5 pivot door, a 3D visualisation', spots: [{ door: 'rda-ent-5cedar', x: 40, y: 38 }, { range: 'cedar', x: 30, y: 70 }] }];
@@ -721,20 +783,28 @@
       return '<path class="wy-k1" pathLength="1" d="' + d + '"/><path class="wy-k2" pathLength="1" transform="translate(3 2)" d="' + d + '"/>';
     }).join('') + '</svg>';
   }
+  // Bala can retitle a card, point it at another page, switch it off or give it his own photo (Home page in the
+  // admin); the small tag on the picture stays one of these.
+  var WHY_TAGS = ['Made to order', 'Warranty', 'Trade', 'Timber', 'Buy direct'];
   function whyCards(s) {
     var P0 = function (n) { return MF[n + '-phone.jpg'] ? u('/static/video/' + n + '-phone.jpg') : ''; };
     var ts = (C.timbers || []).length;
     var dv = !!P0('people/timber-door-delivery'), gr = !!P0('people/timber-grain-macro');
-    var l = [['Made to order', 'Made to your size and timber', '/delivery/', 'Delivery & lead times', dv ? P0('people/timber-door-delivery') : P0('people/joiner-planing-bench'), dv ? 'lever' : 'bench', dv ? 'A timber entrance door with a lever handle' : 'A joiner planing timber at a bench'],
-      s.warranty_years ? ['Warranty', s.warranty_years + '-year warranty', '/terms/', 'Terms & warranty', u('/static/img/home/cedar5-door.jpg'), 'tick', 'Cedar 5 door, front view', 'Visualisation'] : null,
-      ['Trade', 'Trade enquiries welcome', '/trade-account/', 'Trade', P0('people/workshop-panel-saw'), 'saw', 'A joiner cutting a timber panel in a workshop'],
-      ts ? ['Timber', ts + ' timbers', '/timbers/', 'Timber species', gr ? P0('people/timber-grain-macro') : P0('people/joiner-plough-plane-detail'), gr ? 'grain' : 'shav', gr ? 'Timber grain, close up' : 'Timber shavings under a plough plane'] : null,
-      ['Buy direct', 'Where to buy', '/where-to-buy/', 'Girraween, and resellers', P0('people/child-through-timber-doors'), 'door', 'A child walking through open timber doors']];
-    return l.filter(function (x) { return x && x[4]; }).map(function (x) {
-      var still = !x[7];
-      return '<a class="wy-c" href="' + u(x[2]) + '"><span class="wy-f' + (still ? '' : ' wy-v') + '"><img src="' + esc(x[4]) + '" alt="' + esc(x[6]) + '" loading="lazy" width="' + (still ? 720 : 326) + '" height="' + (still ? 900 : 635) + '">' + mark(x[5]) +
-        '<span class="wy-g">' + esc(x[0]) + '</span><span class="mood">' + (still ? 'Mood footage' : esc(x[7])) + '</span></span><b class="wy-t"><span>' + nums(esc(x[1])) + '</span><i>' + ARR + '</i></b><small>' + esc(x[3]) + '</small></a>';
-    });
+    // [id, tag, title, page, page label, picture, mark, alt, label on a still that is not stock]
+    var l = [['made', 'Made to order', 'Made to your size and timber', '/delivery/', 'Delivery & lead times', dv ? P0('people/timber-door-delivery') : P0('people/joiner-planing-bench'), dv ? 'lever' : 'bench', dv ? 'A timber entrance door with a lever handle' : 'A joiner planing timber at a bench'],
+      s.warranty_years ? ['warranty', 'Warranty', s.warranty_years + '-year warranty', '/terms/', 'Terms & warranty', u('/static/img/home/cedar5-door.jpg'), 'tick', 'Cedar 5 door, front view', 'Visualisation'] : null,
+      ['trade', 'Trade', 'Trade enquiries welcome', '/trade-account/', 'Trade', P0('people/workshop-panel-saw'), 'saw', 'A joiner cutting a timber panel in a workshop'],
+      ts ? ['timber', 'Timber', ts + ' timbers', '/timbers/', 'Timber species', gr ? P0('people/timber-grain-macro') : P0('people/joiner-plough-plane-detail'), gr ? 'grain' : 'shav', gr ? 'Timber grain, close up' : 'Timber shavings under a plough plane'] : null,
+      ['where', 'Buy direct', 'Where to buy', '/where-to-buy/', 'Girraween, and resellers', P0('people/child-through-timber-doors'), 'door', 'A child walking through open timber doors']];
+    var cf = {}; (Array.isArray(s.why) ? s.why : []).forEach(function (c) { if (c && typeof c.id === 'string') cf[c.id] = c; });
+    return l.filter(Boolean).map(function (x) {
+      var c = cf[x[0]] || {}; if (c.on === false) return '';
+      var o = own(s, 'why_' + x[0]), mine = !!(o && o.im), src = mine ? o.im : x[5]; if (!src) return '';
+      var tag = WHY_TAGS.indexOf(c.tag) > -1 ? c.tag : x[1], title = txt(c.title, 40) || x[2], pl = pageLink(c.link), href = pl ? pl[0] : x[3], small = pl ? pl[1] : x[4];
+      var still = mine || !x[8];
+      return '<a class="wy-c" href="' + u(href) + '"><span class="wy-f' + (still ? '' : ' wy-v') + '"><img src="' + esc(src) + '" alt="' + esc(mine ? '' : x[7]) + '" loading="lazy" width="' + (still ? 720 : 326) + '" height="' + (still ? 900 : 635) + '">' + mark(x[6]) +
+        '<span class="wy-g">' + esc(tag) + '</span><span class="mood">' + (mine ? 'Our photo' : still ? 'Mood footage' : esc(x[8])) + '</span></span><b class="wy-t"><span>' + nums(esc(title)) + '</span><i>' + ARR + '</i></b><small>' + esc(small) + '</small></a>';
+    }).filter(Boolean);
   }
   // Help and services: the customer-service pages, each in a line of the site's own words.
   var IC = {
@@ -761,6 +831,25 @@
   function sceneCard(sc, n) {
     return '<div class="sx-c"><div class="sx-l"><img src="' + esc(img(sc.img)) + '" alt="' + esc(sc.alt) + '" loading="lazy" width="' + sc.w + '" height="' + sc.h + '">' + sc.spots.map(function (p, i) { return sceneSpot(p, n + '-' + i); }).join('') + '</div><span class="sn-tag">' + esc(sc.tag) + '</span></div>';
   }
+  // The home page's sections, in their first order; Bala can switch each off and move it (Home page in the admin).
+  var HOME_SECS = ['range', 'some', 'mto', 'jobs', 'why', 'scene', 'panels', 'help', 'band'];
+  function homeOrder(s) {
+    var seen = {}, out = [];
+    (Array.isArray(s.home_layout) ? s.home_layout : []).forEach(function (x) { if (x && HOME_SECS.indexOf(x.id) > -1 && !seen[x.id]) { seen[x.id] = 1; out.push({ id: x.id, on: x.on !== false }); } });
+    HOME_SECS.forEach(function (id, i) { if (!seen[id]) out.splice(Math.min(i, out.length), 0, { id: id, on: true }); });
+    return out;
+  }
+  // His heading (h) and line (k) for a section; empty means the site's own words.
+  function hcopy(s, id) { var c = s.home_copy && typeof s.home_copy === 'object' && s.home_copy[id] || {}; return { h: txt(c.h, 40), k: txt(c.k, 140) }; }
+  // The scenes with his choices: which door each dot opens, or his own picture (then without dots: they were placed on the render).
+  function scenes(s) {
+    var ids = Array.isArray(s.scene_spots) ? s.scene_spots : [], n = 0, o = own(s, 'scene');
+    return SCENES.map(function (sc, si) {
+      var spots = sc.spots.map(function (p) { var id = ids[n++], d = typeof id === 'string' && id && findDoor(id); return d ? { door: d.id, x: p.x, y: p.y } : p; });
+      if (si === 0 && o && o.im) return { img: o.im, mine: 1, w: 1000, h: 1250, tag: 'Our photo', alt: '', spots: [] };
+      return { img: sc.img, w: sc.w, h: sc.h, tag: sc.tag, alt: sc.alt, spots: spots };
+    });
+  }
   function hcard(d) { return card(d).replace(' data-rv="c"', '').replace('<span class="tag">New</span>', '').replace('class="card ', 'class="card hcd '); }
   P.home = function () {
     var s = S(), all = doors(), H = u('/static/img/home/');
@@ -770,52 +859,52 @@
       var m = x.v ? film(x.v, 'ih-f', 1, first ? !(first = 0) : 'held') : '<img class="ih-i' + (x.bw ? ' ih-bw' : '') + '" src="' + esc(x.im) + '" alt=""' + (i ? ' loading="lazy"' : ' fetchpriority="high"') + '>';
       return '<div class="ih-sl' + (i ? '' : ' on') + '" aria-hidden="' + (i ? 'true' : 'false') + '">' + m + (x.cap ? '<a class="ih-cap" href="' + u(x.href) + '"' + (i ? ' tabindex="-1"' : '') + '>' + esc(x.cap) + ' <i>' + ARR + '</i></a>' : '') + '</div>';
     }).join('');
-    var title = s.hero_title && s.hero_title !== 'Entrance Doors' ? esc(s.hero_title) : 'Made for<br>your job.';
+    var hc = hcopy(s, 'hero'), title = hc.h ? esc(hc.h) : s.hero_title && s.hero_title !== 'Entrance Doors' ? esc(s.hero_title) : 'Made for<br>your job.';
     var qn = qget().reduce(function (a, x) { return a + (parseInt(x.qty, 10) || 1); }, 0);
     var cta = '<div class="ih-c"><a class="ih-q" href="' + u('/quote/') + '"><span class="k">' + (qn ? 'Your quote list' : 'Quote list, not a cart') + '</span><b>' + (qn ? 'Review and send' : 'Start a quote') + BAR + '</b>' +
       '<span class="d">' + (qn ? '<span class="num">' + qn + '</span> item' + (qn === 1 ? '' : 's') + ' on your list. Send it when you are ready; we reply with prices.' : 'Add doors as you browse. Send one list. We reply with prices.') + '</span></a>' +
       '<details class="ih-w"><summary>Warehouse: ' + esc(suburb(s.address)) + ' ' + CHEV + '</summary><div class="ih-wd">' + whBody(s) + '</div></details></div>';
     var hero = '<section class="ih" data-bg="paper" aria-label="Royal Doors Australia">' + '<div class="ih-s">' + slides + '</div><span class="ih-sh" aria-hidden="true"></span>' +
-      '<div class="ih-l"><p class="ih-k">Timber doors · ' + esc(suburb(s.address)) + ', Sydney</p><h1>' + BAR + title + '</h1></div>' + cta +
+      '<div class="ih-l"><p class="ih-k">' + (hc.k ? esc(hc.k) : 'Timber doors · ' + esc(suburb(s.address)) + ', Sydney') + '</p><h1>' + BAR + title + '</h1></div>' + cta +
       (sl.length > 1 || !CALM ? '<div class="ih-ctl">' + (sl.length > 1 ? '<span class="ih-ds">' + sl.map(function (x, i) { return '<button type="button" class="ih-dt' + (i ? '' : ' on') + '" aria-label="Show slide ' + (i + 1) + ' of ' + sl.length + '"' + (i ? '' : ' aria-current="true"') + '></button>'; }).join('') + '</span>' : '') +
         (REDUCE && CALM ? '' : '<button type="button" class="ih-p" aria-label="Pause the slides and footage">' + PAUSE + PLAY + '</button>') + '</div>' : '') + '</section>';
 
     // 2. Shop by range: a flat colour tile for each group, gliding sideways.
-    var used = {}, rg = rgList();
+    var used = {}, rg = rgList(), rc = hcopy(s, 'range');
     var tiles = rg.map(function (g) {
       var d = g.ks[0] && grp(g.ks[0]) === 'doors' ? repDoor(g.ds, used) : (g.id === 'hardware' ? (doors('pulls-600')[0] || g.ds[0]) : g.ds[0]);
       return '<a class="rgt rgt-' + g.id + '" href="' + esc(g.href) + '"><b>' + esc(g.name) + '</b><span class="rgt-n"><span class="num">' + g.n + '</span> ' + g.unit + '</span>' + pic(d && d.photo, '', 'pf-job rgt-i') + '<i class="rgt-go" aria-hidden="true">' + ARR + '</i></a>';
     });
-    var range = '<section class="hz hz-r" data-bg="paper"><div class="wx hz-h"><h2>Shop by range. <span><span class="num">' + all.length + '</span> listings, doors to hardware.</span></h2></div>' + glideRow(tiles, 'gl-rg', 'Shop by range', 46) + '</section>';
+    var range = '<section class="hz hz-r" data-bg="paper"><div class="wx hz-h"><h2>' + (rc.h ? esc(rc.h) : 'Shop by range.') + ' <span>' + (rc.k ? nums(esc(rc.k)) : '<span class="num">' + all.length + '</span> listings, doors to hardware.') + '</span></h2></div>' + glideRow(tiles, 'gl-rg', 'Shop by range', 46) + '</section>';
 
     // 3. Some of our doors: pill filters from real facets, the row cross-fading between them.
     HROWS = {}; var pills = HF.filter(function (f) { var l = facetDoors(f[2]); if (l.length >= 3) HROWS[f[0]] = l.map(hcard); return HROWS[f[0]]; });
     // Bala's own picks (Business details, Home page), when he has chosen at least three: shown first.
     var picks = (Array.isArray(s.home_doors) ? s.home_doors : []).slice(0, 12).map(function (id) { var d = findDoor(String(id)); return d && d.photo ? d : null; }).filter(Boolean);
     if (picks.length >= 3) { HROWS.picks = picks.map(hcard); pills.unshift(['picks', 'Our picks']); }
-    var some = pills.length ? '<section class="hz hz-p" data-bg="paper"><div class="wx hz-h"><h2>Some of our doors.</h2><div class="pt-r" role="group" aria-label="Show doors">' +
+    var some = pills.length ? '<section class="hz hz-p" data-bg="paper"><div class="wx hz-h"><h2>' + esc(hcopy(s, 'some').h || 'Some of our doors.') + '</h2><div class="pt-r" role="group" aria-label="Show doors">' +
       pills.map(function (f, i) { return '<button type="button" class="pt" data-f="' + f[0] + '" aria-pressed="' + (i ? 'false' : 'true') + '">' + f[1] + '</button>'; }).join('') + '</div></div>' +
       '<div class="pt-w">' + glideRow(HROWS[pills[0][0]], 'gl-pd', 'Some of our doors', 56) + '</div><p class="wx hz-a"><a class="pill pc" href="' + u('/doors/') + '">See all the doors <i>' + ARR + '</i></a></p></section>' : '';
 
     // 4. A slow sign on an orange band, then Shop by job on Kraft.
-    var mq = '<span>Made to order · </span><span>Made to order · </span><span>Made to order · </span>';
-    var jobs = jobBlocks(4);
-    var kraft = '<section class="kr" data-bg="kraft"><div class="mq" aria-hidden="true"><div class="mq-t">' + mq + mq + '</div></div>' +
-      (jobs.length ? '<div class="wx kr-b"><div class="kr-h"><h2>Shop by job.</h2><p>Start with the room you\u2019re working on. Every door is made to order in your choice of timber and size' + (s.lead_time ? ', ' + esc(s.lead_time) + ' from your purchase order.' : '.') + '</p></div><div class="kr-j">' + jobs.join('') + '</div></div>' : '') + '</section>';
+    var mw = esc(txt(hcopy(s, 'mto').h, 24) || 'Made to order'), mq = '<span>' + mw + ' · </span><span>' + mw + ' · </span><span>' + mw + ' · </span>';
+    var jobs = jobBlocks(4), jc = hcopy(s, 'jobs');
+    var mqH = '<div class="mq" aria-hidden="true"><div class="mq-t">' + mq + mq + '</div></div>';
+    var jobsH = jobs.length ? '<div class="wx kr-b"><div class="kr-h"><h2>' + esc(jc.h || 'Shop by job.') + '</h2><p>' + esc(jc.k || 'Start with the room you\u2019re working on.') + ' Every door is made to order in your choice of timber and size' + (s.lead_time ? ', ' + esc(s.lead_time) + ' from your purchase order.' : '.') + '</p></div><div class="kr-j">' + jobs.join('') + '</div></div>' : '';
 
     // 5. Why builders order from us: a gliding row of true facts, each with a hand-drawn mark.
     var wy = whyCards(s);
-    var why = wy.length ? '<section class="hz wy" data-bg="kraft"><div class="wx hz-h"><h2>Why builders order from us.</h2></div>' + glideRow(wy, 'gl-wy', 'Why builders order from us', 44) +
+    var why = wy.length ? '<section class="hz wy" data-bg="kraft"><div class="wx hz-h"><h2>' + esc(hcopy(s, 'why').h || 'Why builders order from us.') + '</h2></div>' + glideRow(wy, 'gl-wy', 'Why builders order from us', 44) +
       '<svg class="wy-defs" aria-hidden="true" focusable="false"><filter id="wy-cr" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter></svg></section>' : '';
 
     // 6. See them in place: scenes with hotspots on the doors in them. One scene sits beside an orange panel; more
     // than one glide by in a row.
-    var scene;
-    if (SCENES.length > 1) scene = '<section class="hz sx" data-bg="kraft"><div class="wx hz-h"><h2>See them in place. <span>Tap a dot for the door.</span></h2></div>' + glideRow(SCENES.map(sceneCard), 'gl-sx', 'See them in place', 70) + '</section>';
+    var scene, scs = scenes(s), snc = hcopy(s, 'scene');
+    if (scs.length > 1) scene = '<section class="hz sx" data-bg="kraft"><div class="wx hz-h"><h2>' + esc(snc.h || 'See them in place.') + ' <span>' + esc(snc.k || 'Tap a dot for the door.') + '</span></h2></div>' + glideRow(scs.map(sceneCard), 'gl-sx', 'See them in place', 70) + '</section>';
     else {
-      var sc0 = SCENES[0], spots = sc0.spots.map(sceneSpot).join('');
-      scene = '<section class="sn" data-bg="kraft"><a class="sn-o" href="' + u('/doors/') + '"><h2>See them<br>in place.</h2><p>Tap a dot for the door. Every one is made in your size, in your timber.</p><i class="sn-go" aria-label="See the doors">' + BAR + '</i></a>' +
-        '<div class="sn-s"><div class="sn-l"><img src="' + esc(img(sc0.img)) + '" alt="' + esc(sc0.alt) + '" loading="lazy" width="' + sc0.w + '" height="' + sc0.h + '">' + spots + '</div><span class="sn-tag">' + esc(sc0.tag) + '</span></div></section>';
+      var sc0 = scs[0], spots = sc0.spots.map(sceneSpot).join('');
+      scene = '<section class="sn" data-bg="kraft"><a class="sn-o" href="' + u('/doors/') + '"><h2>' + (snc.h ? esc(snc.h) : 'See them<br>in place.') + '</h2><p>' + esc(snc.k || (spots ? 'Tap a dot for the door. Every one is made in your size, in your timber.' : 'Every door is made in your size, in your timber.')) + '</p><i class="sn-go" aria-label="See the doors">' + BAR + '</i></a>' +
+        '<div class="sn-s"><div class="sn-l"><img src="' + esc(sc0.mine ? sc0.img : img(sc0.img)) + '" alt="' + esc(sc0.alt) + '" loading="lazy" width="' + sc0.w + '" height="' + sc0.h + '"' + (sc0.mine ? ' class="sn-own"' : '') + '>' + spots + '</div><span class="sn-tag">' + esc(sc0.tag) + '</span></div></section>';
     }
 
     // 7. Two products, each half colour and half moving picture: Cedar 5 on Navy, the Madrid 1800 pull on Red Oxide.
@@ -836,18 +925,25 @@
       panel(md, 'sp2-oxide sp2-rev', mdd ? 'madrid' : '', still(md), word(md));
 
     // 8. Help and services, then a dark band with the lead time just above the closing film.
-    var help = '<section class="hz hl" data-bg="paper"><div class="wx hz-h"><h2>Help and services.</h2><a class="pill hl-all" href="' + u('/contact/') + '">See all <i>' + ARR + '</i></a></div>' + glideRow(helpCards(s), 'gl-hl', 'Help and services', 52) + '</section>';
-    var bv = vPick(MEDIA.band);
-    var band = s.lead_time ? '<section class="ib' + (bv ? ' ib-f' : '') + '" data-bg="ink">' + (bv ? film(bv, 'ib-v') : '') + '<div class="wx ib-in"><p>Made to order: <span>' + esc(s.lead_time) + ' from your purchase order.</span></p><a class="pill ib-p" href="' + u('/delivery/') + '">Delivery &amp; lead times <i>' + ARR + '</i></a></div></section>' : '';
+    var help = '<section class="hz hl" data-bg="paper"><div class="wx hz-h"><h2>' + esc(hcopy(s, 'help').h || 'Help and services.') + '</h2><a class="pill hl-all" href="' + u('/contact/') + '">See all <i>' + ARR + '</i></a></div>' + glideRow(helpCards(s), 'gl-hl', 'Help and services', 52) + '</section>';
+    var bf = slotFilm(s, 'band', MEDIA.band, 'ib-v');
+    var band = s.lead_time ? '<section class="ib' + (bf ? ' ib-f' : '') + '" data-bg="ink">' + bf + '<div class="wx ib-in"><p>' + esc(txt(hcopy(s, 'band').h, 30) || 'Made to order:') + ' <span>' + esc(s.lead_time) + ' from your purchase order.</span></p><a class="pill ib-p" href="' + u('/delivery/') + '">Delivery &amp; lead times <i>' + ARR + '</i></a></div></section>' : '';
 
-    frame('', hero + range + some + kraft + why + scene + splits + help + band, null, null, 'full');
+    // The sections in Bala's order (Home page in the admin); the opening stays first, the closing film and footer last.
+    var secs = { range: range, some: some, why: why, scene: scene, panels: splits, help: help, band: band }, on = homeOrder(s).filter(function (x) { return x.on; }).map(function (x) { return x.id; });
+    var body = on.map(function (id, i) {
+      if (id === 'mto') return on[i + 1] === 'jobs' && jobsH ? '<section class="kr" data-bg="kraft">' + mqH + jobsH + '</section>' : '<section class="kr kr-m" data-bg="kraft">' + mqH + '</section>';
+      if (id === 'jobs') return on[i - 1] === 'mto' || !jobsH ? '' : '<section class="kr" data-bg="kraft">' + jobsH + '</section>';
+      return secs[id] || '';
+    }).join('');
+    frame('', hero + body, null, null, 'full');
     homeMotion();
   };
   // The home page's moving parts: slides, the header pills, the page colour as you scroll.
   function homeMotion() {
     homeIO.forEach(function (o) { o.disconnect(); }); homeIO = [];
     var h = app.querySelector('.ih'), de = document.documentElement; if (!h) return;
-    var sl = h.querySelectorAll('.ih-sl'), dt = h.querySelectorAll('.ih-dt'), at = 0, el = 0;
+    var sl = h.querySelectorAll('.ih-sl'), dt = h.querySelectorAll('.ih-dt'), at = 0, el = 0, hms = heroMs(S());
     // A later slide's clip loads only when it is about to show: 2.5 s before its turn, or when its dot is pressed.
     var wake = function (i) { var v = sl[i] && sl[i].querySelector('video[data-held]'); if (v) { v.removeAttribute('data-held'); if (h._user) { v._user = 1; vPoster(v); } else vGo(v); } };
     h._go = function (i) {
@@ -862,7 +958,7 @@
     if (sl.length > 1 && !REDUCE) heroT = setInterval(function () {
       if (!h.isConnected) { clearInterval(heroT); return; }
       if (h._user || document.hidden || h.matches(':focus-within')) return;
-      el += 500; if (el === 4500) wake((at + 1) % sl.length); if (el >= 7000) h._go(at + 1);
+      el += 500; if (el === hms - 2500) wake((at + 1) % sl.length); if (el >= hms) h._go(at + 1);
     }, 500);
     if (!window.IntersectionObserver) return;
     var wy = app.querySelector('.wy');
@@ -1398,7 +1494,7 @@
       ['Made for your job', 'Every door is made to order' + (lt ? '. ' + lt + ' from your purchase order.' : '.')],
       ['Pick up or delivery', 'Collect from our Girraween warehouse, or talk to us about delivery.']];
     frame('Delivery', head('Customer service', 'Delivery. <span>' + (lt ? esc(lt) + ' from order to door.' : 'Made to order.') + '</span>', esc(ps[0] || '')) +
-      (vPick(MEDIA.delivery) ? '<div class="dv-f">' + film(vPick(MEDIA.delivery), 'dv-v') + '</div>' : '') +
+      (function (f) { return f ? '<div class="dv-f">' + f + '</div>' : ''; })(slotFilm(s, 'delivery', MEDIA.delivery, 'dv-v')) +
       '<ol class="dtl" data-rv>' + st.map(function (x, i) { return '<li><i>' + (i + 1) + '</i><b>' + esc(x[0]) + '</b><span>' + esc(x[1]) + '</span></li>'; }).join('') + '</ol>' +
       '<div class="doc"><div class="prose" data-rv>' + (ps.length > 1 ? '<ul class="pts pts-l">' + ps.slice(1).map(function (x) { return '<li>' + esc(x).replace(/\n/g, '<br>') + '</li>'; }).join('') + '</ul>' : '') +
       '<p class="pills">' + link('/terms/', 'Terms and warranty') + link('/quote/', 'Your quote list') + '</p></div>' + reach() + '</div>' + visit(s, 'The warehouse'), [['Delivery']], null, false);
@@ -1434,9 +1530,10 @@
       s.lead_time ? (/\s*weeks$/.test(s.lead_time) ? [s.lead_time.replace(/\s*weeks$/, ''), 'weeks from purchase order'] : [s.lead_time, 'from purchase order']) : null,
       s.warranty_years ? [s.warranty_years + ' year' + (+s.warranty_years === 1 ? '' : 's'), 'warranty against manufacturing defects'] : null].filter(Boolean);
     var tims = (C.timbers || []);
-    var band = '<section class="abf">' + (vPick(MEDIA.about) ? film(vPick(MEDIA.about), 'abf-v', 1, true) : '') + '<div class="wx abf-t"><!--crumbs--><p class="pg-ey">About Royal Doors</p>' +
+    var abv = slotFilm(s, 'about', MEDIA.about, 'abf-v', 1, true);
+    var band = '<section class="abf">' + abv + '<div class="wx abf-t"><!--crumbs--><p class="pg-ey">About Royal Doors</p>' +
       '<h1>Behind the door. <span>Timber doors from Girraween.</span></h1>' + (ps[0] ? '<p class="abf-p">' + esc(ps[0]) + '</p>' : '') +
-      '<p class="pills"><a class="pill pw" href="' + u('/doors/') + '">Browse the range <i>' + ARR + '</i></a><a class="pill po" href="' + u('/contact/') + '">Visit the warehouse</a></p></div>' + filmBtn() +
+      '<p class="pills"><a class="pill pw" href="' + u('/doors/') + '">Browse the range <i>' + ARR + '</i></a><a class="pill po" href="' + u('/contact/') + '">Visit the warehouse</a></p></div>' + (/<video/.test(abv) ? filmBtn() : '') +
       (facts.length ? '<div class="wx"><dl class="abf-n">' + facts.map(function (x) { return '<div><dt>' + esc(x[0]) + '</dt><dd>' + esc(x[1]) + '</dd></div>'; }).join('') + '</dl></div>' : '') + '</section>';
     var stepsHow = [['Choose your design and timber', tims.length ? tims.slice(0, 4).map(function (t) { return t.name; }).join(', ') + ' and more, depending on the design. Every design in the catalogue, with its finishes and sizes.' : 'Every design in the catalogue, with its finishes and sizes.', 1],
       ['Made to order', (ps[1] || 'Every door is made for your opening.') + (s.lead_time ? ' Lead time is ' + s.lead_time + ' from your purchase order.' : ''), 2],
@@ -1444,8 +1541,8 @@
     var TRUCK = '<svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path d="M3 9h16v13H3zM19 13h6l4 5v4h-10M8 25.5a2.5 2.5 0 1 0 0-.1M24 25.5a2.5 2.5 0 1 0 0-.1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>';
     var SHED = '<svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path d="M4 28V13l12-8 12 8v15M10 28V17h12v11M10 21h12M10 25h12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>';
     var extra = { 3: '<span class="ab3-ic"><span>' + SHED + 'Pick up<small>Gilba Road, Girraween</small></span><span>' + TRUCK + 'Delivery<small>Ask us about your job</small></span></span>' };
-    var hw = vPick(MEDIA.how);
-    var how = '<section class="ab3"><h2 class="pg-h2" data-rv>How a door gets to your job. <span>Three steps.</span></h2>' + (hw ? '<div class="ab3-f">' + film(hw, 'ab3-v') + '</div>' : '') + '<ol class="ab3-l">' + stepsHow.map(function (x, i) {
+    var hw = slotFilm(s, 'how', MEDIA.how, 'ab3-v');
+    var how = '<section class="ab3"><h2 class="pg-h2" data-rv>How a door gets to your job. <span>Three steps.</span></h2>' + (hw ? '<div class="ab3-f">' + hw + '</div>' : '') + '<ol class="ab3-l">' + stepsHow.map(function (x, i) {
       return '<li data-rv="c"><i>' + (i + 1) + '</i><b>' + esc(x[0]) + '</b><p>' + esc(x[1]) + '</p>' + (extra[x[2]] || '') + (x[2] === 1 && tims.length ? '<span class="ab3-sw">' + tims.slice(0, 6).filter(function (t) { return t.photo; }).map(function (t) { return '<img src="' + esc(img(t.photo)) + '" alt="' + esc(t.name) + '" title="' + esc(t.name) + '" width="44" height="44" loading="lazy">'; }).join('') + '</span>' : '') + '</li>';
     }).join('') + '</ol></section>';
     var more = ps.length > 2 ? '<section class="ab-more" data-rv><div class="prose">' + paras(ps.slice(2).join('\n\n')) + '</div></section>' : '';
@@ -1466,7 +1563,7 @@
     if (s.hours) info.push(['Hours', esc(s.hours)]);
 frame('Contact us', head('Contact us', 'Come and see the doors.', 'Visit the warehouse in Girraween, call, or send us a message.') +
       '<div class="two-col ctc"><div>' + nextUp(s) + visit(s, 'The warehouse') + '</div>' +
-      '<div class="ctc-r"><div class="fcard" data-rv><h2>Send us a message</h2>' + form('Contact') + '</div>' +
+      '<div class="ctc-r"><div class="fcard" data-rv><h2>Send us a message</h2>' + closedNote(s) + form('Contact') + '</div>' +
       '<a class="mapc" data-rv href="' + esc(directions(s.company || '', s.address || '')) + '" target="_blank" rel="noopener"><span class="mapc-p" aria-hidden="true"><svg viewBox="0 0 24 32" width="24" height="32"><path d="M12 1C6 1 1.5 5.4 1.5 11.2 1.5 19 12 31 12 31s10.5-12 10.5-19.8C22.5 5.4 18 1 12 1z"/><circle cx="12" cy="11.5" r="4" /></svg></span>' +
       '<span class="mapc-t"><b>' + esc((s.address || '').replace(/,.*/, '')) + '</b><span>' + esc((s.address || '').replace(/^[^,]*,\s*/, '')) + '</span></span><span class="tl">Open in maps <i>' + ARR + '</i></span></a>' +
       '<dl class="ct" data-rv>' + info.map(function (x) { return '<div><dt>' + x[0] + '</dt><dd>' + x[1] + '</dd></div>'; }).join('') + '</dl></div></div>', [['Contact us']], null, false);
@@ -1488,7 +1585,7 @@ frame('Contact us', head('Contact us', 'Come and see the doors.', 'Visit the war
       paras(ps.slice(1).join('\n\n')) +
       '<section class="tr-s"><p class="pg-ey">What to send</p><ol class="tr-sl">' + send.map(function (x, i) { return '<li><i>' + (i + 1) + '</i><b>' + esc(x[0]) + '</b><span>' + esc(x[1]) + '</span></li>'; }).join('') + '</ol></section>' +
       '<ul class="pts">' + pts.map(function (x) { return '<li><b>' + esc(x[0]) + '</b><span>' + esc(x[1]) + '</span></li>'; }).join('') + '</ul></div>' +
-      '<div class="fcard" data-rv><h2>Your details</h2>' + form('Trade enquiry', '<div class="two"><label>Business name<input name="business" autocomplete="organization" maxlength="200"></label><label>ABN<input name="abn" maxlength="40" inputmode="numeric"></label></div>', 'Send enquiry') + '</div></div>' +
+      '<div class="fcard" data-rv><h2>Your details</h2>' + closedNote(s) + form('Trade enquiry', '<div class="two"><label>Business name<input name="business" autocomplete="organization" maxlength="200"></label><label>ABN<input name="abn" maxlength="40" inputmode="numeric"></label></div>', 'Send enquiry') + '</div></div>' +
       '<section class="trb" data-rv>' + BADGE + '<div class="trb-t"><p class="pg-ey">Rather talk?</p><h2>Ask for ' + esc(s.contact_name || 'us') + '.</h2><p><a href="tel:' + esc(tel(s.phone)) + '">' + esc(s.phone) + '</a><span>' + esc(s.address || '') + '</span></p></div></section>', [['Trade enquiries']], null, false);
     wireForm();
   };
@@ -1510,7 +1607,7 @@ frame('Contact us', head('Contact us', 'Come and see the doors.', 'Visit the war
   P.quote = function () {
     var s = S();
     frame('Quote list', '<div class="qh" id="qh">' + head('Quote list', 'Your quote list', 'Add doors from the catalogue, then send us the list. We will reply with prices and a delivery date.', '<p class="pg-n" id="qn"></p>') +
-      steps(1).replace('class="steps"', 'class="steps steps-l"') + '</div><div class="qt" id="qt"><div id="qlist"></div><div class="qt-f"><div class="qsum" id="qsum" aria-live="polite"></div><div class="fcard" data-rv><h2>Send the list</h2>' + form('Quote request', '', 'Send quote request') + '</div></div></div>', [['Quote list']], null, false);
+      steps(1).replace('class="steps"', 'class="steps steps-l"') + '</div><div class="qt" id="qt"><div id="qlist"></div><div class="qt-f"><div class="qsum" id="qsum" aria-live="polite"></div><div class="fcard" data-rv><h2>Send the list</h2>' + closedNote(s) + form('Quote request', '', 'Send quote request') + '</div></div></div>', [['Quote list']], null, false);
     var box = document.getElementById('qlist'), qt = document.getElementById('qt'), qh = document.getElementById('qh');
     var chip = function (f, i, label, val, opts) {
       if (opts.length > 1) return '<label class="qc"><span>' + esc(label) + '</span><select data-f="' + f + '" data-i="' + i + '">' + (opts.indexOf(val) < 0 && val ? '<option selected>' + esc(val) + '</option>' : '') + opts.map(function (o) { return '<option' + (o === val ? ' selected' : '') + '>' + esc(o) + '</option>'; }).join('') + '</select></label>';
@@ -1628,7 +1725,7 @@ frame('Contact us', head('Contact us', 'Come and see the doors.', 'Visit the war
   P.thanks = function () {
     var k = new URLSearchParams(location.search).get('k') || 'enquiry'; if (['contact', 'enquiry', 'quote request', 'trade enquiry'].indexOf(k.toLowerCase()) < 0) k = 'enquiry';
     frame('Thank you', '<div class="done-pg">' + BADGE +
-      '<h1>Thank you.</h1><p class="pg-l">We have your ' + esc(k.toLowerCase()) + ' and will be in touch soon.</p>' + nextUp(S(), 'nx-t') + '<p class="nx-ph">Rather talk? Call ' + esc(S().contact_name || 'us') + ' on <a href="tel:' + esc(tel(S().phone)) + '">' + esc(S().phone) + '</a></p><p class="pills"><a class="pill pk" href="' + u('/doors/') + '">Back to the doors <i>' + ARR + '</i></a><a class="pill pl" href="' + u('/') + '">Home</a></p></div>', null, null, false);
+      '<h1>Thank you.</h1><p class="pg-l">We have your ' + esc(k.toLowerCase()) + (closure(S()) && closure(S()).now ? ' and will reply when we are back, on ' + esc(dayName(closure(S()).back)) + '.' : ' and will be in touch soon.') + '</p>' + nextUp(S(), 'nx-t') + '<p class="nx-ph">Rather talk? Call ' + esc(S().contact_name || 'us') + ' on <a href="tel:' + esc(tel(S().phone)) + '">' + esc(S().phone) + '</a></p><p class="pills"><a class="pill pk" href="' + u('/doors/') + '">Back to the doors <i>' + ARR + '</i></a><a class="pill pl" href="' + u('/') + '">Home</a></p></div>', null, null, false);
   };
   P.notfound = function () {
     frame('Page not found', '<div class="done-pg">' + BADGE + '<p class="pg-ey">Page not found</p><h1>We can’t find that page.</h1><p class="pg-l">Search the range, or start from the doors.</p>' +
@@ -1777,11 +1874,12 @@ frame('Contact us', head('Contact us', 'Come and see the doors.', 'Visit the war
 
   // Draw at once from the last copy this browser saw, then check Supabase for anything newer.
   var cached = fromCache();
-  if (cached) { C = cached.data; render(); }
-  else fetchBundled().then(function (r) { if (!C) { C = r.data; render(); } }).catch(function () {});
+  if (cached) { C = withPV(cached.data); render(); }
+  else fetchBundled().then(function (r) { if (!C) { C = withPV(r.data); render(); } }).catch(function () {});
   fetchLive().catch(function () { return fetchBundled(); }).then(function (r) {
-    if (C && (C === r.data || JSON.stringify(C) === JSON.stringify(r.data))) return;
-    C = r.data; try { localStorage.setItem(CACHE, JSON.stringify(r)); } catch (e) {}
+    var nx = withPV(r.data);
+    if (C && (C === nx || JSON.stringify(C) === JSON.stringify(nx))) return;
+    C = nx; try { localStorage.setItem(CACHE, JSON.stringify(r)); } catch (e) {}
     var y = window.scrollY; render(); window.scrollTo(0, y);
   }).catch(function () { if (!C) app.innerHTML = '<div class="wrap"><main id="main"><h1>Sorry</h1><p>The website could not load. Please refresh, or call us.</p></main></div>'; });
 })();
