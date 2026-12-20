@@ -92,14 +92,14 @@
   }
 
   // Bala's own short clips (home opening, closing film): checked here, then stored as they are in the "clips" bucket.
-  var CLIP_MAX = 25 * 1024 * 1024, CLIP_SECS = 30;
+  var CLIP_MAX = 12 * 1024 * 1024, CLIP_SECS = 20;
   function clipCheck(file) {
     var ok = /^video\/(mp4|quicktime)$/.test(file.type) || /\.(mp4|mov)$/i.test(file.name);
     if (!ok) return Promise.reject(plain('That file is not an MP4 or MOV video.'));
-    if (file.size > CLIP_MAX) return Promise.reject(plain('That clip is ' + Math.round(file.size / 1048576) + ' MB. The most is 25 MB: trim it to about 15 seconds.'));
+    if (file.size > CLIP_MAX) return Promise.reject(plain('That clip is ' + Math.round(file.size / 1048576) + ' MB. The most is 12 MB: trim it to about 10 seconds, or film at 1080p instead of 4K.'));
     return new Promise(function (ok2, no) {
       var v = document.createElement('video'), url = URL.createObjectURL(file); v.preload = 'metadata'; v.muted = true;
-      v.onloadedmetadata = function () { var d = v.duration; URL.revokeObjectURL(url); if (d && isFinite(d) && d > CLIP_SECS) no(plain('That clip is ' + Math.round(d) + ' seconds long. Keep it to about 15 seconds.')); else ok2(file); };
+      v.onloadedmetadata = function () { var d = v.duration; URL.revokeObjectURL(url); if (d && isFinite(d) && d > CLIP_SECS) no(plain('That clip is ' + Math.round(d) + ' seconds long. Keep it to about 10 seconds.')); else ok2(file); };
       v.onerror = function () { URL.revokeObjectURL(url); ok2(file); }; // some phones' MOV files cannot be read here; the size check still applies
       v.src = url;
     });
@@ -707,7 +707,7 @@
     return (none ? '<option value="">' + esc(none) + '</option>' : '') + allPages().map(function (p) { return '<option value="' + esc(p[0]) + '"' + (p[0] === cur ? ' selected' : '') + '>' + esc(p[1]) + '</option>'; }).join('');
   }
   function clean(v, max) { return String(v == null ? '' : v).replace(/\s+/g, ' ').trim().slice(0, max); }
-  function isDay(v) { return /^\d{4}-\d{2}-\d{2}$/.test(String(v || '')); }
+  function isDay(v) { v = String(v || ''); if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) return false; var t = new Date(v + 'T12:00:00Z'); return !isNaN(t) && t.toISOString().slice(0, 10) === v; }
   function sydToday() {
     try { var p = {}; new Intl.DateTimeFormat('en-AU', { timeZone: 'Australia/Sydney', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; }); if (p.year) return p.year + '-' + p.month + '-' + p.day; } catch (e) {}
     return today();
@@ -764,7 +764,7 @@
     var cur = safeSrc(slotCur(s, k));
     var now = !cur ? '<p class="help">Now: ' + esc(dflt) + '.</p>' : isClipUrl(cur) ? '<video class="thumb" src="' + esc(cur) + '" muted playsinline controls preload="metadata"></video>' : '<img class="thumb" src="' + esc(cur) + '" alt="">';
     return '<div class="clip"><p class="clip-h">' + esc(label) + '</p>' + now + (cur ? '<label class="chk"><input type="checkbox" name="' + k + '_off"> Go back to ' + esc(dflt) + '</label>' : '') +
-      '<label>' + (cur ? 'Replace it' : clips ? 'Use your own photo or clip' : 'Use your own photo') + (clips ? ' <small>a photo, or a clip: MP4 or MOV, up to 25 MB, about 15 seconds</small>' : '') +
+      '<label>' + (cur ? 'Replace it' : clips ? 'Use your own photo or clip' : 'Use your own photo') + (clips ? ' <small>a photo, or a clip: MP4 or MOV, up to 12 MB, about 10 seconds at 1080p</small>' : '') +
       '<input type="file" name="' + k + '_f" accept="image/*' + (clips ? ',video/mp4,video/quicktime,.mp4,.mov' : '') + '"></label></div>';
   }
   // Uploads what was chosen in the slots; gives the new slots (the older clip_hero / clip_closing move in here).
@@ -1030,7 +1030,7 @@
   }
   // The spreadsheet: out as CSV (opens in Excel or Google Sheets), back in to change existing products only.
   var CSV_COLS = ['code', 'name', 'range', 'price', 'finishes', 'hidden', 'new'];
-  function csvCell(v) { v = String(v == null ? '' : v); if (/^[=+\-@]/.test(v)) v = "'" + v; return /[",\n\r]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
+  function csvCell(v) { v = String(v == null ? '' : v); if (/^[=+\-@\t\r]/.test(v)) v = "'" + v; return /[",\n\r]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
   function csvOut() {
     var ko = {}; C.categories.forEach(function (k, i) { ko[k.id] = i; });
     var ds = C.doors.slice().sort(function (a, b) { return ((ko[a.category] == null ? 99 : ko[a.category]) - (ko[b.category] == null ? 99 : ko[b.category])) || byOrder(a, b); });

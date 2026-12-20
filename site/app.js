@@ -25,7 +25,7 @@
   // A line Bala typed in the admin: plain text, trimmed to its limit (it is escaped where it is shown).
   function txt(v, max) { return typeof v === 'string' ? v.replace(/\s+/g, ' ').trim().slice(0, max) : ''; }
   // Days are Sydney days, written YYYY-MM-DD.
-  function isDay(v) { return typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v); }
+  function isDay(v) { if (typeof v !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(v)) return false; var t = new Date(v + 'T12:00:00Z'); return !isNaN(t) && t.toISOString().slice(0, 10) === v; }
   function sydToday() { var t = sydDate(); return t.y + '-' + (t.m < 10 ? '0' : '') + t.m + '-' + (t.d < 10 ? '0' : '') + t.d; }
   function addDays(day, n) { var d = new Date(day + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); }
   function dayName(day) { return new Date(day + 'T12:00:00Z').toLocaleDateString('en-AU', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }); }
@@ -789,7 +789,7 @@
   var SCENES = [{ img: '/static/img/home/cedar5-3d.jpg', w: 800, h: 1000, tag: 'Visualisation', alt: 'Cedar 5 pivot door, a 3D visualisation', spots: [{ door: 'rda-ent-5cedar', x: 40, y: 38 }, { range: 'cedar', x: 30, y: 70 }] }];
   function sceneSpot(p, i) {
     var d = p.door && findDoor(p.door), k = p.range && findCat(p.range), t, l, href;
-    if (d) { t = d.name; l = descr(d); href = u('/door/' + d.id + '/'); } else if (k && doors(k.id).length) { t = k.name; l = unit(grp(k), doors(k.id).length).replace(/<[^>]+>/g, ''); href = u('/doors/' + k.id + '/'); } else return '';
+    if (d) { t = d.name; l = descr(d); href = u('/door/' + esc(d.id) + '/'); } else if (k && doors(k.id).length) { t = k.name; l = unit(grp(k), doors(k.id).length).replace(/<[^>]+>/g, ''); href = u('/doors/' + k.id + '/'); } else return '';
     var cl = function (v) { return Math.max(0, Math.min(100, Math.round(+v || 0))); };
     return '<span class="hs hx-' + cl(p.x) + ' hy-' + cl(p.y) + (p.y > 55 ? ' hs-u' : '') + '"><button type="button" class="hs-d" aria-expanded="false" aria-controls="hs-' + i + '" aria-label="' + esc(t) + '"><i></i></button>' +
       '<a class="hs-c' + (p.x > 55 ? ' hs-l' : '') + '" id="hs-' + i + '" href="' + href + '"><b>' + esc(t) + '</b><span>' + esc(l) + '</span><i>' + ARR + '</i></a></span>';
@@ -958,7 +958,7 @@
       var k = findCat(d.category), n = slot ? vPick(MEDIA[slot]) : '';
       var media = n ? film(n, 'sp-f') : still;
       return '<section class="sp2 ' + cls + '" data-bg="oxide"><div class="sp2-t"><p class="k">' + nums(esc(k ? k.name : '')) + '</p><h2>' + nums(esc(dname(d))) + '</h2><p class="ds">' + esc(descr(d)) + '</p>' +
-        '<a class="op" href="' + u('/door/' + d.id + '/') + '">' + word + ' <i>' + ARR + '</i></a></div><div class="sp2-m' + (n ? '' : ' sp2-st') + '">' + media + '</div></section>';
+        '<a class="op" href="' + u('/door/' + esc(d.id) + '/') + '">' + word + ' <i>' + ARR + '</i></a></div><div class="sp2-m' + (n ? '' : ' sp2-st') + '">' + media + '</div></section>';
     };
     var c5d = c5 && c5.id === 'rda-ent-5cedar', mdd = md && md.id === 'rda-hw-madrid-pull-1800';
     var word = function (d) { var k = d && findCat(d.category); return k && grp(k) === 'hardware' ? 'See the handle' : k && grp(k) === 'timber' ? 'See the profile' : 'See the door'; };
@@ -1146,9 +1146,9 @@
       var d = (!t.id && findDoor('rda-ent-5cedar')) || repDoor(ds.filter(function (x) { return !used[x.id]; }), {}); if (!d) return ''; used[d.id] = 1;
       var k = findCat(d.category) || {};
       return '<section class="ftd ' + toneOf(k) + '" data-ft="' + esc(t.id) + '" hidden>' +
-        '<a class="ftd-i" href="' + u('/door/' + d.id + '/') + '" tabindex="-1" aria-hidden="true">' + pic(d.photo, '', 'pf-door') + '</a>' +
+        '<a class="ftd-i" href="' + u('/door/' + esc(d.id) + '/') + '" tabindex="-1" aria-hidden="true">' + pic(d.photo, '', 'pf-door') + '</a>' +
         '<div class="ftd-t"><p class="pg-ey">Featured · ' + esc(k.name || '') + '</p><h2>' + esc(d.name) + '</h2><p class="ftd-d">' + esc(descr(d)) + '</p>' +
-        (d.description ? '<p>' + esc(String(d.description).replace(/\.\s[\s\S]*$/, '.')) + '</p>' : '') + '<p class="pills"><a class="pill pk" href="' + u('/door/' + d.id + '/') + '">See the ' + esc(d.name) + ' <i>' + ARR + '</i></a></p></div></section>';
+        (d.description ? '<p>' + esc(String(d.description).replace(/\.\s[\s\S]*$/, '.')) + '</p>' : '') + '<p class="pills"><a class="pill pk" href="' + u('/door/' + esc(d.id) + '/') + '">See the ' + esc(d.name) + ' <i>' + ARR + '</i></a></p></div></section>';
     };
     var curTab = DTABS.some(function (x) { return x[0] === gq; }) ? gq : '';
     var rgOnly = !curTab && gq && tabCats(gq) ? RG.filter(function (r) { return r[0] === gq; })[0] : null;
