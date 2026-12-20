@@ -786,7 +786,9 @@
   function heroMs(s) { var n = parseInt(s.hero_secs, 10); return (n >= 5 && n <= 12 ? n : 7) * 1000; }
   var heroT = 0, homeIO = [];
   // In-situ scenes: each hotspot is data (whole per cent across and down the picture, drawn by the hx-N / hy-N classes). A Blender scene is tagged "Visualisation".
-  var SCENES = [{ img: '/static/img/home/cedar5-3d.jpg', w: 800, h: 1000, tag: 'Visualisation', alt: 'Cedar 5 pivot door, a 3D visualisation', spots: [{ door: 'rda-ent-5cedar', x: 40, y: 38 }, { range: 'cedar', x: 30, y: 70 }] }];
+  var SCENES = [
+    { img: '/static/img/home/scene-cedar-entry.jpg', w: 1000, h: 1250, tag: 'Visualisation', alt: 'A cedar pivot entrance door in an off-form concrete entry, late sun, a 3D visualisation', spots: [{ door: 'rda-ent-cedar18', x: 47, y: 57 }] },
+    { img: '/static/img/home/scene-barn-living.jpg', w: 1000, h: 1250, tag: 'Visualisation', alt: 'A timber barn door on its track in a living room, a 3D visualisation', spots: [{ door: 'rda-barn-bd-2p', x: 49, y: 58 }] }];
   function sceneSpot(p, i) {
     var d = p.door && findDoor(p.door), k = p.range && findCat(p.range), t, l, href;
     if (d) { t = d.name; l = descr(d); href = u('/door/' + esc(d.id) + '/'); } else if (k && doors(k.id).length) { t = k.name; l = unit(grp(k), doors(k.id).length).replace(/<[^>]+>/g, ''); href = u('/doors/' + k.id + '/'); } else return '';
@@ -941,7 +943,9 @@
     // 6. See them in place: scenes with hotspots on the doors in them. One scene sits beside an orange panel; more
     // than one glide by in a row.
     var scene, scs = scenes(s), snc = hcopy(s, 'scene');
-    if (scs.length > 1) scene = '<section class="hz sx" data-bg="kraft"><div class="wx hz-h"><h2>' + esc(snc.h || 'See them in place.') + ' <span>' + esc(snc.k || 'Tap a dot for the door.') + '</span></h2></div>' + glideRow(scs.map(sceneCard), 'gl-sx', 'See them in place', 70) + '</section>';
+    if (scs.length > 1 && scs.length < 4) scene = '<section class="sn sn-n sn-' + scs.length + '" data-bg="kraft"><a class="sn-o" href="' + u('/doors/') + '"><h2>' + (snc.h ? esc(snc.h) : 'See them<br>in place.') + '</h2><p>' + esc(snc.k || 'Tap a dot for the door. Every one is made in your size, in your timber.') + '</p><i class="sn-go" aria-hidden="true">' + BAR + '</i></a>' +
+      scs.map(function (sc, si) { return '<div class="sn-s"><div class="sn-l"><img src="' + esc(sc.mine ? sc.img : img(sc.img)) + '" alt="' + esc(sc.alt) + '" loading="lazy" width="' + sc.w + '" height="' + sc.h + '"' + (sc.mine ? ' class="sn-own"' : '') + '>' + sc.spots.map(function (p, i) { return sceneSpot(p, si + '-' + i); }).join('') + '</div><span class="sn-tag">' + esc(sc.tag) + '</span></div>'; }).join('') + '</section>';
+    else if (scs.length > 1) scene = '<section class="hz sx" data-bg="kraft"><div class="wx hz-h"><h2>' + esc(snc.h || 'See them in place.') + ' <span>' + esc(snc.k || 'Tap a dot for the door.') + '</span></h2></div>' + glideRow(scs.map(sceneCard), 'gl-sx', 'See them in place', 70) + '</section>';
     else {
       var sc0 = scs[0], spots = sc0.spots.map(sceneSpot).join('');
       scene = '<section class="sn" data-bg="kraft"><a class="sn-o" href="' + u('/doors/') + '"><h2>' + (snc.h ? esc(snc.h) : 'See them<br>in place.') + '</h2><p>' + esc(snc.k || (spots ? 'Tap a dot for the door. Every one is made in your size, in your timber.' : 'Every door is made in your size, in your timber.')) + '</p><i class="sn-go" aria-hidden="true">' + BAR + '</i></a>' +
@@ -1041,7 +1045,10 @@
     hs.classList.toggle('on', !!on); var b = hs.querySelector('.hs-d'); if (b) b.setAttribute('aria-expanded', on ? 'true' : 'false');
     var g = hs.closest('.gl'); if (g && g._g) g._g.until = on ? Infinity : now() + 3000; // a scene in a gliding row holds still while its card is open
     // An open card is nudged to stay inside the picture on narrow screens (and off its own dot when it has to move sideways).
-    var c = hs.querySelector('.hs-c'), s = hs.closest('.sn-s') || hs.closest('.sn-l'); if (!c || !s || !b) return;
+    hsPos(hs, on);
+  }
+  function hsPos(hs, on) {
+    var b = hs.querySelector('.hs-d'), c = hs.querySelector('.hs-c'), s = hs.closest('.sn-s') || hs.closest('.sn-l'); if (!c || !s || !b) return;
     c.style.translate = ''; if (!on) return;
     var a = c.getBoundingClientRect(), r = s.getBoundingClientRect(), d = b.getBoundingClientRect(), m = 12;
     var dx = Math.max(r.left + m - a.left, Math.min(0, r.right - m - a.right)), dy = 0;
@@ -1049,6 +1056,8 @@
     dy = Math.max(r.top + m - a.top, Math.min(dy, r.bottom - m - a.bottom));
     if (dx || dy) c.style.translate = Math.round(dx) + 'px ' + Math.round(dy) + 'px';
   }
+  // A card shown by mouse hover gets the same nudge as a tapped one, so it never runs off its picture.
+  document.addEventListener('mouseover', function (e) { var hs = e.target.closest && e.target.closest('.hs'); if (hs && !hs.classList.contains('on') && !hs.contains(e.relatedTarget)) hsPos(hs, 1); });
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Escape') return;
     var o = document.querySelector('.hs.on'); if (o) { hsSet(o, 0); o.querySelector('.hs-d').focus(); }
