@@ -7,7 +7,7 @@ A simple door catalogue in the style Bala asked for: product range on the left, 
 - **Website:** https://kaviii10.github.io/rda-website/ (GitHub Pages, free). Every push to `main` republishes it (`.github/workflows/pages.yml` runs `build_site.py`).
 - **Bala's admin:** https://kaviii10.github.io/rda-website/admin/ . Works on a phone. Log in with the business email. Changes show on the website straight away.
 - **Data:** Supabase, free plan (project `zlxjnkdacriaiysuduqj`). It holds the doors, ranges, timbers, Our work photos, business details, customer enquiries and the last 50 versions (History). Photos go to the `photos` storage bucket, made smaller on the phone first.
-- **Security:** anyone can read the catalogue and send an enquiry. Only emails in the `admins` table can change anything or read enquiries. Sign-ups are switched off. `supabase/setup.sql` has all the rules (safe to run again).
+- **Security:** anyone can read the catalogue and send an enquiry. Only the logins listed in `admins` (by user id), signed in with their password, can change anything or read enquiries; a sign-in hook refuses any other kind of session for them. Builders see only their own orders, through checked functions. `supabase/setup.sql` is the original base: on a live database run only the files in `supabase/migrations/` (in date order). setup.sql stops itself if the newer rules are already there.
 - `supabase/config.json` holds the project address and the **publishable** key. That key is meant to be public; the rules above decide what it can do. Never put the *secret* or *service_role* key in this repo.
 
 ## What Bala can do in the admin
@@ -44,7 +44,7 @@ A simple door catalogue in the style Bala asked for: product range on the left, 
 
 ## Security
 
-- Database rules (`supabase/setup.sql`): the public can only read the catalogue and send enquiries; admins (emails in `admins`) do everything else. Column rights stop the public seeing who saved last or setting fields like `done`.
+- Database rules (`supabase/setup.sql`, then `supabase/migrations/`): the public can only read the catalogue and send enquiries; admins (logins bound in `admins`, password sign-in only) do everything else; builders reach only their own orders through the `acct_*` functions. Column rights stop the public seeing who saved last or setting fields like `done`.
 - Spam limit: 5 enquiries per sender per 10 minutes, 60 in total.
 - Sign-ups are off. Password reset uses a one-time recovery code (stored as a bcrypt hash) through the `reset-password` Edge Function (`supabase/functions/`), with lockout after 5 wrong tries.
 - Pages carry a Content Security Policy (only this site's own scripts; only Supabase is contacted), and the admin refuses to run inside another site's frame.

@@ -403,3 +403,4 @@ html.ezc .help,html.ezc .muted,html.ezc label small,html.ezc .iv-m,html.ezc .or-
 html.ezc .card2,html.ezc .enq,html.ezc .tile,html.ezc .or,html.ezc .cu,html.ezc .act,html.ezc .chip,html.ezc .rc span,html.ezc input,html.ezc select,html.ezc textarea,html.ezc .xt,html.ezc .ask{border-width:3px}
 html.ezc a{text-decoration-thickness:2px}
 @media print{.xts,#ox form,.ivd{display:none}}
+.pick-c .pk-w{display:block;color:var(--oxide);font-weight:600}

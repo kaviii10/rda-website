@@ -1,3 +1,10 @@
+-- STOP: on a database that already has the 2026-12 migrations, this old base would undo their security rules.
+do $$ begin
+  if exists (select 1 from information_schema.columns where table_schema = 'public' and table_name = 'admins' and column_name = 'user_id') then
+    raise exception 'setup.sql is the old base. This database has newer rules: run only supabase/migrations/*.sql';
+  end if;
+end $$;
+
 -- Royal Doors Australia: Supabase setup. Safe to run more than once.
 -- Everyone can read the catalogue and send an enquiry (with a spam limit).
 -- Only admins (emails in public.admins) can change anything or read enquiries.

@@ -14,7 +14,7 @@
   if (!CFG.supabaseUrl || !CFG.supabaseKey || !window.supabase) {
     root.innerHTML = '<main class="am"><h1>Admin not connected</h1><p>Supabase is not set up for this website yet. See README, “Supabase”.</p></main>'; return;
   }
-  var sb = window.supabase.createClient(CFG.supabaseUrl, CFG.supabaseKey, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false } });
+  var sb = window.supabase.createClient(CFG.supabaseUrl, CFG.supabaseKey, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false, storageKey: 'rda-admin-auth' } }); // its own saved login, apart from the builders' sign-in on the same site
   var C = null, updatedAt = null, me = null, flash = '', recovering = false;
 
   // ── helpers ──────────────────────────────────────────────────────────────────
@@ -386,12 +386,22 @@
   function overdue(e) { return isOpen(e) && e.due_date && e.due_date < today(); }
   function loadEnq(then) {
     shell('<p class="loading">Loading…</p>'); var at = location.hash;
-    sb.from('enquiries').select(ECOLS).order('created_at', { ascending: false }).limit(2000).then(function (r) {
+    sb.from('enquiries').select(ECOLS).order('created_at', { ascending: false }).limit(2000).then(function (r) { tidy(r.data);
       if (location.hash !== at) return; // moved to another page while this was loading
       if (r.error) { shell('<h1>Orders</h1><p class="err">Could not load the orders: ' + esc(r.error.message) + '</p><p><button class="primary" id="retry">Try again</button></p>'); $('#retry').onclick = route; return; }
       then(r.data || []);
     });
   }
+  // Order items come from the website, so they are made plain before anything shows them: a list of objects with
+  // text values only, and a whole-number quantity. One odd row can never stop a page from loading.
+  function sv(v) { return v == null || typeof v === 'object' ? '' : String(v).slice(0, 300); }
+  function cleanItems(a) {
+    return (Array.isArray(a) ? a : []).slice(0, 100).map(function (x) {
+      x = x && typeof x === 'object' && !Array.isArray(x) ? x : {}; var q = parseInt(sv(x.qty), 10);
+      return { code: sv(x.code), name: sv(x.name), option: sv(x.option), size: sv(x.size), timber: sv(x.timber), qty: q >= 1 && q <= 999 ? q : 1 };
+    });
+  }
+  function tidy(rows) { (Array.isArray(rows) ? rows : rows ? [rows] : []).forEach(function (e) { if (e && typeof e === 'object') { e.items = cleanItems(e.items); ['name', 'phone', 'email', 'suburb', 'business', 'message', 'kind', 'address', 'need_by'].forEach(function (k) { if (e[k] != null && typeof e[k] !== 'string') e[k] = ''; }); } }); return rows; }
   function pill(s) { return '<span class="pill st-' + esc(s) + '">' + esc(SNAME[s] || s) + '</span>'; }
   // The order list: one short row per order. Tap it to open the order; call or WhatsApp straight from the row.
   function orow(e) {
@@ -543,7 +553,7 @@
   function priceOf(code) { var d = C.doors.filter(function (x) { return x.code === code; })[0]; var m = d && String(d.price || '').replace(/,/g, '').match(/\d+(\.\d+)?/); return m ? m[0] : ''; }
   function vQuote(id) {
     shell('<p class="loading">Loading…</p>');
-    sb.from('enquiries').select(ECOLS).eq('id', id).maybeSingle().then(function (r) {
+    sb.from('enquiries').select(ECOLS).eq('id', id).maybeSingle().then(function (r) { tidy(r.data);
       if (r.error) return shell('<p class="err">' + esc(r.error.message) + '</p>');
       var e = r.data; if (!e) { flash = 'That order was not found.'; return goTo('#orders'); }
       var s = C.settings || {};
@@ -1186,7 +1196,7 @@
   function vToday() {
     if (lastSeen === null) { try { lastSeen = +localStorage.getItem('rda-admin-seen') || 0; localStorage.setItem('rda-admin-seen', String(Date.now())); } catch (e) { lastSeen = 0; } }
     shell('<p class="loading">Loading…</p>'); var at = location.hash;
-    sb.from('enquiries').select(ECOLS).order('created_at', { ascending: false }).limit(50).then(function (r) {
+    sb.from('enquiries').select(ECOLS).order('created_at', { ascending: false }).limit(50).then(function (r) { tidy(r.data);
       if (location.hash !== at) return;
       if (r.error) { shell('<h1>Today</h1><p class="err">Could not load the orders: ' + esc(r.error.message) + '</p><p><button class="primary" id="retry">Try again</button></p>'); $('#retry').onclick = route; return; }
       var es = r.data || [], s = C.settings, who = s.contact_name || 'Bala';
@@ -1199,7 +1209,7 @@
       function rowT(e) {
         var ph = String(e.phone || '').replace(/[^0-9+]/g, ''), wa = waNum(e.phone), first = String(e.name || '').trim().split(/\s+/)[0] || 'there', lt = late(e);
         var item = (Array.isArray(e.items) ? e.items : []).map(function (x) { return x && x.name ? String(x.name) : ''; }).filter(Boolean)[0];
-        var msg = 'Hi ' + first + ', it’s ' + who + ' from Royal Doors Australia about your enquiry' + (item ? ' for the ' + item : '') + '. ';
+        var msg = 'Hi ' + firstName(first) + ', it’s ' + who + ' from Royal Doors Australia about your enquiry #' + e.id + '. ';
         var what = (Array.isArray(e.items) && e.items.length ? e.items.length + ' item' + (e.items.length > 1 ? 's' : '') + ': ' + e.items.slice(0, 3).map(function (x) { return x && (x.name || x.code) || ''; }).filter(Boolean).join(', ') + (e.items.length > 3 ? '…' : '') : String(e.message || '').slice(0, 140));
         return '<article class="td-r' + (lt ? ' late' : '') + '"><div class="td-h"><b>' + esc(e.name) + '</b>' + pill(e.status) + (lt ? '<span class="pill late">Overdue</span>' : '') + '</div>' +
           '<p class="td-m">' + esc(e.kind) + ' · ' + esc(when(e.created_at)) + (e.suburb ? ' · ' + esc(e.suburb) : '') + (e.due_date ? ' · due ' + esc(day(e.due_date)) : '') + '</p>' + (what ? '<p class="td-w">' + esc(what) + '</p>' : '') +
@@ -1246,7 +1256,8 @@
   function digits(p) { var d = String(p || '').replace(/\D/g, ''); return d.length >= 9 ? d.slice(-9) : ''; } // 0412…, +61 412… and 412… all end the same
   function sameEmail(a, b) { a = String(a || '').trim().toLowerCase(); return !!a && a === String(b || '').trim().toLowerCase(); }
   function daysPast(d) { return Math.round((new Date(sydToday() + 'T12:00:00Z') - new Date(d + 'T12:00:00Z')) / 864e5); }
-  function firstName(n) { return String(n || '').replace(/\(.*?\)/g, '').trim().split(/\s+/)[0] || 'there'; }
+  // Only a plain first name goes into a WhatsApp message sent from Bala's phone, never links or other typed text.
+  function firstName(n) { var f = String(n || '').replace(/\(.*?\)/g, '').trim().split(/\s+/)[0] || ''; return /^[A-Za-z\u00C0-\u024F'-]{1,30}$/.test(f) ? f : 'there'; }
   function termName(d) { var t = TERMS.filter(function (x) { return x[0] === +d; })[0]; return t ? t[1] : (+d || 0) + ' days'; }
   function who() { return (C.settings && C.settings.contact_name) || 'Bala'; }
   function keep(fn) { return keepPlace(fn); }
@@ -1297,7 +1308,7 @@
     $$('[data-unpaid]').forEach(function (b) {
       b.onclick = function () { if (!confirm('Mark this invoice as not paid? It comes out of the money book.')) return; busy(b, true); sb.from('invoices').update({ paid_on: null }).eq('id', b.dataset.unpaid).then(function (r) { if (r.error) { busy(b, false); return fail(r.error); } flash = 'Marked as not paid.'; after(); }); };
     });
-    $$('[data-rem]').forEach(function (a) { a.addEventListener('click', function () { sb.from('invoices').update({ reminded_at: new Date().toISOString() }).eq('id', a.dataset.rem).then(function () {}); }); });
+    $$('[data-rem]').forEach(function (a) { a.onclick = function () { sb.from('invoices').update({ reminded_at: new Date().toISOString() }).eq('id', a.dataset.rem).then(function () {}); }; }); // opened WhatsApp (Bala still presses send)
   }
 
   // Under an open order: change requests, the invoice, where it sits in the warehouse, delivery and the signed docket, the customer.
@@ -1313,7 +1324,8 @@
       var invs = got(rs[0]) || [], chs = got(rs[1]) || [], cu = got(rs[2]);
       var b = String(e.bay || '').match(/^Row (\d) · Section (\d) · Layer (\d)$/) || [], rowN = +b[1] || 0, terms = cu ? cu.terms_days || 0 : 0;
       var secs = function (r, cur) { return r ? ROWS[r - 1] ? Array.apply(null, Array(ROWS[r - 1])).map(function (_, i) { return rc('sec', i + 1, String(i + 1), +cur === i + 1); }).join('') : '' : '<p class="help">Pick the row first.</p>'; };
-      var open = chs.filter(function (c) { return !c.done_at; });
+      var open = chs.filter(function (c) { return !c.done_at; }), k0 = ckey(e);
+      var mates = cu ? (es || []).filter(function (x) { return x.id !== e.id && !x.customer_id && !/^name:/.test(k0) && ckey(x) === k0; }) : [];
       var chBox = $('#oxc');
       if (chBox) chBox.innerHTML = (chs.length ? '<section class="card2 ox-ch' + (open.length ? ' hot' : '') + '"><h2>Change requests <small>' + (open.length ? open.length + ' to do' : 'all done') + '</small></h2>' + chs.map(function (c) {
           return '<div class="chq' + (c.done_at ? ' done' : '') + '"><p>' + esc(c.message).replace(/\n/g, '<br>') + '</p><p class="iv-m">Sent ' + esc(when(c.created_at)) + (c.done_at ? ' · done ' + esc(day(c.done_at)) : '') + '</p>' +
@@ -1337,7 +1349,8 @@
         '<form id="dkf" class="aform"><label>' + (e.docket_path ? 'Replace it' : 'Photo of the signed docket') + ' <small>' + (e.status === 'delivered' || e.status === 'closed' ? 'the builder can see it' : 'the builder sees it once the order is delivered') + '</small>' +
         '<input type="file" name="file" accept="image/*,application/pdf" capture="environment" required></label><div class="actions"><button class="btnl">Save docket</button></div></form></section>' +
         '<section class="card2"><h2>Customer</h2>' + (cu ? '<p><a class="cu-l" href="#cust/' + esc(cu.id) + '"><b>' + esc(cu.business || cu.name) + '</b>' + (cu.business && cu.name ? ' · ' + esc(cu.name) : '') + '</a>' +
-          (cu.user_id ? ' <span class="pill p-acc">Has an account</span>' : '') + '</p><p class="help">Pays ' + esc(termName(cu.terms_days).toLowerCase()) + '.</p><p><button type="button" class="btnl" id="cun">Unlink</button></p>'
+          (cu.user_id ? ' <span class="pill p-acc">Has an account</span>' : '') + '</p><p class="help">Pays ' + esc(termName(cu.terms_days).toLowerCase()) + '.</p>' + (mates.length ? '<p class="help">Other orders from the same phone number, not linked to anyone. Add only the ones you know are theirs:</p><div class="or-b cu-top">' +
+            mates.slice(0, 12).map(function (x) { return '<button type="button" class="act" data-mate="' + x.id + '">Add #' + x.id + ' · ' + esc(day(x.created_at)) + '</button>'; }).join('') + '</div>' : '') + '<p><button type="button" class="btnl" id="cun">Unlink</button></p>'
           : '<p class="help">Not linked to a saved customer. Link it so their orders, invoices and job sites sit together.</p><div class="actions wrap"><button type="button" class="btnl" id="cnew">Save as a new customer</button><button type="button" class="btnl" id="cpick">Link to a customer</button></div><div id="cfind"></div>') + '</section>';
       var again = keep(route);
       wireMoney(again);
@@ -1373,27 +1386,30 @@
           .then(function (x) { if (x.error) throw x.error; flash = 'Docket saved.'; again(); }).catch(function (x) { busy(btn, false); fail(x); });
       };
       // Linking: this order, and other orders from the same number that are not linked yet.
-      var mates = (es || []).filter(function (x) { return x.id !== e.id && !x.customer_id && ckey(x) === ckey(e) && ckey(e).indexOf('#') !== 0; }).map(function (x) { return x.id; });
       var linkTo = function (cid, label) {
-        return sb.from('enquiries').update({ customer_id: cid }).in('id', [e.id].concat(mates)).then(function (x) {
-          if (x.error) throw x.error; flash = 'Linked to ' + label + (mates.length ? ', with ' + mates.length + ' more of their orders from the same number.' : '.'); again();
+        return sb.from('enquiries').update({ customer_id: cid }).eq('id', e.id).is('customer_id', null).select('id').then(function (x) {
+          if (x.error) throw x.error; if (!x.data || !x.data.length) throw plain('This order was already linked. Reload the page.');
+          flash = 'Linked to ' + label + '.'; again();
         });
       };
+      $$('[data-mate]').forEach(function (k) {
+        k.onclick = function () { busy(k, true); sb.from('enquiries').update({ customer_id: e.customer_id }).eq('id', k.dataset.mate).is('customer_id', null).select('id').then(function (x) { if (x.error) { busy(k, false); return fail(x.error); } flash = x.data && x.data.length ? 'Order #' + k.dataset.mate + ' added to this customer.' : 'That order was already linked.'; again(); }); };
+      });
       var cn = $('#cnew');
       if (cn) cn.onclick = function () {
         busy(cn, true);
-        sb.from('customers').insert({ name: clean(e.name, 200), business: clean(e.business, 200) || null, phone: clean(e.phone, 60) || null, email: clean(e.email, 200) || null, linked: true }).select('id').single()
+        sb.from('customers').insert({ name: clean(e.name, 200), business: clean(e.business, 200) || null, phone: clean(e.phone, 60) || null, email: null, linked: true }).select('id').single() // the email on a website enquiry is not checked, so it is not copied
           .then(function (x) { if (x.error) throw x.error; return linkTo(x.data.id, e.business || e.name); }).catch(function (x) { busy(cn, false); fail(x); });
       };
       var cp = $('#cpick');
       if (cp) cp.onclick = function () {
         cp.disabled = true;
-        sb.from('customers').select('id, name, business, phone, email').order('created_at', { ascending: false }).limit(5000).then(function (x) {
+        sb.from('customers').select('id, name, business, phone, email, user_id').order('created_at', { ascending: false }).limit(5000).then(function (x) {
           var all = got(x) || [], ph = digits(e.phone);
           var list = function (t) {
             t = t.trim().toLowerCase();
-            var hit = all.filter(function (c) { return !t ? (ph && digits(c.phone) === ph) || sameEmail(c.email, e.email) : [c.name, c.business, c.phone, c.email].join(' ').toLowerCase().indexOf(t) > -1; }).slice(0, 8);
-            return hit.length ? hit.map(function (c) { return '<button type="button" class="pick-c" data-lk="' + esc(c.id) + '"><b>' + esc(c.business || c.name) + '</b><span>' + esc([c.business ? c.name : '', c.phone, c.email].filter(Boolean).join(' · ')) + '</span></button>'; }).join('')
+            var hit = all.filter(function (c) { return !t ? !c.user_id && ph && digits(c.phone) === ph : [c.name, c.business, c.phone, c.email].join(' ').toLowerCase().indexOf(t) > -1; }).slice(0, 8);
+            return hit.length ? hit.map(function (c) { return '<button type="button" class="pick-c" data-lk="' + esc(c.id) + '"><b>' + esc(c.business || c.name) + '</b><span>' + esc([c.business ? c.name : '', c.phone, c.email].filter(Boolean).join(' · ')) + '</span>' + (c.user_id ? '<span class="pk-w">Website login: only orders sent with ' + esc(c.email || 'their email') + ' can join</span>' : '') + '</button>'; }).join('')
               : '<p class="help">' + (t ? 'No match.' : 'Type a name or phone number.') + '</p>';
           };
           $('#cfind').innerHTML = '<input class="search" id="cq" type="search" placeholder="Search saved customers…" aria-label="Search saved customers"><div id="cres">' + list('') + '</div>';
@@ -1417,7 +1433,7 @@
     shell('<p class="loading">Loading…</p>'); var at = location.hash;
     sb.from('customers').select('id, name, business, phone, email, terms_days').order('created_at', { ascending: false }).limit(5000).then(function (r) {
       if (location.hash !== at) return;
-      var cus = got(r) || [], pick = cus.filter(function (c) { return c.id === cid; })[0] || null, ads = [];
+      var cus = got(r) || [], pick = cus.filter(function (c) { return c.id === cid; })[0] || null, ads = [], made = null; // made: a new customer saved on an earlier try
       shell('<div class="bar"><h1>New order</h1></div><p class="help lead">For orders that come by WhatsApp, a phone call or in person. It goes in Orders like the website ones.</p>' +
         '<form class="aform nf" id="nf"><fieldset class="rcs"><legend>How did it come in?</legend><div class="chips">' + rc('via', 'whatsapp', 'WhatsApp', true) + rc('via', 'phone', 'Phone call') + rc('via', 'in person', 'In person') + rc('via', 'email', 'Email') + '</div></fieldset>' +
         '<fieldset class="rcs"><legend>Customer</legend><div id="who"></div></fieldset>' +
@@ -1473,8 +1489,8 @@
         var ad = a === 'pickup' ? 'Pick-up' : a === 'other' ? clean(val(f, 'addr_other'), 300) : (ads.filter(function (x) { return String(x.id) === a; })[0] || {}).line || '';
         var p = { via: picked(f, 'via') || 'phone', items: items, address: ad, need_by: picked(f, 'need') || (due ? day(due) : ''), due_date: due, status: picked(f, 'status'), notes: clean(val(f, 'notes'), 4000) };
         busy(btn, true);
-        var cust = pick ? Promise.resolve(pick.id) : checked(f, 'keep')
-          ? sb.from('customers').insert({ name: clean(val(f, 'name'), 200), phone: clean(val(f, 'phone'), 60) || null, business: clean(val(f, 'business'), 200) || null, linked: true }).select('id').single().then(function (x) { return got(x).id; })
+        var cust = pick ? Promise.resolve(pick.id) : made ? Promise.resolve(made) : checked(f, 'keep')
+          ? sb.from('customers').insert({ name: clean(val(f, 'name'), 200), phone: clean(val(f, 'phone'), 60) || null, business: clean(val(f, 'business'), 200) || null, linked: true }).select('id').single().then(function (x) { made = got(x).id; return made; })
           : Promise.resolve('');
         cust.then(function (id) {
           p.customer_id = id || '';
@@ -1510,11 +1526,13 @@
     Promise.all([
       sb.from('invoices').select('*').order('due_date', { ascending: true }).limit(5000),
       sb.from('money').select('*').order('day', { ascending: false }).limit(5000),
-      sb.from('enquiries').select('id, name, phone, business, customer_id').order('created_at', { ascending: false }).limit(5000)
+      sb.from('enquiries').select('id, name, phone, business, customer_id, created_at').order('created_at', { ascending: false }).limit(5000),
+      sb.from('customers').select('id, name, business, phone').limit(5000)
     ]).then(function (rs) {
       if (location.hash !== at) return;
-      var invs = got(rs[0]) || [], book = got(rs[1]) || [], byId = {};
-      (got(rs[2]) || []).forEach(function (e) { byId[e.id] = e; });
+      var invs = got(rs[0]) || [], book = got(rs[1]) || [], byId = {}, cById = {};
+      (got(rs[3]) || []).forEach(function (c) { cById[c.id] = c; });
+      (tidy(got(rs[2])) || []).forEach(function (e) { var c = e.customer_id && cById[e.customer_id]; byId[e.id] = c ? { id: e.id, name: c.name || c.business, business: c.business, phone: c.phone || e.phone, created_at: e.created_at } : { id: e.id, name: e.name, business: (e.business || e.name) + ' (not a saved customer)', phone: e.phone, created_at: e.created_at }; });
       var orderOf = function (v) { return byId[v.enquiry_id] || { id: v.enquiry_id, name: 'Order #' + v.enquiry_id }; };
       var sum = function (l) { return l.reduce(function (a, x) { return a + (+x.amount || 0); }, 0); };
       var unpaid = invs.filter(function (v) { return !v.paid_on; }), late = unpaid.filter(function (v) { return v.due_date && v.due_date < t; });
@@ -1529,7 +1547,7 @@
         '<div class="tile' + (late.length ? ' t-late' : '') + '"><span>Overdue</span><b>' + money(sum(late)) + '</b><span>' + late.length + ' invoice' + (late.length === 1 ? '' : 's') + '</span></div></div>' +
         (ask.length ? '<section class="td-s"><h2>Did they pay? <small>' + ask.length + '</small></h2><p class="help">Check your bank first. Only you say if it is paid.</p>' + ask.map(function (v) {
           var e = orderOf(v), s = invState(v);
-          return '<div class="ask" id="ask' + v.id + '"><p>Did <b>' + esc(e.business || e.name) + '</b> pay <b>' + money(v.amount) + '</b> for <a href="#order/' + e.id + '">order #' + e.id + '</a>?</p><p class="iv-m">' + esc(s[1]) + (v.reminded_at ? ' · reminded ' + esc(day(v.reminded_at)) : '') + '</p>' +
+          return '<div class="ask" id="ask' + v.id + '"><p>Did <b>' + esc(e.business || e.name) + '</b> pay <b>' + money(v.amount) + '</b> for <a href="#order/' + e.id + '">order #' + e.id + '</a>?</p><p class="iv-m">' + (e.created_at ? 'Ordered ' + esc(day(e.created_at)) + ' · ' : '') + esc(s[1]) + (v.reminded_at ? ' · reminded ' + esc(day(v.reminded_at)) : '') + '</p>' +
             '<div class="or-b"><button type="button" class="act act-o" data-paid="' + v.id + '">Yes, paid</button><button type="button" class="act" data-no="' + v.id + '">Not yet</button>' + (v.file_path ? '<button type="button" class="act" data-doc="' + esc(v.file_path) + '">Open invoice</button>' : '') + '</div></div>';
         }).join('') + '</section>' : '') +
         '<section class="td-s"><h2>Waiting to be paid <small>' + unpaid.length + '</small></h2>' + (unpaid.length ? unpaid.map(function (v) { return invRow(v, orderOf(v), true); }).join('') : '<p class="muted">Nothing owed. Invoices you add on an order show here until they are paid.</p>') + '</section>' +
@@ -1595,7 +1613,7 @@
       return (ids.length ? sb.from('invoices').select('*').in('enquiry_id', ids).then(got) : Promise.resolve([])).then(function (invs) { return [c, ads, es, invs || []]; });
     }).then(function (d) {
       if (!d || location.hash !== at) return;
-      var c = d[0], ads = d[1], es = d[2], invs = d[3], byId = {}; es.forEach(function (e) { byId[e.id] = e; });
+      var c = d[0], ads = d[1], es = tidy(d[2]), invs = d[3], byId = {}; es.forEach(function (e) { byId[e.id] = e; });
       var unpaid = invs.filter(function (v) { return !v.paid_on; }), owed = unpaid.reduce(function (a, v) { return a + (+v.amount || 0); }, 0);
       var wa = waNum(c.phone), accOn = !!(CFG.accounts && (CFG.accounts.google || CFG.accounts.email));
       var inv = c.user_id || !accOn ? '' : '<button type="button" class="act" id="invb">Send invite code</button>';
@@ -1659,27 +1677,19 @@
     return '<section class="card2 na"><h2>New accounts to check <small>' + fresh.length + '</small></h2><p class="help">These builders made an account on the website. Say who they are, so they see the right orders.</p>' + fresh.map(function (c) {
       var ph = digits(c.phone), free = cus.filter(function (x) { return x.id !== c.id && !x.user_id; });
       var same = free.filter(function (x) { return sameEmail(x.email, c.email); });
-      var past = es.filter(function (e) { return !e.customer_id && sameEmail(e.email, c.email); });
+      var past = es.filter(function (e) { return !e.customer_id && sameEmail(e.email, c.email); }); // a hint only: the email on an enquiry is typed, not checked
       var byPhone = free.filter(function (x) { return ph && digits(x.phone) === ph && same.indexOf(x) < 0; });
-      var pastPhone = es.filter(function (e) { return !e.customer_id && ph && digits(e.phone) === ph && past.indexOf(e) < 0; });
+      var pastPhone = es.filter(function (e) { return !e.customer_id && ((ph && digits(e.phone) === ph) || past.indexOf(e) > -1); });
       return '<div class="na-c"><p class="na-e">Signed in as <b>' + esc(c.email || 'no email') + '</b> <span class="pill p-paid">checked</span></p>' +
         '<p>' + esc(c.business || c.name || 'No name yet') + (c.business && c.name ? ' · ' + esc(c.name) : '') + (c.phone ? ' · ' + esc(c.phone) : '') + ' <span class="iv-m">typed by them · joined ' + esc(day(c.created_at)) + '</span></p>' +
-        (byPhone.length || pastPhone.length ? '<p class="na-w">Their phone matches ' + byPhone.map(function (x) { return '<a href="#cust/' + esc(x.id) + '">' + esc(x.business || x.name) + '</a>'; }).concat(pastPhone.slice(0, 4).map(function (e) { return '<a href="#order/' + e.id + '">order #' + e.id + '</a>'; })).join(', ') +
-          '. A phone number can be typed by anyone. If it really is them, open the customer and tap <b>Send invite code</b>: it goes to the number you already have.</p>' : '') +
-        '<div class="or-b">' + same.map(function (x) { return '<button type="button" class="act act-o" data-join="' + esc(c.id) + '|' + esc(x.id) + '">Same as ' + esc(x.business || x.name) + ' (same email)</button>'; }).join('') +
-        (past.length ? '<button type="button" class="act act-o" data-past="' + esc(c.id) + '" data-ids="' + past.map(function (e) { return e.id; }).join(',') + '">Give them their ' + past.length + ' past order' + (past.length > 1 ? 's' : '') + ' (same email)</button>' : '') +
+        (byPhone.length || pastPhone.length ? '<p class="na-w">Their details match ' + byPhone.map(function (x) { return '<a href="#cust/' + esc(x.id) + '">' + esc(x.business || x.name) + '</a>'; }).concat(pastPhone.slice(0, 4).map(function (e) { return '<a href="#order/' + e.id + '">order #' + e.id + '</a>'; })).join(', ') +
+          '. Phone numbers and emails on enquiries can be typed by anyone. If it really is them: open the order, tap <b>Save as a new customer</b> (or open the customer), then <b>Send invite code</b> to the number you know is theirs.</p>' : '') +
+        '<div class="or-b">' + same.map(function (x) { return '<button type="button" class="act act-o" data-join="' + esc(c.id) + '|' + esc(x.id) + '">Same as ' + esc(x.business || x.name) + ' (the email you saved)</button>'; }).join('') +
         '<button type="button" class="act" data-okc="' + esc(c.id) + '">New customer, all good</button></div></div>';
     }).join('') + '</section>';
   }
   function wireAccounts(again) {
     $$('[data-join]').forEach(function (b) { b.onclick = function () { var p = b.dataset.join.split('|'); if (!confirm('Join this account with the customer you already have? Their orders and job sites move together.')) return; busy(b, true); sb.rpc('admin_link', { p_account: p[0], p_existing: p[1] }).then(function (r) { if (r.error) { busy(b, false); return fail(r.error); } flash = 'Joined. They now see their orders.'; again(); }); }; });
-    $$('[data-past]').forEach(function (b) {
-      b.onclick = function () {
-        var ids = b.dataset.ids.split(',').filter(function (x) { return /^\d+$/.test(x); }).map(Number); busy(b, true);
-        sb.from('enquiries').update({ customer_id: b.dataset.past }).in('id', ids).then(function (r) { if (r.error) throw r.error; return sb.from('customers').update({ linked: true }).eq('id', b.dataset.past); })
-          .then(function (r) { if (r.error) throw r.error; flash = 'Done. They now see those ' + ids.length + ' orders.'; again(); }).catch(function (x) { busy(b, false); fail(x); });
-      };
-    });
     $$('[data-okc]').forEach(function (b) { b.onclick = function () { busy(b, true); sb.from('customers').update({ linked: true }).eq('id', b.dataset.okc).then(function (r) { if (r.error) { busy(b, false); return fail(r.error); } flash = 'Marked as a new customer.'; again(); }); }; });
   }
 
@@ -1752,7 +1762,7 @@
       if (!sess) { me = null; return vLogin(); }
       return sb.rpc('is_admin').then(function (a) {
         if (a.error) throw a.error;
-        if (!a.data) { me = null; shell('<h1>Not an admin</h1><p>' + esc(sess.user.email) + ' is logged in but is not on the admin list.</p><p><button class="primary" id="out">Log out</button></p>'); $('#out').onclick = function () { sb.auth.signOut().then(start); }; return; }
+        if (!a.data) { me = null; shell('<h1>Not an admin</h1><p>' + esc(sess.user.email) + ' is signed in, but not as the admin. The admin signs in here with the admin email and its password only.</p><p><button class="primary" id="out">Log out</button></p>'); $('#out').onclick = function () { sb.auth.signOut().then(start); }; return; }
         me = sess.user;
         if (me.user_metadata && me.user_metadata.must_change_password) { recovering = true; return load().then(function () { flash = 'Welcome. Please choose your own password first.'; vPassword(true); }); }
         return load().then(function () { return sb.rpc('has_recovery_code'); }).then(function (rc) {

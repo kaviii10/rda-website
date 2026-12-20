@@ -6,7 +6,8 @@
 -- can sign in to Google with Bala's email, or read his inbox, would have become admin without his password.
 alter table public.admins add column if not exists user_id uuid unique references auth.users (id) on delete cascade;
 update public.admins a set user_id = u.id from auth.users u
- where a.user_id is null and lower(u.email) = lower(a.email) and u.email_confirmed_at is not null;
+ where a.user_id is null and lower(u.email) = lower(a.email) and u.email_confirmed_at is not null
+   and u.created_at < '2026-12-21'; -- only the logins made before builder sign-up existed
 
 -- "This login belongs to an admin", however it signed in. Keeps admin logins out of the builder functions.
 create or replace function private.is_admin_user() returns boolean

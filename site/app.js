@@ -1990,6 +1990,15 @@ frame('Contact us', head('Contact us', 'Come and see the doors.', 'Visit the war
   function aDay(t) { var d = new Date(t); return isNaN(d) ? '' : d.toLocaleDateString('en-AU', { day: 'numeric', month: 'short', year: 'numeric' }); }
   function aWhen(t) { var d = new Date(t); return isNaN(d) ? '' : d.toLocaleString('en-AU', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }); }
   function aMoney(n) { n = +n || 0; return '$' + n.toLocaleString('en-AU', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  // Orders are made plain before they are shown: items become flat text with a whole-number quantity.
+  function sv(v) { return v == null || typeof v === 'object' ? '' : String(v).slice(0, 300); }
+  function cleanOrders(os) {
+    return (Array.isArray(os) ? os : []).filter(function (o) { return o && typeof o === 'object'; }).map(function (o) {
+      o.items = (Array.isArray(o.items) ? o.items : []).slice(0, 100).map(function (x) { x = x && typeof x === 'object' ? x : {}; var q = parseInt(sv(x.qty), 10); return { code: sv(x.code), name: sv(x.name), option: sv(x.option), size: sv(x.size), timber: sv(x.timber), qty: q >= 1 && q <= 999 ? q : 1 }; });
+      ['address', 'need_by', 'message', 'status', 'kind'].forEach(function (k) { if (o[k] != null && typeof o[k] !== 'string') o[k] = ''; });
+      return o;
+    });
+  }
   function aItems(o) { var l = Array.isArray(o.items) ? o.items : []; var n = l.reduce(function (a, x) { return a + (parseInt(x && x.qty, 10) || 1); }, 0); return n ? n + (n === 1 ? ' item' : ' items') : ''; }
   function aTag(st) { return '<span class="atag at-' + esc(st) + '">' + esc(ANAME[st] || st) + '</span>'; }
   function aTabs(on) {
@@ -2029,6 +2038,7 @@ frame('Contact us', head('Contact us', 'Come and see the doors.', 'Visit the war
     }
   }
   P.account = function () {
+    if (window.top !== window.self) { app.innerHTML = ''; return; } // the account page never works inside another site's frame
     var q = new URLSearchParams(location.search), v = q.get('v') || '', oid = q.get('o') || '';
     if (!SB) return signedOut();
     frame('Your account', head('Trade account', 'Your account', '') + '<p class="loading">Loading…</p>', [['Your account']], null, false);
@@ -2069,7 +2079,7 @@ frame('Contact us', head('Contact us', 'Come and see the doors.', 'Visit the war
   }
   function aOrders(me) {
     if (needPhone(me)) { aFrame('Welcome', '<div class="acard">' + profileForm(me, true) + '</div>'); return wireProfile(function () { render(); }); }
-    rpc('acct_orders').then(function (os) {
+    rpc('acct_orders').then(function (os) { os = cleanOrders(os);
       var open = os.filter(function (o) { return ['delivered', 'closed'].indexOf(o.status) < 0; }), past = os.filter(function (o) { return open.indexOf(o) < 0; });
       var card = function (o, big) {
         var inv = (o.invoices || []).filter(function (i) { return !i.paid; }), late = inv.some(function (i) { return i.due_date && i.due_date < sydToday(); });
@@ -2083,7 +2093,7 @@ frame('Contact us', head('Contact us', 'Come and see the doors.', 'Visit the war
           : '<div class="acard"><p class="lead-s">No open orders. Build a quote list and send it from here, or tell Bala on WhatsApp: he can add it to your account.</p><p class="pills"><a class="pill pk" href="' + u('/doors/') + '">Browse doors</a></p></div>') +
         (past.length ? '<section class="asec"><h2 class="pg-h2">Past orders.</h2><div class="aords past">' + past.map(function (o) { return card(o, false); }).join('') + '</div></section>' : '') +
         (me.linked ? '' : '<form class="acard aform aclaim" id="acl"><h2 class="pg-h2">Ordered from us before?</h2><p class="afine">Ask Bala for an invite code. He sends it to the number he has for you. Type it here and your past orders, invoices and job sites join this account.</p>' +
-          '<label>Invite code<input name="code" required maxlength="20" autocomplete="one-time-code" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX"></label><p class="aerr" hidden role="alert"></p><button class="pill pk">Add my past orders</button></form>'));
+          '<label>Invite code<input name="code" required maxlength="20" autocomplete="one-time-code" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX"></label><p class="aerr" hidden role="alert"></p><button class="pill pk">Add my past orders</button></form>'));
       var cf = document.getElementById('acl');
       if (cf) cf.onsubmit = function (e) {
         e.preventDefault(); var b = cf.querySelector('button'), er = cf.querySelector('.aerr'); b.disabled = true; er.hidden = true;
@@ -2099,11 +2109,11 @@ frame('Contact us', head('Contact us', 'Come and see the doors.', 'Visit the war
     auth().then(function (c) { return c.storage.from('docs').createSignedUrl(path, 300); }).then(function (r) {
       btn.disabled = false; if (r.error || !r.data) throw r.error || new Error('no url');
       var url = r.data.signedUrl; if (new URL(url).origin !== SBO) throw new Error('bad url');
-      if (w) w.location = url; else location.href = url;
+      if (w) { w.opener = null; w.location = url; } else location.href = url;
     }).catch(function () { btn.disabled = false; if (w) w.close(); alert('Could not open that file. Please try again.'); });
   }
   function aOrder(me, id) {
-    rpc('acct_orders').then(function (os) {
+    rpc('acct_orders').then(function (os) { os = cleanOrders(os);
       var o = os.filter(function (x) { return x.id === id; })[0];
       if (!o) return aFrame('Order not found', aTabs('') + '<p class="lead-s">That order is not on your account.</p>', [['Your account', '/account/'], ['Order']]);
       var seen = {}, tl = (Array.isArray(o.log) ? o.log.slice().reverse() : []).filter(function (x) { if (seen[x.status]) return false; seen[x.status] = 1; return true; }).reverse();
