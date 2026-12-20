@@ -2651,5 +2651,7 @@ h1 .num,h2 .num,.sh .num,.pg-h2 .num{font-size:inherit;letter-spacing:inherit}
 .util a{color:var(--ink);font-size:14.5px}.util a:hover{color:#a0300f}
 .util-r>*+*{margin-left:16px;padding-left:16px;border-left:2px solid rgba(20,18,16,.25)}
 .util-p{font:900 20px/1 var(--disp);letter-spacing:.02em}.util-p svg{color:#a0300f;width:14px;height:14px}
-@media (max-width:1180px){.util-l{display:none}}
+.util-y{display:none}
+@media (max-width:1120px){.util-x{display:none}.util-y{display:inline}}
+@media (max-width:960px){.util-l{display:none}}
 @media (max-width:900px){.util-in{min-height:42px}.util-p{font-size:19px}}
