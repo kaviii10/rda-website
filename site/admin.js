@@ -794,9 +794,9 @@
 
   // ── Home page: the sections in order, their words, the pictures and footage, the slides ───────────────────────
   var SECS = [['range', 'Shop by range', 1], ['some', 'Some of our doors', 0], ['mto', 'The orange moving sign', 0], ['jobs', 'Shop by job', 1], ['why', 'Why builders order from us', 0],
-    ['scene', 'See them in place', 1], ['panels', 'The two big colour panels', -1], ['help', 'Help and services', 0], ['band', 'The dark lead-time band', 0]];
+    ['floor', 'Timber at work: three big footage tiles', 0], ['scene', 'See them in place', 1], ['panels', 'The two big colour panels', -1], ['reel', 'Cut, planed, sanded: the moving footage row', 0], ['help', 'Help and services', 0], ['band', 'The dark lead-time band', 0]];
   var SDEF = { range: ['Shop by range.', 'listings, doors to hardware (with the count)'], some: ['Some of our doors.'], mto: ['our timbers: Merbau · Red Oak · Walnut …'], jobs: ['Shop by job.', 'Start with the room you’re working on.'],
-    why: ['Why builders order from us.'], scene: ['See them in place.', 'Tap a dot for the door. Every one is made in your size, in your timber.'], help: ['Help and services.'], band: ['Made to order:'], hero: ['Made for your job.', 'Timber doors · Girraween, Sydney'] };
+    why: ['Why builders order from us.'], scene: ['See them in place.', 'Tap a dot for the door. Every one is made in your size, in your timber.'], help: ['Help and services.'], band: ['Made to order:'], floor: ['Timber at work.'], reel: ['Cut, planed, sanded.'], hero: ['Made for your job.', 'Timber doors · Girraween, Sydney'] };
   var SMAX = { mto: 24, band: 30 };
   var WHY = [['made', 'Made to order', 'Made to your size and timber', '/delivery/'], ['warranty', 'Warranty', 'the warranty years, e.g. 1-year warranty', '/terms/'], ['trade', 'Trade', 'Trade enquiries welcome', '/trade-account/'],
     ['timber', 'Timber', 'the number of timbers, e.g. 9 timbers', '/timbers/'], ['where', 'Buy direct', 'Where to buy', '/where-to-buy/']];

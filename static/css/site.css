@@ -2591,3 +2591,47 @@ h1 .num,h2 .num,.sh .num,.pg-h2 .num{font-size:inherit;letter-spacing:inherit}
 .kr-l .pill{border:2px solid var(--ink);color:var(--ink);background:transparent;min-height:46px;padding:0 18px;border-radius:23px}
 .kr-l .pill:hover,.kr-l .pill:focus-visible{background:var(--ink);color:var(--paper)}
 @media (max-width:700px){.kr-l{gap:8px}.kr-l .pill{min-height:44px;padding:0 14px;font-size:14.5px}}
+
+/* Timber at work: IKEA's inspiration block. One big footage tile and two beside it, each a way into a page, its
+   words on a paper plate with the arrow. */
+.fl{padding:76px 0 70px}
+.fl-g{display:grid;grid-template-columns:1.7fr 1fr;grid-template-rows:300px 300px;gap:24px;margin-top:30px}
+.fl-c{position:relative;overflow:hidden;background:#2a1a10}
+.fl-c1{grid-row:1/3}
+.fl-a{position:absolute;inset:0;display:block;color:var(--ink);text-decoration:none}
+.fl-a:hover{color:var(--ink)}
+.fl-v{position:absolute;inset:0}
+.fl-v video{transition:transform .8s var(--ease)}
+.fl-a:hover .fl-v video{transform:scale(1.03)}
+.fl-b{position:absolute;left:20px;bottom:20px;z-index:3;display:grid;grid-template-columns:auto auto;align-items:end;gap:4px 18px;max-width:calc(100% - 110px);padding:16px 18px 16px 20px;background:var(--paper);box-shadow:5px 5px 0 var(--ink);transition:box-shadow .2s var(--ease),transform .2s var(--ease)}
+.fl-a:hover .fl-b{box-shadow:7px 7px 0 var(--orange);transform:translate(-2px,-2px)}
+.fl-b small{grid-column:1/-1;font:600 12px/1 var(--text);letter-spacing:.12em;text-transform:uppercase;color:#6e1f0e}
+.fl-b b{font:900 clamp(26px,2.4vw,38px)/.95 var(--disp);text-transform:uppercase;letter-spacing:.01em}
+.fl-b i{display:grid;place-items:center;width:36px;height:36px;border-radius:999px;background:var(--ink);color:var(--paper);transition:transform .3s var(--ease),background .2s}
+.fl-a:hover .fl-b i{transform:translateX(4px);background:var(--orange);color:var(--ink)}
+.fl-c1 .fl-b b{font-size:clamp(34px,3.4vw,54px)}
+.fl-c .film-p{right:16px;bottom:16px}
+.cs-on .fl{background:transparent}
+@media (max-width:900px){
+ .fl-g{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+ .fl-c1{grid-column:1/-1;grid-row:auto;aspect-ratio:16/10}
+ .fl-c2,.fl-c3{aspect-ratio:4/5}
+}
+@media (max-width:700px){
+ .fl{padding:52px 0 48px}
+ .fl-g{grid-template-columns:1fr;gap:16px;margin-top:22px}
+ .fl-c1,.fl-c2,.fl-c3{aspect-ratio:4/5}
+ .fl-c2,.fl-c3{aspect-ratio:5/4}
+ .fl-b{left:14px;bottom:14px;max-width:calc(100% - 90px)}
+}
+
+/* Cut, planed, sanded: tall clips gliding sideways on Ink, a few words under each. */
+.rl{background:var(--ink);color:var(--paper);padding-bottom:56px}
+.cs-on .rl{background:transparent}
+.rl-c{width:260px;margin:0}
+.rl-v{aspect-ratio:4/5}
+.rl-v .mood{top:12px;right:12px}
+.rl-c figcaption{margin-top:14px;font:900 26px/.95 var(--disp);text-transform:uppercase;letter-spacing:.01em}
+.rl .gl-p{background:var(--paper)!important;color:var(--ink)!important}
+.gl-w .rl-c{width:calc((100% - 120px)/6);min-width:180px}
+@media (max-width:700px){.rl-c{width:210px}.rl-c figcaption{font-size:22px}}

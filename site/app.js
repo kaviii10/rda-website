@@ -491,8 +491,14 @@
     about: ['people/timber-warehouse-stacks', 'people/workshop-panel-saw', 'people/joiner-planing-bench'],
     delivery: ['people/forklift-timber-packs'],   // the Delivery page's header film
     how: ['people/joiner-planing-window'],
-    band: ['people/timber-boards-stacked-light']   // behind the dark lead-time band on the home page, dimmed
+    band: ['people/timber-boards-stacked-light'],   // behind the dark lead-time band on the home page, dimmed
+    // Timber at work: three big footage tiles, each a way into a page (IKEA's inspiration block).
+    floor: ['people/forklift-wrapped-packs', 'people/hallway-timber-door', 'people/timber-through-rollers'],
+    // Cut, planed, sanded: tall clips gliding sideways on Ink.
+    reel: ['people/panel-stapling', 'people/boards-on-bench', 'people/board-hand-planing', 'people/boards-into-machine', 'people/slab-sanding', 'people/plank-into-machine']
   };
+  var REELCAP = { 'people/panel-stapling': 'Stapling a panel', 'people/boards-on-bench': 'Laying out boards', 'people/board-hand-planing': 'Planing a board',
+    'people/boards-into-machine': 'Feeding the machine', 'people/slab-sanding': 'Sanding it smooth', 'people/plank-into-machine': 'Down the line' };
   // Free stock clips (Pexels, see the credits) carry a "Mood footage" tag; RDA's own footage carries none.
   function isStock(n) { return /^people\//.test(n); }
   // Bala's own clip, uploaded in the admin, takes over its slot: named "own:<url>", labelled "Our footage".
@@ -527,7 +533,7 @@
   var PAUSE = '<svg class="i-pa" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8.5 5.5v13M15.5 5.5v13" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>';
   var PLAY = '<svg class="i-pl" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>';
   // Each pause button names its clip, so two on one page are told apart.
-  var FILMN = { 'ib-v': 'the band footage', 'cl-v': 'the closing film' };
+  var FILMN = { 'ib-v': 'the band footage', 'cl-v': 'the closing film', 'fl-v': 'this footage' };
   function filmBtn(cls) { var n = FILMN[cls] || 'the footage'; return CALM ? '' : '<button type="button" class="film-p" data-n="' + n + '" aria-label="Pause ' + n + '">' + PAUSE + PLAY + '</button>'; }
   // eager: load at once (the opening clip); 'held': load only when told to (later hero slides).
   function film(n, cls, nobtn, eager) {
@@ -547,12 +553,19 @@
   var filmSeen = window.IntersectionObserver ? new IntersectionObserver(function (es) {
     es.forEach(function (e) { if (e.isIntersecting) { filmSeen.unobserve(e.target); vGo(e.target); } });
   }, { rootMargin: '100% 0px' }) : null;
+  // Clips in a gliding row play only while they are in view (a row holds a dozen of them, counting the copies).
+  var filmIn = window.IntersectionObserver ? new IntersectionObserver(function (es) {
+    es.forEach(function (e) { var v = e.target; if (!v.isConnected) { filmIn.unobserve(v); return; } v._off = !e.isIntersecting; if (v._off) { if (v.getAttribute('src')) v.pause(); } else vGo(v); });
+  }, { rootMargin: '0px 120px' }) : null;
   function films() {
-    Array.prototype.forEach.call(app.querySelectorAll('.film video:not([data-held])'), function (v) { if (v.getAttribute('src')) vGo(v); else if (filmSeen) filmSeen.observe(v); else vGo(v); });
+    Array.prototype.forEach.call(app.querySelectorAll('.film video:not([data-held])'), function (v) {
+      if (filmIn && v.closest('.gl')) { v._off = 1; filmIn.observe(v); return; }
+      if (v.getAttribute('src')) vGo(v); else if (filmSeen) filmSeen.observe(v); else vGo(v);
+    });
   }
   function filmsWake() {
     if (!app) return;
-    Array.prototype.forEach.call(app.querySelectorAll('.film video[src]'), function (v) { if (document.hidden) v.pause(); else if (!v.closest('.ih-sl:not(.on)')) vGo(v); });
+    Array.prototype.forEach.call(app.querySelectorAll('.film video[src]'), function (v) { if (document.hidden) v.pause(); else if (!v._off && !v.closest('.ih-sl:not(.on)')) vGo(v); });
   }
   document.addEventListener('click', function (e) {
     var t = e.target.closest && e.target.closest('.tk-p, .mq-p'); if (!t) return;
@@ -746,6 +759,8 @@
     var b = e.target.closest && e.target.closest('.gl-p'); if (!b) return;
     var g = b.parentNode._g; if (!g) return; g.user = !g.user;
     b.classList.toggle('off', g.user); b.setAttribute('aria-label', g.user ? 'Play the moving row' : 'Pause the moving row');
+    // The row's button stops its clips too.
+    Array.prototype.forEach.call(b.parentNode.querySelectorAll('.film video'), function (v) { v._user = g.user ? 1 : 0; if (g.user) v.pause(); else if (!v._off) vGo(v); });
   });
 
   // The warehouse, in a few lines: for the quote card's foot and the header's "Girraween" pill.
@@ -878,7 +893,7 @@
     return '<div class="sx-c"><div class="sx-l"><img src="' + esc(img(sc.img)) + '" alt="' + esc(sc.alt) + '" loading="lazy" width="' + sc.w + '" height="' + sc.h + '">' + sc.spots.map(function (p, i) { return sceneSpot(p, n + '-' + i); }).join('') + '</div><span class="sn-tag">' + esc(sc.tag) + '</span></div>';
   }
   // The home page's sections, in their first order; Bala can switch each off and move it (Home page in the admin).
-  var HOME_SECS = ['range', 'some', 'mto', 'jobs', 'why', 'scene', 'panels', 'help', 'band'];
+  var HOME_SECS = ['range', 'some', 'mto', 'jobs', 'why', 'floor', 'scene', 'panels', 'reel', 'help', 'band'];
   function homeOrder(s) {
     var seen = {}, out = [];
     (Array.isArray(s.home_layout) ? s.home_layout : []).forEach(function (x) { if (x && HOME_SECS.indexOf(x.id) > -1 && !seen[x.id]) { seen[x.id] = 1; out.push({ id: x.id, on: x.on !== false }); } });
@@ -974,13 +989,23 @@
     var splits = panel(c5, 'sp2-navy', c5d ? 'cedar5' : '', c5d ? '<img class="sp2-door" src="' + H + 'cedar5-door.jpg" alt="Cedar 5, front view" loading="lazy" width="326" height="635"><span class="sp2-fl" aria-hidden="true"></span>' : still(c5), word(c5)) +
       panel(md, 'sp2-oxide sp2-rev', mdd ? 'madrid' : '', still(md), word(md));
 
+    // 7b. Timber at work: one big footage tile and two beside it, each a way into a page, words on a white plate.
+    var flc = hcopy(s, 'floor');
+    var FLT = [['Delivery & lead times', 'Pick-up or delivery.', '/delivery/'], ['All the doors', 'Find your door.', '/doors/'], ['Timber species', 'See the timbers.', '/timbers/']];
+    var fl = MEDIA.floor.map(function (n, i) { return vHas(n) ? [n].concat(FLT[i]) : null; }).filter(Boolean);
+    var floor = fl.length === 3 ? '<section class="fl" data-bg="paper"><div class="wx hz-h"><h2>' + esc(flc.h || 'Timber at work.') + '</h2></div><div class="wx fl-g">' +
+      fl.map(function (x, i) { return '<div class="fl-c fl-c' + (i + 1) + '"><a class="fl-a" href="' + u(x[3]) + '">' + film(x[0], 'fl-v', 1) + '<span class="fl-b"><small>' + esc(x[1]) + '</small><b>' + nums(esc(x[2])) + '</b><i aria-hidden="true">' + ARR + '</i></span></a>' + filmBtn('fl-v') + '</div>'; }).join('') + '</div></section>' : '';
+    // 7c. Cut, planed, sanded: tall clips gliding sideways on Ink, a few words under each.
+    var rlc = hcopy(s, 'reel'), rl = MEDIA.reel.filter(vHas).map(function (n) { return '<figure class="rl-c">' + film(n, 'rl-v', 1) + '<figcaption>' + esc(REELCAP[n] || '') + '</figcaption></figure>'; });
+    var reel = rl.length >= 3 ? '<section class="hz rl" data-bg="ink"><div class="wx hz-h"><h2>' + esc(rlc.h || 'Cut, planed, sanded.') + '</h2></div>' + glideRow(rl, 'gl-rl', 'Timber being worked, in short clips', 64) + '</section>' : '';
+
     // 8. Help and services, then a dark band with the lead time just above the closing film.
     var help = '<section class="hz hl" data-bg="paper"><div class="wx hz-h"><h2>' + esc(hcopy(s, 'help').h || 'Help and services.') + '</h2><a class="pill hl-all" href="' + u('/contact/') + '">See all <i>' + ARR + '</i></a></div>' + glideRow(helpCards(s), 'gl-hl', 'Help and services', 52) + '</section>';
     var bf = slotFilm(s, 'band', MEDIA.band, 'ib-v');
     var band = s.lead_time ? '<section class="ib' + (bf ? ' ib-f' : '') + '" data-bg="ink">' + bf + '<div class="wx ib-in"><p>' + esc(txt(hcopy(s, 'band').h, 30) || 'Made to order:') + ' <span>' + esc(s.lead_time) + ' from your purchase order.</span></p><a class="pill ib-p" href="' + u('/delivery/') + '">Delivery &amp; lead times <i>' + ARR + '</i></a></div></section>' : '';
 
     // The sections in Bala's order (Home page in the admin); the opening stays first, the closing film and footer last.
-    var secs = { range: range, some: some, why: why, scene: scene, panels: splits, help: help, band: band }, on = homeOrder(s).filter(function (x) { return x.on; }).map(function (x) { return x.id; });
+    var secs = { range: range, some: some, why: why, floor: floor, scene: scene, panels: splits, reel: reel, help: help, band: band }, on = homeOrder(s).filter(function (x) { return x.on; }).map(function (x) { return x.id; });
     var body = on.map(function (id, i) {
       if (id === 'mto') return on[i + 1] === 'jobs' && jobsH ? '<section class="kr" data-bg="kraft">' + mqH + jobsH + '</section>' : '<section class="kr kr-m" data-bg="kraft">' + mqH + '</section>';
       if (id === 'jobs') return on[i - 1] === 'mto' || !jobsH ? '' : '<section class="kr" data-bg="kraft">' + jobsH + '</section>';
@@ -1583,10 +1608,19 @@
     '<a href="https://www.pexels.com/video/5973233/" rel="noopener" target="_blank">a plough plane, close up</a>, by a Pexels contributor. ' +
     'Footage from Mixkit (Mixkit Stock Video Free License), trimmed, looped, cropped and colour graded: ' +
     '<a href="https://mixkit.co/free-stock-video/large-wooden-boards-stacked-in-a-carpentry-39696/" rel="noopener" target="_blank">Large wooden boards stacked in a carpentry</a> and ' +
-    '<a href="https://mixkit.co/free-stock-video/detailed-tour-of-the-surface-of-a-wooden-board-34496/" rel="noopener" target="_blank">Detailed tour of the surface of a wooden board</a>, by a Mixkit contributor. ' +
+    '<a href="https://mixkit.co/free-stock-video/detailed-tour-of-the-surface-of-a-wooden-board-34496/" rel="noopener" target="_blank">Detailed tour of the surface of a wooden board</a>, by a Mixkit contributor; ' +
+    '<a href="https://mixkit.co/free-stock-video/hand-of-a-carpenter-leveling-a-wooden-board-39684/" rel="noopener" target="_blank">Hand of a carpenter leveling a wooden board</a> and ' +
+    '<a href="https://mixkit.co/free-stock-video/carpenter-sanding-a-piece-of-lumber-776/" rel="noopener" target="_blank">Carpenter sanding a piece of lumber</a>, by Mixkit. ' +
     'Footage from Coverr (Coverr License), trimmed, looped, cropped and colour graded: ' +
     '<a href="https://coverr.co/videos/woodpiles-in-storage-jioqzosyer" rel="noopener" target="_blank">Woodpiles in storage</a> and ' +
-    '<a href="https://coverr.co/videos/forklift-carrying-wood-zzyjdp7q2v" rel="noopener" target="_blank">Forklift carrying wood</a>, by a Coverr contributor.</p>' +
+    '<a href="https://coverr.co/videos/forklift-carrying-wood-zzyjdp7q2v" rel="noopener" target="_blank">Forklift carrying wood</a>, by a Coverr contributor; ' +
+    '<a href="https://coverr.co/videos/forklift-in-a-factory-skmg7cxcwx" rel="noopener" target="_blank">Forklift in a factory</a>, ' +
+    '<a href="https://coverr.co/videos/old-man-closing-a-door-9iczkgfkmu" rel="noopener" target="_blank">Old man closing a door</a>, ' +
+    '<a href="https://coverr.co/videos/wood-processing-xivmon1nqs" rel="noopener" target="_blank">Wood processing</a>, ' +
+    '<a href="https://coverr.co/videos/stapling-wood-atwtzyqbxa" rel="noopener" target="_blank">Stapling wood</a>, ' +
+    '<a href="https://coverr.co/videos/carpenter-cuts-piece-of-wood-r7jiz3cqch" rel="noopener" target="_blank">Carpenter cuts piece of wood</a>, ' +
+    '<a href="https://coverr.co/videos/putting-wood-on-a-machine-m50djxrkos" rel="noopener" target="_blank">Putting wood on a machine</a> and ' +
+    '<a href="https://coverr.co/videos/wood-entering-a-factory-machine-nzrnseqtrg" rel="noopener" target="_blank">Wood entering a factory machine</a>, by Coverr.</p>' +
     '<p class="credits">The Christmas scene in the strip at the top of the page was made in Blender with: <a href="https://sketchfab.com/3d-models/christmas-sleigh-52df21b7acba42b5b9ba97d2f228210a" rel="noopener" target="_blank">Christmas Sleigh</a> by Phil Gornall, ' +
     '<a href="https://sketchfab.com/3d-models/seated-santa-claus-89c5ba2f64a74798b66ce8790ed212f2" rel="noopener" target="_blank">Seated Santa Claus</a> by restore50, ' +
     '<a href="https://sketchfab.com/3d-models/realistic-animated-elk-3d-model-787834f9caa2474d9f1814b807c072d7" rel="noopener" target="_blank">Realistic Animated Elk 3D Model</a> by WildMesh 3D ' +
