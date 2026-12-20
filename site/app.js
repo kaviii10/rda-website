@@ -458,15 +458,16 @@
   function xsHTML(k) {
     var V = u('/static/video/' + xsDir() + k), w = k === 'phone' ? '780" height="132' : '2880" height="200';
     return CALM ? '<img class="xs-v" src="' + V + '.jpg" alt="" width="' + w + '" decoding="async">' :
-      '<video class="xs-v" muted loop playsinline' + (xsUser ? ' preload="metadata"' : ' autoplay preload="auto"') + ' poster="' + V + '.jpg" width="' + w + '"><source src="' + V + '.webm" type="video/webm"><source src="' + V + '.mp4" type="video/mp4"></video>';
+      '<video class="xs-v" muted loop playsinline' + (xsUser ? ' preload="metadata"' : ' autoplay preload="auto"') + ' poster="' + V + '.jpg" width="' + w + '">' +
+        (WEBM ? '<source src="' + V + '.webm" type="video/webm"><source src="' + V + '.mp4" type="video/mp4">' : '<source src="' + V + '.mp4" type="video/mp4">') + '</video>';
   }
-  function xsPlay(v) { if (!v || CALM) return; if (xsUser || document.hidden) { if (!v.paused) v.pause(); return; } v.muted = true; var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
+  function xsPlay(v) { if (!v || CALM) return; if (xsUser || document.hidden || v._away) { if (!v.paused) v.pause(); return; } v.muted = true; var pr = v.play(); if (pr && pr.catch) pr.catch(vBlocked); }
   function xsMount(old) {
     var box = app.querySelector('.promo .xs'); if (!box) return;
     var k = xsKind();
     if (old && old.getAttribute('data-k') === k) { box.parentNode.replaceChild(old, box); box = old; }
     else { box.setAttribute('data-k', k); box.innerHTML = xsHTML(k); }
-    xsPlay(box.querySelector('video'));
+    var xv = box.querySelector('video'); xsPlay(xv); if (xv && filmOut) filmOut.observe(xv);
   }
   document.addEventListener('visibilitychange', function () { xsPlay(app && app.querySelector('.xs video')); filmsWake(); });
   var xsT; window.addEventListener('resize', function () { clearTimeout(xsT); xsT = setTimeout(function () { var b = app && app.querySelector('.promo .xs'); if (b && b.getAttribute('data-k') !== xsKind()) { b.removeAttribute('data-k'); xsMount(null); } }, 200); });
@@ -529,7 +530,15 @@
   var MF = {}; (CFG.media || []).forEach(function (f) { MF[f] = 1; });
   function vHas(n) { return !!(MF[n + '.webm'] || MF[n + '.mp4']); }
   function vPick(list) { for (var i = 0; i < list.length; i++) if (typeof list[i] === 'string' && vHas(list[i])) return list[i]; return ''; }
-  var WEBM = (function () { try { return !!document.createElement('video').canPlayType('video/webm; codecs="vp9"'); } catch (e) { return false; } })();
+  // WebM only where it plays smoothly: desktop Chrome, Edge and Firefox. Phones, iPads and Safari get the MP4, which
+  // their video chip plays (newer iPhones accept WebM but decode it in software: choppy, and hard on the battery).
+  var WEBM = (function () {
+    try {
+      var ua = navigator.userAgent, apple = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) || (/Safari/.test(ua) && !/Chrome|Chromium|CriOS|Edg|Firefox|FxiOS/.test(ua));
+      var touch = window.matchMedia && matchMedia('(pointer: coarse)').matches;
+      return !apple && !touch && !!document.createElement('video').canPlayType('video/webm; codecs="vp9"');
+    } catch (e) { return false; }
+  })();
   function vPhone(n) { return !isOwn(n) && (window.innerWidth || 1024) < 700 && vHas(n + '-phone') ? n + '-phone' : n; }
   // The file to play: the 720×900 cut on phones, WebM where the browser plays it, else MP4.
   function vSrc(n) { if (isOwn(n)) return n.slice(4); var b = vPhone(n); return u('/static/video/' + b + (WEBM && MF[b + '.webm'] || !MF[b + '.mp4'] ? '.webm' : '.mp4')); }
@@ -555,7 +564,34 @@
     vPoster(v);
     if (CALM || v._user || document.hidden) return;
     if (!v.getAttribute('src')) v.src = vSrc(v.getAttribute('data-v'));
-    v.muted = true; var pr = v.play(); if (pr && pr.catch) pr.catch(function () {});
+    if (filmOut && !v._obs && !v.closest('.gl')) { v._obs = 1; filmOut.observe(v); }
+    if (v._away) return;
+    v.muted = true; var pr = v.play(); if (pr && pr.catch) pr.catch(vBlocked);
+  }
+  // A clip that has started pauses while it is well out of view and carries on as it comes back, so a phone only
+  // decodes the clips on screen. Clips still start by themselves; nothing follows the scroll.
+  var filmOut = window.IntersectionObserver ? new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      var v = e.target; if (!v.isConnected) { filmOut.unobserve(v); return; }
+      v._away = !e.isIntersecting;
+      if (v._away) { if (!v.paused) v.pause(); }
+      else if (v.classList.contains('xs-v')) xsPlay(v);
+      else if (v.getAttribute('src') && !v._off && !v.closest('.ih-sl:not(.on)')) vGo(v);
+    });
+  }, { rootMargin: '50% 0px' }) : null;
+  // iPhones in Low Power Mode will not start a clip by itself. Then the first tap anywhere starts the clips in view.
+  var vKicked = false;
+  function vBlocked() {
+    if (vKicked) return; vKicked = true;
+    var kick = function () {
+      document.removeEventListener('touchend', kick, true); document.removeEventListener('click', kick, true); vKicked = false;
+      Array.prototype.forEach.call(document.querySelectorAll('video'), function (v) {
+        if (!v.paused || v._user || v._off || v._away || CALM || !(v.getAttribute('src') || v.querySelector('source'))) return;
+        if (v.classList.contains('xs-v')) { if (!xsUser) xsPlay(v); return; }
+        if (!v.closest('.ih-sl:not(.on)')) { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
+      });
+    };
+    document.addEventListener('touchend', kick, true); document.addEventListener('click', kick, true);
   }
   var filmSeen = window.IntersectionObserver ? new IntersectionObserver(function (es) {
     es.forEach(function (e) { if (e.isIntersecting) { filmSeen.unobserve(e.target); vGo(e.target); } });
