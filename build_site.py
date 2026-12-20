@@ -14,13 +14,13 @@ E = lambda s: html.escape(str(s or ''), quote=True)
 def csp(sb):
     """Browser security policy: only this site's own files run, and only Supabase is contacted."""
     return ("default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob: " + sb + "; "
-            "connect-src 'self' " + sb + "; media-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'")
+            "connect-src 'self' " + sb + "; media-src 'self' blob: " + sb + "; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'")
 
 
 def shell(base, s, noindex, title, admin=False, sb=''):
     robots = '<meta name="robots" content="noindex">' if noindex or admin else ''
     css = 'admin.css' if admin else 'site.css'
-    app_meta = (f'<link rel="manifest" href="{base}/admin/manifest.webmanifest"><meta name="theme-color" content="#2a2a2a">'
+    app_meta = (f'<link rel="manifest" href="{base}/admin/manifest.webmanifest"><meta name="theme-color" content="#141210">'
                 f'<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="RDA admin">' if admin else '') + \
                (f'<link rel="apple-touch-icon" href="{base}/static/img/apple-touch-icon.png">' if admin else
                 f'<link rel="apple-touch-icon" href="{base}/static/img/brand/apple-touch-icon.png"><meta name="theme-color" content="#141210">'
@@ -64,7 +64,7 @@ def build(out, base='', noindex=False):
     sb = cfg.get('url', '')
     page = shell(base, s, noindex, f'{s.get("short", "Royal Doors Australia")} | {s.get("tagline", "")}', sb=sb)
     # Every page is the same small file; the script draws the right page for the address.
-    routes = ['', 'doors', 'hardware', 'mouldings', 'timbers', 'gallery', 'about', 'delivery', 'terms', 'contact', 'trade-account', 'where-to-buy', 'quote', 'search', 'thanks']
+    routes = ['', 'doors', 'hardware', 'mouldings', 'timbers', 'gallery', 'about', 'delivery', 'terms', 'contact', 'trade-account', 'where-to-buy', 'quote', 'search', 'thanks', 'saved']
     routes += ['doors/' + k['id'] for k in cat['categories']] + ['door/' + d['id'] for d in cat['doors']]
     for r in routes:
         d = os.path.join(out, r); os.makedirs(d, exist_ok=True)
@@ -75,7 +75,7 @@ def build(out, base='', noindex=False):
     shutil.copy(os.path.join(ROOT, 'site', 'admin-sw.js'), os.path.join(out, 'admin', 'sw.js'))  # phone alerts (web push)
     with open(os.path.join(out, 'admin', 'manifest.webmanifest'), 'w') as f:  # "Add to Home Screen" opens the admin like an app
         json.dump({'name': 'RDA website admin', 'short_name': 'RDA admin', 'start_url': base + '/admin/', 'scope': base + '/admin/', 'display': 'standalone',
-                   'background_color': '#f3f3f3', 'theme_color': '#2a2a2a',
+                   'background_color': '#f6f1e6', 'theme_color': '#141210',
                    'icons': [{'src': base + '/static/img/icon-192.png', 'sizes': '192x192', 'type': 'image/png'},
                              {'src': base + '/static/img/icon-512.png', 'sizes': '512x512', 'type': 'image/png'}]}, f, indent=1)
     open(os.path.join(out, '.nojekyll'), 'w').close()
