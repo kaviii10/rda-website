@@ -185,7 +185,7 @@
     document.documentElement.classList.remove('range-open', 'menu-open');
     var oldXs = app.querySelector('.promo .xs'); clearInterval(heroT); document.documentElement.classList.remove('hq-on', 'cs-on', 'cs-paper', 'cs-kraft', 'cs-oxide', 'cs-ink');
     app.innerHTML = '<a class="skip" href="#main">Skip to content</a>' + (PV ? '<p class="pvb" role="status"><b>Preview</b> These changes are not on the website yet. Press Save in the admin to put them live.</p>' : '') +
-      '<div class="util"><div class="wx util-in"><span class="util-t">' + esc(s.tagline) + '</span><span class="util-r"><a class="util-w" href="' + u('/where-to-buy/') + '">Where to buy</a><a class="util-w" href="' + u('/trade-account/') + '">Trade enquiries</a><a href="' + u('/contact/') + '">Contact</a><a class="util-p" href="tel:' + esc(tel(s.phone)) + '"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M6.6 3.5 9 3l1.6 4.2-2 1.4a11 11 0 0 0 5.8 5.8l1.4-2L20 14v2.4c0 1-.8 1.7-1.8 1.6C10.5 17.4 6 12.9 5 5.3 4.9 4.3 5.6 3.5 6.6 3.5z" fill="currentColor"/></svg>' + esc(s.phone) + '</a></span></div></div>' +
+      '<div class="util"><div class="wx util-in"><span class="util-t"><span class="util-s">Trade &amp; wholesale</span><span class="util-l">Timber doors, made to order in ' + esc(suburb(s.address)) + '</span></span><span class="util-r"><a class="util-w" href="' + u('/where-to-buy/') + '">Where to buy</a><a class="util-w" href="' + u('/trade-account/') + '">Trade enquiries</a><a href="' + u('/contact/') + '">Contact</a><a class="util-p" href="tel:' + esc(tel(s.phone)) + '"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M6.6 3.5 9 3l1.6 4.2-2 1.4a11 11 0 0 0 5.8 5.8l1.4-2L20 14v2.4c0 1-.8 1.7-1.8 1.6C10.5 17.4 6 12.9 5 5.3 4.9 4.3 5.6 3.5 6.6 3.5z" fill="currentColor"/></svg>' + esc(localTel(s.phone)) + '</a></span></div></div>' +
       '<header class="top"><div class="wx top-in"><a class="logo" href="' + u('/') + '" aria-label="Royal Doors Australia, home"><span class="logo-mk">' + LOGO + '</span><span class="logo-text">ROYAL DOORS <span>AUSTRALIA</span></span></a>' +
       '<nav class="mainnav" aria-label="Main">' + nav.map(function (n) { return '<a href="' + u(n[0]) + '"' + (here(n[0]) ? ' class="on" aria-current="page"' : '') + '>' + n[1] + '</a>'; }).join('') + '</nav>' +
       '<form class="search" action="' + u('/search/') + '" method="get" role="search"><input name="q" type="search" placeholder="Search doors" aria-label="Search doors, codes, timbers"><button aria-label="Search"><svg viewBox="0 0 24 24" width="18" height="18"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></form>' +
@@ -660,6 +660,8 @@
   }
   // A plain descriptor, built only from catalogue fields: "Pivot entrance door, western red cedar",
   // "Pull handle, stainless steel, sold as a pair".
+  // An Australian number the way people here write it: +61 412 634 322 -> 0412 634 322.
+  function localTel(p) { p = String(p || '').trim(); return /^\+61\s*\d/.test(p) ? '0' + p.replace(/^\+61\s*/, '') : p; }
   function suburb(a) { var m = String(a || '').match(/([A-Za-z' ]+)\s+NSW/); return m ? m[1].trim().split(/\s+/).slice(-2).join(' ') : 'Girraween'; }
   function lc1(t) { t = String(t || '').trim(); return t.charAt(0).toUpperCase() + t.slice(1).toLowerCase(); }
   function descr(d) {

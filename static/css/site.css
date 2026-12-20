@@ -2640,3 +2640,16 @@ h1 .num,h2 .num,.sh .num,.pg-h2 .num{font-size:inherit;letter-spacing:inherit}
 .gl-w .sx-l{height:auto}.gl-w .sx-l>img{width:100%;height:auto}
 @media (max-width:900px){.gl-w .sx-c{width:calc(50% - 12px)}}
 @media (max-width:560px){.gl-w .sx-c{width:100%}}
+
+/* The bar above the header: a signwriter's plate. Kraft, a stamped "Trade & wholesale" label, the line in the
+   display face, and the phone number big enough to read from across the yard. */
+.util{background:var(--kraft);color:var(--ink);border-bottom:3px solid var(--ink);font:600 13.5px/1 var(--text)}
+.util-in{min-height:46px;gap:24px}
+.util-t{display:flex;align-items:center;gap:16px;min-width:0}
+.util-s{flex:none;display:inline-block;padding:6px 10px 5px;border:2.5px solid var(--ink);background:var(--paper);box-shadow:3px 3px 0 var(--orange);font:900 17px/1 var(--disp);text-transform:uppercase;letter-spacing:.06em;white-space:nowrap}
+.util-l{font:900 17px/1 var(--disp);text-transform:uppercase;letter-spacing:.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.util a{color:var(--ink);font-size:14.5px}.util a:hover{color:#a0300f}
+.util-r>*+*{margin-left:16px;padding-left:16px;border-left:2px solid rgba(20,18,16,.25)}
+.util-p{font:900 20px/1 var(--disp);letter-spacing:.02em}.util-p svg{color:#a0300f;width:14px;height:14px}
+@media (max-width:1180px){.util-l{display:none}}
+@media (max-width:900px){.util-in{min-height:42px}.util-p{font-size:19px}}
