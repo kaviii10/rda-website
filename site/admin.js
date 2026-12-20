@@ -197,7 +197,8 @@
             '<p class="muted">Cannot scan? In the app choose <b>Enter a setup key</b> and type: <code class="sec">' + esc(sec.replace(/(.{4})/g, '$1 ').trim()) + '</code></p>' +
             '<form id="mfaf"><ol class="steps" start="3"><li>Type the 6-digit code the app now shows.</li></ol><label>6-digit code<input name="code" required inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6"></label>' +
             '<div class="actions"><button class="primary">Turn it on</button><button class="btnl" type="button" id="mfacancel">Cancel</button></div></form>';
-          var im = $('#qrimg'); if (im) im.src = qr;
+          // the square comes as raw SVG text after the comma: a '#' in it (a colour) would cut the picture off, so encode it
+          var im = $('#qrimg'); if (im) { var cm = qr.indexOf(','), raw = qr.slice(cm + 1); im.src = /^\s*</.test(raw) ? 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(raw) : qr; }
           $('#mfacancel').onclick = function () { sb.auth.mfa.unenroll({ factorId: d.id }).then(function () { if (go) vSetup(); else appBox(after); }); };
           $('#mfaf').onsubmit = function (e) {
             e.preventDefault(); var bb = this.querySelector('button'); busy(bb, true);
