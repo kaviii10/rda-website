@@ -535,7 +535,7 @@
     // The still, too, waits until the clip is near (only the opening clip shows its still at once).
     return '<span class="film ' + (cls || '') + '"><video muted loop playsinline' + (pos ? (eager === true ? ' poster="' : ' data-poster="') + u('/static/video/' + pos + '.jpg') + '"' : '') + ' data-v="' + esc(n) + '"' +
       (eager === 'held' ? ' data-held="1"' : '') + (eager === true && !CALM ? ' autoplay preload="auto" src="' + vSrc(n) + '"' : ' preload="none"') + ' aria-hidden="true"></video>' +
-      (isStock(n) ? '<span class="mood">Mood footage</span>' : isOwn(n) ? '<span class="mood mood-own">Our footage</span>' : '') + (nobtn ? '' : filmBtn(cls)) + '</span>';
+      (isStock(n) ? '<span class="mood">Mood footage</span>' : isOwn(n) ? '<span class="mood mood-own">Our footage</span>' : /^loops\//.test(n) ? '<span class="mood">Visualisation</span>' : '') + (nobtn ? '' : filmBtn(cls)) + '</span>';
   }
   function vPoster(v) { var p = v.getAttribute('data-poster'); if (p) { v.setAttribute('poster', p); v.removeAttribute('data-poster'); } }
   function vGo(v) {
