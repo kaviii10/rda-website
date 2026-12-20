@@ -321,3 +321,31 @@ fieldset{min-width:0}.two>*,.sec-b>*,.pk>*{min-width:0}input[type=file]{max-widt
   .qlines tr[data-l] input{width:100%}
 }
 @media print{.abar{display:none}}
+/* Orders as short rows, the order's next step as one big button, customers as cards, filters as one swipe row */
+.or,.cu{background:#fff;border:2px solid var(--ink);margin:0 0 12px;box-shadow:4px 4px 0 #d8b98a}
+.or.st-new{border-left:8px solid var(--orange)}
+.or.late{border-color:#a1180c;border-left:8px solid #a1180c;background:#fff8f6;box-shadow:4px 4px 0 #f0c4b8}
+.or.st-delivered,.or.st-closed{opacity:.8}
+.or-a,.cu-a{display:grid;gap:4px;padding:12px 14px 10px;color:var(--ink);text-decoration:none}
+.or-a:hover b,.cu-a:hover b{text-decoration:underline}
+.or-h{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.or-h b,.cu-a b{font:900 21px/1.1 var(--disp);text-transform:uppercase;letter-spacing:.02em;margin-right:auto}
+.or-m,.cu-m{font-size:14.5px;color:var(--mut)}.cu-m em{font-style:normal;color:var(--oxide);font-weight:700}
+.cu-a span:not(.cu-m){font-size:15px}
+.or-w{font-size:15.5px}
+.or-b{display:flex;flex-wrap:wrap;gap:8px;padding:0 14px 14px}.or-b .act{flex:1 1 28%}
+.cus{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:4px 16px}
+.stp{display:flex;gap:4px;margin:6px 0 2px}.stp i{flex:1;height:6px;background:#e5dccb}
+.stp i.on{background:var(--orange)}.stp i.now{box-shadow:0 0 8px 1px rgba(255,140,50,.75)}
+.stp-big{gap:6px;margin:0 0 8px}.stp-big i{height:12px}
+.nx-s{background:var(--paper);border:2px solid var(--ink);padding:14px;margin:12px 0 4px}
+.nx-n{margin:0 0 10px;font-size:17px}
+.nx-b{width:100%;min-height:64px;border:2px solid var(--ink);background:var(--orange);color:var(--ink);font:900 26px/1 var(--disp);text-transform:uppercase;letter-spacing:.03em;box-shadow:5px 5px 0 var(--ink);cursor:pointer}
+.nx-b:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
+.nx-b:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+.alerts{border:2px solid var(--ink);border-left:8px solid var(--oxide);background:#fff;font-size:14.5px;padding:10px 12px}
+@media (max-width:700px){
+ .tabs{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:0 0 12px;padding:0 0 6px}
+ .tabs::-webkit-scrollbar{display:none}.tabs a{flex:none}
+ .cus{grid-template-columns:1fr}
+}

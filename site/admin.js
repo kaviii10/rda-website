@@ -390,6 +390,22 @@
     });
   }
   function pill(s) { return '<span class="pill st-' + esc(s) + '">' + esc(SNAME[s] || s) + '</span>'; }
+  // The order list: one short row per order. Tap it to open the order; call or WhatsApp straight from the row.
+  function orow(e) {
+    var ph = String(e.phone || '').replace(/[^0-9+]/g, ''), wa = waNum(e.phone), lt = late(e);
+    var its = Array.isArray(e.items) ? e.items : [], n = its.reduce(function (a, x) { return a + (+(x && x.qty) || 1); }, 0);
+    var what = its.length ? n + (n === 1 ? ' item: ' : ' items: ') + its.slice(0, 2).map(function (x) { return x && (x.name || x.code) || ''; }).filter(Boolean).join(', ') + (its.length > 2 ? '…' : '') : String(e.message || '').slice(0, 90);
+    return '<article class="or st-' + esc(e.status) + (lt ? ' late' : '') + '"><a class="or-a" href="#order/' + e.id + '"><span class="or-h"><b>' + esc(e.name) + '</b>' + pill(e.status) + (lt ? '<span class="pill late">Overdue</span>' : '') + '</span>' +
+      '<span class="or-m">#' + e.id + ' · ' + esc(day(e.created_at)) + (e.suburb ? ' · ' + esc(e.suburb) : '') + (e.due_date ? ' · due ' + esc(day(e.due_date)) : '') + '</span>' +
+      (what ? '<span class="or-w">' + esc(what) + '</span>' : '') + steps(e.status, 'sm') + '</a>' +
+      '<div class="or-b">' + (ph ? '<a class="act" href="tel:' + esc(ph) + '">Call</a>' : '') + (wa ? '<a class="act" href="https://wa.me/' + wa + '" target="_blank" rel="noopener">WhatsApp</a>' : '') + '<a class="act act-o" href="#order/' + e.id + '">Open</a></div></article>';
+  }
+  var FLOW = ['new', 'quoted', 'ordered', 'making', 'ready', 'delivered'];
+  function steps(st, cls) {
+    var i = FLOW.indexOf(st); if (st === 'closed') i = FLOW.length;
+    return '<span class="stp' + (cls ? ' stp-' + cls : '') + '" aria-hidden="true">' + FLOW.map(function (x, j) { return '<i' + (j < i ? ' class="on"' : j === i ? ' class="on now"' : '') + '></i>'; }).join('') + '</span>';
+  }
+  function nextOf(st) { var i = FLOW.indexOf(st); return i > -1 && i < FLOW.length - 1 ? FLOW[i + 1] : ''; }
   function enqCard(e) {
     var rows = [['Name', esc(e.name)], ['Phone', e.phone ? '<a href="tel:' + esc(String(e.phone).replace(/[^0-9+]/g, '')) + '">' + esc(e.phone) + '</a>' : ''], ['Email', e.email ? '<a href="mailto:' + esc(encodeURIComponent(e.email)) + '">' + esc(e.email) + '</a>' : ''], ['Suburb', esc(e.suburb)], ['Business', esc(e.business)], ['ABN', esc(e.abn)]]
       .filter(function (x) { return x[1]; }).map(function (x) { return '<tr><th>' + x[0] + '</th><td>' + x[1] + '</td></tr>'; }).join('');
@@ -397,7 +413,9 @@
     var tl = (Array.isArray(e.log) ? e.log : []).map(function (x) { return esc(SNAME[x.status] || x.status) + ' <span>' + esc(day(x.at)) + '</span>'; }).join(' → ');
     var q = e.quote && e.quote.lines ? qtot(e.quote) : null;
     return '<article class="enq st-' + esc(e.status) + '" id="e' + e.id + '"><div class="eh"><h2>' + esc(e.kind) + ' <small>#' + e.id + ' · ' + esc(when(e.created_at)) + '</small></h2>' + pill(e.status) +
-      (overdue(e) ? '<span class="pill late">Overdue</span>' : '') + '</div><table>' + rows + '</table>' + (items ? '<ul>' + items + '</ul>' : '') +
+      (overdue(e) ? '<span class="pill late">Overdue</span>' : '') + '</div>' +
+      '<div class="nx-s">' + steps(e.status, 'big') + '<p class="nx-n">Now: <b>' + esc(SNAME[e.status] || e.status) + '</b></p>' + (nextOf(e.status) ? '<button type="button" class="nx-b" data-next="' + e.id + '" data-to="' + nextOf(e.status) + '">Next: ' + esc(SNAME[nextOf(e.status)]) + ' <span aria-hidden="true">›</span></button>' : '') + '</div>' +
+      '<table>' + rows + '</table>' + (items ? '<ul>' + items + '</ul>' : '') +
       (e.message ? '<p class="emsg">' + esc(e.message).replace(/\n/g, '<br>') + '</p>' : '') +
       (q ? '<p class="qline">Quote ' + esc(e.quote.no) + ': <b>' + money(q.total) + '</b> inc GST</p>' : '') +
       '<form class="track" data-id="' + e.id + '"><div class="two tight"><label>Status<select name="status">' + STATUS.map(function (x) { return '<option value="' + x[0] + '"' + (x[0] === e.status ? ' selected' : '') + '>' + x[1] + '</option>'; }).join('') + '</select></label>' +
@@ -416,6 +434,9 @@
         });
       };
     });
+    $$('[data-next]').forEach(function (b) {
+      b.onclick = function () { busy(b, true); sb.from('enquiries').update({ status: b.dataset.to }).eq('id', b.dataset.next).then(function (r) { busy(b, false); if (r.error) return fail(r.error); flash = 'Order #' + b.dataset.next + ' is now ' + (SNAME[b.dataset.to] || b.dataset.to) + '.'; route(); }); };
+    });
     $$('[data-del]').forEach(function (b) {
       b.onclick = function () { if (confirm('Delete this enquiry for good?')) sb.from('enquiries').delete().eq('id', b.dataset.del).then(function (r) { if (r.error) return fail(r.error); flash = 'Deleted.'; route(); }); };
     });
@@ -431,16 +452,16 @@
       else list = es.filter(filter === 'open' ? isOpen : filter === 'all' ? function () { return true; } : function (e) { return e.status === filter; });
       if (filter === 'open') list.sort(function (a, b) { return (overdue(b) - overdue(a)) || ((a.status === 'new') ? -1 : 0) - ((b.status === 'new') ? -1 : 0) || String(a.due_date || '9999').localeCompare(String(b.due_date || '9999')); });
       shell('<div class="bar"><h1>' + title + '</h1>' + (cm || im ? '<a class="btnl" href="#orders">All open orders</a>' : '') + '</div>' +
-        '<div class="alerts" id="alerts"></div>' +
+        (cm || im ? '' : '<div class="alerts" id="alerts"></div>') +
         (cm || im ? '' : '<nav class="tabs">' + tabs.map(function (t) { return '<a href="#orders/' + t[0] + '"' + (t[0] === filter ? ' class="on"' : '') + '>' + t[1] + ' <b>' + t[2] + '</b></a>'; }).join('') + '</nav>' +
           '<input class="search" id="q" type="search" placeholder="Search name, phone, suburb, door…">') +
-        '<div id="elist">' + (list.length ? list.map(enqCard).join('') : '<p class="muted">' + (es.length ? 'Nothing here.' : 'No enquiries yet. Messages and quote requests from the website appear here.') + '</p>') + '</div>');
+        '<div id="elist">' + (list.length ? list.map(im ? enqCard : orow).join('') : '<p class="muted">' + (es.length ? 'Nothing here.' : 'No enquiries yet. Messages and quote requests from the website appear here.') + '</p>') + '</div>');
       wireCards(); alertsBox();
       var qi = $('#q');
       if (qi) qi.oninput = function () {
         var t = qi.value.trim().toLowerCase();
         var hit = !t ? list : es.filter(function (e) { return [e.name, e.phone, e.email, e.suburb, e.business, e.message, JSON.stringify(e.items || []), '#' + e.id].join(' ').toLowerCase().indexOf(t) > -1; });
-        $('#elist').innerHTML = hit.length ? hit.map(enqCard).join('') : '<p class="muted">No match.</p>'; wireCards();
+        $('#elist').innerHTML = hit.length ? hit.map(orow).join('') : '<p class="muted">No match.</p>'; wireCards();
       };
     });
   }
@@ -455,10 +476,12 @@
         return { k: k, e: e, n: xs.length, open: xs.filter(isOpen).length, won: won, text: [e.name, e.business, e.phone, e.email, e.suburb].join(' ').toLowerCase() };
       });
       function table(rs) {
-        return rs.length ? '<table class="list custs"><tr><th>Customer</th><th>Phone</th><th>Suburb</th><th>Orders</th><th>Won</th><th>Last</th></tr>' + rs.map(function (r) {
-          return '<tr><td><a href="#orders/c/' + encodeURIComponent(r.k) + '"><b>' + esc(r.e.name) + '</b></a>' + (r.e.business ? '<br><small>' + esc(r.e.business) + '</small>' : '') + '</td><td>' + (r.e.phone ? '<a href="tel:' + esc(String(r.e.phone).replace(/[^0-9+]/g, '')) + '">' + esc(r.e.phone) + '</a>' : esc(r.e.email)) + '</td><td>' + esc(r.e.suburb) + '</td>' +
-            '<td>' + r.n + (r.open ? ' <small>(' + r.open + ' open)</small>' : '') + '</td><td>' + (r.won ? money(r.won) : '') + '</td><td>' + esc(day(r.e.created_at)) + '</td></tr>';
-        }).join('') + '</table>' : '<p class="muted">No customers yet. Everyone who sends an enquiry is listed here.</p>';
+        return rs.length ? '<div class="cus">' + rs.map(function (r) {
+          var ph = String(r.e.phone || '').replace(/[^0-9+]/g, ''), wa = waNum(r.e.phone);
+          return '<article class="cu"><a class="cu-a" href="#orders/c/' + encodeURIComponent(r.k) + '"><b>' + esc(r.e.name) + '</b>' + (r.e.business ? '<span>' + esc(r.e.business) + '</span>' : '') +
+            '<span class="cu-m">' + r.n + (r.n === 1 ? ' order' : ' orders') + (r.open ? ' · <em>' + r.open + ' open</em>' : '') + (r.won ? ' · ' + money(r.won) + ' won' : '') + (r.e.phone ? ' · ' + esc(r.e.phone) : '') + (r.e.suburb ? ' · ' + esc(r.e.suburb) : '') + ' · last ' + esc(day(r.e.created_at)) + '</span></a>' +
+            '<div class="or-b">' + (ph ? '<a class="act" href="tel:' + esc(ph) + '">Call</a>' : '') + (wa ? '<a class="act" href="https://wa.me/' + wa + '" target="_blank" rel="noopener">WhatsApp</a>' : '') + '</div></article>';
+        }).join('') + '</div>' : '<p class="muted">No customers yet. Everyone who sends an enquiry is listed here.</p>';
       }
       shell('<div class="bar"><h1>Customers <small>' + rows.length + '</small></h1></div><p class="muted">Everyone who has sent an enquiry, grouped by phone number. Tap a name to see all their orders.</p>' +
         '<input class="search" id="q" type="search" placeholder="Search name, business, phone, suburb…"><div id="clist">' + table(rows) + '</div>');
