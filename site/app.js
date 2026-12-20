@@ -74,6 +74,7 @@
   var LOGO_LINE = '<svg class="lg" viewBox="28 3.25 108 59.75" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="8.5">' + RDA + '</g></svg>';
   var ARR = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   var ARL = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var DPR = Math.min(3, Math.max(1, window.devicePixelRatio || 1));
   var REDUCE = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   // The strip under the header turns over by itself (only true, standing facts; no countdowns or "only 2 left").
   function promos(s) {
@@ -752,7 +753,8 @@
     g.set = function () {
       if (g.W && !g.off) g.pos = ((g.pos % g.W) + g.W) % g.W; else g.pos = Math.max(0, Math.min(g.pos, t.scrollWidth - sc.clientWidth));
       if (!g.vis) return;
-      var x = Math.round(g.pos * 10) / 10; if (x !== g.shown) { g.shown = x; t.style.transform = 'translate3d(' + (-x) + 'px,0,0)'; }
+      // whole screen pixels: half-pixel steps make photos and text shimmer on phones
+      var x = Math.round(g.pos * DPR) / DPR; if (x !== g.shown) { g.shown = x; t.style.transform = 'translate3d(' + (-x) + 'px,0,0)'; }
     };
     box._g = g; if (REDUCE) return;
     GL.push(g); glMeasure(g); if (glSeen) glSeen.observe(box);
@@ -799,7 +801,9 @@
     });
     requestAnimationFrame(glLoop);
   }
-  window.addEventListener('resize', function () { GL.forEach(glMeasure); });
+  // Phones send a resize each time the address bar slides in or out mid-scroll: only a new width moves the rows.
+  var glW = window.innerWidth;
+  window.addEventListener('resize', function () { if (window.innerWidth === glW) return; glW = window.innerWidth; GL.forEach(glMeasure); });
   document.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('.gl-p'); if (!b) return;
     var g = b.parentNode._g; if (!g) return; g.user = !g.user;

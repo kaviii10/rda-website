@@ -1785,6 +1785,8 @@ mark.hl{background:none;color:inherit;text-decoration:underline;text-decoration-
 .xs-on .promo-m{text-shadow:0 1px 10px rgba(5,10,22,.85)}
 .xs-on .promo-m b{text-shadow:none}
 .xs-on .promo-b{background:rgba(8,14,28,.42);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+/* Phones redraw a blur behind a fixed bar on every frame of a scroll, and every frame of a clip under it: solid instead */
+@media (pointer:coarse){.tbar{background:rgb(251,249,246);-webkit-backdrop-filter:none;backdrop-filter:none}.xs-on .promo-b{background:rgba(8,14,28,.62);-webkit-backdrop-filter:none;backdrop-filter:none}}
 .xs-on .promo-b:hover{background:rgba(255,255,255,.18)}
 .xs-p{display:grid;place-items:center;width:22px;height:22px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.88);color:#141110;cursor:pointer;opacity:.7;transition:opacity .25s,transform .3s var(--ease)}
 .xs-p:hover,.xs-p:focus-visible{opacity:1;transform:scale(1.08)}
