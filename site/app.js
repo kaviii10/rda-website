@@ -192,7 +192,7 @@
     document.documentElement.classList.remove('range-open', 'menu-open');
     var oldXs = app.querySelector('.promo .xs'); clearInterval(heroT); document.documentElement.classList.remove('hq-on', 'cs-on', 'cs-paper', 'cs-kraft', 'cs-oxide', 'cs-ink');
     app.innerHTML = '<a class="skip" href="#main">Skip to content</a>' + (PV ? '<p class="pvb" role="status"><b>Preview</b> These changes are not on the website yet. Press Save in the admin to put them live.</p>' : '') +
-      '<div class="util"><div class="wx util-in"><span class="util-t"><span class="util-s">Trade &amp; wholesale</span><span class="util-l"><span class="util-x">Timber doors, made</span><span class="util-y">Made</span> to order in ' + esc(suburb(s.address)) + '</span></span><span class="util-r"><a class="util-w" href="' + u('/where-to-buy/') + '">Where to buy</a><a class="util-w" href="' + u('/trade-account/') + '">Trade enquiries</a><a href="' + u('/contact/') + '">Contact</a><a class="util-p" href="tel:' + esc(tel(s.phone)) + '"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M6.6 3.5 9 3l1.6 4.2-2 1.4a11 11 0 0 0 5.8 5.8l1.4-2L20 14v2.4c0 1-.8 1.7-1.8 1.6C10.5 17.4 6 12.9 5 5.3 4.9 4.3 5.6 3.5 6.6 3.5z" fill="currentColor"/></svg>' + esc(localTel(s.phone)) + '</a></span></div></div>' +
+      '<div class="util"><div class="wx util-in"><span class="util-t"><span class="util-s">Trade &amp; wholesale</span><span class="util-l"><span class="util-x">Timber doors, made</span><span class="util-y">Made</span> to order in ' + esc(suburb(s.address)) + '</span></span><span class="util-r"><a class="util-w" href="' + u('/where-to-buy/') + '">Where to buy</a><a class="util-w" href="' + u('/trade-account/') + '">Trade enquiries</a><a href="' + u('/contact/') + '">Contact</a>' + (ACC_ON ? '<a class="acc-l" href="' + u('/account/') + '">' + (hasSession() ? 'My orders' : 'Sign in') + '</a>' : '') + '<a class="util-p" href="tel:' + esc(tel(s.phone)) + '"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M6.6 3.5 9 3l1.6 4.2-2 1.4a11 11 0 0 0 5.8 5.8l1.4-2L20 14v2.4c0 1-.8 1.7-1.8 1.6C10.5 17.4 6 12.9 5 5.3 4.9 4.3 5.6 3.5 6.6 3.5z" fill="currentColor"/></svg>' + esc(localTel(s.phone)) + '</a></span></div></div>' +
       '<header class="top"><div class="wx top-in"><a class="logo" href="' + u('/') + '" aria-label="Royal Doors Australia, home"><span class="logo-mk">' + LOGO + '</span><span class="logo-text">ROYAL DOORS <span>AUSTRALIA</span></span></a>' +
       '<nav class="mainnav" aria-label="Main">' + nav.map(function (n) { return '<a href="' + u(n[0]) + '"' + (here(n[0]) ? ' class="on" aria-current="page"' : '') + '>' + n[1] + '</a>'; }).join('') + '</nav>' +
       '<form class="search" action="' + u('/search/') + '" method="get" role="search"><input name="q" type="search" placeholder="Search doors" aria-label="Search doors, codes, timbers"><button aria-label="Search"><svg viewBox="0 0 24 24" width="18" height="18"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></form>' +
@@ -210,7 +210,7 @@
       '<div class="sbd" data-menu="0" aria-hidden="true"></div><div class="msheet" id="msheet" role="dialog" aria-modal="true" aria-label="Menu"><div class="range-hd"><p class="range-t">Menu</p><button type="button" class="range-x" data-menu="0" aria-label="Close the menu">' + XI + '</button></div>' +
       '<form class="search big" action="' + u('/search/') + '" role="search"><input name="q" type="search" placeholder="Search doors, codes, timbers" aria-label="Search doors, codes, timbers"><button aria-label="Search">' + LENS + '</button></form>' +
       '<nav class="ms-n" aria-label="Menu">' + nav.map(function (n) { return '<a href="' + u(n[0]) + '"' + (here(n[0]) ? ' class="on"' : '') + '>' + n[1] + ARR + '</a>'; }).join('') + '</nav>' +
-      '<p class="ms-s"><a href="' + u('/where-to-buy/') + '">Where to buy</a><a href="' + u('/trade-account/') + '">Trade enquiries</a><a href="' + u('/delivery/') + '">Delivery</a><a href="' + u('/terms/') + '">Terms &amp; warranty</a></p>' +
+      '<p class="ms-s">' + (ACC_ON ? '<a class="acc-l" href="' + u('/account/') + '">' + (hasSession() ? 'My orders' : 'Sign in') + '</a>' : '') + '<a href="' + u('/where-to-buy/') + '">Where to buy</a><a href="' + u('/trade-account/') + '">Trade enquiries</a><a href="' + u('/delivery/') + '">Delivery</a><a href="' + u('/terms/') + '">Terms &amp; warranty</a></p>' +
       '<p class="ms-c"><a href="tel:' + esc(tel(s.phone)) + '">' + esc(s.phone) + '</a><br><a href="mailto:' + esc(s.email) + '">' + esc(s.email) + '</a></p></div>';
     xsMount(oldXs); caseFix(); count(); scount(); reveal(); films(); glides(); theme(THEME[(band || body).match(/\bt-([a-z]+)\b/) && withSide ? (band || body).match(/\bt-([a-z]+)\b/)[1] : ''] || '#141210');
     var l = document.querySelectorAll('.sc'); for (var i = 0; i < l.length; i++) scEdges(l[i]);
@@ -1775,7 +1775,7 @@ frame('Contact us', head('Contact us', 'Come and see the doors.', 'Visit the war
       inp.value = v; set(i, 'qty', v);
     });
     box.addEventListener('change', function (e) { var t = e.target, f = t.getAttribute('data-f'); if (!f) return; set(+t.getAttribute('data-i'), f, t.value, f === 'timber' || f === 'option'); });
-    draw(); wireForm();
+    draw(); wireForm(); quoteAccount(app.querySelector('.qt-f .fcard'));
   };
   // Search: results as you type, grouped into doors, hardware and mouldings, the matched words underlined.
   // The last five searches are kept on this device, and can be cleared.
@@ -1958,6 +1958,230 @@ frame('Contact us', head('Contact us', 'Come and see the doors.', 'Visit the war
     });
   }
 
+  // ── builder accounts ─────────────────────────────────────────────────────────
+  // Sign in with Google or an emailed 6-digit code. Everything a builder sees comes from the acct_* database functions,
+  // which only ever return their own orders. The sign-in library is loaded only when it is needed.
+  var ACC = CFG.accounts || {}, ACC_ON = !!(SB && (ACC.google || ACC.email));
+  var VQ = (function () { var s = document.currentScript && document.currentScript.src || ''; var i = s.indexOf('?'); return i > -1 ? s.slice(i) : ''; })();
+  var SREF = (function () { try { return new URL(CFG.supabaseUrl).hostname.split('.')[0]; } catch (e) { return ''; } })();
+  var AUTH = null, AUTHP = null;
+  function auth() {
+    if (AUTH) return Promise.resolve(AUTH);
+    if (AUTHP) return AUTHP;
+    AUTHP = new Promise(function (ok, no) {
+      if (window.supabase) return ok();
+      var sc = document.createElement('script'); sc.src = u('/static/js/vendor/supabase.js') + VQ; sc.onload = ok; sc.onerror = function () { AUTHP = null; no(new Error('Could not load sign-in')); };
+      document.head.appendChild(sc);
+    }).then(function () {
+      AUTH = window.supabase.createClient(CFG.supabaseUrl, CFG.supabaseKey, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: 'pkce' } });
+      return AUTH;
+    });
+    return AUTHP;
+  }
+  function hasSession() { try { return !!(SREF && localStorage.getItem('sb-' + SREF + '-auth-token')); } catch (e) { return false; } }
+  function rpc(n, a) { return auth().then(function (c) { return c.rpc(n, a || {}); }).then(function (r) { if (r.error) throw r.error; return r.data; }); }
+  function errText(e) { var m = String(e && e.message || e || ''); return /^[A-Z][^<>]{2,120}$/.test(m) && !/JWT|token|fetch|network|relation|permission|function/i.test(m) ? m : 'Something went wrong. Please try again, or call us.'; }
+  var ASTEP = [['new', 'Sent'], ['quoted', 'Priced'], ['ordered', 'Ordered'], ['making', 'Being made'], ['ready', 'Ready'], ['delivered', 'Delivered']];
+  var ANAME = { closed: 'Done' }; ASTEP.forEach(function (x) { ANAME[x[0]] = x[1]; });
+  function aSteps(st, cls) {
+    var i = -1; ASTEP.forEach(function (x, j) { if (x[0] === st) i = j; }); if (st === 'closed') i = ASTEP.length;
+    return '<span class="ast' + (cls ? ' ' + cls : '') + '" aria-hidden="true">' + ASTEP.map(function (x, j) { return '<i' + (j < i ? ' class="on"' : j === i ? ' class="on now"' : '') + '></i>'; }).join('') + '</span>';
+  }
+  function aDay(t) { var d = new Date(t); return isNaN(d) ? '' : d.toLocaleDateString('en-AU', { day: 'numeric', month: 'short', year: 'numeric' }); }
+  function aWhen(t) { var d = new Date(t); return isNaN(d) ? '' : d.toLocaleString('en-AU', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }); }
+  function aMoney(n) { n = +n || 0; return '$' + n.toLocaleString('en-AU', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function aItems(o) { var l = Array.isArray(o.items) ? o.items : []; var n = l.reduce(function (a, x) { return a + (parseInt(x && x.qty, 10) || 1); }, 0); return n ? n + (n === 1 ? ' item' : ' items') : ''; }
+  function aTag(st) { return '<span class="atag at-' + esc(st) + '">' + esc(ANAME[st] || st) + '</span>'; }
+  function aTabs(on) {
+    return '<nav class="atabs" aria-label="Your account">' + [['', 'Orders'], ['me', 'Me & job sites']].map(function (t) {
+      return '<a href="' + u('/account/' + (t[0] ? '?v=' + t[0] : '')) + '"' + (t[0] === on ? ' class="on" aria-current="page"' : '') + '>' + t[1] + '</a>'; }).join('') +
+      '<a href="' + u('/quote/') + '">Quote list <b class="qn">0</b></a></nav>';
+  }
+  function aFrame(title, body, crumb) { frame(title, head('Trade account', title, '') + body, crumb || [['Your account']], null, false); count(); }
+  function signedOut(msg) {
+    if (!ACC_ON) return aFrame('Your account', '<p class="lead-s">Trade accounts are coming soon. For now, send your quote list or call us.</p><p class="pills"><a class="pill pk" href="' + u('/quote/') + '">Your quote list</a></p>');
+    aFrame('Your orders, in one place', '<div class="acard asi">' + (msg ? '<p class="amsg" role="status">' + esc(msg) + '</p>' : '') +
+      '<p class="lead-s">See every order, its invoice and when it is coming. No password to remember.</p>' +
+      (ACC.google ? '<button type="button" class="gbtn" id="ag"><svg viewBox="0 0 48 48" width="22" height="22" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C1 16.6 0 20.2 0 24s1 7.4 2.6 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>Continue with Google</button>' : '') +
+      (ACC.google && ACC.email ? '<p class="aor"><span>or</span></p>' : '') +
+      (ACC.email ? '<form class="aform" id="ae"><label>Email<input name="email" type="email" required maxlength="200" autocomplete="email" placeholder="you@yourbusiness.com.au"></label><button class="pill pk">Email me a code</button></form>' +
+        '<form class="aform" id="ac" hidden><p class="amsg" id="acm"></p><label>6-digit code<input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6,8}" maxlength="8" required></label><button class="pill pk">Sign in</button><button type="button" class="alink" id="acb">Use a different email</button></form>' : '') +
+      '<p class="aerr" id="aerr" role="alert" hidden></p><p class="afine">New here? Signing in makes your account. Royal Doors only uses your details for your orders. <a href="' + u('/terms/') + '#privacy">Privacy</a></p></div>');
+    var er = document.getElementById('aerr'), bad = function (e) { er.textContent = errText(e); er.hidden = false; };
+    var g = document.getElementById('ag');
+    if (g) g.onclick = function () { g.disabled = true; auth().then(function (c) { return c.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + u('/account/') } }); }).then(function (r) { if (r.error) throw r.error; }).catch(function (e) { g.disabled = false; bad(e); }); };
+    var fe = document.getElementById('ae'), fc = document.getElementById('ac'), mail = '';
+    if (fe) fe.onsubmit = function (e) {
+      e.preventDefault(); var b = fe.querySelector('button'); b.disabled = true; er.hidden = true; mail = fe.email.value.trim();
+      auth().then(function (c) { return c.auth.signInWithOtp({ email: mail, options: { shouldCreateUser: true } }); }).then(function (r) {
+        b.disabled = false; if (r.error) throw r.error;
+        fe.hidden = true; fc.hidden = false; document.getElementById('acm').textContent = 'We emailed a code to ' + mail + '. It can take a minute; check spam too.'; fc.code.focus();
+      }).catch(function (x) { b.disabled = false; bad(/rate|seconds/i.test(String(x && x.message)) ? 'Please wait a minute before asking for another code.' : x); });
+    };
+    if (fc) {
+      fc.onsubmit = function (e) {
+        e.preventDefault(); var b = fc.querySelector('button'); b.disabled = true; er.hidden = true;
+        auth().then(function (c) { return c.auth.verifyOtp({ email: mail, token: fc.code.value.trim(), type: 'email' }); }).then(function (r) {
+          if (r.error) throw r.error; var back = sessionStorage.getItem('rda-acct-back'); sessionStorage.removeItem('rda-acct-back'); go(back === '/quote/' ? '/quote/' : '/account/');
+        }).catch(function () { b.disabled = false; bad('That code did not work. Check it, or ask for a new one.'); });
+      };
+      document.getElementById('acb').onclick = function () { fc.hidden = true; fe.hidden = false; };
+    }
+  }
+  P.account = function () {
+    var q = new URLSearchParams(location.search), v = q.get('v') || '', oid = q.get('o') || '';
+    if (!SB) return signedOut();
+    frame('Your account', head('Trade account', 'Your account', '') + '<p class="loading">Loading…</p>', [['Your account']], null, false);
+    auth().then(function (c) {
+      return c.auth.getSession().then(function (r) {
+        // Back from Google: the library finishes the sign-in from the address, then the page is shown without the code in it.
+        if (/[?&]code=/.test(location.search)) history.replaceState(null, '', u('/account/'));
+        if (!r.data.session) return signedOut(q.get('error_description') ? 'Sign-in did not finish. Please try again.' : '');
+        return rpc('acct_me').then(function (me) {
+          if (me.admin) return aFrame('You are the admin', '<div class="acard"><p class="lead-s">This is the Royal Doors admin login, not a builder account.</p><p class="pills"><a class="pill pk" href="' + u('/admin/') + '">Open the admin</a><button type="button" class="pill pl" id="aso">Sign out</button></p></div>'), wireOut();
+          if (v === 'me') return aMe(me);
+          if (/^\d{1,12}$/.test(oid)) return aOrder(me, +oid);
+          return aOrders(me);
+        });
+      });
+    }).catch(function (e) { aFrame('Your account', '<div class="acard"><p class="aerr">' + esc(errText(e)) + '</p><p class="pills"><a class="pill pk" href="' + u('/account/') + '">Try again</a></p></div>'); });
+  };
+  function wireOut() {
+    var b = document.getElementById('aso'); if (b) b.onclick = function () { auth().then(function (c) { return c.auth.signOut(); }).then(function () { acctLinks(); go('/account/'); }); };
+  }
+  function needPhone(me) { return !me.phone || !me.name; }
+  function profileForm(me, first) {
+    return '<form class="aform aprof" id="ap">' + (first ? '<p class="lead-s">One time only: so Bala knows who you are and can call you about your order.</p>' : '') +
+      '<label>Your name<input name="name" required maxlength="200" autocomplete="name" value="' + esc(me.name || '') + '"></label>' +
+      '<label>Mobile<input name="phone" type="tel" required maxlength="60" autocomplete="tel" value="' + esc(me.phone || '') + '"></label>' +
+      '<label>Business <small>optional</small><input name="business" maxlength="200" autocomplete="organization" value="' + esc(me.business || '') + '"></label>' +
+      '<label>ABN <small>optional</small><input name="abn" inputmode="numeric" maxlength="40" value="' + esc(me.abn || '') + '"></label>' +
+      '<p class="aerr" hidden role="alert"></p><button class="pill pk">' + (first ? 'Save and continue' : 'Save') + '</button></form>';
+  }
+  function wireProfile(after) {
+    var f = document.getElementById('ap'); if (!f) return;
+    f.onsubmit = function (e) {
+      e.preventDefault(); var b = f.querySelector('button'), er = f.querySelector('.aerr'); b.disabled = true; er.hidden = true;
+      var ph = f.phone.value.replace(/[^0-9+]/g, '');
+      if (ph.length < 8) { b.disabled = false; er.textContent = 'Please check the mobile number.'; er.hidden = false; return; }
+      rpc('acct_save', { p: { name: f.name.value, phone: f.phone.value, business: f.business.value, abn: f.abn.value } }).then(after).catch(function (x) { b.disabled = false; er.textContent = errText(x); er.hidden = false; });
+    };
+  }
+  function aOrders(me) {
+    if (needPhone(me)) { aFrame('Welcome', '<div class="acard">' + profileForm(me, true) + '</div>'); return wireProfile(function () { render(); }); }
+    rpc('acct_orders').then(function (os) {
+      var open = os.filter(function (o) { return ['delivered', 'closed'].indexOf(o.status) < 0; }), past = os.filter(function (o) { return open.indexOf(o) < 0; });
+      var card = function (o, big) {
+        var inv = (o.invoices || []).filter(function (i) { return !i.paid; }), late = inv.some(function (i) { return i.due_date && i.due_date < sydToday(); });
+        return '<a class="aord' + (big ? ' big' : '') + ' at-' + esc(o.status) + '" href="' + u('/account/?o=' + o.id) + '"><span class="aord-h">' + aTag(o.status) + '<span class="aord-n">#' + o.id + (aItems(o) ? ' · ' + aItems(o) : '') + '</span></span>' +
+          '<b class="aord-t">' + esc(o.status === 'ready' ? 'Ready in the warehouse' : o.status === 'making' ? 'Being made' : o.status === 'ordered' ? 'Ordered' : o.status === 'quoted' ? 'Priced: check your messages' : o.status === 'new' ? 'Sent to Royal Doors' : ANAME[o.status] || '') + '</b>' +
+          '<span class="aord-m">' + esc(o.address || 'Address to confirm') + (o.need_by ? ' · need: ' + esc(o.need_by) : '') + (o.due_date ? ' · due about ' + esc(aDay(o.due_date + 'T12:00:00')) : '') + '</span>' +
+          aSteps(o.status) + (inv.length ? '<span class="aord-i' + (late ? ' late' : '') + '">Invoice ' + aMoney(inv[0].amount) + (inv[0].due_date ? ' · due ' + esc(aDay(inv[0].due_date + 'T12:00:00')) : '') + '</span>' : '') + '</a>';
+      };
+      aFrame('Your orders', aTabs('') +
+        (open.length ? '<section class="asec"><h2 class="pg-h2">On the way. <span>' + open.length + ' open</span></h2><div class="aords">' + open.map(function (o) { return card(o, true); }).join('') + '</div></section>'
+          : '<div class="acard"><p class="lead-s">No open orders. Build a quote list and send it from here, or tell Bala on WhatsApp: he can add it to your account.</p><p class="pills"><a class="pill pk" href="' + u('/doors/') + '">Browse doors</a></p></div>') +
+        (past.length ? '<section class="asec"><h2 class="pg-h2">Past orders.</h2><div class="aords past">' + past.map(function (o) { return card(o, false); }).join('') + '</div></section>' : '') +
+        (me.linked || os.length ? '' : '<p class="afine">Ordered from us before? Ask Bala to add your past orders to this account.</p>'));
+    }).catch(function (e) { aFrame('Your orders', aTabs('') + '<p class="aerr">' + esc(errText(e)) + '</p>'); });
+  }
+  function openDoc(path, btn) {
+    var w = window.open('', '_blank'); btn.disabled = true;
+    auth().then(function (c) { return c.storage.from('docs').createSignedUrl(path, 300); }).then(function (r) {
+      btn.disabled = false; if (r.error || !r.data) throw r.error || new Error('no url');
+      var url = r.data.signedUrl; if (new URL(url).origin !== SBO) throw new Error('bad url');
+      if (w) w.location = url; else location.href = url;
+    }).catch(function () { btn.disabled = false; if (w) w.close(); alert('Could not open that file. Please try again.'); });
+  }
+  function aOrder(me, id) {
+    rpc('acct_orders').then(function (os) {
+      var o = os.filter(function (x) { return x.id === id; })[0];
+      if (!o) return aFrame('Order not found', aTabs('') + '<p class="lead-s">That order is not on your account.</p>', [['Your account', '/account/'], ['Order']]);
+      var seen = {}, tl = (Array.isArray(o.log) ? o.log.slice().reverse() : []).filter(function (x) { if (seen[x.status]) return false; seen[x.status] = 1; return true; }).reverse();
+      var docs = (o.invoices || []).map(function (i) {
+        return '<div class="adoc"><span class="adoc-i pdf">INV</span><span class="adoc-t"><b>Invoice ' + aMoney(i.amount) + '</b><span>' + (i.paid ? '<em class="ok">Paid</em>' : i.due_date ? 'Due ' + esc(aDay(i.due_date + 'T12:00:00')) : 'Not paid yet') + '</span></span>' +
+          (i.file_path ? '<button type="button" class="pill pl" data-doc="' + esc(i.file_path) + '">Open</button>' : '') + '</div>';
+      }).join('') + (o.docket && o.docket_path ? '<div class="adoc"><span class="adoc-i dk"></span><span class="adoc-t"><b>Signed docket</b><span>Photo taken on delivery</span></span><button type="button" class="pill pl" data-doc="' + esc(o.docket_path) + '">Open</button></div>' : '');
+      var items = (Array.isArray(o.items) ? o.items : []).map(function (x) { x = x || {}; return '<li><b>' + esc(x.qty || 1) + ' ×</b> ' + esc(String((x.code || '') + ' ' + (x.name || '')).trim()) + '<span>' + esc([x.option, x.size, x.timber].filter(Boolean).join(' · ')) + '</span></li>'; }).join('');
+      var canChange = ['delivered', 'closed'].indexOf(o.status) < 0;
+      aFrame('Order #' + o.id, aTabs('') + '<div class="aod">' +
+        '<div class="acard"><p class="aod-h">' + aTag(o.status) + '<span>' + ({ whatsapp: 'Ordered on WhatsApp · ', phone: 'Ordered by phone · ', 'in person': 'Ordered in person · ', email: 'Ordered by email · ' }[o.via] || '') + esc(aDay(o.created_at)) + '</span></p>' + aSteps(o.status, 'big') +
+          '<ol class="atl">' + tl.map(function (x) { return '<li><b>' + esc(ANAME[x.status] || x.status) + '</b><span>' + esc(aWhen(x.at)) + '</span></li>'; }).join('') + '</ol></div>' +
+        (docs ? '<div class="adocs">' + docs + '</div>' : '') +
+        '<section class="asec"><h2 class="pg-h2">In this order.</h2>' + (items ? '<ul class="ait">' + items + '</ul>' : '<p class="lead-s">' + esc(o.message || 'Details with Bala.') + '</p>') +
+          '<p class="aod-a"><b>' + (/pick-up/i.test(o.address || '') ? 'Pick-up' : 'Deliver to') + '</b> ' + esc(o.address || 'To confirm with Bala') + (o.need_by ? '<br><b>Needed</b> ' + esc(o.need_by) : '') + '</p></section>' +
+        ((o.changes || []).length ? '<section class="asec"><h2 class="pg-h2">Changes you asked for.</h2><ul class="ach">' + o.changes.map(function (c) { return '<li><span>' + esc(aWhen(c.at)) + (c.done ? ' · <em class="ok">done</em>' : ' · waiting for Bala') + '</span>' + esc(c.message) + '</li>'; }).join('') + '</ul></section>' : '') +
+        (canChange ? '<form class="aform acard" id="acg"><h2 class="pg-h2">Need a change?</h2><label>What should change?<textarea name="m" rows="3" maxlength="1000" required placeholder="e.g. Make it 3 doors, not 2. Or: deliver Friday instead."></textarea></label><p class="aerr" hidden role="alert"></p><button class="pill pk">Send to Bala</button><p class="afine">Bala gets an alert on his phone. For anything urgent, call ' + esc(S().phone || '') + '.</p></form>' : '') +
+        ((o.items || []).length ? '<p class="pills"><button type="button" class="pill pl" id="aga">Order these again</button></p>' : '') + '</div>', [['Your account', '/account/'], ['Order #' + o.id]]);
+      app.querySelectorAll('[data-doc]').forEach(function (b) { b.onclick = function () { openDoc(b.getAttribute('data-doc'), b); }; });
+      var g = document.getElementById('aga');
+      if (g) g.onclick = function () {
+        var l = qget(); (o.items || []).forEach(function (x) { if (x && x.name) l.push({ code: String(x.code || ''), name: String(x.name), option: x.option || '', size: String(x.size || ''), timber: String(x.timber || ''), qty: Math.min(999, Math.max(1, parseInt(x.qty, 10) || 1)) }); });
+        qset(l.slice(0, 100)); go('/quote/');
+      };
+      var f = document.getElementById('acg');
+      if (f) f.onsubmit = function (e) {
+        e.preventDefault(); var b = f.querySelector('button'), er = f.querySelector('.aerr'); b.disabled = true; er.hidden = true;
+        rpc('acct_change', { p_order: o.id, p_message: f.m.value }).then(function () { render(); }).catch(function (x) { b.disabled = false; er.textContent = errText(x); er.hidden = false; });
+      };
+    }).catch(function (e) { aFrame('Your order', aTabs('') + '<p class="aerr">' + esc(errText(e)) + '</p>'); });
+  }
+  function aMe(me) {
+    var ads = me.addresses || [];
+    aFrame('Me & job sites', aTabs('me') + '<div class="ame"><section class="acard"><h2 class="pg-h2">Your details.</h2><p class="afine">Signed in as ' + esc(me.email || '') + (me.terms_days ? ' · payment terms ' + me.terms_days + ' days' : '') + '</p>' + profileForm(me, false) + '</section>' +
+      '<section class="acard"><h2 class="pg-h2">Job sites.</h2><ul class="asites">' + ads.map(function (a) {
+        return '<li><span><b>' + esc(a.label || 'Job site') + '</b>' + (a.is_default ? ' <em class="atag">Default</em>' : '') + '<br>' + esc(a.line) + '</span><span class="asb">' + (a.is_default ? '' : '<button type="button" class="alink" data-def="' + a.id + '">Make default</button>') + '<button type="button" class="alink" data-del="' + a.id + '">Remove</button></span></li>';
+      }).join('') + '</ul><form class="aform" id="asf"><label>Name <small>e.g. Blacktown site</small><input name="label" maxlength="60"></label><label>Address<input name="line" required maxlength="300" autocomplete="street-address" placeholder="Street, suburb"></label><p class="aerr" hidden role="alert"></p><button class="pill pk">Add job site</button></form></section>' +
+      '<section class="acard"><p class="pills"><button type="button" class="pill pl" id="aso">Sign out</button><button type="button" class="alink adel" id="adl">Delete my account</button></p><p class="afine">Deleting removes your login and job sites. Royal Doors keeps a record of past orders and invoices for the business, as the law requires.</p></section></div>', [['Your account', '/account/'], ['Me']]);
+    wireProfile(function () { render(); }); wireOut();
+    var addr = function (p, el) { el && (el.disabled = true); rpc('acct_address', { p: p }).then(function () { render(); }).catch(function (x) { el && (el.disabled = false); alert(errText(x)); }); };
+    app.querySelectorAll('[data-def]').forEach(function (b) { var a = ads.filter(function (x) { return String(x.id) === b.getAttribute('data-def'); })[0]; b.onclick = function () { addr({ id: a.id, label: a.label, line: a.line, is_default: true }, b); }; });
+    app.querySelectorAll('[data-del]').forEach(function (b) { b.onclick = function () { if (confirm('Remove this job site?')) addr({ id: b.getAttribute('data-del'), delete: 'true' }, b); }; });
+    var sf = document.getElementById('asf');
+    sf.onsubmit = function (e) { e.preventDefault(); addr({ label: sf.label.value, line: sf.line.value }, sf.querySelector('button')); };
+    document.getElementById('adl').onclick = function () {
+      if (!confirm('Delete your account? You will be signed out and your job sites removed.')) return;
+      rpc('acct_delete').then(function () { return auth().then(function (c) { return c.auth.signOut(); }); }).then(function () { acctLinks(); go('/account/'); }).catch(function (x) { alert(errText(x)); });
+    };
+  }
+  // The quote list, when signed in: send it in two taps to a saved job site.
+  function quoteAccount(card) {
+    if (!ACC_ON) return;
+    if (!hasSession()) {
+      var p = document.createElement('p'); p.className = 'qacc';
+      p.innerHTML = 'Have a trade account? <a href="' + u('/account/') + '" id="qsi">Sign in</a> to send it in two taps and track it.';
+      card.insertBefore(p, card.firstChild.nextSibling);
+      document.getElementById('qsi').onclick = function () { try { sessionStorage.setItem('rda-acct-back', '/quote/'); } catch (e) {} };
+      return;
+    }
+    rpc('acct_me').then(function (me) {
+      if (me.admin || !document.body.contains(card)) return;
+      if (needPhone(me)) { card.insertAdjacentHTML('afterbegin', '<p class="qacc">Signed in. <a href="' + u('/account/') + '">Add your mobile number</a> to send from your account.</p>'); return; }
+      var ads = me.addresses || [];
+      card.innerHTML = '<h2>Send the list</h2><p class="qacc">Signed in as <b>' + esc(me.name) + '</b>' + (me.business ? ', ' + esc(me.business) : '') + ' · ' + esc(me.phone) + '</p>' +
+        '<form class="aform" id="qa"><fieldset><legend>Where is it going?</legend>' + ads.map(function (a, i) { return '<label class="aopt"><input type="radio" name="ad" value="' + a.id + '"' + (a.is_default || i === 0 ? ' checked' : '') + '><span><b>' + esc(a.label || 'Job site') + '</b>' + esc(a.line) + '</span></label>'; }).join('') +
+        '<label class="aopt"><input type="radio" name="ad" value="pickup"' + (ads.length ? '' : ' checked') + '><span><b>I will pick it up</b>From the ' + esc(suburb(S().address)) + ' warehouse</span></label><a class="alink" href="' + u('/account/?v=me') + '">+ Add a job site</a></fieldset>' +
+        '<fieldset><legend>When do you need it?</legend><div class="achips">' + ['ASAP', 'Within a month', 'In 2–3 months', 'Not sure yet'].map(function (x, i) { return '<label><input type="radio" name="nb" value="' + x + '"' + (i === 1 ? ' checked' : '') + '><span>' + x + '</span></label>'; }).join('') + '</div></fieldset>' +
+        '<label>Anything else? <small>optional</small><textarea name="m" rows="2" maxlength="3000"></textarea></label><p class="aerr" hidden role="alert"></p><button class="pill pk">Send to Royal Doors</button>' +
+        '<p class="afine">Bala replies with prices. You can follow it in <a href="' + u('/account/') + '">your orders</a>.</p></form>';
+      var f = document.getElementById('qa');
+      f.onsubmit = function (e) {
+        e.preventDefault(); var b = f.querySelector('button.pill'), er = f.querySelector('.aerr'), l = qget(); er.hidden = true;
+        if (!l.length) { er.textContent = 'Your quote list is empty.'; er.hidden = false; return; }
+        var ad = (f.querySelector('input[name="ad"]:checked') || {}).value || 'pickup', nb = (f.querySelector('input[name="nb"]:checked') || {}).value || '';
+        b.disabled = true;
+        rpc('acct_send', { p: { items: l.map(function (x) { return { code: x.code, name: x.name, option: x.option || undefined, size: x.size, timber: x.timber, qty: x.qty }; }), address_id: ad === 'pickup' ? '' : ad, pickup: ad === 'pickup' ? 'true' : 'false', need_by: nb, message: f.m.value } })
+          .then(function (id) { qset([]); go('/account/?o=' + id); }).catch(function (x) { b.disabled = false; er.textContent = errText(x); er.hidden = false; });
+      };
+    }).catch(function () {});
+  }
+  // Header and menu: "Sign in" or "My orders", once accounts are switched on.
+  function acctLinks() {
+    if (!ACC_ON) return;
+    var t = hasSession() ? 'My orders' : 'Sign in';
+    app.querySelectorAll('.acc-l').forEach(function (a) { a.textContent = t; });
+  }
+
   // ── router ───────────────────────────────────────────────────────────────────
   function route() {
     var p = path(), m;
@@ -1967,7 +2191,7 @@ frame('Contact us', head('Contact us', 'Come and see the doors.', 'Visit the war
     if (p === '/mouldings/') return P.mouldings();
     if ((m = p.match(/^\/doors\/([a-z0-9-]+)\/$/))) return P.category(m[1]);
     if ((m = p.match(/^\/door\/([a-z0-9-]+)\/$/))) return P.door(m[1]);
-    var simple = { '/saved/': 'saved', '/timbers/': 'timbers', '/gallery/': 'gallery', '/about/': 'about', '/delivery/': 'delivery', '/terms/': 'terms', '/contact/': 'contact', '/trade-account/': 'trade', '/where-to-buy/': 'where', '/quote/': 'quote', '/search/': 'search', '/thanks/': 'thanks' };
+    var simple = { '/account/': 'account', '/saved/': 'saved', '/timbers/': 'timbers', '/gallery/': 'gallery', '/about/': 'about', '/delivery/': 'delivery', '/terms/': 'terms', '/contact/': 'contact', '/trade-account/': 'trade', '/where-to-buy/': 'where', '/quote/': 'quote', '/search/': 'search', '/thanks/': 'thanks' };
     return simple[p] ? P[simple[p]]() : P.notfound();
   }
   function go(path) { history.pushState(null, '', u(path)); window.scrollTo(0, 0); render(); }

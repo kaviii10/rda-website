@@ -66,7 +66,7 @@ def build(out, base='', noindex=False):
     media = sorted(os.path.relpath(os.path.join(d, f), vroot).replace(os.sep, '/') for d, _, fs in os.walk(vroot) for f in fs
                    if f.endswith(('.mp4', '.webm', '.jpg')))
     with open(os.path.join(js, 'config.js'), 'w') as f:
-        f.write('window.RDA_CONFIG=' + json.dumps({'base': base, 'supabaseUrl': cfg.get('url', ''), 'supabaseKey': cfg.get('anon_key', ''), 'vapidPublic': cfg.get('vapid_public', ''), 'media': media}) + ';\n')
+        f.write('window.RDA_CONFIG=' + json.dumps({'base': base, 'supabaseUrl': cfg.get('url', ''), 'supabaseKey': cfg.get('anon_key', ''), 'vapidPublic': cfg.get('vapid_public', ''), 'media': media, 'accounts': cfg.get('accounts', {})}) + ';\n')
     sb = cfg.get('url', '')
     global VER
     h = hashlib.sha256()
@@ -76,7 +76,7 @@ def build(out, base='', noindex=False):
     VER = h.hexdigest()[:10]
     page = shell(base, s, noindex, f'{s.get("short", "Royal Doors Australia")} | {s.get("tagline", "")}', sb=sb)
     # Every page is the same small file; the script draws the right page for the address.
-    routes = ['', 'doors', 'hardware', 'mouldings', 'timbers', 'gallery', 'about', 'delivery', 'terms', 'contact', 'trade-account', 'where-to-buy', 'quote', 'search', 'thanks', 'saved']
+    routes = ['', 'doors', 'hardware', 'mouldings', 'timbers', 'gallery', 'about', 'delivery', 'terms', 'contact', 'trade-account', 'where-to-buy', 'quote', 'search', 'thanks', 'saved', 'account']
     routes += ['doors/' + k['id'] for k in cat['categories']] + ['door/' + d['id'] for d in cat['doors']]
     for r in routes:
         d = os.path.join(out, r); os.makedirs(d, exist_ok=True)
