@@ -5,10 +5,13 @@
 
 The pages read the doors from Supabase (supabase/config.json). Without it they use data/catalogue.json.
 """
-import html, json, os, shutil, sys
+import hashlib, html, json, os, shutil, sys
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 E = lambda s: html.escape(str(s or ''), quote=True)
+# A short fingerprint of the scripts and styles, added to their addresses: every release is a new address, so no
+# browser keeps showing last week's page from its cache.
+VER = ''
 
 
 def csp(sb):
@@ -30,14 +33,15 @@ def shell(base, s, noindex, title, admin=False, sb=''):
             f'''<div id="app"><p class="loading">Loading…</p></div>
 <noscript><div class="wrap"><h1>{E(s.get("company"))}</h1><p>Please turn on JavaScript to see our doors, or call <a href="tel:{E(s.get("phone", "").replace(" ", ""))}">{E(s.get("phone"))}</a>
 or email <a href="mailto:{E(s.get("email"))}">{E(s.get("email"))}</a>.</p></div></noscript>''')
-    scripts = (f'<script src="{base}/static/js/config.js"></script>' +
-               (f'<script src="{base}/static/js/vendor/supabase.js"></script><script src="{base}/static/js/admin.js"></script>' if admin else f'<script src="{base}/static/js/app.js"></script>'))
+    v = f'?v={VER}' if VER else ''
+    scripts = (f'<script src="{base}/static/js/config.js{v}"></script>' +
+               (f'<script src="{base}/static/js/vendor/supabase.js{v}"></script><script src="{base}/static/js/admin.js{v}"></script>' if admin else f'<script src="{base}/static/js/app.js{v}"></script>'))
     # A first visit fetches the bundled catalogue while app.js downloads, and the Supabase connection opens early.
     hints = f'<link rel="preload" href="{base}/data/catalogue.json" as="fetch" crossorigin>' + (f'<link rel="preconnect" href="{sb}" crossorigin>' if sb else '')
     return f'''<!DOCTYPE html><html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">{robots}
 <meta http-equiv="Content-Security-Policy" content="{csp(sb)}"><meta name="referrer" content="strict-origin-when-cross-origin">{app_meta}
 <title>{E(title)}</title><meta name="description" content="{E(s.get("hero_text"))}">
-{'' if admin else f'<link rel="preload" href="{base}/static/fonts/big-shoulders-display-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>' + hints}<link rel="stylesheet" href="{base}/static/css/{css}"><link rel="icon" href="{base}/static/img/favicon.svg" type="image/svg+xml"></head><body>
+{'' if admin else f'<link rel="preload" href="{base}/static/fonts/big-shoulders-display-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>' + hints}<link rel="stylesheet" href="{base}/static/css/{css}{v}"><link rel="icon" href="{base}/static/img/favicon.svg" type="image/svg+xml"></head><body>
 {body}
 {scripts}</body></html>'''
 
@@ -64,6 +68,12 @@ def build(out, base='', noindex=False):
     with open(os.path.join(js, 'config.js'), 'w') as f:
         f.write('window.RDA_CONFIG=' + json.dumps({'base': base, 'supabaseUrl': cfg.get('url', ''), 'supabaseKey': cfg.get('anon_key', ''), 'vapidPublic': cfg.get('vapid_public', ''), 'media': media}) + ';\n')
     sb = cfg.get('url', '')
+    global VER
+    h = hashlib.sha256()
+    for f in (os.path.join(js, 'config.js'), os.path.join(js, 'app.js'), os.path.join(js, 'admin.js'), os.path.join(js, 'vendor', 'supabase.js'),
+              os.path.join(out, 'static', 'css', 'site.css'), os.path.join(out, 'static', 'css', 'admin.css')):
+        if os.path.exists(f): h.update(open(f, 'rb').read())
+    VER = h.hexdigest()[:10]
     page = shell(base, s, noindex, f'{s.get("short", "Royal Doors Australia")} | {s.get("tagline", "")}', sb=sb)
     # Every page is the same small file; the script draws the right page for the address.
     routes = ['', 'doors', 'hardware', 'mouldings', 'timbers', 'gallery', 'about', 'delivery', 'terms', 'contact', 'trade-account', 'where-to-buy', 'quote', 'search', 'thanks', 'saved']
