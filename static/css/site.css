@@ -2695,7 +2695,7 @@ h1 .num,h2 .num,.sh .num,.pg-h2 .num{font-size:inherit;letter-spacing:inherit}
 .gbtn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:54px;background:#fff;border:2px solid var(--ink);font:600 16.5px var(--text);color:var(--ink);cursor:pointer;box-shadow:4px 4px 0 var(--orange)}
 .gbtn:hover{background:var(--paper)}.gbtn:disabled{opacity:.6}
 .aor{display:flex;align-items:center;gap:12px;color:#6b6256;font-size:14px;margin:18px 0}.aor::before,.aor::after{content:'';flex:1;border-top:1px solid #cdbfa8}
-.aform{display:grid;gap:14px}
+.aform{display:grid;gap:14px}.aform[hidden],.aerr[hidden]{display:none}
 .aform label{display:grid;gap:7px;font-size:14px;font-weight:600;color:#2f2924}.aform label small{font-weight:400;color:#6b6256}
 .aform input:not([type=radio]),.aform textarea{font:400 16px var(--text);padding:13px 14px;border:2px solid var(--ink);background:#fff;color:var(--ink);width:100%;border-radius:0}
 .aform input:focus,.aform textarea:focus{outline:3px solid var(--orange);outline-offset:1px}
