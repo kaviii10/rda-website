@@ -1051,6 +1051,9 @@
     var b = hs.querySelector('.hs-d'), c = hs.querySelector('.hs-c'), s = hs.closest('.sn-s') || hs.closest('.sn-l'); if (!c || !s || !b) return;
     c.style.translate = ''; if (!on) return;
     var a = c.getBoundingClientRect(), r = s.getBoundingClientRect(), d = b.getBoundingClientRect(), m = 12;
+    // The opening animation still has the card a few pixels up; measure where it will come to rest.
+    var tf = getComputedStyle(c).transform, oy = tf && tf !== 'none' && window.DOMMatrixReadOnly ? new DOMMatrixReadOnly(tf).m42 : 0;
+    if (oy) a = { left: a.left, right: a.right, top: a.top - oy, bottom: a.bottom - oy };
     var dx = Math.max(r.left + m - a.left, Math.min(0, r.right - m - a.right)), dy = 0;
     if (dx && a.left + dx < d.right && a.right + dx > d.left) dy = hs.classList.contains('hs-u') ? d.top - 6 - a.bottom : d.bottom + 6 - a.top;
     dy = Math.max(r.top + m - a.top, Math.min(dy, r.bottom - m - a.bottom));
