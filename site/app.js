@@ -183,7 +183,7 @@
       : (band ? band.replace('<!--crumbs-->', crumbs(crumb)) : '') + '<div class="wx pg cols' + (band ? ' pg-b' : '') + '"><div class="side">' + sidebar(active) + '</div><div class="rx-bd" data-range="0" aria-hidden="true"></div><main id="main">' + (band ? '' : crumbs(crumb)) + body + '</main></div>';
     var addr = esc(s.address || '').replace(', ', '<br>');
     document.documentElement.classList.remove('range-open', 'menu-open');
-    var oldXs = app.querySelector('.promo .xs'); clearInterval(heroT); document.documentElement.classList.remove('hq-on', 'cs-on');
+    var oldXs = app.querySelector('.promo .xs'); clearInterval(heroT); document.documentElement.classList.remove('hq-on', 'cs-on', 'cs-paper', 'cs-kraft', 'cs-oxide', 'cs-ink');
     app.innerHTML = '<a class="skip" href="#main">Skip to content</a>' + (PV ? '<p class="pvb" role="status"><b>Preview</b> These changes are not on the website yet. Press Save in the admin to put them live.</p>' : '') +
       '<div class="util"><div class="wx util-in"><span class="util-t">' + esc(s.tagline) + '</span><span class="util-r"><a class="util-w" href="' + u('/where-to-buy/') + '">Where to buy</a><a class="util-w" href="' + u('/trade-account/') + '">Trade enquiries</a><a href="' + u('/contact/') + '">Contact</a><a class="util-p" href="tel:' + esc(tel(s.phone)) + '"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M6.6 3.5 9 3l1.6 4.2-2 1.4a11 11 0 0 0 5.8 5.8l1.4-2L20 14v2.4c0 1-.8 1.7-1.8 1.6C10.5 17.4 6 12.9 5 5.3 4.9 4.3 5.6 3.5 6.6 3.5z" fill="currentColor"/></svg>' + esc(s.phone) + '</a></span></div></div>' +
       '<header class="top"><div class="wx top-in"><a class="logo" href="' + u('/') + '" aria-label="Royal Doors Australia, home"><span class="logo-mk">' + LOGO + '</span><span class="logo-text">ROYAL DOORS <span>AUSTRALIA</span></span></a>' +
@@ -882,7 +882,7 @@
   function homeOrder(s) {
     var seen = {}, out = [];
     (Array.isArray(s.home_layout) ? s.home_layout : []).forEach(function (x) { if (x && HOME_SECS.indexOf(x.id) > -1 && !seen[x.id]) { seen[x.id] = 1; out.push({ id: x.id, on: x.on !== false }); } });
-    HOME_SECS.forEach(function (id, i) { if (!seen[id]) out.splice(Math.min(i, out.length), 0, { id: id, on: true }); });
+    HOME_SECS.forEach(function (id, i) { if (!seen[id]) out.splice(Math.min(i, out.length), 0, { id: id, on: id !== 'range' }); }); // the big range row is off until he turns it on: Shop by job lists the ranges
     return out;
   }
   // His heading (h) and line (k) for a section; empty means the site's own words.
@@ -933,10 +933,12 @@
       '<div class="pt-w">' + glideRow(HROWS[pills[0][0]], 'gl-pd', 'Some of our doors', 56) + '</div><p class="wx hz-a"><a class="pill pc" href="' + u('/doors/') + '">See all the doors <i>' + ARR + '</i></a></p></section>' : '';
 
     // 4. A slow sign on an orange band, then Shop by job on Kraft.
-    var mw = esc(txt(hcopy(s, 'mto').h, 24) || 'Made to order'), mq = '<span>' + mw + ' · </span><span>' + mw + ' · </span><span>' + mw + ' · </span>';
-    var jobs = jobBlocks(4), jc = hcopy(s, 'jobs');
+    var mw = txt(hcopy(s, 'mto').h, 24), tn = (C.timbers || []).map(function (t) { return t && t.name; }).filter(Boolean).slice(0, 10),
+      mq = mw || !tn.length ? '<span>' + esc(mw || 'Made to order') + ' · </span>'.repeat(3) : tn.map(function (n) { return '<span>' + esc(n) + ' · </span>'; }).join('');
+    var jobs = jobBlocks(4), jc = hcopy(s, 'jobs'), rgOn = homeOrder(s).some(function (x) { return x.id === 'range' && x.on; });
     var mqH = '<div class="mq"><div class="mq-t" aria-hidden="true">' + mq + mq + '</div>' + (REDUCE ? '' : '<button type="button" class="mq-p" data-n="the moving sign" aria-label="Pause the moving sign">' + PAUSE + PLAY + '</button>') + '</div>';
-    var jobsH = jobs.length ? '<div class="wx kr-b"><div class="kr-h"><h2>' + esc(jc.h || 'Shop by job.') + '</h2><p>' + esc(jc.k || 'Start with the room you\u2019re working on.') + ' Every door is made to order in your choice of timber and size' + (s.lead_time ? ', ' + esc(s.lead_time) + ' from your purchase order.' : '.') + '</p></div><div class="kr-j">' + jobs.join('') + '</div></div>' : '';
+    var jobsH = jobs.length ? '<div class="wx kr-b"><div class="kr-h"><h2>' + esc(jc.h || 'Shop by job.') + '</h2><p>' + esc(jc.k || 'Start with the room you\u2019re working on.') + ' Every door is made to order in your choice of timber and size' + (s.lead_time ? ', ' + esc(s.lead_time) + ' from your purchase order.' : '.') + '</p></div><div class="kr-j">' + jobs.join('') + '</div>' +
+      (rgOn ? '' : '<nav class="kr-r" aria-label="Every range"><p>Or go straight to a range</p><div class="kr-l">' + rgList().map(function (g) { return '<a class="pill" href="' + esc(g.href) + '">' + esc(g.name) + ' <span class="num">' + g.n + '</span></a>'; }).join('') + '</div></nav>') + '</div>' : '';
 
     // 5. Why builders order from us: a gliding row of true facts, each with a hand-drawn mark.
     var wy = whyCards(s);
@@ -1021,7 +1023,7 @@
     var o1 = new IntersectionObserver(function (es) { es.forEach(function (e) { de.classList.toggle('hq-on', !e.isIntersecting && e.boundingClientRect.top < 0); }); });
     o1.observe(cta); homeIO.push(o1);
     if (!REDUCE) {
-      de.classList.add('cs-on'); var cur = '';
+      de.classList.remove('cs-paper', 'cs-kraft', 'cs-oxide', 'cs-ink'); de.classList.add('cs-on'); var cur = ''; // a colour left from an earlier visit never sticks
       var o2 = new IntersectionObserver(function (es) {
         es.forEach(function (e) { if (!e.isIntersecting) return; var c = e.target.getAttribute('data-bg'); if (c === cur) return; if (cur) de.classList.remove('cs-' + cur); cur = c; de.classList.add('cs-' + c); });
       }, { rootMargin: '-50% 0px -50% 0px' });

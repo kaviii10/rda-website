@@ -793,9 +793,9 @@
   }
 
   // ── Home page: the sections in order, their words, the pictures and footage, the slides ───────────────────────
-  var SECS = [['range', 'Shop by range', 1], ['some', 'Some of our doors', 0], ['mto', 'The orange “Made to order” sign', 0], ['jobs', 'Shop by job', 1], ['why', 'Why builders order from us', 0],
+  var SECS = [['range', 'Shop by range', 1], ['some', 'Some of our doors', 0], ['mto', 'The orange moving sign', 0], ['jobs', 'Shop by job', 1], ['why', 'Why builders order from us', 0],
     ['scene', 'See them in place', 1], ['panels', 'The two big colour panels', -1], ['help', 'Help and services', 0], ['band', 'The dark lead-time band', 0]];
-  var SDEF = { range: ['Shop by range.', 'listings, doors to hardware (with the count)'], some: ['Some of our doors.'], mto: ['Made to order'], jobs: ['Shop by job.', 'Start with the room you’re working on.'],
+  var SDEF = { range: ['Shop by range.', 'listings, doors to hardware (with the count)'], some: ['Some of our doors.'], mto: ['our timbers: Merbau · Red Oak · Walnut …'], jobs: ['Shop by job.', 'Start with the room you’re working on.'],
     why: ['Why builders order from us.'], scene: ['See them in place.', 'Tap a dot for the door. Every one is made in your size, in your timber.'], help: ['Help and services.'], band: ['Made to order:'], hero: ['Made for your job.', 'Timber doors · Girraween, Sydney'] };
   var SMAX = { mto: 24, band: 30 };
   var WHY = [['made', 'Made to order', 'Made to your size and timber', '/delivery/'], ['warranty', 'Warranty', 'the warranty years, e.g. 1-year warranty', '/terms/'], ['trade', 'Trade', 'Trade enquiries welcome', '/trade-account/'],
@@ -807,7 +807,7 @@
   function homeOrder(s) {
     var ids = SECS.map(function (x) { return x[0]; }), seen = {}, out = [];
     (Array.isArray(s.home_layout) ? s.home_layout : []).forEach(function (x) { if (x && ids.indexOf(x.id) > -1 && !seen[x.id]) { seen[x.id] = 1; out.push({ id: x.id, on: x.on !== false }); } });
-    ids.forEach(function (id, i) { if (!seen[id]) out.splice(Math.min(i, out.length), 0, { id: id, on: true }); });
+    ids.forEach(function (id, i) { if (!seen[id]) out.splice(Math.min(i, out.length), 0, { id: id, on: id !== 'range' }); });
     return out;
   }
   function vHome() {
