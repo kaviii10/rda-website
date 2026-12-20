@@ -2635,3 +2635,8 @@ h1 .num,h2 .num,.sh .num,.pg-h2 .num{font-size:inherit;letter-spacing:inherit}
 .rl .gl-p{background:var(--paper)!important;color:var(--ink)!important}
 .gl-w .rl-c{width:calc((100% - 120px)/6);min-width:180px}
 @media (max-width:700px){.rl-c{width:210px}.rl-c figcaption{font-size:22px}}
+/* Four scenes without motion: one row of four on a wide screen, two by two below that, full width on a phone. */
+.gl-w .sx-c{width:calc((100% - 72px)/4);min-width:0}
+.gl-w .sx-l{height:auto}.gl-w .sx-l>img{width:100%;height:auto}
+@media (max-width:900px){.gl-w .sx-c{width:calc(50% - 12px)}}
+@media (max-width:560px){.gl-w .sx-c{width:100%}}

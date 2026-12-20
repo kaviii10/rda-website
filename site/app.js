@@ -803,7 +803,9 @@
   // In-situ scenes: each hotspot is data (whole per cent across and down the picture, drawn by the hx-N / hy-N classes). A Blender scene is tagged "Visualisation".
   var SCENES = [
     { img: '/static/img/home/scene-cedar-entry.jpg', w: 1000, h: 1250, tag: 'Visualisation', alt: 'A cedar pivot entrance door in an off-form concrete entry, late sun, a 3D visualisation', spots: [{ door: 'rda-ent-cedar18', x: 47, y: 57 }] },
-    { img: '/static/img/home/scene-barn-living.jpg', w: 1000, h: 1250, tag: 'Visualisation', alt: 'A timber barn door on its track in a living room, a 3D visualisation', spots: [{ door: 'rda-barn-bd-2p', x: 49, y: 58 }] }];
+    { img: '/static/img/home/scene-barn-living.jpg', w: 1000, h: 1250, tag: 'Visualisation', alt: 'A timber barn door on its track in a living room, a 3D visualisation', spots: [{ door: 'rda-barn-bd-2p', x: 49, y: 58 }] },
+    { img: '/static/img/home/scene-merbau-porch.jpg', w: 1000, h: 1250, tag: 'Visualisation', alt: 'A dark timber entrance door with glass panes on a brick porch, a 3D visualisation', spots: [{ door: 'rda-ent-hav6-solid-timber-finish-door', x: 45, y: 37 }, { door: 'rda-hw-milton-round', x: 55, y: 55 }] },
+    { img: '/static/img/home/scene-white-hallway.jpg', w: 1000, h: 1250, tag: 'Visualisation', alt: 'A white interior door standing open in a hallway with oak floors, a 3D visualisation', spots: [{ door: 'rda-hume-ham10', x: 38, y: 36 }, { door: 'rda-hw-milton-round', x: 48, y: 51 }] }];
   function sceneSpot(p, i) {
     var d = p.door && findDoor(p.door), k = p.range && findCat(p.range), t, l, href;
     if (d) { t = d.name; l = descr(d); href = u('/door/' + esc(d.id) + '/'); } else if (k && doors(k.id).length) { t = k.name; l = unit(grp(k), doors(k.id).length).replace(/<[^>]+>/g, ''); href = u('/doors/' + k.id + '/'); } else return '';
